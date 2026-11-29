@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 400 420" role="img" aria-labelledby="title description">
+<title id="title">이벤트 드리븐 아키텍처, 주문이 접수된 뒤에는 누가 일할까?</title>
+<desc id="description">주문 행과 아웃박스 행을 함께 커밋한 뒤 접수 응답과 브로커 발행이 독립적으로 진행됩니다. 구독자는 발행된 이벤트를 받아 각각 알림, 집계, 화면 갱신을 처리합니다.</desc>
+<g fill="#f0f5f2" stroke="#728e80">
+<rect x="102" y="6" width="196" height="45" rx="8"/>
+<rect x="48" y="73" width="304" height="68" rx="8"/>
+<rect x="6" y="177" width="172" height="63" rx="8" fill="#edf3fc" stroke="#6480a5"/>
+<rect x="188" y="177" width="206" height="63" rx="8"/>
+<rect x="188" y="264" width="206" height="42" rx="8"/>
+<rect x="188" y="331" width="206" height="83" rx="8"/>
+</g>
+<path d="M200 51v22m-5-6 5 6 5-6 M200 141v18H92v18m-5-6 5 6 5-6 M200 159h91v18m-5-6 5 6 5-6 M291 240v24m-5-6 5 6 5-6 M291 306v25m-5-6 5 6 5-6" fill="none" stroke="#416453" stroke-width="2"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#214037">
+<text x="200" y="35" font-size="20">PlaceOrder</text>
+<text x="200" y="102" font-size="20">DB 트랜잭션 커밋</text>
+<text x="200" y="126" font-size="18">주문 행과 아웃박스 행을 함께 저장</text>
+<text x="92" y="204" font-size="18">접수 응답</text>
+<text x="92" y="226" font-size="16">고객에게 반환</text>
+<text x="291" y="204" font-size="18">아웃박스 발행 작업</text>
+<text x="291" y="226" font-size="16">OrderPlaced</text>
+<text x="291" y="291" font-size="18">이벤트 브로커</text>
+<text x="291" y="352" font-size="16">구독자별 처리</text>
+<text x="291" y="372" font-size="16">접수 알림</text>
+<text x="291" y="391" font-size="16">통계 집계</text>
+<text x="291" y="409" font-size="16">운영 화면 갱신</text>
+</g>
+</svg>
