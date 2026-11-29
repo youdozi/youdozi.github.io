@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 302" width="480" height="302" xml:lang="hi" role="img" aria-labelledby="title desc">
+  <title id="title">प्रेषण रिकॉर्ड का वर्गीकरण</title>
+  <desc id="desc">अंतिम सत्यापित स्थिति बताती है कि काम सौंपा जा सकता है, डिलीवरी पर नज़र रखनी है या मिलान तक रोकना है।</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#355477"/></marker></defs>
+  <rect width="480" height="302" rx="16" fill="#f3f7fc"/>
+  <g fill="none" stroke="#355477" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M240 72V98H85V122"/><path d="M240 72V122"/><path d="M240 72V98H395V122"/>
+    <path d="M85 176V213"/><path d="M240 176V213"/><path d="M395 176V213"/>
+  </g>
+  <rect x="72" y="22" width="336" height="50" rx="8" fill="#203c58"/>
+  <text x="240" y="54" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-weight="700" font-size="22">प्रेषण रिकॉर्ड का वर्गीकरण</text>
+  <g fill="#173450" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18">
+    <rect x="16" y="124" width="138" height="52" rx="8" fill="#e2ecf8" stroke="#66849f"/>
+    <text x="85" y="156">कॉल नहीं हुई</text>
+    <rect x="16" y="215" width="138" height="65" rx="8" fill="#fff" stroke="#66849f"/>
+    <text x="85" y="244">सौंपने<tspan x="85" y="265">योग्य</tspan></text>
+    <rect x="171" y="124" width="138" height="52" rx="8" fill="#e2ecf8" stroke="#66849f"/>
+    <text x="240" y="156">स्वीकृति मिली</text>
+    <rect x="171" y="215" width="138" height="65" rx="8" fill="#fff" stroke="#66849f"/>
+    <text x="240" y="244">डिलीवरी<tspan x="240" y="265">पर नज़र</tspan></text>
+    <rect x="326" y="124" width="138" height="52" rx="8" fill="#e2ecf8" stroke="#66849f"/>
+    <text x="395" y="156">जवाब नहीं मिला</text>
+    <rect x="326" y="215" width="138" height="65" rx="8" fill="#fff" stroke="#66849f"/>
+    <text x="395" y="244">रोकें और<tspan x="395" y="265">मिलान करें</tspan></text>
+  </g>
+</svg>
