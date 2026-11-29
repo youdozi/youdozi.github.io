@@ -6,7 +6,7 @@
   "title": "Legacy-Modernisierung, Teil 2: Eine Outbox in die Bestelltransaktion aufnehmen",
   "description": "Bestelländerungen und Ereignisse gemeinsam speichern und Zustellung, Wiederholungen, Reihenfolge und Rückkehr zum alten Pfad vor der Freigabe prüfen.",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013"
+  "sourceSha256": "15b60de13eabe91c38dd43438155282757997e57f910c00c974619821541b4a7"
 }
 ---
 
@@ -78,3 +78,5 @@ Im ersten Release werden Outbox-Einträge geschrieben, aber **nur der prüfende 
 Der Schritt ist abgeschlossen, wenn sich jeder veröffentlichungspflichtige Übergang im Bestellverlauf erklären lässt und eine Wiederholung nach einer Unterbrechung dieselbe Prüfwirkung nur einmal übernimmt. Mit diesem Nachweis kann der nächste Teil die bestehende Versandwarteschlange abgleichen und den Benachrichtigungsversand kanalweise an den neuen Worker übergeben.
 
 Zurück — [Legacy-Monolith modernisieren, Teil 1: Zuerst die Bestellliste umstellen](../2026-11-29-legacy-order-modernization-part-1/)
+
+Nächster Artikel — [Legacy-Monolith modernisieren, Teil 3: Bestellbenachrichtigungen ohne doppelten Versand umstellen](../2026-11-30-legacy-order-modernization-part-3/)

@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013",
-  "draftSha256": "03b7ae477f1f3756086714db0034cdeac134b7073d9d434ce09dc547b59dbe42",
+  "sourceSha256": "15b60de13eabe91c38dd43438155282757997e57f910c00c974619821541b4a7",
+  "draftSha256": "b83a4e0a0642376ccfb25306b0e66e895aa0f18183943f762a5878f83ad7bb6c",
   "manifestPath": ".pipeline/technical-translations/batch-213/manifest.json",
-  "manifestSha256": "7ff71ea56340c55f252b8fe51e2fa616cf30ad6cec73001aa8989c87b76e93dd",
+  "manifestSha256": "d22743aaafdc316b7b0a2866607492e4508d81d813cd79402c32f76e15f5ee38",
   "publishedAt": "2026-11-29T14:51:43.996Z",
   "updatedAt": "2026-11-29T14:51:43.996Z",
   "approval": {
@@ -101,3 +101,5 @@ commitTransaction()
 Этап завершён, когда можно объяснить каждый подлежащий публикации переход из истории и подтвердить, что повтор после сбоя применяет результат проверки только один раз. После этого в следующей части можно сверить старую очередь отправки и передавать новому обработчику отправку уведомлений по одному каналу.
 
 Предыдущая часть — [Модернизация унаследованного монолита, часть 1. Начните со списка заказов](../2026-11-29-legacy-order-modernization-part-1/)
+
+Следующая статья — [Модернизация легаси-монолита, часть 3. Как перенести уведомления о заказах без повторной отправки](../2026-11-30-legacy-order-modernization-part-3/)

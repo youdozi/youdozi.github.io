@@ -92,3 +92,5 @@ In the first deployment, write outbox records and let **only the verification co
 Completion requires more than sending a single event. You should be able to account for every eligible transition in order history and confirm that resending the same event after an interruption applies its verification effect only once. With that evidence, the next part can reconcile the existing send queue and hand notification delivery over to the new worker one channel at a time.
 
 Previous — [Modernizing a legacy monolith, part 1: Move the order list first](../2026-11-29-legacy-order-modernization-part-1/)
+
+Next — [Modernizing a legacy monolith, part 3: Move order notifications without sending duplicates](../2026-11-30-legacy-order-modernization-part-3/)

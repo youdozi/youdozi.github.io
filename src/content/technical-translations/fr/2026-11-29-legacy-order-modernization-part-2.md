@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013",
-  "draftSha256": "659f0f7c846f7670b99adc8bb70576ca95ce00c22c5d0c88c696804b87cc0c85",
+  "sourceSha256": "15b60de13eabe91c38dd43438155282757997e57f910c00c974619821541b4a7",
+  "draftSha256": "985ec202f9c2b5ed90fcf218eb75bb0b21d50eb39d1256bad4c7f5db9e8f55de",
   "manifestPath": ".pipeline/technical-translations/batch-213/manifest.json",
-  "manifestSha256": "7ff71ea56340c55f252b8fe51e2fa616cf30ad6cec73001aa8989c87b76e93dd",
+  "manifestSha256": "d22743aaafdc316b7b0a2866607492e4508d81d813cd79402c32f76e15f5ee38",
   "publishedAt": "2026-11-29T14:51:43.996Z",
   "updatedAt": "2026-11-29T14:51:43.996Z",
   "approval": {
@@ -101,3 +101,5 @@ Au premier déploiement, alimentez l’outbox et laissez **uniquement le consomm
 L’étape est terminée quand vous pouvez expliquer chaque transition publiable de l’historique et vérifier qu’après un arrêt, renvoyer le même événement ne produit son effet de vérification qu’une fois. La prochaine partie pourra alors rapprocher la file d’envoi existante et transférer la responsabilité des notifications au nouveau processus, canal par canal.
 
 Article précédent — [Moderniser un monolithe historique, partie 1 : migrer d’abord la liste des commandes](../2026-11-29-legacy-order-modernization-part-1/)
+
+Article suivant — [Modernisation d’un système historique, partie 3 : migrer les notifications de commande sans envoi en double](../2026-11-30-legacy-order-modernization-part-3/)

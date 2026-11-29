@@ -6,7 +6,7 @@
   "title": "遗留系统现代化（第 2 篇）：为订单事务加上事务发件箱",
   "description": "在同一事务中保存订单修改与事件，并在启用通知和统计前验证送达、重试、顺序和回退。",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013"
+  "sourceSha256": "15b60de13eabe91c38dd43438155282757997e57f910c00c974619821541b4a7"
 }
 ---
 
@@ -78,3 +78,5 @@ commitTransaction()
 完成这一步，需要能解释订单历史中每一项应该发布的状态转换，并确认在中断后重发同一事件时，验证结果仍只应用一次。有了这些依据，下一篇就可以核对现有发送队列，按渠道逐步把通知发送交给新工作进程。
 
 上一篇 — [现代化改造遗留单体应用（第 1 篇）：先迁移订单列表查询](../2026-11-29-legacy-order-modernization-part-1/)
+
+下一篇 — [遗留系统现代化（第 3 篇）：迁移订单通知，避免重复发送](../2026-11-30-legacy-order-modernization-part-3/)

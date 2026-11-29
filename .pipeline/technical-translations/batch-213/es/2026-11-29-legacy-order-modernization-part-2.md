@@ -6,7 +6,7 @@
   "title": "Modernización de un sistema heredado, parte 2: añade un outbox a la transacción del pedido",
   "description": "Guarda los cambios de pedidos con sus eventos y verifica la entrega, los reintentos, el orden y la reversión antes de activar las notificaciones y las estadísticas.",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013"
+  "sourceSha256": "15b60de13eabe91c38dd43438155282757997e57f910c00c974619821541b4a7"
 }
 ---
 
@@ -78,3 +78,5 @@ En el primer despliegue, registra eventos en el outbox y deja que **solo el cons
 Este paso termina cuando se puede explicar cada transición publicable del historial y confirmar que el reenvío tras una interrupción aplica el efecto de verificación una sola vez. Con esa evidencia, la próxima parte podrá conciliar la cola de envíos actual y ceder al nuevo proceso el envío de notificaciones canal por canal.
 
 Anterior — [Modernizar un monolito heredado, parte 1: empieza por la lista de pedidos](../2026-11-29-legacy-order-modernization-part-1/)
+
+Artículo siguiente — [Modernización de un monolito heredado, parte 3: migrar las notificaciones de pedidos sin duplicar envíos](../2026-11-30-legacy-order-modernization-part-3/)

@@ -6,7 +6,7 @@
   "title": "Modernisation d’un système historique, partie 2 : ajouter une outbox à la transaction de commande",
   "description": "Enregistrez ensemble les modifications et les événements, puis vérifiez la livraison, les doublons, l’ordre et le retour arrière avant d’activer notifications et statistiques.",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013"
+  "sourceSha256": "15b60de13eabe91c38dd43438155282757997e57f910c00c974619821541b4a7"
 }
 ---
 
@@ -78,3 +78,5 @@ Au premier déploiement, alimentez l’outbox et laissez **uniquement le consomm
 L’étape est terminée quand vous pouvez expliquer chaque transition publiable de l’historique et vérifier qu’après un arrêt, renvoyer le même événement ne produit son effet de vérification qu’une fois. La prochaine partie pourra alors rapprocher la file d’envoi existante et transférer la responsabilité des notifications au nouveau processus, canal par canal.
 
 Article précédent — [Moderniser un monolithe historique, partie 1 : migrer d’abord la liste des commandes](../2026-11-29-legacy-order-modernization-part-1/)
+
+Article suivant — [Modernisation d’un système historique, partie 3 : migrer les notifications de commande sans envoi en double](../2026-11-30-legacy-order-modernization-part-3/)
