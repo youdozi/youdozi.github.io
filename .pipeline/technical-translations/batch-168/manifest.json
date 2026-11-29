@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "formatVersion": 3,
+  "batchId": "technical-168",
+  "state": "awaiting-publication-approval",
+  "approval": null,
+  "baseCommit": "8d2e3a9403f7fbc9fe28a193483add3b31db7117",
+  "sourceLanguage": "en",
+  "languages": [
+    "zh-CN",
+    "ja",
+    "de",
+    "fr",
+    "ru",
+    "es",
+    "hi"
+  ],
+  "review": {
+    "method": "Self-review against the approved Korean draft and English edition. Checked the official GitHub guide and deployment record, then ran the unchanged shell example against the live Korean article.",
+    "independentReviewer": false,
+    "humanOrNativeSpeakerReview": false,
+    "newExternalFactVerification": true,
+    "reports": []
+  },
+  "editions": [
+    {
+      "key": "zh-CN-2026-11-29-github-pages-live-check",
+      "language": "zh-CN",
+      "translationKey": "2026-11-29-github-pages-live-check",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-github-pages-live-check.md",
+        "sha256": "cfb6072b656e432236d156f72c6d31539264e176757a550405fbe93a5b716231"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-168/zh-CN/2026-11-29-github-pages-live-check.md",
+        "sha256": "3d19f08e2334d5d5ce6711b378d57f037f10347bc31328716a7d453365e666b7"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-168/zh-CN/2026-11-29-github-pages-live-check.svg",
+        "sha256": "ea4ddc99005d84aafc0e8ff9bee55e9f5d78dfe394953376fa8977aab86e6b81"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/github-pages-live-check-en.svg",
+        "sha256": "2e3610a68d875c7e4ad36f7c381a86e99f06fe8902e8bb318a52c18fec8b6589"
+      }
+    },
+    {
+      "key": "ja-2026-11-29-github-pages-live-check",
+      "language": "ja",
+      "translationKey": "2026-11-29-github-pages-live-check",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-github-pages-live-check.md",
+        "sha256": "cfb6072b656e432236d156f72c6d31539264e176757a550405fbe93a5b716231"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-168/ja/2026-11-29-github-pages-live-check.md",
+        "sha256": "c1f2936231f8c679316396fba572fc532f792959936c455b2b9d347dc25556aa"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-168/ja/2026-11-29-github-pages-live-check.svg",
+        "sha256": "c2955a2d561a5ae84d096ac0c2ebebb5cc548508e7fd56a984d702a56ceb58a1"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/github-pages-live-check-en.svg",
+        "sha256": "2e3610a68d875c7e4ad36f7c381a86e99f06fe8902e8bb318a52c18fec8b6589"
+      }
+    },
+    {
+      "key": "de-2026-11-29-github-pages-live-check",
+      "language": "de",
+      "translationKey": "2026-11-29-github-pages-live-check",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-github-pages-live-check.md",
+        "sha256": "cfb6072b656e432236d156f72c6d31539264e176757a550405fbe93a5b716231"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-168/de/2026-11-29-github-pages-live-check.md",
+        "sha256": "bbd8d2af25b2b5cd1fd4f808e971c903e31db1150663b133c3ab99389ada35bb"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-168/de/2026-11-29-github-pages-live-check.svg",
+        "sha256": "0d4f913acd959f05c6f240da2cbe59af36122bb6af836b7f633c85b766e46bf2"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/github-pages-live-check-en.svg",
+        "sha256": "2e3610a68d875c7e4ad36f7c381a86e99f06fe8902e8bb318a52c18fec8b6589"
+      }
+    },
+    {
+      "key": "fr-2026-11-29-github-pages-live-check",
+      "language": "fr",
+      "translationKey": "2026-11-29-github-pages-live-check",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-github-pages-live-check.md",
+        "sha256": "cfb6072b656e432236d156f72c6d31539264e176757a550405fbe93a5b716231"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-168/fr/2026-11-29-github-pages-live-check.md",
+        "sha256": "edc65f47df4d57f9bcff8e5f6c7c3d95a6c83d3d2e8ddc13457e9c3272f636a3"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-168/fr/2026-11-29-github-pages-live-check.svg",
+        "sha256": "589e500fd020a1aca3557fc5adb9b962907e6eb8d12b632120894f460b831111"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/github-pages-live-check-en.svg",
+        "sha256": "2e3610a68d875c7e4ad36f7c381a86e99f06fe8902e8bb318a52c18fec8b6589"
+      }
+    },
+    {
+      "key": "ru-2026-11-29-github-pages-live-check",
+      "language": "ru",
+      "translationKey": "2026-11-29-github-pages-live-check",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-github-pages-live-check.md",
+        "sha256": "cfb6072b656e432236d156f72c6d31539264e176757a550405fbe93a5b716231"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-168/ru/2026-11-29-github-pages-live-check.md",
+        "sha256": "1565e738f07be6acff54a171639bafc62f619863fe7b8cfaf474213fa716361d"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-168/ru/2026-11-29-github-pages-live-check.svg",
+        "sha256": "85cb1b0f291127a999e760bad2da225f62abaefdf64de7cfd7c97f8a30d8e37f"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/github-pages-live-check-en.svg",
+        "sha256": "2e3610a68d875c7e4ad36f7c381a86e99f06fe8902e8bb318a52c18fec8b6589"
+      }
+    },
+    {
+      "key": "es-2026-11-29-github-pages-live-check",
+      "language": "es",
+      "translationKey": "2026-11-29-github-pages-live-check",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-github-pages-live-check.md",
+        "sha256": "cfb6072b656e432236d156f72c6d31539264e176757a550405fbe93a5b716231"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-168/es/2026-11-29-github-pages-live-check.md",
+        "sha256": "815d42d5ae1392cceeb0f1fc69bd8069950cd537e618a85783a35afc8f989c47"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-168/es/2026-11-29-github-pages-live-check.svg",
+        "sha256": "807da0e7a666190af5ced47aac0e01f02bdf48815d81a3507a745c95f9de3b95"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/github-pages-live-check-en.svg",
+        "sha256": "2e3610a68d875c7e4ad36f7c381a86e99f06fe8902e8bb318a52c18fec8b6589"
+      }
+    },
+    {
+      "key": "hi-2026-11-29-github-pages-live-check",
+      "language": "hi",
+      "translationKey": "2026-11-29-github-pages-live-check",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-github-pages-live-check.md",
+        "sha256": "cfb6072b656e432236d156f72c6d31539264e176757a550405fbe93a5b716231"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-168/hi/2026-11-29-github-pages-live-check.md",
+        "sha256": "8e7ff7de5fc6ecbc9737932665d362ffe9fea2c8faeaea8eeb07b0dc3369af81"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-168/hi/2026-11-29-github-pages-live-check.svg",
+        "sha256": "773c1fc96e982fab3f22666a2a3e0a18c86a62aec1d8af398e0fd67b4ab76114"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/github-pages-live-check-en.svg",
+        "sha256": "2e3610a68d875c7e4ad36f7c381a86e99f06fe8902e8bb318a52c18fec8b6589"
+      }
+    }
+  ]
+}
