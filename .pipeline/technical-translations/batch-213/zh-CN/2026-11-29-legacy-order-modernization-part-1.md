@@ -6,7 +6,7 @@
   "title": "现代化改造遗留单体应用（第 1 篇）：先迁移订单列表查询",
   "description": "先在同一应用内切换后台订单列表查询，核对结果，按账号分批放量，并准备回切操作手册。",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
-  "sourceSha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+  "sourceSha256": "fdaa94528f65a44bfd31c6f8511b77da020df8798fcb3d94d2c8400f421bfd53"
 }
 ---
 

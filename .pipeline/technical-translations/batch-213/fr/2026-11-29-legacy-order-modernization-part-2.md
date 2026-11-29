@@ -6,7 +6,7 @@
   "title": "Modernisation d’un système historique, partie 2 : ajouter une outbox à la transaction de commande",
   "description": "Enregistrez ensemble les modifications et les événements, puis vérifiez la livraison, les doublons, l’ordre et le retour arrière avant d’activer notifications et statistiques.",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013"
 }
 ---
 

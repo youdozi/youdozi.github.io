@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e",
-  "draftSha256": "ec95ae71e9ccc9d010d4b46c17e981b7ee95f439c6527ba755972b947a5eb22f",
+  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013",
+  "draftSha256": "224cd43512b1e4e040eca5a2039dd3cd8350086f0e7c149661ae7206e55aa228",
   "manifestPath": ".pipeline/technical-translations/batch-213/manifest.json",
-  "manifestSha256": "169642864528f486cf8546bd4ddc8fb048845309d4628a6ee9601712c40a9106",
+  "manifestSha256": "7ff71ea56340c55f252b8fe51e2fa616cf30ad6cec73001aa8989c87b76e93dd",
   "publishedAt": "2026-11-29T14:51:43.996Z",
   "updatedAt": "2026-11-29T14:51:43.996Z",
   "approval": {

@@ -12,6 +12,13 @@
   ],
   "tags": [
     "architecture"
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Reviewed the existing read contract, account-based rollout, and rollback for the fictional order list. Checked the Microsoft Azure and Google SRE references and compared the diagram with the pseudocode.",
+  "reviewSources": [
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
+    "https://sre.google/workbook/canarying-releases/"
   ]
 }
 ---

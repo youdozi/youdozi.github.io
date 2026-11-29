@@ -6,7 +6,7 @@
   "title": "पुराने मोनोलिथ का आधुनिकीकरण, भाग 1 — पहले ऑर्डर सूची की क्वेरी माइग्रेट करें",
   "description": "उसी ऐप में एडमिन की ऑर्डर सूची की क्वेरी बदलें, नतीजे मिलाएँ और खातों को समूहों में बदलने व बदलाव वापस लेने की तैयारी करें।",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
-  "sourceSha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+  "sourceSha256": "fdaa94528f65a44bfd31c6f8511b77da020df8798fcb3d94d2c8400f421bfd53"
 }
 ---
 

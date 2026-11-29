@@ -12,6 +12,13 @@
   ],
   "tags": [
     "architecture"
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "가상의 주문 목록 전환에서 기존 조회 계약, 계정별 전환과 원복 절차를 검토했습니다. Microsoft Azure와 Google SRE의 공식 문서를 대조하고 흐름도와 의사코드의 경로를 확인했습니다.",
+  "reviewSources": [
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
+    "https://sre.google/workbook/canarying-releases/"
   ]
 }
 ---

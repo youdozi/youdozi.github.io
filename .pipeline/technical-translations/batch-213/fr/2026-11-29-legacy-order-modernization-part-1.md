@@ -6,7 +6,7 @@
   "title": "Moderniser un monolithe historique, partie 1 : migrer d’abord la liste des commandes",
   "description": "Basculez la liste des commandes dans la même application, comparez les résultats et déployez par groupes de comptes avec une procédure de retour arrière.",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
-  "sourceSha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+  "sourceSha256": "fdaa94528f65a44bfd31c6f8511b77da020df8798fcb3d94d2c8400f421bfd53"
 }
 ---
 

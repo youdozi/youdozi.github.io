@@ -14,6 +14,12 @@
     "event-driven-architecture",
     "transactional-outbox",
     "idempotency"
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "가상의 주문 트랜잭션에서 아웃박스 기록, 재전달, 순번 공백과 원복 절차를 검토했습니다. AWS의 공식 패턴 설명과 흐름도·의사코드를 대조했습니다.",
+  "reviewSources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
   ]
 }
 ---

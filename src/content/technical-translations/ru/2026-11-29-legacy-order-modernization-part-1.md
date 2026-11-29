@@ -15,10 +15,10 @@
     "architecture"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
-  "sourceSha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f",
-  "draftSha256": "3802c6e10498feffd1121e1c963f715e3dac3fe1feb38b71a8748014bb15ac6f",
+  "sourceSha256": "fdaa94528f65a44bfd31c6f8511b77da020df8798fcb3d94d2c8400f421bfd53",
+  "draftSha256": "bea2eb2ae6781800e9f5fe5601133e5974dccb46d1a144f56d0a93d4bc171a17",
   "manifestPath": ".pipeline/technical-translations/batch-213/manifest.json",
-  "manifestSha256": "169642864528f486cf8546bd4ddc8fb048845309d4628a6ee9601712c40a9106",
+  "manifestSha256": "7ff71ea56340c55f252b8fe51e2fa616cf30ad6cec73001aa8989c87b76e93dd",
   "publishedAt": "2026-11-29T14:51:43.996Z",
   "updatedAt": "2026-11-29T14:51:43.996Z",
   "approval": {

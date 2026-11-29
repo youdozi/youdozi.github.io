@@ -14,6 +14,12 @@
     "event-driven-architecture",
     "transactional-outbox",
     "idempotency"
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Reviewed the fictional order transaction, outbox writes, redelivery, sequence gaps, and rollback. Compared the diagram and pseudocode with the AWS pattern and the manuscript.",
+  "reviewSources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
   ]
 }
 ---

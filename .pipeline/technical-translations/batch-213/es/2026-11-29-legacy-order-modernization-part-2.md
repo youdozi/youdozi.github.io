@@ -6,7 +6,7 @@
   "title": "Modernización de un sistema heredado, parte 2: añade un outbox a la transacción del pedido",
   "description": "Guarda los cambios de pedidos con sus eventos y verifica la entrega, los reintentos, el orden y la reversión antes de activar las notificaciones y las estadísticas.",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013"
 }
 ---
 

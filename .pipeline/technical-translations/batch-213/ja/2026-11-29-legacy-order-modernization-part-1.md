@@ -6,7 +6,7 @@
   "title": "レガシーモノリスのモダナイゼーション 第1回：注文一覧の読み取りから移す",
   "description": "管理画面の注文一覧を同じアプリ内で切り替え、結果照合、アカウント単位の段階展開、切り戻しを行う手順です。",
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
-  "sourceSha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+  "sourceSha256": "fdaa94528f65a44bfd31c6f8511b77da020df8798fcb3d94d2c8400f421bfd53"
 }
 ---
 
