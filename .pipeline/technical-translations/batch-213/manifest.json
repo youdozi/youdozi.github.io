@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "formatVersion": 3,
+  "batchId": "technical-213",
+  "state": "awaiting-publication-approval",
+  "approval": null,
+  "baseCommit": "9316d3fd117c166148582eaeffa7ed66b4a897cb",
+  "sourceLanguage": "en",
+  "languages": [
+    "zh-CN",
+    "ja",
+    "de",
+    "fr",
+    "ru",
+    "es",
+    "hi"
+  ],
+  "review": {
+    "method": "Self-review against the two approved Korean manuscripts, with a structural check of the source links, tables, and pseudocode.",
+    "independentReviewer": false,
+    "humanOrNativeSpeakerReview": false,
+    "newExternalFactVerification": true,
+    "reports": []
+  },
+  "editions": [
+    {
+      "key": "zh-CN-2026-11-29-legacy-order-modernization-part-1",
+      "language": "zh-CN",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-1",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/zh-CN/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "1b1a0757ecc2c40476defcda497523d85b9189bef944968ff90c2cc9d165a435"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/zh-CN/2026-11-29-legacy-order-modernization-part-1.svg",
+        "sha256": "ed1e473dd950fdfc0f65e5f5cecaecd85ca93f4c2dc305241c67b615c8b1f75b"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-1-en.svg",
+        "sha256": "010a24b1049b8401e9c5c3de2b215fbd77f6b98df2d590294a759c698d8b4eb0"
+      }
+    },
+    {
+      "key": "ja-2026-11-29-legacy-order-modernization-part-1",
+      "language": "ja",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-1",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/ja/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "e875289fdc819e03ce5d9d263607555a449692796303b62e6d165d92cc6fc731"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/ja/2026-11-29-legacy-order-modernization-part-1.svg",
+        "sha256": "9d7b038484c6f6638c63cc92a49baffa14788d0e272a481c14af81360d66b83c"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-1-en.svg",
+        "sha256": "010a24b1049b8401e9c5c3de2b215fbd77f6b98df2d590294a759c698d8b4eb0"
+      }
+    },
+    {
+      "key": "de-2026-11-29-legacy-order-modernization-part-1",
+      "language": "de",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-1",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/de/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "a7f59217ccd11adafca548fd60bdcde7e57f574bfcf0a3ec596081fbc3b862d7"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/de/2026-11-29-legacy-order-modernization-part-1.svg",
+        "sha256": "a0736512f0a41c654d49cbf70dba5f4ad466da8822d9199f749e924b965f7927"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-1-en.svg",
+        "sha256": "010a24b1049b8401e9c5c3de2b215fbd77f6b98df2d590294a759c698d8b4eb0"
+      }
+    },
+    {
+      "key": "fr-2026-11-29-legacy-order-modernization-part-1",
+      "language": "fr",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-1",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/fr/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "ad6c4d8bdff56ba93f4d4f6576e786be5b6ef431c05029053680acf3f3405e40"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/fr/2026-11-29-legacy-order-modernization-part-1.svg",
+        "sha256": "5c5f415ecc1235aae69b83a6d6e2e6ea86e1109156dbec229cc8fa3cd5842a35"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-1-en.svg",
+        "sha256": "010a24b1049b8401e9c5c3de2b215fbd77f6b98df2d590294a759c698d8b4eb0"
+      }
+    },
+    {
+      "key": "ru-2026-11-29-legacy-order-modernization-part-1",
+      "language": "ru",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-1",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/ru/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "3802c6e10498feffd1121e1c963f715e3dac3fe1feb38b71a8748014bb15ac6f"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/ru/2026-11-29-legacy-order-modernization-part-1.svg",
+        "sha256": "7a52bb90d5ca1197b7719a36bec32cdd61a6400a95eed253ca151718224f5f96"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-1-en.svg",
+        "sha256": "010a24b1049b8401e9c5c3de2b215fbd77f6b98df2d590294a759c698d8b4eb0"
+      }
+    },
+    {
+      "key": "es-2026-11-29-legacy-order-modernization-part-1",
+      "language": "es",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-1",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/es/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "73acf969afd41f60f2d49c4ea7c2190e8c1ac43df0b490135f7bb75680f183d2"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/es/2026-11-29-legacy-order-modernization-part-1.svg",
+        "sha256": "594c14e940c60902b508df56875420cd1685510d0a47ad9e3e00d9092b7bcc1c"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-1-en.svg",
+        "sha256": "010a24b1049b8401e9c5c3de2b215fbd77f6b98df2d590294a759c698d8b4eb0"
+      }
+    },
+    {
+      "key": "hi-2026-11-29-legacy-order-modernization-part-1",
+      "language": "hi",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-1",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "cd3f530b87d5ae08ba6b47a0f74c4e01ce30372e622c72a69c24e5d2413eb67f"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/hi/2026-11-29-legacy-order-modernization-part-1.md",
+        "sha256": "da8eecad36057ad2dbd26f46d2a49ffa3816f0917e6e6624aaa48aee600875ff"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/hi/2026-11-29-legacy-order-modernization-part-1.svg",
+        "sha256": "8ee59f8826c4af38f8bd6c959e519df87b6696da0520d292c6cfb5ff3856cb63"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-1-en.svg",
+        "sha256": "010a24b1049b8401e9c5c3de2b215fbd77f6b98df2d590294a759c698d8b4eb0"
+      }
+    },
+    {
+      "key": "zh-CN-2026-11-29-legacy-order-modernization-part-2",
+      "language": "zh-CN",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-2",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/zh-CN/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "4b3d722de2fa5b43b7e1a8c66ca7a9c0c00bac576fd88aa7a2adc059382172f8"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/zh-CN/2026-11-29-legacy-order-modernization-part-2.svg",
+        "sha256": "64dd84ea1b7ba38290c959b86a2c103bd3c8191602e06a74b5a60e01566f2776"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-2-en.svg",
+        "sha256": "5fe259ad2a701322126837e24c0664ccc69e2de8cca14df7708cbc899a30da6d"
+      }
+    },
+    {
+      "key": "ja-2026-11-29-legacy-order-modernization-part-2",
+      "language": "ja",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-2",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/ja/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "b0970c9f5cbf38183e9664779751276053631627e22310b0bf44d3c36b204972"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/ja/2026-11-29-legacy-order-modernization-part-2.svg",
+        "sha256": "30abc4da9d6823a74e1aafb6b765deeea7c5d22d7aa41a115e1a2d4395c36dab"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-2-en.svg",
+        "sha256": "5fe259ad2a701322126837e24c0664ccc69e2de8cca14df7708cbc899a30da6d"
+      }
+    },
+    {
+      "key": "de-2026-11-29-legacy-order-modernization-part-2",
+      "language": "de",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-2",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/de/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "030bb02014011539bf818143678f529f2ab3a890c117697e7afffd647b31e8dc"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/de/2026-11-29-legacy-order-modernization-part-2.svg",
+        "sha256": "87d5ceff2d918d4162cd1d63850d9ebc36e1afe4130c39e5705f9bf644f1ef0f"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-2-en.svg",
+        "sha256": "5fe259ad2a701322126837e24c0664ccc69e2de8cca14df7708cbc899a30da6d"
+      }
+    },
+    {
+      "key": "fr-2026-11-29-legacy-order-modernization-part-2",
+      "language": "fr",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-2",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/fr/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "645640748aaa0e185c7823ab2dba78cc6008867349d216df980e620f4cf27244"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/fr/2026-11-29-legacy-order-modernization-part-2.svg",
+        "sha256": "614a40b30d702ef5db3f7117de9f46c7145f1b45d0581e1e46a7b42acff44f41"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-2-en.svg",
+        "sha256": "5fe259ad2a701322126837e24c0664ccc69e2de8cca14df7708cbc899a30da6d"
+      }
+    },
+    {
+      "key": "ru-2026-11-29-legacy-order-modernization-part-2",
+      "language": "ru",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-2",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/ru/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "f9fb12fd2ec5ec5c7fd20926b9b04b231869525b85cbf8059be91e10277f94dd"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/ru/2026-11-29-legacy-order-modernization-part-2.svg",
+        "sha256": "e8f94b0b8e1a7d85a8334bc99fdd448bcc099fcdbaca3ec9c26ad0548cd7ae75"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-2-en.svg",
+        "sha256": "5fe259ad2a701322126837e24c0664ccc69e2de8cca14df7708cbc899a30da6d"
+      }
+    },
+    {
+      "key": "es-2026-11-29-legacy-order-modernization-part-2",
+      "language": "es",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-2",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/es/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "c9b419fd2ca1a68f88c051ed1b8b898ae86f97d1146dd5bb05d4f8675d79dfcc"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/es/2026-11-29-legacy-order-modernization-part-2.svg",
+        "sha256": "1e156d88e69bd1b4c34c156cba9211f8f80d82cae8c90ab888ad9d0c64d212ba"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-2-en.svg",
+        "sha256": "5fe259ad2a701322126837e24c0664ccc69e2de8cca14df7708cbc899a30da6d"
+      }
+    },
+    {
+      "key": "hi-2026-11-29-legacy-order-modernization-part-2",
+      "language": "hi",
+      "translationKey": "2026-11-29-legacy-order-modernization-part-2",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "797f2433fcedec41f1ec0fdfce309f4a12f7f2ff37c9430d7bfba53c7e0fd91e"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-213/hi/2026-11-29-legacy-order-modernization-part-2.md",
+        "sha256": "ec95ae71e9ccc9d010d4b46c17e981b7ee95f439c6527ba755972b947a5eb22f"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-213/hi/2026-11-29-legacy-order-modernization-part-2.svg",
+        "sha256": "e9b7f314cc2f7ba13f8a712c949a67a47df070dfb274c8ec2f994af82a3a280e"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-modernization-part-2-en.svg",
+        "sha256": "5fe259ad2a701322126837e24c0664ccc69e2de8cca14df7708cbc899a30da6d"
+      }
+    }
+  ]
+}

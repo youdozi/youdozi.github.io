@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" viewBox="0 0 400 256" width="400" height="256" role="img" aria-labelledby="title description">
+  <title id="title">Confirmación del pedido y el evento</title>
+  <desc id="description">Bloquea el pedido o verifica su versión, valida la transición y escribe pedido y outbox juntos. Un fallo revierte ambas escrituras.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2b6044"/>
+    </marker>
+  </defs>
+  <rect width="400" height="256" rx="10" fill="#f6f6f0"/>
+  <g stroke="#a8bcae" fill="#fff">
+    <rect x="18" y="14" width="364" height="32" rx="5"/>
+    <rect x="18" y="63" width="364" height="32" rx="5"/>
+    <rect x="18" y="112" width="364" height="32" rx="5"/>
+    <rect x="18" y="161" width="364" height="32" rx="5"/>
+    <rect x="18" y="210" width="364" height="32" rx="5"/>
+  </g>
+  <g fill="none" stroke="#2b6044" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M200 46L200 61"/>
+    <path d="M200 95L200 110"/>
+    <path d="M200 144L200 159"/>
+    <path d="M200 193L200 208"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#202923" text-anchor="middle">
+    <text x="200" y="35" font-size="14">Bloquear el pedido o verificar su versión</text>
+    <text x="200" y="84" font-size="14">Validar la transición de estado</text>
+    <text x="200" y="133" font-size="14">Guardar el estado y el número de publicación</text>
+    <text x="200" y="182" font-size="14">Escribir el outbox en la misma transacción</text>
+    <text x="200" y="231" font-size="14">Confirmar ambos · revertir ambos si falla</text>
+  </g>
+</svg>
