@@ -6,7 +6,7 @@
   "title": "Legacy-Monolith modernisieren, Teil 3: Bestellbenachrichtigungen ohne doppelten Versand umstellen",
   "description": "Bestellbestätigungen migrieren, indem Warteschlangen abgeglichen, Annahme und Zustellung getrennt protokolliert und die Rückkehr zum alten Versandweg vorbereitet werden.",
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1"
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c"
 }
 ---
 
@@ -68,3 +68,5 @@ Vor der Umstellung den Fall nachstellen, dass **der Anbieter die Anfrage annimmt
 Im nächsten Teil werden Statistiken aus denselben Bestellereignissen parallel gebildet. Vor dem Vergleich der Bestellzahlen wird geprüft, **ob alte und neue Berichte bei Teilerstattungen und am Monatswechsel dieselben Transaktionen demselben Zeitraum zuordnen**.
 
 Vorheriger Artikel — [Legacy-Modernisierung, Teil 2: Eine Outbox in die Bestelltransaktion aufnehmen](../2026-11-29-legacy-order-modernization-part-2/)
+
+Nächster Artikel — [Legacy-Modernisierung, Teil 4: Bestellstatistiken parallel berechnen und Berichte umstellen](../2026-11-30-legacy-order-modernization-part-4/)

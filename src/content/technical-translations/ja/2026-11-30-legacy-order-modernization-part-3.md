@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1",
-  "draftSha256": "684579016d502f3162207b8e561deffe6a58b253e941609a795f0ba9177ac649",
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c",
+  "draftSha256": "6a8af3d50969a37a2761bf5d6c95324e4483d6b3ef908f2c240fcdc72b655677",
   "manifestPath": ".pipeline/technical-translations/batch-218/manifest.json",
-  "manifestSha256": "5b87ad3e9ae957b970df956998aaa868706a41d4d8960e49d5b59cd818327a39",
+  "manifestSha256": "8555d96e8dda20b6b0bf79a93647906a0a29d11d26f3802badf0297afa0951fe",
   "publishedAt": "2026-11-29T15:30:10.086Z",
   "updatedAt": "2026-11-29T15:30:10.086Z",
   "approval": {
@@ -91,3 +91,5 @@ classify(lastConfirmedStatus):
 次回は同じ注文イベントで統計を並行集計します。件数を比べる前に、**部分返金や月末の境界で、新旧レポートが同じ取引を同じ期間に計上するか**を確かめます。
 
 前の記事 — [レガシーモダナイゼーション 第2回：注文トランザクションにアウトボックスを追加する](../2026-11-29-legacy-order-modernization-part-2/)
+
+次の記事 — [レガシーモダナイゼーション 第4回：注文統計を並行集計して切り替える](../2026-11-30-legacy-order-modernization-part-4/)

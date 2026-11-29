@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1",
-  "draftSha256": "579aa44792f7b18f3196b1d1e371e732e9fadc10c7c03574bf1bc63cea148448",
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c",
+  "draftSha256": "63dc16e9a937d8e2dcb6dc248f741c12d6231503f3617ebeead8d74bc3cdaa03",
   "manifestPath": ".pipeline/technical-translations/batch-218/manifest.json",
-  "manifestSha256": "5b87ad3e9ae957b970df956998aaa868706a41d4d8960e49d5b59cd818327a39",
+  "manifestSha256": "8555d96e8dda20b6b0bf79a93647906a0a29d11d26f3802badf0297afa0951fe",
   "publishedAt": "2026-11-29T15:30:10.086Z",
   "updatedAt": "2026-11-29T15:30:10.086Z",
   "approval": {
@@ -91,3 +91,5 @@ classify(lastConfirmedStatus):
 В следующей части те же события заказа используются для параллельного расчёта статистики. Прежде чем сравнивать число заказов, проверьте, **учитывают ли старые и новые отчёты одни и те же операции в одном и том же периоде при частичных возвратах и на границе месяцев**.
 
 Предыдущая статья — [Модернизация унаследованной системы, часть 2. Добавляем outbox в транзакцию заказа](../2026-11-29-legacy-order-modernization-part-2/)
+
+Следующая статья — [Модернизация легаси-системы, часть 4. Как параллельно считать статистику заказов и переключить отчёты](../2026-11-30-legacy-order-modernization-part-4/)

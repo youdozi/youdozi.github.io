@@ -6,7 +6,7 @@
   "title": "レガシーモノリスのモダナイゼーション 第3回：注文通知を二重送信せずに移行する",
   "description": "送信キューを照合し、サービス事業者の受付と受信者への配信を別々に追跡して、注文確認メールを移行します。",
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1"
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c"
 }
 ---
 
@@ -68,3 +68,5 @@ classify(lastConfirmedStatus):
 次回は同じ注文イベントで統計を並行集計します。件数を比べる前に、**部分返金や月末の境界で、新旧レポートが同じ取引を同じ期間に計上するか**を確かめます。
 
 前の記事 — [レガシーモダナイゼーション 第2回：注文トランザクションにアウトボックスを追加する](../2026-11-29-legacy-order-modernization-part-2/)
+
+次の記事 — [レガシーモダナイゼーション 第4回：注文統計を並行集計して切り替える](../2026-11-30-legacy-order-modernization-part-4/)

@@ -83,3 +83,5 @@ Before cutover, simulate **provider acceptance followed by the worker stopping b
 The next part uses the same order events to aggregate statistics in parallel. Before comparing order counts, check whether **the old and new reports include the same transactions in the same period when partial refunds occur or at month-end boundaries**.
 
 Previous — [Legacy modernization, part 2: Add an outbox to the order transaction](../2026-11-29-legacy-order-modernization-part-2/)
+
+Next — [Legacy modernization, part 4: Run order reports in parallel before switching over](../2026-11-30-legacy-order-modernization-part-4/)

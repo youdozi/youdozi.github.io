@@ -6,7 +6,7 @@
   "title": "Modernización de un monolito heredado, parte 3: migrar las notificaciones de pedidos sin duplicar envíos",
   "description": "Migra los correos de confirmación de pedidos conciliando las colas, registrando por separado la aceptación y la entrega, y preparando la vuelta al circuito anterior.",
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1"
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c"
 }
 ---
 
@@ -68,3 +68,5 @@ Antes del cambio, simula que **el proveedor acepta la solicitud y el proceso se 
 La próxima parte usará los mismos eventos de pedido para agregar estadísticas en paralelo. Antes de comparar el número de pedidos, comprueba **si el informe anterior y el nuevo contabilizan las mismas transacciones en el mismo periodo cuando hay reembolsos parciales o cambios de mes**.
 
 Artículo anterior — [Modernización de un sistema heredado, parte 2: añade un outbox a la transacción del pedido](../2026-11-29-legacy-order-modernization-part-2/)
+
+Artículo siguiente — [Modernización de un sistema heredado, parte 4: calcular las estadísticas de pedidos en paralelo antes de cambiar de informe](../2026-11-30-legacy-order-modernization-part-4/)
