@@ -6,9 +6,9 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
-from datetime import datetime, timezone
+from datetime import datetime
 
-from technical_publications import technical_records
+from technical_publications import feed_date, localized_post_records, technical_records
 from check_metadata import Metadata
 from check_reader_content import normalize, article_file
 from check_seo import SITE, LANGUAGES
@@ -93,11 +93,7 @@ def check(base, published=False):
             raise ValueError('Expected isolated technical fixture marker')
         if set(keys) - selected.keys(): raise ValueError('Technical fixture missing')
     inventory = dict(records)
-    for lang in set(LANGUAGES) - {'en', 'ko'}:
-        for path in (base/'src/content/posts'/lang).rglob('*.md'):
-            post = json.loads(path.read_text().split('---\n', 2)[1])
-            section = 'digest' if post['kind'] == 'digest' else 'posts'
-            inventory[f"/{lang}/{section}/{post['routeSlug']}/"] = post
+    inventory.update(localized_post_records(base, LANGUAGES))
     for path in (base/'src/content/translations').glob('*.json'):
         news = json.loads(path.read_text())
         source = json.loads((base/f"src/content/renewals/{news['renewalId']}.json").read_text())
@@ -117,11 +113,7 @@ def check(base, published=False):
         if lang not in indexes:
             rows = json.loads((dist/lang/'search-index.json').read_text())
             if any(r['url'] not in inventory for r in rows): raise ValueError('Unknown technical-preview RSS date source')
-            def feed_date(row):
-                entry = inventory[row['url']]
-                date = datetime.fromisoformat((entry.get('updatedAt') or entry['publishedAt']).replace('Z', '+00:00'))
-                return date if date.tzinfo else date.replace(tzinfo=timezone.utc)
-            expected_feed = [SITE+r['url'] for r in sorted(rows,key=feed_date,reverse=True)[:30]]
+            expected_feed = [SITE+r['url'] for r in sorted(rows,key=lambda r:feed_date(inventory[r['url']]),reverse=True)[:30]]
             indexes[lang] = {r['url']: r for r in rows}
             items = ET.parse(dist/lang/'feed.xml').findall('./channel/item')
             if [i.findtext('link') for i in items] != expected_feed: raise ValueError('Technical RSS latest 30 selection changed')

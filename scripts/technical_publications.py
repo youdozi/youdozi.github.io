@@ -1,4 +1,5 @@
-"""Read the canonical JSON frontmatter emitted by the technical publication preparer."""
+"""Read canonical JSON frontmatter for the translation publication checks."""
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 
@@ -16,3 +17,18 @@ def technical_records(base):
         if url in records: raise ValueError('Duplicate technical publication URL')
         records[url] = {**data, 'body': parts[2]}
     return records
+
+
+def localized_post_records(base, languages):
+    records = {}
+    for language in set(languages) - {'en', 'ko'}:
+        for path in (base / 'src/content/posts' / language).rglob('*.md'):
+            post = json.loads(path.read_text().split('---\n', 2)[1])
+            section = 'digest' if post['kind'] == 'digest' else 'posts'
+            records[f"/{post['language']}/{section}/{post['routeSlug']}/"] = post
+    return records
+
+
+def feed_date(record):
+    date = datetime.fromisoformat((record.get('updatedAt') or record['publishedAt']).replace('Z', '+00:00'))
+    return date if date.tzinfo else date.replace(tzinfo=timezone.utc)
