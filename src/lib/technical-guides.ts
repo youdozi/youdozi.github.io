@@ -213,10 +213,10 @@ export function categoryGuide(term:string,lang:Language,all:Entry[]):CategoryGui
     return {...copy,...localized,title:copy.label,eyebrow:copy.label,intro:copy.description,lang,url:`/${lang}/categories/tips/`,listAnchor:'articles',sections:[],extras:ordered,ordered,updatedAt:new Date(Math.max(...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
   }
 
+  if(term==='springboot')return springGuide(lang,all);
   if(lang==='hi'&&term!=='util'&&term!=='jdk')return undefined;
   if(term==='security'&&lang!=='en'&&lang!=='ko')return undefined;
   if(term==='coding-test')return algorithmGuide(lang,all);
-  if(term==='springboot')return springGuide(lang,all);
   if(!Object.hasOwn(paths,term))return undefined;
   const native=paths[term as keyof typeof paths];
   const localized=hasLocalizedGuide(lang)?guideLocales[lang]:undefined;

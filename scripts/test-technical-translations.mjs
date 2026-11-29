@@ -7,6 +7,17 @@ import {inspectTechnicalTranslations,compareManuscript} from './check-technical-
 const root=resolve(import.meta.dirname,'..');
 const manifestPath='.pipeline/technical-translations/batch-050/manifest.json';
 const manifest=JSON.parse(await readFile(join(root,manifestPath),'utf8'));
+test('rollback translations preserve technical references and leave the kit offer in the source editions',async()=>{
+  const key='2026-11-29-spring-postgres-rollback';
+  const source=await readFile(join(root,`src/content/posts/en/${key}.md`),'utf8');
+  const draft=await readFile(join(root,`.pipeline/technical-translations/batch-171/es/${key}.md`),'utf8');
+  const options={formatVersion:3,mainVisual:{path:'assets/img/architecture/spring-postgres-rollback-en.svg'}};
+  const offer=source.trimEnd().split('\n\n').at(-1);
+  assert.match(offer,/dozi3\.gumroad\.com/);
+  assert.doesNotThrow(()=>compareManuscript(source,draft,null,key,'es',options));
+  assert.throws(()=>compareManuscript(source,draft+'\n'+offer+'\n',null,key,'es',options),/Source links/);
+  assert.throws(()=>compareManuscript(source,draft.replace(/ \[PostgreSQL 17 COMMIT\]\([^)]+\)/,''),null,key,'es',options),/Source links/);
+});
 test('Mythos guide localizes its prompt while preserving executable policy code',async()=>{
   const key='2026-11-23-claude-mythos-defensive-review';
   const source=await readFile(join(root,`src/content/posts/en/${key}.md`),'utf8');
