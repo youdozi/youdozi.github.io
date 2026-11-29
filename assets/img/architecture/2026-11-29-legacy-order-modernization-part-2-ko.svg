@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 400 256" width="400" height="256" role="img" aria-labelledby="title description">
+  <title id="title">주문과 이벤트의 커밋</title>
+  <desc id="description">트랜잭션에서 주문을 잠그거나 버전을 확인하고 전이를 검사한 뒤, 주문과 아웃박스를 함께 기록한다. 실패하면 둘 다 롤백한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2b6044"/>
+    </marker>
+  </defs>
+  <rect width="400" height="256" rx="10" fill="#f6f6f0"/>
+  <g stroke="#a8bcae" fill="#fff">
+    <rect x="18" y="14" width="364" height="32" rx="5"/>
+    <rect x="18" y="63" width="364" height="32" rx="5"/>
+    <rect x="18" y="112" width="364" height="32" rx="5"/>
+    <rect x="18" y="161" width="364" height="32" rx="5"/>
+    <rect x="18" y="210" width="364" height="32" rx="5"/>
+  </g>
+  <g fill="none" stroke="#2b6044" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M200 46L200 61"/>
+    <path d="M200 95L200 110"/>
+    <path d="M200 144L200 159"/>
+    <path d="M200 193L200 208"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#202923" text-anchor="middle">
+    <text x="200" y="35" font-size="14">주문 잠금 또는 버전 확인</text>
+    <text x="200" y="84" font-size="14">상태 전이 검사</text>
+    <text x="200" y="133" font-size="14">주문 상태와 발행 순번 저장</text>
+    <text x="200" y="182" font-size="14">같은 트랜잭션에서 아웃박스 저장</text>
+    <text x="200" y="231" font-size="14">함께 커밋 · 실패 시 둘 다 롤백</text>
+  </g>
+</svg>
