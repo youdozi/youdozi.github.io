@@ -26,8 +26,8 @@ test('shared structured data uses actual article order, locale and the guide-spe
  assert.equal(data.at(-1).itemListElement.at(-1).item,'https://example.org/ko/categories/springboot/');
 });
 
-test('Spring alternates and structured data agree for all eight available languages',()=>{
- const langs=['en','ko','zh-CN','ja','de','fr','ru','es'];
+test('Spring alternates and structured data agree for all nine available languages',()=>{
+ const langs=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
  const entries=langs.flatMap(lang=>[entry('2023-09-19-springboot-test-webclient',lang),entry('2023-09-07-springboot-initializer',lang)]);
  assert.deepEqual(springCategoryAlternates(entries).map(a=>a.language),langs);
  for(const language of langs){

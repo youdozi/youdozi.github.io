@@ -38,6 +38,10 @@ export function compareManuscript(sourceRaw,draftRaw,diagram,key,language,option
   if(m.state!=='draft'||m.language!==language||m.translationKey!==key||!m.title?.trim()||!m.description?.trim())fail('Invalid draft identity or localized metadata');
   if(['publishedAt','updatedAt','approval','reviewedAt','reviewStatus'].some(k=>k in m))fail('Private draft must not claim publication or inherited review');
   if(source.meta.translationKey!==key||source.meta.language!=='en'||source.meta.kind!=='post'||source.meta.reviewStatus==='example')fail('Expected eligible English technical source');
+  // The rollback kit offer is scoped to the original English and Korean editions.
+  if(key==='2026-11-29-spring-postgres-rollback'){
+    source.body=source.body.replace(/\n\nI sell the rollback kit for US\$15\.[^\n]*\]\(https:\/\/dozi3\.gumroad\.com\/l\/cldhfl\?[^\n)]*utm_content=spring-postgres-rollback-en\)\n$/,'\n');
+  }
   const sourceCode=code(source.body),draftCode=code(draft.body);
   const promptFences=options.formatVersion>=2 ? ({
     '2026-10-31-ai-agent-refactoring':[0,4,5],
