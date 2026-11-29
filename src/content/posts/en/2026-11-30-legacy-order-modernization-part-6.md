@@ -35,12 +35,16 @@ The restored data from this rehearsal supports investigation and recovery. Using
 
 ## Retirement runbook
 
+<div class="runbook-table">
+
 | Stage | Action and exit criteria |
 |---|---|
 | **Stop writes** | Operations disables legacy writes, sends, and batches and reconciles work already in progress. Order creation, reads, cancellations, notifications, and reporting must work on the new path. |
 | **Operate with limited access** | Handle remaining inquiries about old orders through approved read paths or retained records. The person responsible checks requests to the old system and permission errors. |
 | **Block access** | Gradually revoke old accounts and block internal routes. If any consumer has yet to migrate, hold off on deletion and check the replacement path. Connect required compatibility routes to the new system. |
 | **Decommission** | The business owner confirms that no business operations or external connections remain to be migrated. Operations confirms the restore rehearsal and retention criteria. Once everyone agrees on retirement, remove the old service and unused resources. |
+
+</div>
 
 The final check is simple. When a customer asks about an old order, the person handling the inquiry must be able to **find the order, explain its cancellation, refund, and notification history, and check the report that includes the transaction** through the new path. That is how the shop can keep handling orders after the old system is off.
 

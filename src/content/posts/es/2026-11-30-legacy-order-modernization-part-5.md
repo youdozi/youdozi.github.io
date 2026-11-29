@@ -37,12 +37,16 @@ Si la confirmación del envío coincide con una solicitud de cancelación, decid
 
 ## Guía operativa para el cambio de escrituras
 
+<div class="runbook-table">
+
 | Momento o señal | Acción |
 |---|---|
 | **Antes del cambio** | La persona responsable de pedidos ensaya el reintento tras perder la respuesta, la carrera entre envío y cancelación, los reembolsos parciales y las notificaciones tardías de pagos. La persona responsable del despliegue verifica que los procesos antiguos no puedan escribir y que las solicitudes tardías lleguen al sistema responsable actual. |
 | **Ambas rutas escriben en el mismo pedido** | Detén la ampliación y pausa las nuevas escrituras dentro del alcance afectado. Identifica el trabajo en curso, concilia el historial de cambios y los efectos externos, y asigna la escritura a un solo sistema. |
 | **Fallo antes de que la ruta nueva confirme las escrituras** | Comprueba que la ruta nueva no haya confirmado escrituras ni iniciado solicitudes externas. Si se cumplen ambas condiciones, vuelve a la ruta anterior. |
 | **Fallo después de que la ruta nueva confirme las escrituras** | Limita temporalmente la admisión de solicitudes y conserva los pedidos y cancelaciones recién confirmados y las operaciones externas. Devuelve la responsabilidad de escritura solo si puedes demostrar la compatibilidad con la versión anterior y que los cambios pueden aplicarse de vuelta. En caso contrario, corrige el problema en la nueva fuente de verdad y reanuda el procesamiento desde allí. |
+
+</div>
 
 El cambio termina después de que empiecen a entrar pedidos nuevos correctamente. Procesa también las cancelaciones de pedidos creados antes del cambio y las notificaciones tardías de pagos, y comprueba si queda alguna operación que solo pueda resolverse por la ruta antigua.
 

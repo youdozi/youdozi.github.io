@@ -35,12 +35,16 @@ Les données restaurées pendant cet exercice servent à l’investigation et à
 
 ## Procédure de retrait
 
+<div class="runbook-table">
+
 | Étape | Exécution et critères de passage |
 |---|---|
 | **Arrêt des écritures** | L’exploitation désactive les écritures, les envois et les traitements par lots historiques et rapproche les tâches déjà en cours. La création, la consultation et l’annulation des commandes, les notifications et les statistiques doivent fonctionner sur le nouveau circuit. |
 | **Exploitation limitée** | Traitez les demandes restantes sur les anciennes commandes via les circuits de lecture approuvés ou les archives. La personne responsable vérifie les requêtes reçues par l’ancien système et les erreurs d’autorisation. |
 | **Blocage des accès** | Révoquez progressivement les anciens comptes de connexion et bloquez les circuits internes. Si un consommateur n’a pas encore migré, différez la suppression et vérifiez le circuit de remplacement. Raccordez au nouveau système les circuits de compatibilité nécessaires. |
 | **Retrait définitif** | La personne responsable métier confirme qu’aucune opération ni connexion externe ne reste à migrer. L’exploitation vérifie l’exercice de restauration et les critères de conservation. Après accord sur le retrait, supprimez l’ancien service et les ressources inutilisées. |
+
+</div>
 
 Le contrôle final est simple. Quand un client pose une question sur une ancienne commande, la personne qui la traite doit pouvoir **retrouver la commande, expliquer son historique d’annulation, de remboursement et de notification, et consulter le rapport qui inclut la transaction** via le nouveau circuit. La boutique pourra ainsi continuer à gérer ses commandes après l’arrêt de l’ancien système.
 

@@ -41,11 +41,15 @@ Les commandes continuent d’arriver pendant la copie des transactions historiqu
 
 ## Procédure de bascule du rapport
 
+<div class="runbook-table">
+
 | Situation | Action et vérification |
 |---|---|
 | **Avant la publication du nouveau rapport** | La personne responsable des statistiques vérifie les paiements, les remboursements partiels, les changements de mois et les arrivées tardives. L’équipe d’exploitation doit pouvoir voir jusqu’à quel point les données source ont été intégrées. |
 | **Les volumes concordent, les montants diffèrent** | Reportez la publication. Comparez les devises, chaque remboursement et les montants par transaction. Même si le total mensuel concorde, vérifiez si les écarts de deux transactions distinctes se sont compensés. |
 | **Retards ou omissions après la publication** | Redirigez les consultations vers l’ancien rapport s’il remplit les critères de validation. Sinon, indiquez le dernier point vérifié. Recalculez la période touchée dans un espace distinct, vérifiez le résultat, puis remplacez les données concernées. |
+
+</div>
 
 La concordance du total mensuel est un contrôle parmi d’autres. L’équipe d’exploitation doit pouvoir **expliquer quelles transactions composent un chiffre et recalculer uniquement la période nécessaire**. Les consultations, les notifications et les statistiques ayant été vérifiées séparément, la prochaine partie aborde le transfert de la responsabilité de modifier l’état des commandes.
 

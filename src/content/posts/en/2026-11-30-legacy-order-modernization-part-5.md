@@ -37,12 +37,16 @@ If shipment confirmation and a cancellation request race, use the state of that 
 
 ## Write cutover runbook
 
+<div class="runbook-table">
+
 | Timing or signal | Action |
 |---|---|
 | **Before cutover** | The order owner rehearses retries after a lost response, the shipment and cancellation race, partial refunds, and late payment callbacks. The deployment owner checks that old workers cannot write and that late requests reach the current owner. |
 | **Both paths are seen writing the same order** | Stop expanding the scope and pause new writes within it. Identify in-flight work, reconcile the data change history and external effects, and establish a single write owner. |
 | **Failure before the new path commits** | Check that the new path has no committed writes and has initiated no external requests. If both conditions hold, return to the old path. |
 | **Failure after the new path commits** | Temporarily restrict intake and preserve newly committed orders, cancellations, and external operations. Transfer ownership back only if you can demonstrate compatibility with the old version and that changes can be applied back to it. Otherwise, fix the issue at the new source of truth and resume from there. |
+
+</div>
 
 The cutover ends later than the first successful arrival of new orders. Process cancellations of orders placed before cutover and late payment callbacks, then check whether any business operations still depend on the old path.
 

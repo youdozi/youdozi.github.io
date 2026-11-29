@@ -35,12 +35,16 @@ Die in der Probe wiederhergestellten Daten dienen der Untersuchung und Wiederher
 
 ## Ablaufplan zur Außerbetriebnahme
 
+<div class="runbook-table">
+
 | Phase | Durchführung und Kriterien für den nächsten Schritt |
 |---|---|
 | **Schreibvorgänge einstellen** | Das Betriebsteam deaktiviert Schreibvorgänge, Versand und Batchläufe im alten System und gleicht laufende Aufgaben ab. Bestellerstellung, Abfrage, Stornierung, Benachrichtigungen und Statistiken müssen auf dem neuen Pfad funktionieren. |
 | **Eingeschränkter Betrieb** | Offene Anfragen zu früheren Bestellungen über genehmigte Lesezugänge oder archivierte Daten bearbeiten. Die zuständige Person prüft Aufrufe des Altsystems und Berechtigungsfehler. |
 | **Zugriff sperren** | Alte Zugangskonten schrittweise entziehen und interne Pfade sperren. Bei einem noch nicht umgestellten Verbraucher die Löschung aussetzen und den Ersatzpfad prüfen. Nötige Kompatibilitätspfade mit dem neuen System verbinden. |
 | **Endgültige Stilllegung** | Die fachlich zuständige Person bestätigt, dass keine Geschäftsvorgänge oder externen Verbindungen mehr zu migrieren sind. Das Betriebsteam prüft die Wiederherstellungsprobe und die Aufbewahrungskriterien. Nach der Einigung über die Stilllegung den alten Dienst und ungenutzte Ressourcen entfernen. |
+
+</div>
 
 Die letzte Prüfung ist einfach. Bei einer Kundenanfrage zu einer alten Bestellung muss die zuständige Person auf dem neuen Pfad **die Bestellung finden, ihren Stornierungs-, Erstattungs- und Benachrichtigungsverlauf erklären und den Bericht mit der Transaktion einsehen** können. Dann lässt sich der Bestellbetrieb auch nach Abschalten des alten Systems fortführen.
 

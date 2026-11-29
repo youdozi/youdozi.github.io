@@ -41,11 +41,15 @@ Siguen entrando pedidos mientras se copian las transacciones históricas. Fija c
 
 ## Guía operativa para el cambio de informe
 
+<div class="runbook-table">
+
 | Situación | Acción y verificación |
 |---|---|
 | **Antes de publicar el informe nuevo** | La persona encargada de los informes verifica pagos, reembolsos parciales, límites de mes y llegadas tardías. El equipo de operaciones debe poder ver hasta qué punto se incorporaron los datos de origen. |
 | **Coincide el número de operaciones, pero difieren los importes** | Aplaza la publicación. Contrasta las monedas, cada registro de reembolso y el importe de cada transacción. Aunque coincida el total mensual, comprueba si las diferencias de dos transacciones distintas se compensaron entre sí. |
 | **Hay retrasos u omisiones después de publicar** | Devuelve las consultas al informe anterior si cumple los criterios de validación. Si no, muestra el último punto verificado. Recalcula el periodo afectado en un espacio separado, valida el resultado y sustitúyelo. |
+
+</div>
 
 La coincidencia de un total mensual es solo una comprobación del cambio. El equipo de operaciones debe poder **explicar qué transacciones componen una cifra y recalcular únicamente los periodos necesarios**. Una vez verificadas por separado las consultas, las notificaciones y las estadísticas, la siguiente parte aborda el traspaso de la responsabilidad de cambiar el estado de los pedidos.
 

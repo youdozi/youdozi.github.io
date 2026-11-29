@@ -31,3 +31,15 @@ html:lang(zh-CN) .entry-card h2,html:lang(zh-CN) .article-heading h1,html:lang(j
     min-width: 28ch;
   }
 }
+
+@media (max-width: 520px) {
+  .prose .runbook-table table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    hyphens: auto;
+  }
+  .prose .runbook-table th:first-child {
+    width: 33%;
+  }
+}

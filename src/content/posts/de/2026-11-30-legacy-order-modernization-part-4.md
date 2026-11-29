@@ -41,11 +41,15 @@ Während die historischen Transaktionen kopiert werden, gehen weiterhin Bestellu
 
 ## Ablaufplan für die Berichtsumstellung
 
+<div class="runbook-table">
+
 | Situation | Maßnahme und Prüfung |
 |---|---|
 | **Vor Freigabe des neuen Berichts** | Die für das Berichtswesen zuständige Person prüft Zahlungen, Teilerstattungen, Monatswechsel und verspätete Eingänge. Das Betriebsteam muss erkennen können, bis zu welchem Stand die Quelldaten eingeflossen sind. |
 | **Gleiche Anzahl, unterschiedliche Beträge** | Die Freigabe zurückstellen. Währungen, einzelne Erstattungen und Beträge je Transaktion abgleichen. Auch bei gleichen Monatssummen prüfen, ob sich die Abweichungen aus zwei verschiedenen Transaktionen aufgehoben haben. |
 | **Verzögerte oder fehlende Daten nach Freigabe** | Abfragen auf den alten Bericht zurückleiten, sofern er die Prüfkriterien erfüllt. Andernfalls den letzten geprüften Stand anzeigen. Den betroffenen Zeitraum separat neu berechnen, prüfen und anschließend ersetzen. |
+
+</div>
 
 Eine passende Monatssumme ist nur ein Prüfkriterium. Das Betriebsteam muss **erklären können, welche Transaktionen in eine Zahl eingehen, und gezielt die nötigen Zeiträume neu berechnen**. Nachdem Abfragen, Benachrichtigungen und Statistiken einzeln geprüft wurden, geht es im nächsten Teil um die Verantwortung für Änderungen am Bestellstatus.
 

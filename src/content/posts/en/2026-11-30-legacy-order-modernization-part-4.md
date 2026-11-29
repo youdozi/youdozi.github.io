@@ -41,11 +41,15 @@ Orders keep coming in while historical transactions are copied. Define both the 
 
 ## Report cutover runbook
 
+<div class="runbook-table">
+
 | Situation | Action and verification |
 |---|---|
 | **Before releasing the new report** | The reporting owner checks payments, partial refunds, month boundaries, and late arrivals. Operators must be able to see the point through which source data has been incorporated. |
 | **Counts match but amounts differ** | Hold the release. Compare currencies, individual refund records, and amounts per transaction. Even when monthly totals match, check whether differences in two separate transactions canceled each other out. |
 | **Updates are delayed or missing after release** | Route queries back to the old report if it meets the validation criteria. Otherwise, display the last verified point. Recompute the affected period in a separate space, validate it, and then replace the affected data. |
+
+</div>
 
 A matching monthly total is only one cutover check. Operators must be able to **explain which transactions make up a figure and recompute only the periods that need it**. With reads, notifications, and reporting checked separately, the next part hands over responsibility for changing order state.
 

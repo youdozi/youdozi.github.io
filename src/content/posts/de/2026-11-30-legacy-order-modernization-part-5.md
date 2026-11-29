@@ -37,12 +37,16 @@ Treffen Versandbestätigung und Stornierungsanfrage gleichzeitig ein, entscheide
 
 ## Ablaufplan für die Umstellung der Schreibvorgänge
 
+<div class="runbook-table">
+
 | Zeitpunkt oder Signal | Maßnahme |
 |---|---|
 | **Vor der Umstellung** | Die für Bestellungen zuständige Person probt Wiederholungen nach verlorenen Antworten, den Wettlauf zwischen Versand und Stornierung, Teilerstattungen und späte Zahlungs-Callbacks. Die für das Deployment zuständige Person prüft, dass alte Worker nicht mehr schreiben können und verspätete Anfragen das aktuell zuständige System erreichen. |
 | **Beide Pfade schreiben auf dieselbe Bestellung** | Ausweitung und neue Schreibvorgänge im betroffenen Bereich anhalten. Laufende Vorgänge ermitteln, Änderungshistorie und externe Auswirkungen abgleichen und ein einziges schreibberechtigtes System festlegen. |
 | **Ausfall vor dem Commit auf dem neuen Pfad** | Prüfen, dass der neue Pfad keine Schreibvorgänge festgeschrieben und keine externen Anfragen gestartet hat. Sind beide Bedingungen erfüllt, zum alten Pfad zurückkehren. |
 | **Ausfall nach dem Commit auf dem neuen Pfad** | Die Annahme vorübergehend begrenzen und neu festgeschriebene Bestellungen und Stornierungen sowie externe Vorgänge sichern. Die Schreibverantwortung nur dann zurückgeben, wenn die Kompatibilität mit der alten Version und die Rückübertragung der Änderungen nachgewiesen sind. Sonst den Fehler im neuen führenden System beheben und dort fortfahren. |
+
+</div>
 
 Die Umstellung endet erst nach dem erfolgreichen Eingang neuer Bestellungen. Auch Stornierungen von Bestellungen aus der Zeit vor der Umstellung und späte Zahlungs-Callbacks bearbeiten. Anschließend prüfen, ob Vorgänge übrig sind, die allein der alte Pfad bearbeiten kann.
 

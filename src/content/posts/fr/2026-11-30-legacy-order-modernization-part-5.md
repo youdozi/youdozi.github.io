@@ -37,12 +37,16 @@ Si la confirmation d’expédition et la demande d’annulation sont concurrente
 
 ## Procédure de bascule des écritures
 
+<div class="runbook-table">
+
 | Moment ou signal | Action |
 |---|---|
 | **Avant la bascule** | La personne responsable des commandes répète la nouvelle tentative après perte de réponse, la concurrence entre expédition et annulation, les remboursements partiels et les callbacks tardifs du prestataire de paiement. La personne chargée du déploiement vérifie que les anciens processus ne peuvent plus écrire et que les demandes tardives arrivent au système actuellement responsable. |
 | **Les deux circuits écrivent sur la même commande** | Suspendez l’élargissement et les nouvelles écritures dans le périmètre concerné. Identifiez les opérations en cours, rapprochez l’historique des modifications et les effets externes, puis désignez un seul système autorisé à écrire. |
 | **Panne avant validation sur le nouveau circuit** | Vérifiez que le nouveau circuit n’a validé aucune écriture ni engagé aucune requête externe. Si ces deux conditions sont remplies, revenez à l’ancien circuit. |
 | **Panne après validation sur le nouveau circuit** | Limitez temporairement la prise en charge et préservez les commandes et annulations nouvellement validées ainsi que les opérations externes. Ne restituez la responsabilité d’écriture que si vous pouvez démontrer la compatibilité avec l’ancienne version et la possibilité de lui réappliquer les modifications. Sinon, corrigez le problème dans la nouvelle source de vérité et reprenez à partir de là. |
+
+</div>
 
 La bascule s’achève après l’arrivée réussie des premières nouvelles commandes. Traitez aussi les annulations de commandes créées avant la bascule et les callbacks de paiement tardifs, puis vérifiez si certaines opérations dépendent encore de l’ancien circuit.
 

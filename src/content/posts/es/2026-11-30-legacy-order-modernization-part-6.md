@@ -35,12 +35,16 @@ Los datos restaurados en el ensayo sirven para investigar y recuperar. Si los us
 
 ## Guía operativa para la retirada
 
+<div class="runbook-table">
+
 | Etapa | Ejecución y criterios para avanzar |
 |---|---|
 | **Detener las escrituras** | Operaciones desactiva las escrituras, los envíos y los lotes antiguos y concilia las tareas en curso. La ruta nueva debe permitir crear, consultar y cancelar pedidos, enviar notificaciones y calcular estadísticas. |
 | **Operar con acceso limitado** | Atiende las consultas restantes sobre pedidos antiguos a través de rutas de lectura autorizadas o registros archivados. La persona responsable revisa las solicitudes al sistema anterior y los errores de permisos. |
 | **Bloquear el acceso** | Revoca gradualmente las cuentas de conexión antiguas y bloquea las rutas internas. Si aparece un consumidor que aún no ha migrado, aplaza la eliminación y verifica la ruta sustituta. Conecta las rutas de compatibilidad necesarias al sistema nuevo. |
 | **Retirada definitiva** | La persona responsable del negocio confirma que ninguna operación ni conexión externa queda pendiente de migración. Operaciones verifica el ensayo de restauración y los criterios de conservación. Una vez acordada la retirada, elimina el servicio antiguo y los recursos sin uso. |
+
+</div>
 
 La comprobación final es sencilla. Si un cliente pregunta por un pedido antiguo, quien atiende la consulta debe poder **encontrar el pedido, explicar su historial de cancelaciones, reembolsos y notificaciones, y consultar el informe que incluye la transacción** por la ruta nueva. Así podrá mantener la gestión de pedidos tras apagar el sistema anterior.
 
