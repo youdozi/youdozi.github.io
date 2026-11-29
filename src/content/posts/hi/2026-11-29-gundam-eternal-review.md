@@ -9,6 +9,16 @@
   "description": "Bandai Namco की आधिकारिक सामग्री के आधार पर बारी-बारी से होने वाली लड़ाई, दस्ता बनाने और नई यूनिट विकसित करने पर एक नज़र।",
   "tags": [
     "गेम समीक्षाएँ"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "मैंने Bandai Namco के आधिकारिक परिचय और जारी किए गए दृश्यों के आधार पर लड़ाई, दस्ता बनाने और यूनिटों को बेहतर करने की प्रणालियाँ देखीं। मैंने खुद गेम नहीं खेला, इसलिए खेलने की अवधि, अलग-अलग डिवाइस पर प्रदर्शन, बाद के चरणों की कठिनाई और पैसे खर्च करने का अनुभव नहीं परखा।",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

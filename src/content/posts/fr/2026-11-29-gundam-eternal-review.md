@@ -9,6 +9,16 @@
   "description": "Un aperçu des combats au tour par tour, de la composition des escouades et du développement des unités d’après les documents officiels de Bandai Namco.",
   "tags": [
     "Critiques de jeux"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "J’ai examiné les combats, la composition des escouades et la progression des unités à partir de la présentation du système de jeu et des images officielles publiées par Bandai Namco. Faute d’avoir joué moi-même, je n’ai pas pu évaluer le temps de jeu, les performances selon les appareils, la difficulté en fin de jeu ni l’expérience des achats en pratique.",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

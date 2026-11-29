@@ -9,6 +9,16 @@
   "description": "Пошаговые бои, состав отряда и разработка машин в SD Gundam G Generation ETERNAL по официальным материалам Bandai Namco.",
   "tags": [
     "Обзоры игр"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Я рассмотрел бои, состав отряда и развитие машин по обзору игровой системы Bandai Namco и официально опубликованным кадрам. Я сам не играл, поэтому не проверял продолжительность игры, производительность на разных устройствах, сложность поздних этапов и то, как ощущаются покупки на практике.",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

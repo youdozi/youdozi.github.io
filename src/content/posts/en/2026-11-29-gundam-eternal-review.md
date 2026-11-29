@@ -9,6 +9,16 @@
   "description": "A look at turn-based combat, squad building, and unit development in SD Gundam G Generation ETERNAL, based on Bandai Namco’s official materials.",
   "tags": [
     "Game Reviews"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "I looked at combat, squad building, and unit progression using Bandai Namco’s game system overview and officially released footage and screenshots. I didn’t play the game myself to assess playtime, performance across devices, late-game difficulty, or what spending feels like in practice.",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

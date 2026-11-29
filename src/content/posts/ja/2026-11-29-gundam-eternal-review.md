@@ -9,6 +9,16 @@
   "description": "バンダイナムコの公式資料をもとに、ターン制バトル、部隊編成、機体の開発を見ていく。",
   "tags": [
     "ゲームレビュー"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "バンダイナムコのゲームシステム紹介と公式の公開画面をもとに、戦闘・編成・育成の仕組みを見た。実際にプレイしていないため、プレイ時間、機種ごとの動作、終盤の難易度、課金の体感は確認していない。",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

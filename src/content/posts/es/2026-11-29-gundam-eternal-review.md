@@ -9,6 +9,16 @@
   "description": "Un vistazo al combate por turnos, la formación de escuadrones y el desarrollo de unidades a partir del material oficial de Bandai Namco.",
   "tags": [
     "Reseñas de videojuegos"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Para examinar el combate, la formación de escuadrones y la progresión de las unidades, me basé en la presentación del sistema de juego y en las imágenes oficiales de Bandai Namco. Como no jugué, no pude comprobar la duración, el rendimiento en distintos dispositivos, la dificultad de las últimas fases ni la experiencia de gastar dinero en el juego.",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

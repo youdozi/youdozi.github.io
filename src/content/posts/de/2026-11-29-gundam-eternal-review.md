@@ -9,6 +9,16 @@
   "description": "Ein Blick auf Rundenkämpfe, Truppenzusammenstellung und Einheitenentwicklung anhand der offiziellen Materialien von Bandai Namco.",
   "tags": [
     "Spielekritiken"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Die Vorstellung des Spielsystems und die offiziell veröffentlichten Aufnahmen von Bandai Namco bilden die Grundlage für diesen Blick auf Kampf, Truppenzusammenstellung und Einheitenaufbau. Ich habe selbst nicht gespielt und daher weder Spielzeit und Leistung auf verschiedenen Geräten noch den späteren Schwierigkeitsgrad oder das Spielerlebnis bei Käufen beurteilt.",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

@@ -9,6 +9,16 @@
   "description": "반다이남코 공식 자료를 바탕으로 《SD건담 지 제네레이션 이터널》의 턴제 전투, 부대 편성, 기체 개발을 살폈다.",
   "tags": [
     "게임 리뷰"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "반다이남코의 게임 시스템 소개와 공식 공개 화면을 바탕으로 전투·편성·육성 구조를 살폈다. 플레이 시간, 기기별 성능, 후반 난이도와 과금 체감은 직접 확인하지 않았다.",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---

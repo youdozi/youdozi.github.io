@@ -9,6 +9,16 @@
   "description": "根据万代南梦宫的官方资料，看看《SD高达 G世代 永恒》的回合制战斗、小队编成和机体开发。",
   "tags": [
     "游戏评测"
+  ],
+  "reviewedAt": "2026-11-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "本文根据万代南梦宫的游戏系统介绍和官方公开画面，考察战斗、编队和养成机制。没有亲自游玩，因此未实测游玩时长、不同设备的性能、后期难度或付费体验。",
+  "reviewSources": [
+    "https://www.youtube.com/watch?v=W_lAQ1vG4n8",
+    "https://gget.ggame.jp/kr/images/nwt/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/system/list/img_team_02.jpg?v2",
+    "https://gget.ggame.jp/kr/images/nwt/img_unit_03.jpg?v2",
+    "https://gget.ggame.jp/kr/system/"
   ]
 }
 ---
