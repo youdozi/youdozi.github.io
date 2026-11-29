@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "formatVersion": 3,
+  "batchId": "technical-170",
+  "state": "awaiting-publication-approval",
+  "approval": null,
+  "baseCommit": "b9418d17f3edca38612595c7e4af3e43cfd34c5d",
+  "sourceLanguage": "en",
+  "languages": [
+    "zh-CN",
+    "ja",
+    "de",
+    "fr",
+    "ru",
+    "es",
+    "hi"
+  ],
+  "review": {
+    "method": "Self-review against the approved Korean manuscript and pinned English edition. Checked the Microsoft and AWS primary references, localized the previous-edition links at render time, and matched the pseudocode to the diagram and the hypothetical migration criteria.",
+    "independentReviewer": false,
+    "humanOrNativeSpeakerReview": false,
+    "newExternalFactVerification": true,
+    "reports": []
+  },
+  "editions": [
+    {
+      "key": "zh-CN-2026-11-29-legacy-order-event-driven-migration",
+      "language": "zh-CN",
+      "translationKey": "2026-11-29-legacy-order-event-driven-migration",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "ed91e21207f7c23b3fc4a2f82cdbf39ced8319b31c3d29f8a5558a50466a19a3"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-170/zh-CN/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "5eb14cf7e3cb339cc95b1bf5114fe996e46ba65eeb2e006e129da51c6769a984"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-170/zh-CN/2026-11-29-legacy-order-event-driven-migration.svg",
+        "sha256": "bed80be436f6e7d3344ac8e583c7f9f70826ddf00fb3e9ed5a59c884091998ee"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-event-driven-migration-en.svg",
+        "sha256": "50f70add632ddaeb2413649f1160584425b8112218537d02473598e6074d1b9a"
+      }
+    },
+    {
+      "key": "ja-2026-11-29-legacy-order-event-driven-migration",
+      "language": "ja",
+      "translationKey": "2026-11-29-legacy-order-event-driven-migration",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "ed91e21207f7c23b3fc4a2f82cdbf39ced8319b31c3d29f8a5558a50466a19a3"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-170/ja/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "d7616d826fd5e14d29c18a9acdcae8d4135236543b4af9b880b440538f1b334b"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-170/ja/2026-11-29-legacy-order-event-driven-migration.svg",
+        "sha256": "eb0d077df02fc092bcecf545fa9949a82b9b96d0ac1066905ab6bda92ddd57ad"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-event-driven-migration-en.svg",
+        "sha256": "50f70add632ddaeb2413649f1160584425b8112218537d02473598e6074d1b9a"
+      }
+    },
+    {
+      "key": "de-2026-11-29-legacy-order-event-driven-migration",
+      "language": "de",
+      "translationKey": "2026-11-29-legacy-order-event-driven-migration",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "ed91e21207f7c23b3fc4a2f82cdbf39ced8319b31c3d29f8a5558a50466a19a3"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-170/de/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "b88bf9628f279833a05577d2a2b8d6e0a5ba58ea6b3339cae4e32104c8667d15"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-170/de/2026-11-29-legacy-order-event-driven-migration.svg",
+        "sha256": "fb7775ae36cb83cb27b2e9511c37329c95af538369fe242921ab3cc2747c22b9"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-event-driven-migration-en.svg",
+        "sha256": "50f70add632ddaeb2413649f1160584425b8112218537d02473598e6074d1b9a"
+      }
+    },
+    {
+      "key": "fr-2026-11-29-legacy-order-event-driven-migration",
+      "language": "fr",
+      "translationKey": "2026-11-29-legacy-order-event-driven-migration",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "ed91e21207f7c23b3fc4a2f82cdbf39ced8319b31c3d29f8a5558a50466a19a3"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-170/fr/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "817c2e1a04af7b7d7622ef17f6cc85136ba31c484597a51f4bcd2db58c8ff198"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-170/fr/2026-11-29-legacy-order-event-driven-migration.svg",
+        "sha256": "94d86a70388f29f1e2df651047191dd96a802d4a964864e58a04abab6f7a3266"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-event-driven-migration-en.svg",
+        "sha256": "50f70add632ddaeb2413649f1160584425b8112218537d02473598e6074d1b9a"
+      }
+    },
+    {
+      "key": "ru-2026-11-29-legacy-order-event-driven-migration",
+      "language": "ru",
+      "translationKey": "2026-11-29-legacy-order-event-driven-migration",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "ed91e21207f7c23b3fc4a2f82cdbf39ced8319b31c3d29f8a5558a50466a19a3"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-170/ru/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "e7721434ecfb2ff677402f448c195a90573d41a05f4c76de640f1a39e72fbe74"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-170/ru/2026-11-29-legacy-order-event-driven-migration.svg",
+        "sha256": "535db29ec24f84425fa45d746dc4f0980711e5e0d8fda85ea929544c4417d0d7"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-event-driven-migration-en.svg",
+        "sha256": "50f70add632ddaeb2413649f1160584425b8112218537d02473598e6074d1b9a"
+      }
+    },
+    {
+      "key": "es-2026-11-29-legacy-order-event-driven-migration",
+      "language": "es",
+      "translationKey": "2026-11-29-legacy-order-event-driven-migration",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "ed91e21207f7c23b3fc4a2f82cdbf39ced8319b31c3d29f8a5558a50466a19a3"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-170/es/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "71fc3c748858c2fa363e58da572cfcca46b85e9052062fbf600a7b6af6f90859"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-170/es/2026-11-29-legacy-order-event-driven-migration.svg",
+        "sha256": "f45b01fbe07c51c150b3d83449d322322c6391470d08c4ffb7b62f1429fb943c"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-event-driven-migration-en.svg",
+        "sha256": "50f70add632ddaeb2413649f1160584425b8112218537d02473598e6074d1b9a"
+      }
+    },
+    {
+      "key": "hi-2026-11-29-legacy-order-event-driven-migration",
+      "language": "hi",
+      "translationKey": "2026-11-29-legacy-order-event-driven-migration",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "ed91e21207f7c23b3fc4a2f82cdbf39ced8319b31c3d29f8a5558a50466a19a3"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-170/hi/2026-11-29-legacy-order-event-driven-migration.md",
+        "sha256": "b24cdc7f35840b426a63fffa600d3e602a69835f2870f3f3a2b088d64f948011"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-170/hi/2026-11-29-legacy-order-event-driven-migration.svg",
+        "sha256": "790ed096b1ed8623bca0c8d68058bcf3f7dd1d4dfed2d56b8eb244e73ddf340c"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/2026-11-29-legacy-order-event-driven-migration-en.svg",
+        "sha256": "50f70add632ddaeb2413649f1160584425b8112218537d02473598e6074d1b9a"
+      }
+    }
+  ]
+}

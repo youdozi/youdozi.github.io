@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" viewBox="0 0 355 362" width="355" height="362" role="img" aria-labelledby="title description">
+  <title id="title">管理画面の注文一覧を更新</title>
+  <desc id="description">注文イベントを受信し、処理済みなら更新を省略します。新規ならイベント ID を記録し、バージョンを確認して更新します。コミット後に確認応答を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2b6044"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="355" height="362" rx="12" fill="#f6f6f0"/>
+  <g stroke="#a8bcae" fill="#fff">
+    <rect x="30" y="15" width="295" height="35" rx="6"/>
+    <rect x="30" y="75" width="295" height="35" rx="6"/>
+    <rect x="30" y="171" width="295" height="35" rx="6"/>
+    <rect x="30" y="252" width="295" height="35" rx="6"/>
+    <rect x="30" y="312" width="295" height="35" rx="6"/>
+  </g>
+  <g fill="none" stroke="#2b6044" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M177.5 50V72"/>
+    <path d="M177.5 110V168"/>
+    <path d="M177.5 206V249"/>
+    <path d="M325 93H340V235H270V249"/>
+    <path d="M177.5 287V309"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#202923" text-anchor="middle">
+    <text x="177.5" y="37" font-size="14">注文イベントを受信</text>
+    <text x="177.5" y="97" font-size="14">イベント ID の挿入を試行</text>
+    <text x="109" y="142" font-size="12">新規イベント</text>
+    <text x="279" y="142" font-size="12">処理済み</text>
+    <text x="177.5" y="193" font-size="14">新しいバージョンだけ反映</text>
+    <text x="177.5" y="274" font-size="14">トランザクションをコミット</text>
+    <text x="177.5" y="334" font-size="14">ブローカーに確認応答</text>
+  </g>
+</svg>
