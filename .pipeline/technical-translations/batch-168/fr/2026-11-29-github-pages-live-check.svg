@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="fr" viewBox="0 0 400 344" role="img" aria-labelledby="title desc"><title id="title">Comment vérifier qu’un nouvel article est en ligne après un déploiement GitHub Pages</title><desc id="desc">URL de l’article public → Vérifier le statut HTTP → Statut attendu : 200 → Récupérer le HTML à la même URL → Échec si curl échoue → Analyser seulement le HTML reçu → Vérifier le titre et le lien → Erreur si une valeur diffère → Contrôler les deux valeurs → Afficher le message de réussite → Title and referral link OK → Les deux valeurs correspondent</desc>
+<rect x="5" y="4" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="26" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">URL de l’article public</text>
+<text x="200" y="47" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Vérifier le statut HTTP</text>
+<text x="200" y="68" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Statut attendu : 200</text>
+<path d="M200 81v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="90" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="112" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Récupérer le HTML à la même URL</text>
+<text x="200" y="133" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Échec si curl échoue</text>
+<text x="200" y="154" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Analyser seulement le HTML reçu</text>
+<path d="M200 167v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="176" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="198" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Vérifier le titre et le lien</text>
+<text x="200" y="219" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Erreur si une valeur diffère</text>
+<text x="200" y="240" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Contrôler les deux valeurs</text>
+<path d="M200 253v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="262" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="284" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Afficher le message de réussite</text>
+<text x="200" y="305" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Title and referral link OK</text>
+<text x="200" y="326" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Les deux valeurs correspondent</text>
+</svg>
