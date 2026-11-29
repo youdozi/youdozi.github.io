@@ -6,7 +6,7 @@
   "title": "遗留系统现代化（第 3 篇）：迁移订单通知，避免重复发送",
   "description": "通过核对队列、分别记录服务商受理和送达状态以及规划回退，迁移订单确认邮件。",
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1"
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c"
 }
 ---
 
@@ -68,3 +68,5 @@ classify(lastConfirmedStatus):
 下一篇将用同一批订单事件并行汇总统计。在比较订单数量前，先核对**遇到部分退款或跨月边界时，新旧报表能否把同一笔交易计入同一期间**。
 
 上一篇 — [遗留系统现代化（第 2 篇）：为订单事务加上事务发件箱](../2026-11-29-legacy-order-modernization-part-2/)
+
+下一篇 — [遗留系统现代化（第 4 篇）：并行汇总订单统计，再切换报表](../2026-11-30-legacy-order-modernization-part-4/)

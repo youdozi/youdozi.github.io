@@ -6,7 +6,7 @@
   "title": "Modernisation d’un système historique, partie 3 : migrer les notifications de commande sans envoi en double",
   "description": "Migrez les e-mails de confirmation de commande en rapprochant les files d’attente, en suivant séparément l’acceptation et la livraison, et en préparant le retour arrière.",
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1"
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c"
 }
 ---
 
@@ -68,3 +68,5 @@ Avant la bascule, simulez le cas où **le prestataire accepte la requête et le 
 La partie suivante utilisera les mêmes événements de commande pour agréger des statistiques en parallèle. Avant de comparer le nombre de commandes, vérifiez **si les anciens et les nouveaux rapports comptabilisent les mêmes transactions sur la même période lors de remboursements partiels et au changement de mois**.
 
 Article précédent — [Modernisation d’un système historique, partie 2 : ajouter une outbox à la transaction de commande](../2026-11-29-legacy-order-modernization-part-2/)
+
+Article suivant — [Modernisation d’un système historique, partie 4 : calculer les statistiques de commande en parallèle avant la bascule](../2026-11-30-legacy-order-modernization-part-4/)

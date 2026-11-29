@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1",
-  "draftSha256": "75f2d4020273dd54db1d6a8cf71a4855054f3c00bb40b73646f5e80b94f906de",
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c",
+  "draftSha256": "9f88657c78e2aa639a0da6f3241681822f42630ef504d2c449ae5a1e944dd2d3",
   "manifestPath": ".pipeline/technical-translations/batch-218/manifest.json",
-  "manifestSha256": "5b87ad3e9ae957b970df956998aaa868706a41d4d8960e49d5b59cd818327a39",
+  "manifestSha256": "8555d96e8dda20b6b0bf79a93647906a0a29d11d26f3802badf0297afa0951fe",
   "publishedAt": "2026-11-29T15:30:10.086Z",
   "updatedAt": "2026-11-29T15:30:10.086Z",
   "approval": {
@@ -91,3 +91,5 @@ Antes del cambio, simula que **el proveedor acepta la solicitud y el proceso se 
 La próxima parte usará los mismos eventos de pedido para agregar estadísticas en paralelo. Antes de comparar el número de pedidos, comprueba **si el informe anterior y el nuevo contabilizan las mismas transacciones en el mismo periodo cuando hay reembolsos parciales o cambios de mes**.
 
 Artículo anterior — [Modernización de un sistema heredado, parte 2: añade un outbox a la transacción del pedido](../2026-11-29-legacy-order-modernization-part-2/)
+
+Artículo siguiente — [Modernización de un sistema heredado, parte 4: calcular las estadísticas de pedidos en paralelo antes de cambiar de informe](../2026-11-30-legacy-order-modernization-part-4/)

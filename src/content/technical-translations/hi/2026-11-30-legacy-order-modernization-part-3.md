@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-30-legacy-order-modernization-part-3.md",
-  "sourceSha256": "ff26b02444d859bc8df40e09531254f7eedffb10ccc78e8a3bca2a66581ea5d1",
-  "draftSha256": "19b9f3089e509ab99cf92596297491d5607ebbb061244aed31b5c8cd7443af31",
+  "sourceSha256": "f79a8d5d6a3e0f4229e85d606996ef8ddab9cc7e7d7233fd982b6a97af7ae45c",
+  "draftSha256": "c0feadbb7854cc267805f3cf3939e28f050aa4823723e28d0306d7bdc790b394",
   "manifestPath": ".pipeline/technical-translations/batch-218/manifest.json",
-  "manifestSha256": "5b87ad3e9ae957b970df956998aaa868706a41d4d8960e49d5b59cd818327a39",
+  "manifestSha256": "8555d96e8dda20b6b0bf79a93647906a0a29d11d26f3802badf0297afa0951fe",
   "publishedAt": "2026-11-29T15:30:10.086Z",
   "updatedAt": "2026-11-29T15:30:10.086Z",
   "approval": {
@@ -91,3 +91,5 @@ classify(lastConfirmedStatus):
 अगले भाग में उन्हीं ऑर्डर इवेंट से समानांतर आँकड़े तैयार होंगे। ऑर्डर की संख्या की तुलना से पहले देखें कि **आंशिक रिफ़ंड या महीने की सीमा पर पुरानी और नई रिपोर्ट एक ही लेनदेन को एक ही अवधि में गिनती हैं या नहीं**।
 
 पिछला लेख — [पुरानी प्रणाली का आधुनिकीकरण, भाग 2 — ऑर्डर ट्रांज़ैक्शन में आउटबॉक्स जोड़ें](../2026-11-29-legacy-order-modernization-part-2/)
+
+अगला लेख — [पुरानी प्रणाली का आधुनिकीकरण, भाग 4 — ऑर्डर के आँकड़े समानांतर निकालें और फिर रिपोर्ट बदलें](../2026-11-30-legacy-order-modernization-part-4/)
