@@ -3,13 +3,14 @@ import { technicalPublicationSchema } from './lib/technical-publication-schema';
 import { digestSchema } from './lib/digest-schema';
 import { translationSchema } from './lib/translation-schema';
 import { renewalSchema } from './lib/renewal-schema';
+import { nativeLanguages, translationLanguages } from './lib/locales';
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
-    title: z.string(), language: z.enum(['en', 'ko']), translationKey: z.string(),
+    title: z.string(), language: z.enum([...nativeLanguages, ...translationLanguages]), translationKey: z.string(),
     routeSlug: z.string().regex(/^[a-z0-9][a-z0-9._-]*$/), kind: z.enum(['post', 'digest']),
     publishedAt: z.coerce.date(), categories: z.array(z.string()).default([]), tags: z.array(z.string()).default([]),
     updatedAt: z.coerce.date().optional(), reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
