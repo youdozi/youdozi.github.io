@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="hi" viewBox="0 0 400 420" role="img" aria-labelledby="title description">
+<title id="title">इवेंट-ड्रिवन आर्किटेक्चर: ऑर्डर मिलने के बाद कौन काम करता है?</title>
+<desc id="description">ऑर्डर और आउटबॉक्स की पंक्तियाँ साथ कमिट होती हैं। प्राप्ति का जवाब और ब्रोकर में इवेंट का प्रकाशन स्वतंत्र हैं। सब्सक्राइबर अलग-अलग सूचना भेजते हैं, गिनती बदलते हैं और डैशबोर्ड अपडेट करते हैं।</desc>
+<g fill="#f0f5f2" stroke="#728e80">
+<rect x="102" y="6" width="196" height="45" rx="8"/>
+<rect x="48" y="73" width="304" height="68" rx="8"/>
+<rect x="6" y="177" width="172" height="63" rx="8" fill="#edf3fc" stroke="#6480a5"/>
+<rect x="188" y="177" width="206" height="63" rx="8"/>
+<rect x="188" y="264" width="206" height="42" rx="8"/>
+<rect x="188" y="331" width="206" height="83" rx="8"/>
+</g>
+<path d="M200 51v22m-5-6 5 6 5-6 M200 141v18H92v18m-5-6 5 6 5-6 M200 159h91v18m-5-6 5 6 5-6 M291 240v24m-5-6 5 6 5-6 M291 306v25m-5-6 5 6 5-6" fill="none" stroke="#416453" stroke-width="2"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#214037">
+<text x="200" y="35" font-size="20">PlaceOrder</text>
+<text x="200" y="102" font-size="20">डेटाबेस ट्रांज़ैक्शन कमिट</text>
+<text x="200" y="126" font-size="18">ऑर्डर और आउटबॉक्स की पंक्तियाँ</text>
+<text x="92" y="204" font-size="18">प्राप्ति का जवाब</text>
+<text x="92" y="226" font-size="16">ग्राहक को भेजें</text>
+<text x="291" y="204" font-size="18">आउटबॉक्स रिले प्रकाशित करे</text>
+<text x="291" y="226" font-size="16">OrderPlaced</text>
+<text x="291" y="291" font-size="18">इवेंट ब्रोकर</text>
+<text x="291" y="352" font-size="16">सब्सक्राइबरों के नतीजे</text>
+<text x="291" y="372" font-size="16">प्राप्ति की सूचना</text>
+<text x="291" y="391" font-size="16">ऑर्डर की गिनती अपडेट</text>
+<text x="291" y="409" font-size="16">डैशबोर्ड अपडेट</text>
+</g>
+</svg>
