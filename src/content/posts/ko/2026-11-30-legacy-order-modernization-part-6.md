@@ -15,7 +15,10 @@
   ],
   "reviewSources": [
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
-  ]
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "승인 원고의 저빈도 업무·복원 리허설 및 단계별 종료 조건을 확인했습니다. 공개 주소 유지를 위한 호환 경로는 Microsoft 공식 문서를 대조했습니다."
 }
 ---
 

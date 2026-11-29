@@ -17,7 +17,10 @@
   ],
   "reviewSources": [
     "https://docs.stripe.com/api/idempotent_requests"
-  ]
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "승인 원고의 생성 재시도, 단일 쓰기 소유권, 환불 대사와 커밋 전후 복구 조건을 확인했습니다. 제공자 계약의 예로 Stripe 공식 문서를 대조했습니다."
 }
 ---
 

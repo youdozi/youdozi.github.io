@@ -17,7 +17,10 @@
   ],
   "reviewSources": [
     "https://docs.stripe.com/api/idempotent_requests"
-  ]
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Compared creation retries, single write ownership, refund reconciliation, and the pre- and post-commit recovery conditions with the approved Korean manuscript. Checked Stripe’s example idempotency contract."
 }
 ---
 

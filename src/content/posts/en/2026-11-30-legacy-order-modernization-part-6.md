@@ -15,7 +15,10 @@
   ],
   "reviewSources": [
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
-  ]
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Compared infrequent workflows, the restore rehearsal, and the retirement criteria with the approved Korean manuscript. Checked Microsoft’s guidance on retaining a compatibility adapter."
 }
 ---
 

@@ -17,7 +17,10 @@
   ],
   "reviewSources": [
     "https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-EXPORTED-SNAPSHOTS"
-  ]
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "승인 원고에서 결제·환불 금액과 귀속일, 마감 후 정정, 스냅샷과 변경 스트림의 경계를 대조했습니다. PostgreSQL의 내보낸 스냅샷 절을 확인했습니다."
 }
 ---
 

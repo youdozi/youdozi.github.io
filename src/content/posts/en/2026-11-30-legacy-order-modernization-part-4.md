@@ -17,7 +17,10 @@
   ],
   "reviewSources": [
     "https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-EXPORTED-SNAPSHOTS"
-  ]
+  ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Compared payment and refund amounts and dates, late corrections, and the snapshot boundary with the approved Korean manuscript. Checked the PostgreSQL reference on exported snapshots."
 }
 ---
 
