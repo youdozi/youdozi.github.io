@@ -17,10 +17,10 @@
     "idempotency"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-legacy-order-modernization-part-2.md",
-  "sourceSha256": "79d219f9706a0baa11a5e9ab8a64c395ea37725b7280c498dbbb285a52bf9013",
-  "draftSha256": "9758f2953a6f49cfb764f3472a0c2daaa1c36b1a48d672cd8c1adb8f10573d7a",
+  "sourceSha256": "15b60de13eabe91c38dd43438155282757997e57f910c00c974619821541b4a7",
+  "draftSha256": "c6648e3d3c0b70f822dfcf88f1fec2bfd854c457697900f95c7bef6d83eda388",
   "manifestPath": ".pipeline/technical-translations/batch-213/manifest.json",
-  "manifestSha256": "7ff71ea56340c55f252b8fe51e2fa616cf30ad6cec73001aa8989c87b76e93dd",
+  "manifestSha256": "d22743aaafdc316b7b0a2866607492e4508d81d813cd79402c32f76e15f5ee38",
   "publishedAt": "2026-11-29T14:51:43.996Z",
   "updatedAt": "2026-11-29T14:51:43.996Z",
   "approval": {
@@ -101,3 +101,5 @@ commitTransaction()
 完了の基準は、発行対象だった注文履歴の遷移を一つずつ説明でき、中断後に同じイベントを再送しても検証結果が一度だけ反映されることです。その根拠がそろったら、次回は既存の送信キューを照合し、チャネルごとに通知送信の責任を新しいワーカーへ引き継ぎます。
 
 前の記事 — [レガシーモノリスのモダナイゼーション 第1回：注文一覧の読み取りから移す](../2026-11-29-legacy-order-modernization-part-1/)
+
+次の記事 — [レガシーモノリスのモダナイゼーション 第3回：注文通知を二重送信せずに移行する](../2026-11-30-legacy-order-modernization-part-3/)
