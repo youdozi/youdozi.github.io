@@ -8,6 +8,13 @@ title: "Spring Boot에서 메모 제목을 빠뜨리면 왜 500이 돌아올까?
 description: "필수 필드가 빠진 요청을 서비스까지 추적하고 @NotBlank와 @Valid로 400을 반환합니다. MockMvc와 내장 Tomcat으로 수정 범위를 확인합니다."
 categories: [springboot]
 tags: [spring-mvc, bean-validation, mockmvc, java]
+reviewScope: "합성 메모 API에서 제목 검증, 파일 저장 오류, MockMvc의 서비스 호출 여부를 확인한 로컬 실험을 다룹니다."
+reviewSources:
+  - "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1"
+  - "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1"
+  - "https://jakarta.ee/specifications/bean-validation/3.0/jakarta-bean-validation-spec-3.0.html#builtinconstraints-notblank"
+  - "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html"
+  - "https://docs.spring.io/spring-framework/reference/6.2/testing/mockmvc/overview.html"
 ---
 
 메모 생성 API에 `{}`를 보내면 HTTP 500이 돌아왔다. JSON 문법은 맞았지만 메모를 저장하는 서비스에는 제목이 필요했다. 이 합성 예제에서는 요청 객체에 `@NotBlank`, 컨트롤러에 `@Valid`를 적용해 서비스 호출 전에 400을 반환하도록 고쳤다. 정상 요청으로 만든 파일과 저장에 실패했을 때의 응답까지 로컬에서 확인했다.

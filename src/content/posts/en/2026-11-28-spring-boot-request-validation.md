@@ -8,6 +8,13 @@ title: "Why a missing note title returned 500 in Spring Boot"
 description: "Trace a missing JSON field to the service, return 400 with @NotBlank and @Valid, and verify the fix with MockMvc and embedded Tomcat."
 categories: [springboot]
 tags: [spring-mvc, bean-validation, mockmvc, java]
+reviewScope: "Covers the local experiments on title validation, file storage errors, and whether MockMvc requests reached the service in the synthetic notes API."
+reviewSources:
+  - "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1"
+  - "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1"
+  - "https://jakarta.ee/specifications/bean-validation/3.0/jakarta-bean-validation-spec-3.0.html#builtinconstraints-notblank"
+  - "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html"
+  - "https://docs.spring.io/spring-framework/reference/6.2/testing/mockmvc/overview.html"
 ---
 
 Sending `{}` to a note creation endpoint returned HTTP 500. The JSON was valid, but the service needed a title to save the note. In this synthetic case study, adding `@NotBlank` to the request record and `@Valid` to the controller parameter made the endpoint return 400 before it called the service. A local server run also checked what the API wrote for a valid request and what it returned when storage failed.
