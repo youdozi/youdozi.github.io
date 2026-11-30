@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" viewBox="0 0 420 196" width="420" height="196" role="img" aria-labelledby="title">
+  <title id="title">保存リクエストが HTTP 201 を受け取れば保存済みと表示し、その他の応答やネットワークエラーなら保存未確認とする流れ</title>
+  <rect width="420" height="196" rx="12" fill="#f0f4ed"/>
+  <rect x="107" y="14" width="206" height="40" rx="8" fill="#225940"/>
+  <text x="210" y="40" text-anchor="middle" font-family="monospace" font-size="18" fill="#fff">POST /api/notes</text>
+  <path d="M210 54v20m0 0H74v26m136-26h61v26m-202-5 5 5 5-5m187 0 5 5 5-5" fill="none" stroke="#587464" stroke-width="2"/>
+  <rect x="13" y="106" width="122" height="76" rx="8" fill="#fff" stroke="#9cb8a4"/>
+  <rect x="147" y="106" width="260" height="76" rx="8" fill="#fff" stroke="#9cb8a4"/>
+  <g fill="#24372b" text-anchor="middle" font-family="system-ui,sans-serif">
+    <text x="74" y="135" font-size="16">HTTP 201</text>
+    <text x="277" y="135" font-size="14">その他の応答・ネットワークエラー</text>
+    <text x="74" y="161" font-family="monospace" font-size="18">saved</text>
+    <text x="277" y="161" font-family="monospace" font-size="18">unconfirmed</text>
+  </g>
+</svg>
