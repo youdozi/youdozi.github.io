@@ -32,7 +32,14 @@ html:lang(zh-CN) .entry-card h2,html:lang(zh-CN) .article-heading h1,html:lang(j
   }
 }
 
+.prose .api-method-table code {
+  white-space: nowrap;
+}
+
 @media (max-width: 520px) {
+  .prose .api-method-table th:not(:first-child) {
+    min-width: 18ch;
+  }
   .prose .runbook-table table {
     display: table;
     width: 100%;

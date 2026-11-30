@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="hi" viewBox="0 0 400 391" width="400" height="391" role="img">
+  <title>ऑर्डर 42 के लिए वस्तु की कीमत 20000 KRW और डिलीवरी शुल्क 3000 KRW अलग-अलग लिए जाते हैं। ऑडिट और रसीद, दोनों चरण पूरे होने पर प्रोग्राम 23000 KRW दिखाता है।</title>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#466663"/></marker></defs>
+  <rect width="400" height="391" rx="12" fill="#f1f7f5"/>
+  <g fill="none" stroke="#466663" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M200 48 V61 H100 V72"/><path d="M200 48 V61 H300 V72"/>
+    <path d="M100 121 V209"/><path d="M100 131 H246 V144"/><path d="M300 121 V144"/>
+    <path d="M300 193 V209"/><path d="M100 258 V281"/><path d="M300 258 V281"/>
+    <path d="M200 318 V342"/>
+  </g>
+  <g fill="#173937" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+    <rect x="123" y="12" width="154" height="36" rx="8" fill="white" stroke="#688584"/>
+    <text x="200" y="31" dominant-baseline="middle">ऑर्डर 42</text>
+    <rect x="14" y="73" width="172" height="48" rx="8" fill="white" stroke="#688584"/>
+    <text x="100" y="91" dominant-baseline="middle">ऑर्डर पाएँ</text>
+    <text x="100" y="108" dominant-baseline="middle" font-size="11.5" font-weight="500">supplyAsync · 20000 KRW</text>
+    <rect x="214" y="73" width="172" height="48" rx="8" fill="white" stroke="#688584"/>
+    <text x="300" y="91" dominant-baseline="middle">डिलीवरी शुल्क</text>
+    <text x="300" y="108" dominant-baseline="middle" font-size="11.5" font-weight="500">supplyAsync · 3000 KRW</text>
+    <rect x="14" y="210" width="172" height="48" rx="8" fill="white" stroke="#688584"/>
+    <text x="100" y="228" dominant-baseline="middle">ऑडिट लॉग</text>
+    <text x="100" y="245" dominant-baseline="middle" font-size="11.5" font-weight="500">thenApply → thenAccept</text>
+    <rect x="214" y="145" width="172" height="48" rx="8" fill="white" stroke="#688584"/>
+    <text x="300" y="163" dominant-baseline="middle">thenCombine</text>
+    <text x="300" y="180" dominant-baseline="middle" font-size="11.5" font-weight="500">20000 + 3000 KRW</text>
+    <rect x="214" y="210" width="172" height="48" rx="8" fill="white" stroke="#688584"/>
+    <text x="300" y="228" dominant-baseline="middle">रसीद</text>
+    <text x="300" y="245" dominant-baseline="middle" font-size="11.5" font-weight="500">thenCompose → supplyAsync</text>
+    <rect x="72" y="282" width="256" height="36" rx="8" fill="white" stroke="#688584"/>
+    <text x="200" y="301" dominant-baseline="middle">allOf(receipt, audit).join()</text>
+    <rect x="72" y="343" width="256" height="36" rx="8" fill="white" stroke="#688584"/>
+    <text x="200" y="362" dominant-baseline="middle">receipt.join() → 23000 KRW</text>
+  </g>
+</svg>
