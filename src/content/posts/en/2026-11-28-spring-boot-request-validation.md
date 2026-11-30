@@ -1,4 +1,6 @@
 ---
+kind: "post"
+publishedAt: "2026-11-30T13:53:53Z"
 language: en
 translationKey: 2026-11-28-spring-boot-request-validation
 routeSlug: 2026-11-28-spring-boot-request-validation
@@ -25,9 +27,9 @@ These are HTTP responses from embedded Tomcat 10.1.50 in Spring Boot 3.5.10. The
 
 Before the fix, the server logged `IllegalArgumentException: title is required` for the first request. The stack trace pointed to `NoteService.save`. Spring MVC had read the body into a `CreateNote` record, and the controller passed the missing title to the service as `null`. Empty and whitespace-only titles reached the same `Assert.hasText` check. The last request passed that check, then hit a `NoSuchFileException` during file creation. The client could correct the first four requests by supplying a title. [RFC 9110 on 400](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1) · [500](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1)
 
-## Validate the title when MVC reads the request
+## Add title validation at the request boundary
 
-![After MVC reads JSON into CreateNote, a failed title check returns 400. A valid title reaches the service, which returns control for a 201 on a successful write. A storage error yields 500.](./notes-flow-en.svg)
+![After MVC reads JSON into CreateNote, a failed title check returns 400. A valid title reaches the service, which returns control for a 201 on a successful write. A storage error yields 500.](/assets/img/architecture/spring-boot-request-validation-en.svg)
 
 The service keeps its title check. The fix takes effect earlier, when MVC resolves the controller argument. Add the validation starter to the dependencies in `pom.xml` to supply the validation provider.
 

@@ -1,4 +1,6 @@
 ---
+kind: "post"
+publishedAt: "2026-11-30T13:53:53Z"
 language: ko
 translationKey: 2026-11-28-spring-boot-request-validation
 routeSlug: 2026-11-28-spring-boot-request-validation
@@ -25,9 +27,9 @@ tags: [spring-mvc, bean-validation, mockmvc, java]
 
 수정 전 첫 요청에서 서버 로그에는 `IllegalArgumentException: title is required`와 호출 위치 `NoteService.save`가 찍혔다. Spring MVC는 본문을 `CreateNote`로 읽었고, 컨트롤러는 누락된 제목을 `null`인 채로 서비스에 넘겼다. 빈 문자열이나 공백도 같은 경로를 거쳐 서비스의 `Assert.hasText`에서 실패했다. 반면 마지막 요청은 제목 검사를 통과한 뒤 파일 생성 중 `NoSuchFileException`이 발생했다. 클라이언트가 제목을 고쳐 해결할 수 있는 경우는 앞의 네 행이다. [RFC 9110의 400](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1) · [500](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1)
 
-## 제목 검사를 요청을 받는 곳으로 옮기기
+## 요청 단계에 제목 검사 추가하기
 
-![수정 후 JSON을 CreateNote로 읽고 제목 검증에 실패하면 400으로 끝난다. 통과하면 서비스를 호출해 파일 저장 성공은 201, 저장 오류는 500을 반환한다.](./notes-flow-ko.svg)
+![수정 후 JSON을 CreateNote로 읽고 제목 검증에 실패하면 400으로 끝난다. 통과하면 서비스를 호출해 파일 저장 성공은 201, 저장 오류는 500을 반환한다.](/assets/img/architecture/spring-boot-request-validation-ko.svg)
 
 서비스의 제목 검사도 그대로 둔다. 달라지는 곳은 컨트롤러의 인자를 만드는 단계다. `pom.xml`의 `dependencies`에 검증 구현을 제공하는 스타터를 추가한다.
 
