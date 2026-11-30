@@ -8,10 +8,10 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from datetime import datetime
 
-from technical_publications import technical_records
+from technical_publications import feed_date, localized_post_records, technical_records
 from check_metadata import Metadata
 from check_reader_content import normalize, article_file
-from check_seo import SITE
+from check_seo import SITE, LANGUAGES
 
 
 class TechnicalHTML(HTMLParser):
@@ -89,10 +89,11 @@ def check(base, published=False):
     else:
         marker = json.loads((base / '.translation-preview-fixture.json').read_text())
         keys = marker.get('technicalFixtureKeys')
-        if marker.get('fixtureOnly') is not True or not isinstance(keys, list) or not keys or any(not isinstance(k, str) or not re.fullmatch(r'(?:zh-CN|ja|de|fr|ru|es)-\d{4}-\d{2}-\d{2}-[a-z0-9.-]+', k) for k in keys) or len(set(keys)) != len(keys):
+        if marker.get('fixtureOnly') is not True or not isinstance(keys, list) or not keys or any(not isinstance(k, str) or not re.fullmatch(r'(?:zh-CN|ja|de|fr|ru|es|hi)-\d{4}-\d{2}-\d{2}-[a-z0-9.-]+', k) for k in keys) or len(set(keys)) != len(keys):
             raise ValueError('Expected isolated technical fixture marker')
         if set(keys) - selected.keys(): raise ValueError('Technical fixture missing')
     inventory = dict(records)
+    inventory.update(localized_post_records(base, LANGUAGES))
     for path in (base/'src/content/translations').glob('*.json'):
         news = json.loads(path.read_text())
         source = json.loads((base/f"src/content/renewals/{news['renewalId']}.json").read_text())
@@ -112,7 +113,7 @@ def check(base, published=False):
         if lang not in indexes:
             rows = json.loads((dist/lang/'search-index.json').read_text())
             if any(r['url'] not in inventory for r in rows): raise ValueError('Unknown technical-preview RSS date source')
-            expected_feed = [SITE+r['url'] for r in sorted(rows,key=lambda r:datetime.fromisoformat(inventory[r['url']]['updatedAt'].replace('Z','+00:00')),reverse=True)[:30]]
+            expected_feed = [SITE+r['url'] for r in sorted(rows,key=lambda r:feed_date(inventory[r['url']]),reverse=True)[:30]]
             indexes[lang] = {r['url']: r for r in rows}
             items = ET.parse(dist/lang/'feed.xml').findall('./channel/item')
             if [i.findtext('link') for i in items] != expected_feed: raise ValueError('Technical RSS latest 30 selection changed')
@@ -149,7 +150,7 @@ def check(base, published=False):
             raise ValueError('Technical RSS metadata missing or changed')
         if item is not None and datetime.fromisoformat(item.findtext('{http://www.w3.org/2005/Atom}updated').replace('Z','+00:00')) != datetime.fromisoformat(record['updatedAt'].replace('Z','+00:00')):
             raise ValueError('Technical RSS revision date changed')
-        expected = {other: SITE+f'/{other}/posts/{slug}/' for other in ('en','ko','zh-CN','ja','de','fr','ru','es') if other in ('en','ko') or f'/{other}/posts/{slug}/' in records}
+        expected = {other: SITE+f'/{other}/posts/{slug}/' for other in LANGUAGES if other in ('en','ko') or f'/{other}/posts/{slug}/' in inventory}
         expected['x-default'] = SITE+f'/en/posts/{slug}/'
         for other, target in expected.items():
             if other == 'x-default': continue

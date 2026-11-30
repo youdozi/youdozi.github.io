@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-30-java-completablefuture",
+  "reviewedAt": "2026-11-30T15:40:45+09:00",
+  "scope": "Korean article and eight complete localized editions, Java 21 contracts, shared runnable snippets, and localized diagrams.",
+  "articleHashes": {
+    "de": "e9473896b36b9ed6396af8ec8569a75987c8087530efe7aab44fc29ba51e0de4",
+    "en": "5ea080a8af77dc89cd881bdb95e3b4a7be6965bfdfca017c050bbbc897edb06c",
+    "es": "c0a3190d59394d080e0730abbf3247240726d9ad0720cf9bbfefc7486a941095",
+    "fr": "aea035ba77a564c6611fddf855b8ae77355db7b86ba3c80fe11a0265f19b00c1",
+    "hi": "d62612d78b4342b6e75146b63b6d58108a5ac4e0e2a2ccfa4090239250b671de",
+    "ja": "a2c7bb486e673664432066a5f2959ad47017b6986e781163ac8ea0e2c31fc343",
+    "ko": "fc83cef6e35831b6d428f34e79c0a8d0f7054e52db5e1f070262e11ef3fe5e2b",
+    "ru": "b05f48bb88c1dc5fb1c781354897e7255188b44b58275050a1ecb2b8914702eb",
+    "zh-CN": "18d3ee303897518c2a6875b681ef8588263e699081f881d27a386bcc509a23ed"
+  },
+  "primarySources": [
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html",
+    "https://openjdk.org/jeps/444"
+  ],
+  "review": {
+    "method": "Self-review against the Java 21 API, JEP 444, source code and Korean article. Translation and diagram wording checked in the same session.",
+    "runtime": "Zulu OpenJDK 21.0.1+12 LTS on macOS",
+    "evidence": "The Java blocks in all nine editions match the supplied files after removing the unused List import. Compiling the extracted blocks with javac --release 21 and running both files confirmed thread flags, 23000 KRW, both timeout outcomes and shipping recovery.",
+    "limits": "I/O wait is simulated with Thread.sleep. No performance, external cancellation or independent translation review was performed."
+  }
+}

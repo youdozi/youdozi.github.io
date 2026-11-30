@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "own-store-architecture-series",
+  "reviewedAt": "2026-11-30T13:10:57+09:00",
+  "baseCommit": "cdb2ae56e514d99daf071451ca6d8a4d71a0bc20",
+  "scope": "Three original architecture articles and localized editions, with one example shop, shared SQL, translated flows, and reciprocal links in each language.",
+  "newPublicArticles": 27,
+  "articleHashes": {
+    "2026-11-30-own-store-architecture-part-1": {
+      "ko": "7c7e295d0931895e8a59844e5acddf869a59a46848d11ee323211f5bdb3d2e28",
+      "en": "83ea8f987a92ddbdef009458a8d1d76cc432c9a664f47ceec6144e0681904fd5",
+      "zh-CN": "0fe1192b34f8000005c4d2a31e0abc667026cb9e3d0efed0a6ca40ea53a78cd6",
+      "ja": "58f38bd451305b6a3ef9769a1729d4d6b863bd7cc1e59df4310caf06beab8d1d",
+      "de": "07446c1d7eb5e4d7e1ea06f2c5a86376577d6003324c3074ea85bbc19b239b77",
+      "fr": "2dee22dfa3e8cc485aeb3ec312c3adb54ba1403d6b3b907d3adf499acc02f635",
+      "ru": "e01ad0ecaa0f484a5d0d19bdec64c30868e261e3db0f268e0004b9de54010e9a",
+      "es": "e6de1d28533901fe18bfdd6c5a52dc8347e9a125d0a2d58dd2bee49174f1921a",
+      "hi": "adeeb701d4c00fff046662812a733f3a90e358eb5f138bd424590a968acb45b8"
+    },
+    "2026-11-30-own-store-architecture-part-2": {
+      "ko": "1139c10058fa94b037860dc61815cad3b275d71e405c1dcd56dc14a8da1a4ed1",
+      "en": "d12c35b292bafb5764200a3c8d528d4b7cb2fe34f99bbdde21e14552976a7c07",
+      "zh-CN": "be9379023dc81c1ce42e696cbf1a23570e33b78ae4cd99fc02af2fc85a520c2e",
+      "ja": "da2b5f8cbd804117e282d6c2086aed58b6c5d5f13426ecdbec57f91f83109d7c",
+      "de": "cbbb454cc6ca59787b8520b08689ad7ac010fa432f1af4a9041f6fc410de5494",
+      "fr": "b0b06ee49965f527deab7b93b11ab06d0449594b85a32ac1685cb649e95aaae7",
+      "ru": "d868a725b73265584f7d3deee3e07feda46b2985d247d730ee4b22665ed3de12",
+      "es": "04529f9204ac13723a9312cb0b847fe62d38cb8cfc6b7bea1fa4a593ed2d485d",
+      "hi": "c823106bb57ce42b0e9f883cc8c6ff5c3efe5b330c70d2e07356dbd134e5f3b9"
+    },
+    "2026-11-30-own-store-architecture-part-3": {
+      "ko": "c56da3747c5c505b3e749020a40381ca5ec69dd39c1db4e008a6145ec11b9e57",
+      "en": "636a64c64f22b73f78e05692a38416cb959274bf8af74565569cfb4a138abd5e",
+      "zh-CN": "d596ff3186449e3c4cf4ed29e53eb3fbc6d655d063d9066fb256a6c16da755c1",
+      "ja": "dfd3d4d5e1fd8cd5fbfbd73abbd4bd3d82068704d65cb6fc6b9345ce67d29a80",
+      "de": "e3f704368674ce6b8f27bce15e3c3683494a21c35c96d17b6f14ed53e3d2b779",
+      "fr": "03a526fa5a3420bcf28d6b40a43d3c4ff90f89d4f5459ca5c20980f7e1017fd1",
+      "ru": "26e12b6e2c74b17097310b52caf24c6a8984de94e0dfc73b64927d1db905a3aa",
+      "es": "49d6306cc08bad54eef2c151d54f79a51788e703fe1a85398bcc512c02b095d7",
+      "hi": "eeb10a0ff77b3bb3f711906f65545478500f33e8e54a03fd92c8f77abac371a0"
+    }
+  },
+  "primarySources": [
+    "https://www.postgresql.org/docs/17/ddl-constraints.html",
+    "https://www.postgresql.org/docs/17/explicit-locking.html",
+    "https://docs.stripe.com/api/idempotent_requests",
+    "https://docs.stripe.com/webhooks",
+    "https://www.postgresql.org/docs/17/indexes-ordering.html",
+    "https://www.postgresql.org/docs/17/sql-explain.html",
+    "https://www.postgresql.org/docs/17/warm-standby.html"
+  ],
+  "review": {
+    "method": "Author review of the localized articles against the Korean original. Verified SQL blocks and documentation URLs across all nine languages. No independent translation review.",
+    "limits": "No production commerce system, real payment provider, webhooks, customer data, fulfillment, backup recovery, replication performance, or live migration tested."
+  },
+  "validation": {
+    "database": "PostgreSQL 17.12 in a disposable Docker container with networking disabled.",
+    "prototype": "DDL/seed, 9001 | KRW | 18000, changed price, insufficient stock, duplicate order and cart, invalid reference, invalid quantity, price and currency, duplicate SKU code, and snapshot retention.",
+    "reservation": "DDL and invocation, successful reservation and replay, separate sessions contending for the last SKU, missing order and bounds check, and atomic rollback after a later SKU failed.",
+    "catalog": "Index DDL, first and next page at matching timestamps, empty page, and estimated EXPLAIN using the two-row seed."
+  }
+}

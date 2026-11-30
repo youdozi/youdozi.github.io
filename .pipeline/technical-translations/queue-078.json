@@ -13,10 +13,10 @@
     "es"
   ],
   "summary": {
-    "sourceTopics": 48,
-    "totalEditions": 288,
+    "sourceTopics": 49,
+    "totalEditions": 294,
     "preparedEditions": 192,
-    "remainingEditions": 96
+    "remainingEditions": 102
   },
   "priorityPolicy": "Recent security, JDK and HTTP topics selected by the user: twelve complete source articles, six languages each. Remaining Spring setup, persistence, delivery and operations topics follow the existing editorial learning paths. Editorial priority is not measured language-specific search demand. All prepared editions remain unpublished pending explicit approval of their pinned manifest.",
   "articles": [
@@ -2133,6 +2133,46 @@
           "language": "es",
           "state": "draft-prepared",
           "manifest": ".pipeline/technical-translations/batch-078/manifest.json"
+        }
+      ]
+    },
+    {
+      "translationKey": "2026-11-29-spring-postgres-rollback",
+      "title": "Can You Roll Back Spring Boot After a PostgreSQL Schema Change?",
+      "categories": [
+        "springboot"
+      ],
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
+        "sha256": "07bbab3de5c44fd2f2c9f7d5b2fb37fd1f83b154306e2ebb1e465561721d93ea"
+      },
+      "koreanSource": "src/content/posts/ko/2026-11-29-spring-postgres-rollback.md",
+      "coreSEO": false,
+      "priority": 3,
+      "tasks": [
+        {
+          "language": "zh-CN",
+          "state": "not-started"
+        },
+        {
+          "language": "ja",
+          "state": "not-started"
+        },
+        {
+          "language": "de",
+          "state": "not-started"
+        },
+        {
+          "language": "fr",
+          "state": "not-started"
+        },
+        {
+          "language": "ru",
+          "state": "not-started"
+        },
+        {
+          "language": "es",
+          "state": "not-started"
         }
       ]
     }

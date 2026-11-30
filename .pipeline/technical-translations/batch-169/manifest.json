@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "formatVersion": 3,
+  "batchId": "technical-169",
+  "state": "awaiting-publication-approval",
+  "approval": null,
+  "baseCommit": "564578d187db02c1a6623d453802c527ebd2715d",
+  "sourceLanguage": "en",
+  "languages": [
+    "zh-CN",
+    "ja",
+    "de",
+    "fr",
+    "ru",
+    "es",
+    "hi"
+  ],
+  "review": {
+    "method": "Self-review against the approved Korean draft and pinned English edition. Checked the Microsoft and AWS primary references and AWS section target, confirmed all published Kafka editions, and ran the illustrative SQLite example.",
+    "independentReviewer": false,
+    "humanOrNativeSpeakerReview": false,
+    "newExternalFactVerification": true,
+    "reports": []
+  },
+  "editions": [
+    {
+      "key": "zh-CN-2026-11-29-event-driven-architecture",
+      "language": "zh-CN",
+      "translationKey": "2026-11-29-event-driven-architecture",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-event-driven-architecture.md",
+        "sha256": "b0e7e5683dbab19081a20a7670c2b7532378975383c031a0596365a0fd2a0b0a"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-169/zh-CN/2026-11-29-event-driven-architecture.md",
+        "sha256": "296a0d02e80972b4386191e403323c71989fe390536ec1692aa499280b3915b8"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-169/zh-CN/2026-11-29-event-driven-architecture.svg",
+        "sha256": "20db8d448c2d4c8807bac6e5354e18bc73113f06a3df7312b03285d1c2f46bc5"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/event-driven-architecture-en.svg",
+        "sha256": "88958911e7164e4134dd6ee4f2d4db16701e771003d6c39d8fb0f8f8fc778b9f"
+      }
+    },
+    {
+      "key": "ja-2026-11-29-event-driven-architecture",
+      "language": "ja",
+      "translationKey": "2026-11-29-event-driven-architecture",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-event-driven-architecture.md",
+        "sha256": "b0e7e5683dbab19081a20a7670c2b7532378975383c031a0596365a0fd2a0b0a"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-169/ja/2026-11-29-event-driven-architecture.md",
+        "sha256": "c5355f73f8a17cf46fa8e317360426e6f909696094e0d97568189e9682e79d62"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-169/ja/2026-11-29-event-driven-architecture.svg",
+        "sha256": "813698b8dbe3326db6869082a30bdca80b5545c5e46386f066be94f30577df6d"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/event-driven-architecture-en.svg",
+        "sha256": "88958911e7164e4134dd6ee4f2d4db16701e771003d6c39d8fb0f8f8fc778b9f"
+      }
+    },
+    {
+      "key": "de-2026-11-29-event-driven-architecture",
+      "language": "de",
+      "translationKey": "2026-11-29-event-driven-architecture",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-event-driven-architecture.md",
+        "sha256": "b0e7e5683dbab19081a20a7670c2b7532378975383c031a0596365a0fd2a0b0a"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-169/de/2026-11-29-event-driven-architecture.md",
+        "sha256": "f770ac4098ba56f3275dd9e2fb787aecfd5c086e73d5032745314dcad3e4e402"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-169/de/2026-11-29-event-driven-architecture.svg",
+        "sha256": "2e74b48342c4318306446743948037e936ca59ac5666a62dc4e221a971900123"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/event-driven-architecture-en.svg",
+        "sha256": "88958911e7164e4134dd6ee4f2d4db16701e771003d6c39d8fb0f8f8fc778b9f"
+      }
+    },
+    {
+      "key": "fr-2026-11-29-event-driven-architecture",
+      "language": "fr",
+      "translationKey": "2026-11-29-event-driven-architecture",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-event-driven-architecture.md",
+        "sha256": "b0e7e5683dbab19081a20a7670c2b7532378975383c031a0596365a0fd2a0b0a"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-169/fr/2026-11-29-event-driven-architecture.md",
+        "sha256": "98aa5995646e78bea9b387117bc432c6f2aaef4b879052ab3409d5dedfd23038"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-169/fr/2026-11-29-event-driven-architecture.svg",
+        "sha256": "acd38d99dc00ec31ffaae9629a13b05318e15a1679ce3a552719eedc011a984c"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/event-driven-architecture-en.svg",
+        "sha256": "88958911e7164e4134dd6ee4f2d4db16701e771003d6c39d8fb0f8f8fc778b9f"
+      }
+    },
+    {
+      "key": "ru-2026-11-29-event-driven-architecture",
+      "language": "ru",
+      "translationKey": "2026-11-29-event-driven-architecture",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-event-driven-architecture.md",
+        "sha256": "b0e7e5683dbab19081a20a7670c2b7532378975383c031a0596365a0fd2a0b0a"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-169/ru/2026-11-29-event-driven-architecture.md",
+        "sha256": "2a4ce506193b0f20e46545966bafb0e3911021a9f819555f96812a9ff819f01f"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-169/ru/2026-11-29-event-driven-architecture.svg",
+        "sha256": "d9b55f95ea670a60241cdd0dbed23dfc053c734657fbb36807da4ff7557edada"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/event-driven-architecture-en.svg",
+        "sha256": "88958911e7164e4134dd6ee4f2d4db16701e771003d6c39d8fb0f8f8fc778b9f"
+      }
+    },
+    {
+      "key": "es-2026-11-29-event-driven-architecture",
+      "language": "es",
+      "translationKey": "2026-11-29-event-driven-architecture",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-event-driven-architecture.md",
+        "sha256": "b0e7e5683dbab19081a20a7670c2b7532378975383c031a0596365a0fd2a0b0a"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-169/es/2026-11-29-event-driven-architecture.md",
+        "sha256": "8bf3b60a4e4a9eb31d98208861a594e351c1ad0520dc661c5e6524f9fa69302b"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-169/es/2026-11-29-event-driven-architecture.svg",
+        "sha256": "eaa9bfa35c339696ad1b8b744050dd2549efb734e0d3b0850dab3fe8ccbb96f5"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/event-driven-architecture-en.svg",
+        "sha256": "88958911e7164e4134dd6ee4f2d4db16701e771003d6c39d8fb0f8f8fc778b9f"
+      }
+    },
+    {
+      "key": "hi-2026-11-29-event-driven-architecture",
+      "language": "hi",
+      "translationKey": "2026-11-29-event-driven-architecture",
+      "source": {
+        "path": "src/content/posts/en/2026-11-29-event-driven-architecture.md",
+        "sha256": "b0e7e5683dbab19081a20a7670c2b7532378975383c031a0596365a0fd2a0b0a"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-169/hi/2026-11-29-event-driven-architecture.md",
+        "sha256": "9cf8b937127ff0bf42f5279ddb2878e76bc36f34220df5ed536f1ee25d0253ff"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-169/hi/2026-11-29-event-driven-architecture.svg",
+        "sha256": "c1c4e6a46569488b2e0b294865245cfc6548e22e6e0938aca2675aab145ccdf4"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/event-driven-architecture-en.svg",
+        "sha256": "88958911e7164e4134dd6ee4f2d4db16701e771003d6c39d8fb0f8f8fc778b9f"
+      }
+    }
+  ]
+}

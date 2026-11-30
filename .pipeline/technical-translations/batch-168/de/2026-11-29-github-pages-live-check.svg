@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="de" viewBox="0 0 400 344" role="img" aria-labelledby="title desc"><title id="title">So prüfen Sie, ob ein neuer Beitrag nach dem GitHub-Pages-Deployment online ist</title><desc id="desc">URL des öffentlichen Beitrags → HTTP-Status prüfen → Erwartet: 200 → HTML derselben URL abrufen → Befehlsfehler bei curl-Fehler → Nur geliefertes HTML parsen → Titel und Link prüfen → Fehler bei einer Abweichung → Beide Sollwerte prüfen → Erfolgsmeldung ausgeben → Title and referral link OK → Beide Sollwerte stimmen</desc>
+<rect x="5" y="4" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="26" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">URL des öffentlichen Beitrags</text>
+<text x="200" y="47" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">HTTP-Status prüfen</text>
+<text x="200" y="68" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Erwartet: 200</text>
+<path d="M200 81v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="90" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="112" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">HTML derselben URL abrufen</text>
+<text x="200" y="133" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Befehlsfehler bei curl-Fehler</text>
+<text x="200" y="154" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Nur geliefertes HTML parsen</text>
+<path d="M200 167v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="176" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="198" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Titel und Link prüfen</text>
+<text x="200" y="219" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Fehler bei einer Abweichung</text>
+<text x="200" y="240" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Beide Sollwerte prüfen</text>
+<path d="M200 253v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="262" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="284" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Erfolgsmeldung ausgeben</text>
+<text x="200" y="305" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Title and referral link OK</text>
+<text x="200" y="326" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Beide Sollwerte stimmen</text>
+</svg>

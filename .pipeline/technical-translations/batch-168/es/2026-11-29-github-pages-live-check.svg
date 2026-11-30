@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" viewBox="0 0 400 344" role="img" aria-labelledby="title desc"><title id="title">Cómo comprobar que un artículo nuevo está publicado tras desplegar en GitHub Pages</title><desc id="desc">URL del artículo público → Comprobar el estado HTTP → Estado esperado: 200 → Obtener HTML de la misma URL → El comando falla si falla curl → Leer solo el HTML recibido → Comprobar título y enlace → Error si algo no coincide → Comprobar ambos valores → Mostrar el mensaje de éxito → Title and referral link OK → Coinciden ambos valores</desc>
+<rect x="5" y="4" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="26" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">URL del artículo público</text>
+<text x="200" y="47" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Comprobar el estado HTTP</text>
+<text x="200" y="68" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Estado esperado: 200</text>
+<path d="M200 81v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="90" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="112" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Obtener HTML de la misma URL</text>
+<text x="200" y="133" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">El comando falla si falla curl</text>
+<text x="200" y="154" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Leer solo el HTML recibido</text>
+<path d="M200 167v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="176" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="198" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Comprobar título y enlace</text>
+<text x="200" y="219" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Error si algo no coincide</text>
+<text x="200" y="240" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Comprobar ambos valores</text>
+<path d="M200 253v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="262" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="284" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">Mostrar el mensaje de éxito</text>
+<text x="200" y="305" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Title and referral link OK</text>
+<text x="200" y="326" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Coinciden ambos valores</text>
+</svg>

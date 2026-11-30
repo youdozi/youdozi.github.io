@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 378" width="320" height="378" xml:lang="zh-CN" role="img" aria-labelledby="title">
+  <title id="title">PostgreSQL 两种独立迁移的 HTTP 结果</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#385068"/>
+    </marker>
+  </defs>
+  <rect width="320" height="378" rx="12" fill="#f1f5f9"/>
+  <path d="M166 46V53H18V201" stroke="#385068" stroke-width="1.5" fill="none"/>
+  <g stroke="#385068" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M18 90H30"/>
+    <path d="M18 201H30"/>
+    <path d="M166 117V128"/>
+    <path d="M166 228V239"/>
+    <path d="M166 286V297"/>
+  </g>
+  <g stroke="#aab9c8" fill="white">
+    <rect x="32" y="10" width="268" height="36" rx="7"/>
+    <rect x="32" y="64" width="268" height="53" rx="7"/>
+    <rect x="32" y="130" width="268" height="39" rx="7" fill="#fef2f2" stroke="#cc9d9d"/>
+    <rect x="32" y="175" width="268" height="53" rx="7"/>
+    <rect x="32" y="241" width="268" height="45" rx="7"/>
+    <rect x="32" y="299" width="268" height="66" rx="7" fill="#ecfdf5" stroke="#8cad9e"/>
+  </g>
+  <g fill="#17293a" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="166" y="33" font-weight="600">起点：items.name</text>
+    <text x="166" y="86">将 name 重命名为 display_name<tspan x="166" dy="19">并提交</tspan></text>
+    <text x="166" y="154" font-weight="600">旧版 GET 和 PUT 返回 500</text>
+    <text x="166" y="197">保留 name，添加生成列<tspan x="166" dy="19">display_name 并提交</tspan></text>
+    <text x="166" y="260">旧版 GET 和 PUT 返回 200<tspan x="166" dy="18">新版应用写入 name</tspan></text>
+    <text x="166" y="321" font-weight="600">重启旧版应用<tspan x="166" dy="17" font-weight="400">读取并更新</tspan><tspan x="166" dy="17" font-weight="400">新版应用写入的行</tspan></text>
+  </g>
+</svg>

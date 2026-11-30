@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="de" viewBox="0 0 400 222" width="400" height="222" role="img" aria-labelledby="title description">
+  <title id="title">Routing der Bestellliste</title>
+  <desc id="description">Berechtigung prüfen und anhand von Umschalter und Kontogruppe das Modul wählen. Beide Module lesen dieselbe Bestelldatenbank und antworten im bisherigen Format.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2b6044"/>
+    </marker>
+  </defs>
+  <rect width="400" height="222" rx="10" fill="#f6f6f0"/>
+  <g stroke="#a8bcae" fill="#fff">
+    <rect x="18" y="14" width="364" height="32" rx="5"/>
+    <rect x="18" y="68" width="364" height="32" rx="5"/>
+    <rect x="18" y="122" width="176" height="32" rx="5"/>
+    <rect x="206" y="122" width="176" height="32" rx="5"/>
+    <rect x="18" y="176" width="364" height="32" rx="5"/>
+  </g>
+  <g fill="none" stroke="#2b6044" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M200 46L200 66"/>
+    <path d="M200 100L106 120"/>
+    <path d="M200 100L294 120"/>
+    <path d="M106 154L200 174"/>
+    <path d="M294 154L200 174"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#202923" text-anchor="middle">
+    <text x="200" y="35" font-size="14">Listenanfrage → Zugriff prüfen</text>
+    <text x="200" y="89" font-size="14">Umschalter aktiv und Zielkonto?</text>
+    <text x="106" y="143" font-size="14">Ja → neues Modul</text>
+    <text x="294" y="143" font-size="14">Nein → altes Modul</text>
+    <text x="200" y="197" font-size="14">Bisherige Bestell-DB → gleiches Antwortformat</text>
+  </g>
+</svg>

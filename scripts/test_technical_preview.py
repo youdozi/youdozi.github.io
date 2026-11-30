@@ -118,6 +118,29 @@ class TechnicalPreviewTests(unittest.TestCase):
             (base/'dist/es/feed.xml').write_text('<rss><channel>'+''.join(items)+'</channel></rss>')
             self.assertEqual(check(base)['rssEditions'],0)
 
+    def test_localized_post_uses_publication_date_for_feed_order(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            self.fixture(base)
+            slug = '2026-10-30-game-review'
+            url = f'/es/posts/{slug}/'
+            post = base/f'src/content/posts/es/{slug}.md'
+            post.parent.mkdir(parents=True)
+            data = {'kind':'post','language':'es','routeSlug':slug,'publishedAt':'2026-10-30'}
+            post.write_text('---\n'+json.dumps(data)+'\n---\nUna reseña.')
+            index = base/'dist/es/search-index.json'
+            rows = json.loads(index.read_text())
+            rows.append({'url':url})
+            index.write_text(json.dumps(rows))
+            feed = base/'dist/es/feed.xml'
+            original = feed.read_text()
+            item = f'<item><link>https://youdozi.github.io{url}</link></item>'
+            feed.write_text(original.replace('<channel>', '<channel>'+item))
+            self.assertEqual(check(base)['rssEditions'], 1)
+            feed.write_text(original.replace('</channel>', item+'</channel>'))
+            with self.assertRaisesRegex(ValueError, 'RSS latest 30'):
+                check(base)
+
     def test_missing_assets_feed_counterparts_and_forged_titles_are_rejected(self):
         for surface in ('asset','feed','alternate','title'):
             with self.subTest(surface=surface),tempfile.TemporaryDirectory() as folder:

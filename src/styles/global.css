@@ -19,3 +19,42 @@ html:lang(zh-CN) .entry-card h2,html:lang(zh-CN) .article-heading h1,html:lang(j
 .site-header nav>a,.language-menu summary,.footer-links>a{display:inline-flex;align-items:center;min-height:44px}.code-tools button{min-height:44px}
 
 .language-menu li a{min-height:44px}
+
+@media (max-width: 640px) {
+  html:has(link[rel="canonical"][href$="/posts/2026-11-28-free-deployment-guide/"]) .prose th {
+    min-width: 18ch;
+  }
+  html:has(link[rel="canonical"][href$="/posts/2026-11-28-free-deployment-guide/"]) .prose th:first-child {
+    min-width: 13ch;
+  }
+  html:has(link[rel="canonical"][href$="/posts/2026-11-28-free-deployment-guide/"]) .prose th:last-child {
+    min-width: 28ch;
+  }
+}
+
+.prose .api-method-table code {
+  white-space: nowrap;
+}
+
+.earbud-connection-table {
+  overflow-x: auto;
+}
+.prose .earbud-connection-table table {
+  display: table;
+  min-width: 28rem;
+}
+
+@media (max-width: 520px) {
+  .prose .api-method-table th:not(:first-child) {
+    min-width: 18ch;
+  }
+  .prose .runbook-table table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    hyphens: auto;
+  }
+  .prose .runbook-table th:first-child {
+    width: 33%;
+  }
+}

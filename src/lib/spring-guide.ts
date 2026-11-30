@@ -28,6 +28,15 @@ const copy = {
       data:{title:'영속성과 이관',description:'Java·Jakarta 호환성을 확인하고 대표 쿼리 조건을 비교합니다. 이후 Q 타입을 생성해 실제 조회를 실행합니다.'},
       deliver:{title:'테스트와 패키징',description:'동기·반응형 HTTP 클라이언트를 비교하고 MVC·가상 스레드 전환을 살펴봅니다. 로컬 응답·타임아웃·재시도 계약을 확인한 뒤 별도 빌드한 Vue 앱을 실행 JAR에 패키징합니다.'},
     }},
+  hi:{label:'Spring Boot की मार्गदर्शिकाएँ',title:'Spring Boot की मार्गदर्शिकाएँ: सेटअप, पर्सिस्टेंस, टेस्टिंग और पैकेजिंग',
+    description:'प्रोजेक्ट और IDE के सेटअप से लेकर Jakarta पर्सिस्टेंस, क्वेरी की तुलना, HTTP टेस्ट और फ़्रंटएंड पैकेजिंग तक, Spring Boot के चलने वाले उदाहरण देखें।',
+    intro:'ऐसे प्रोजेक्ट से शुरू करें जिसे दोबारा बनाया और चलाया जा सके। फिर देखें कि बिल्ड, पर्सिस्टेंस और HTTP के अनुबंध एक-दूसरे से कैसे जुड़ते हैं। उदाहरण अलग-अलग रिलीज़ शृंखलाओं के हैं। हर लेख में दिए गए Boot, JDK और Gradle के संयोजन का इस्तेमाल करें।',
+    extra:'Spring Boot के अन्य लेख',home:'मुखपृष्ठ',categories:'श्रेणियाँ',
+    groups:{
+      start:{title:'प्रोजेक्ट बनाएँ और चलाएँ',description:'प्रोजेक्ट बनाएँ और उसके घटकों के वर्शन पहचानें। IDE प्रोजेक्ट को क्यों नहीं पहचान रहा है, यह देखने से पहले कमांड लाइन से उसे चलाकर और Lombok की जाँच करके देखें।'},
+      data:{title:'पर्सिस्टेंस और माइग्रेशन',description:'Java और Jakarta की संगतता जाँचें, क्वेरी की प्रमुख शर्तों की तुलना करें, फिर Querydsl के Q टाइप जनरेट करके उनसे क्वेरी चलाएँ।'},
+      deliver:{title:'टेस्टिंग और पैकेजिंग',description:'सिंक्रोनस और रिएक्टिव HTTP क्लाइंट की तुलना करें और MVC व वर्चुअल थ्रेड पर जाने का आकलन करें। स्थानीय परिवेश में जवाब, टाइमआउट और दोबारा कोशिश का व्यवहार जाँचें। फिर अलग से बिल्ड किए गए Vue ऐप को एक्ज़ीक्यूटेबल JAR में पैक करें।'},
+    }},
 };
 function eligible(lang:Language, all:Entry[]) {
   return all.filter(e=>e.language===lang && e.kind==='post' && e.categories.includes('springboot') && e.reviewStatus!=='example' && e.publishedAt.getTime()<=Date.now());
@@ -49,5 +58,5 @@ export function springGuide(lang:Language,all:Entry[]):CategoryGuide|undefined {
   const selected=new Set(sections.flatMap(g=>g.entries.map(e=>e.translationKey)));
   const extras=items.filter(e=>!selected.has(e.translationKey));const ordered=[...sections.flatMap(g=>g.entries),...extras];
   return {...definition,lang,url:`/${lang}/categories/springboot/`,eyebrow:'Spring Boot',listAnchor:'articles',sections,extras,ordered,
-    updatedAt:new Date(Math.max(localized?springGuideLocalesUpdatedAt.getTime():Date.parse('2026-10-27T00:00:00Z'),...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
+    updatedAt:new Date(Math.max(localized?springGuideLocalesUpdatedAt.getTime():Date.parse(lang==='hi'?'2026-11-29T13:15:01Z':'2026-10-27T00:00:00Z'),...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
 }

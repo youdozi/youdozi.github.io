@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" viewBox="0 0 400 420" role="img" aria-labelledby="title description">
+<title id="title">Событийно-ориентированная архитектура: кто работает после получения заказа?</title>
+<desc id="description">Строки заказа и outbox фиксируются вместе. Ответ о получении и отправка в брокер идут независимо. Подписчики по отдельности отправляют уведомление, обновляют счётчик и рабочую панель.</desc>
+<g fill="#f0f5f2" stroke="#728e80">
+<rect x="102" y="6" width="196" height="45" rx="8"/>
+<rect x="48" y="73" width="304" height="68" rx="8"/>
+<rect x="6" y="177" width="172" height="63" rx="8" fill="#edf3fc" stroke="#6480a5"/>
+<rect x="188" y="177" width="206" height="63" rx="8"/>
+<rect x="188" y="264" width="206" height="42" rx="8"/>
+<rect x="188" y="331" width="206" height="83" rx="8"/>
+</g>
+<path d="M200 51v22m-5-6 5 6 5-6 M200 141v18H92v18m-5-6 5 6 5-6 M200 159h91v18m-5-6 5 6 5-6 M291 240v24m-5-6 5 6 5-6 M291 306v25m-5-6 5 6 5-6" fill="none" stroke="#416453" stroke-width="2"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#214037">
+<text x="200" y="35" font-size="20">PlaceOrder</text>
+<text x="200" y="102" font-size="20">Фиксация транзакции</text>
+<text x="200" y="126" font-size="18">Строки заказа и outbox</text>
+<text x="92" y="204" font-size="18">Ответ о получении</text>
+<text x="92" y="226" font-size="16">Покупателю</text>
+<text x="291" y="204" font-size="18">Отправка из outbox</text>
+<text x="291" y="226" font-size="16">OrderPlaced</text>
+<text x="291" y="291" font-size="18">Брокер событий</text>
+<text x="291" y="352" font-size="16">Результаты подписчиков</text>
+<text x="291" y="372" font-size="16">Уведомление о заказе</text>
+<text x="291" y="391" font-size="16">Обновление счётчика</text>
+<text x="291" y="409" font-size="16">Обновление панели</text>
+</g>
+</svg>

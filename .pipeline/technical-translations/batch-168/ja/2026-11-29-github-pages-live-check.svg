@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" viewBox="0 0 400 344" role="img" aria-labelledby="title desc"><title id="title">GitHub Pagesへのデプロイ後に新しい記事が公開されたか確認する方法</title><desc id="desc">公開記事のURL → HTTPステータスを確認 → 期待値は200 → 同じURLのHTMLを取得 → curlが失敗するとコマンドも失敗 → 取得したHTMLのみ解析 → タイトルとリンクを確認 → 片方でも不一致ならエラー → 2つの期待値を確認 → 成功メッセージを出力 → Title and referral link OK → 両方が期待値に一致</desc>
+<rect x="5" y="4" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="26" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">公開記事のURL</text>
+<text x="200" y="47" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">HTTPステータスを確認</text>
+<text x="200" y="68" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">期待値は200</text>
+<path d="M200 81v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="90" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="112" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">同じURLのHTMLを取得</text>
+<text x="200" y="133" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">curlが失敗するとコマンドも失敗</text>
+<text x="200" y="154" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">取得したHTMLのみ解析</text>
+<path d="M200 167v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="176" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="198" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">タイトルとリンクを確認</text>
+<text x="200" y="219" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">片方でも不一致ならエラー</text>
+<text x="200" y="240" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">2つの期待値を確認</text>
+<path d="M200 253v9m-4 -4 4 4 4 -4" stroke="#416453" stroke-width="2" fill="none"/>
+<rect x="5" y="262" width="390" height="77" rx="9" fill="#f0f5f2" stroke="#728e80"/>
+<text x="200" y="284" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#214037">成功メッセージを出力</text>
+<text x="200" y="305" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">Title and referral link OK</text>
+<text x="200" y="326" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#214037">両方が期待値に一致</text>
+</svg>

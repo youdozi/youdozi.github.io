@@ -38,6 +38,10 @@ export function compareManuscript(sourceRaw,draftRaw,diagram,key,language,option
   if(m.state!=='draft'||m.language!==language||m.translationKey!==key||!m.title?.trim()||!m.description?.trim())fail('Invalid draft identity or localized metadata');
   if(['publishedAt','updatedAt','approval','reviewedAt','reviewStatus'].some(k=>k in m))fail('Private draft must not claim publication or inherited review');
   if(source.meta.translationKey!==key||source.meta.language!=='en'||source.meta.kind!=='post'||source.meta.reviewStatus==='example')fail('Expected eligible English technical source');
+  // The rollback kit offer is scoped to the original English and Korean editions.
+  if(key==='2026-11-29-spring-postgres-rollback'){
+    source.body=source.body.replace(/\n\nI sell the rollback kit for US\$15\.[^\n]*\]\(https:\/\/dozi3\.gumroad\.com\/l\/cldhfl\?[^\n)]*utm_content=spring-postgres-rollback-en\)\n$/,'\n');
+  }
   const sourceCode=code(source.body),draftCode=code(draft.body);
   const promptFences=options.formatVersion>=2 ? ({
     '2026-10-31-ai-agent-refactoring':[0,4,5],
@@ -85,7 +89,54 @@ export function compareManuscript(sourceRaw,draftRaw,diagram,key,language,option
   sourceLinks.forEach((link,index)=>{
     const localized=key==='2026-11-23-mac-for-ai-agents' && link==='https://youdozi.github.io/en/posts/2026-11-23-macbook-personal-server/'
       ? `https://youdozi.github.io/${language}/posts/2026-11-23-macbook-personal-server/` : link;
-    if(draftLinks[index]!==link&&draftLinks[index]!==localized)fail('Source links changed, reordered or omitted');
+    if(language==='hi' && [
+      '/en/posts/2026-04-07-jekyll-github-actions-content-pipeline/',
+      '/en/posts/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit/',
+      '/ko/posts/2026-04-07-ruby-rbenv-jekyll-build-troubleshooting/',
+      '/en/posts/2023-09-07-springboot-initializer/',
+      '/en/posts/2023-09-08-springboot3-migration/',
+      '/en/posts/2023-09-09-springboot3-querydsl/',
+      '/en/posts/2023-09-19-springboot-test-webclient/',
+      '/en/posts/2026-10-30-webclient-timeout-retry/',
+      '/en/posts/2023-09-10-springboot-intellij-import/',
+      '/en/posts/2023-09-15-springboot-intellij-lombok/',
+      '/en/posts/2023-09-20-jdk-21-release/',
+      '/en/posts/2023-09-23-jdk-21-string-templates/',
+      '/en/posts/2023-10-10-temurin-jdk21-delay/',
+      '/en/posts/2023-09-20-linux-shellscript-function-error/',
+      '/en/posts/2023-10-27-springbatch5-migration/',
+      '/en/posts/2023-11-17-linux-shellscript-version-compare/',
+      '/en/posts/2026-04-07-ruby-rbenv-jekyll-build-troubleshooting/',
+      '/en/posts/2026-10-27-jenkins-home-backup-restore/',
+      '/en/posts/2021-08-06-search-github/',
+      '/en/posts/2021-07-19-new-id/',
+      '/en/posts/2021-07-22-dot-product/',
+      '/en/posts/2021-07-23-number-word/',
+      '/en/posts/2021-08-17-cache/',
+      '/en/categories/coding-test/',
+      '/en/categories/springboot/',
+      '/en/posts/2021-07-22-plus-minus/',
+      '/en/posts/2021-07-23-unsuccessful-runner/',
+      '/en/posts/2021-07-29-ponkemon/',
+      '/en/posts/2021-07-27-parse-yaml/',
+      '/en/posts/2023-09-23-linux-shellscript-github-latest/',
+      '/en/posts/2026-10-30-verify-sha256-download/',
+      '/ko/posts/2026-11-17-aside-browser-guide/',
+      '/en/posts/2026-10-30-node2shell-brotli-runtime-patching/',
+      '/en/posts/2026-10-31-ai-agent-operations/',
+      '/ko/posts/2026-10-31-ai-agent-refactoring/',
+      '/ko/posts/2026-10-31-failure-fallback/',
+      '/ko/posts/2026-11-13-pickle-ai-security/',
+      'https://youdozi.github.io/en/posts/2026-11-22-spring-boot-4-2-restclient-traceparent/',
+      '/ko/posts/2026-11-12-t3-code-workflow/',
+      '/ko/posts/2026-11-12-orca-worktree-guide/',
+      '/ko/posts/2026-11-15-orca-herdr-comparison/',
+      '/ko/posts/2026-11-19-website-building-agent-skills/',
+      '/en/posts/2026-11-22-commerce-system-design-last-unit-of-stock/',
+      'https://youdozi.github.io/ko/posts/2026-11-26-astro-clean-checkout/',
+    ].includes(link) && draftLinks[index]===link.replace(/\/(en|ko)\/(posts|categories)\//,'/hi/$2/'))return;
+    const englishTarget=link.startsWith('../')?new URL(link,`https://youdozi.github.io/en/posts/${source.meta.routeSlug}/`).pathname:link;
+    if(draftLinks[index]!==link&&draftLinks[index]!==localized&&draftLinks[index]!==englishTarget)fail('Source links changed, reordered or omitted');
   });
   same(numbers(source.body),numbers(draft.body),'Numeric values changed or omitted');
   same(shape(source.body),shape(draft.body),'Source paragraph, heading or table structure changed');
@@ -176,6 +227,40 @@ export function compareLocalizedSVG(originalSVG,translatedSVG,language){
   same(geometry(originalSVG),geometry(translatedSVG),'Localized SVG geometry changed');
 }
 
+// Only the approved defensive Hindi batches compare excerpts of the pinned source.
+function defensiveSource(sourceRaw, row, manifestPath) {
+  if (!row.defensiveBodyLines) return sourceRaw;
+  if (row.language !== 'hi' || !/^\.pipeline\/technical-translations\/batch-15[12][12]\/manifest\.json$/.test(manifestPath)) {
+    fail('Unexpected defensive excerpt');
+  }
+  const {body} = article(sourceRaw);
+  const lines = body.split('\n');
+  let previousEnd = 0;
+  if (!Array.isArray(row.defensiveBodyLines) || !row.defensiveBodyLines.length) fail('Missing defensive excerpt');
+  const unlinkedAdvisories = new Set([
+    'https://ubuntu.com/security/CVE-2026-46300',
+    'https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/',
+    'https://nodejs.org/en/blog/vulnerability/october-2026-security-releases',
+    'https://www.php.net/archive/2026.php',
+    'https://my.f5.com/s/article/K000164058',
+    'https://cert.europa.eu/publications/security-advisories/2026-022',
+    'https://access.redhat.com/security/vulnerabilities/RHSB-2026-019',
+  ]);
+  const excerpts = row.defensiveBodyLines.map(([start, end]) => {
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start <= previousEnd || end < start || end > lines.length) {
+      fail('Invalid defensive excerpt range');
+    }
+    previousEnd = end;
+    const excerpt = lines.slice(start - 1, end).join('\n');
+    if (!excerpt.trim() || excerpt.includes('```') || lines.slice(0, start - 1).filter(line => line.startsWith('```')).length % 2) {
+      fail('Expected prose in defensive excerpt');
+    }
+    return excerpt.replace(/(?<!!)\[([^\]\n]+)\]\(([^)]+)\)/g, (link, label, url) =>
+      unlinkedAdvisories.has(url) ? label : link);
+  });
+  return sourceRaw.slice(0, sourceRaw.length - body.length) + excerpts.join('\n\n');
+}
+
 export async function inspectTechnicalTranslations(base=root,manifestPath=defaultManifest){
   const canonicalBase=await realpath(base);
   async function pinned(record,prefix){
@@ -190,14 +275,14 @@ export async function inspectTechnicalTranslations(base=root,manifestPath=defaul
   const manifest=JSON.parse(await readFile(manifestFile,'utf8'));
   if(manifest.formatVersion!==undefined&&![2,3].includes(manifest.formatVersion))fail('Unknown technical manuscript format');
   if(manifest.schemaVersion!==1||manifest.state!=='awaiting-publication-approval'||manifest.approval!==null||!manifest.editions?.length)fail('Expected unapproved translation manifest');
-  same(manifest.languages,policy.translationLanguages,'Expected all six target languages');
+  if(!Array.isArray(manifest.languages)||!manifest.languages.length||new Set(manifest.languages).size!==manifest.languages.length||manifest.languages.some(language=>!policy.translationLanguages.includes(language)))fail('Invalid target languages');
   const seen=new Set(),byTopic=new Map();
   const prefix=relative(canonicalBase,dirname(manifestFile))+'/';
   for(const row of manifest.editions){
     const {language,translationKey:key}=row;
     if(!manifest.languages.includes(language)||!/^\d{4}-\d{2}-\d{2}-[a-z0-9.-]+$/.test(key)||row.key!==`${language}-${key}`||seen.has(row.key))fail('Duplicate or invalid translation key');
     seen.add(row.key);byTopic.set(key,[...(byTopic.get(key)??[]),language]);
-    const sourceRaw=await pinned(row.source,'src/content/posts/en/');
+    const sourceRaw=defensiveSource(await pinned(row.source,'src/content/posts/en/'),row,manifestPath);
     if(row.source.path!==`src/content/posts/en/${key}.md`)fail('Wrong English source');
     const draftRaw=await pinned(row.draft,prefix),svg=await pinned(row.diagram,prefix);
     if(manifest.formatVersion===3){

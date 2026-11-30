@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 284" width="400" height="284">
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#466663"/></marker></defs>
+  <rect width="400" height="284" rx="12" fill="#f1f7f5"/>
+  <g fill="none" stroke="#466663" stroke-width="1.6"><path d="M200 55 V86" marker-end="url(#arrow)"/>
+<path d="M200 125 V156" marker-end="url(#arrow)"/>
+<path d="M200 195 V226" marker-end="url(#arrow)"/></g>
+  <g fill="#173937" font-family="system-ui, sans-serif" font-size="14" font-weight="600">
+    <rect x="25" y="17" width="350" height="38" rx="8" fill="#ffffff" stroke="#688584"/>
+<text x="200" y="36" dominant-baseline="middle" text-anchor="middle">Primera consulta al catálogo</text>
+<rect x="25" y="87" width="350" height="38" rx="8" fill="#ffffff" stroke="#688584"/>
+<text x="200" y="106" dominant-baseline="middle" text-anchor="middle">SKU activos por fecha e ID</text>
+<rect x="25" y="157" width="350" height="38" rx="8" fill="#e5f4ee" stroke="#688584"/>
+<text x="200" y="176" dominant-baseline="middle" text-anchor="middle">Guardar la última fecha e ID</text>
+<rect x="25" y="227" width="350" height="38" rx="8" fill="#e5f4ee" stroke="#688584"/>
+<text x="200" y="246" dominant-baseline="middle" text-anchor="middle">Filas menores que el cursor</text>
+  </g>
+</svg>

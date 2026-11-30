@@ -7,6 +7,17 @@ import {inspectTechnicalTranslations,compareManuscript} from './check-technical-
 const root=resolve(import.meta.dirname,'..');
 const manifestPath='.pipeline/technical-translations/batch-050/manifest.json';
 const manifest=JSON.parse(await readFile(join(root,manifestPath),'utf8'));
+test('rollback translations preserve technical references and leave the kit offer in the source editions',async()=>{
+  const key='2026-11-29-spring-postgres-rollback';
+  const source=await readFile(join(root,`src/content/posts/en/${key}.md`),'utf8');
+  const draft=await readFile(join(root,`.pipeline/technical-translations/batch-171/es/${key}.md`),'utf8');
+  const options={formatVersion:3,mainVisual:{path:'assets/img/architecture/spring-postgres-rollback-en.svg'}};
+  const offer=source.trimEnd().split('\n\n').at(-1);
+  assert.match(offer,/dozi3\.gumroad\.com/);
+  assert.doesNotThrow(()=>compareManuscript(source,draft,null,key,'es',options));
+  assert.throws(()=>compareManuscript(source,draft+'\n'+offer+'\n',null,key,'es',options),/Source links/);
+  assert.throws(()=>compareManuscript(source,draft.replace(/ \[PostgreSQL 17 COMMIT\]\([^)]+\)/,''),null,key,'es',options),/Source links/);
+});
 test('Mythos guide localizes its prompt while preserving executable policy code',async()=>{
   const key='2026-11-23-claude-mythos-defensive-review';
   const source=await readFile(join(root,`src/content/posts/en/${key}.md`),'utf8');
@@ -64,9 +75,9 @@ test('edits to a pinned source invalidate the entire batch',async()=>{
 // Localized dates retain calendar identity without relaxing ordered numeric checks.
 import {normalizeCalendarDates} from './translation-dates.mjs';
 test('explicit localized calendar dates share identity, including yearless updates',()=>{
- const dates=['September 19, 2023','19. September 2023','19 septembre 2023','19 de septiembre de 2023','19 сентября 2023','2023年9月19日'];
+ const dates=['September 19, 2023','19. September 2023','19 septembre 2023','19 de septiembre de 2023','19 сентября 2023','2023年9月19日','19 सितंबर 2023'];
  for(const date of dates)assert.equal(normalizeCalendarDates(date),normalizeCalendarDates(dates[0]));
- for(const date of ['9. Oktober','9 octobre','9 de octubre','9 октября','10月9日'])assert.equal(normalizeCalendarDates(date),normalizeCalendarDates('October 9'));
+ for(const date of ['9. Oktober','9 octobre','9 de octubre','9 октября','10月9日','9 अक्टूबर'])assert.equal(normalizeCalendarDates(date),normalizeCalendarDates('October 9'));
  assert.notEqual(normalizeCalendarDates('October 9'),normalizeCalendarDates('October 10'));
  assert.notEqual(normalizeCalendarDates('September 19, 2023'),normalizeCalendarDates('September 19, 2024'));
 });
@@ -206,4 +217,28 @@ test('browser guide prompt localization preserves CSV identifiers and executable
  assert.throws(()=>check(localized.replace('UTF-8','UTF-16')),/Prompt numeric/);
  assert.throws(()=>check(localized.replace('report.csv','other.csv')),/Prompt identifier/);
  assert.throws(()=>check(localized.replace('import csv','import csv2')),/Executable code/);
+});
+
+test('Hindi defensive excerpts retain source checks and cannot select executable lines', async t => {
+  const path = '.pipeline/technical-translations/batch-1512/manifest.json';
+  const batch = JSON.parse(await readFile(join(root, path), 'utf8'));
+  const row = batch.editions.find(edition => edition.translationKey.endsWith('mythos-availability'));
+  const folder = await mkdtemp(join(tmpdir(), 'defensive-translations-'));
+  t.after(() => rm(folder, {recursive: true, force: true}));
+  for (const record of [row.source, row.draft, row.mainVisual, row.diagram]) {
+    const file = join(folder, record.path);
+    await mkdir(dirname(file), {recursive: true});
+    await copyFile(join(root, record.path), file);
+  }
+  batch.editions = [row];
+  const inspect = async () => {
+    await writeFile(join(folder, path), JSON.stringify(batch));
+    return inspectTechnicalTranslations(folder, path);
+  };
+  assert.equal((await inspect()).preparedEditions, 1);
+  const originalLines = row.defensiveBodyLines;
+  row.defensiveBodyLines = [[29, 29]];
+  await assert.rejects(inspect, /Expected prose/);
+  row.defensiveBodyLines = originalLines.slice(1);
+  await assert.rejects(inspect, /changed|omitted/i);
 });

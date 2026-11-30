@@ -11,6 +11,7 @@ export const guideTerms = ['coding-test', 'jdk', 'springboot', 'linux', 'util', 
 const updatedAt = new Date('2026-10-30T10:10:46.396668+00:00');
 const pathUpdatedAt: Record<string,number> = {jdk:Date.parse('2026-11-06T01:49:27.840067+00:00'),util:Date.parse('2026-11-03T05:43:22.606306+00:00')};
 const nativeGuideIndexCopy = {
+  hi: { label:'मार्गदर्शिकाएँ',title:'तकनीकी मार्गदर्शिकाएँ',description:'व्यावहारिक उदाहरणों के साथ विकास और रखरखाव से जुड़े लेख पढ़ें।',intro:'जिस समस्या को हल करना चाहते हैं, उससे जुड़ी मार्गदर्शिका चुनें। उदाहरण आज़माने से पहले लेख में दिया गया परिवेश और जाँच की सीमा देखें।',home:'मुखपृष्ठ',open:'मार्गदर्शिका पढ़ें' },
   en: { label: 'Guides', title: 'Technical Learning Guides',
     description: 'Choose a reading path through Java exercises, Spring Boot, shell automation, JDK features, development tools, reviewed publishing, Jenkins recovery, legacy Ruby diagnostics and runtime security, with code and scoped checks.',
     intro: 'Choose the problem you want to solve. Each path connects available articles with code and recorded checks. Read each article’s environment and limits before reusing an example.',
@@ -22,6 +23,7 @@ const nativeGuideIndexCopy = {
 };
 export const guideIndexCopy = {...nativeGuideIndexCopy,...Object.fromEntries(Object.entries(guideLocales).map(([lang,copy])=>[lang,copy.index]))} as Record<Language,typeof nativeGuideIndexCopy.en>;
 const common = {
+  hi: { extra:'अन्य लेख',home:'मुखपृष्ठ',categories:'श्रेणियाँ' },
   en: { extra: 'More articles', home: 'Home', categories: 'Categories' },
   ko: { extra: '다른 글', home: '홈', categories: '카테고리' },
 };
@@ -124,6 +126,17 @@ const paths = {
       ]},
   },
   jdk: {
+    hi: {label:'Java रनटाइम',title:'Java रनटाइम की मार्गदर्शिका',eyebrow:'JDK',
+      description:'वर्चुअल थ्रेड के साथ अनुरोधों की प्रतीक्षा और डेटाबेस की सीमा समझें। JDK संस्करणों में उपलब्ध गार्बेज कलेक्टरों की तुलना करें।',
+      intro:'पहले अनुरोध का निष्पादन पथ देखें, फिर GC लॉग पढ़ें। तुलना करते समय हर उदाहरण में दर्ज JDK संस्करण और लोड की शर्तें ध्यान में रखें।',
+      groups:[
+        {id:'virtual',title:'अनुरोध और डेटाबेस की प्रतीक्षा',description:'MVC में वर्चुअल थ्रेड का निष्पादन जाँचें और डेटाबेस तक पहुँचने वाले अनुरोधों की संख्या सीमित करें।',keys:['2026-10-31-virtual-threads-jdk21-jdk25','2026-11-01-webflux-coroutines-mvc-virtual-threads','2026-11-03-virtual-threads-db-semaphore','2026-10-31-failure-fallback']},
+        {id:'capacity',title:'API की क्षमता का हिसाब',description:'10k RPS का लक्ष्य तय करें और प्रवेश नियंत्रण की जाँच को लोड टेस्ट से अलग रखें।',keys:['2026-10-31-jdk-10k-rps-architecture']},
+        {id:'trust',title:'JVM में प्रमाणपत्रों की जाँच',description:'ट्रस्ट स्टोर की सूची पढ़ें और अपने JDK वितरक की सलाह से मिलान करें।',keys:['2026-10-30-jdk-emudhra-truststore']},
+        {id:'scoped',title:'अनुरोध के संदर्भ का दायरा',description:'JDK 25 में ScopedValue की बाइंडिंग जाँचें और देखें कि अलग थ्रेड में संदर्भ कब पहुँचता है।',keys:['2026-10-31-jdk25-scopedvalue']},
+        {id:'valhalla',title:'वैल्यू ऑब्जेक्ट की पहचान और समानता',description:'JDK 28 EA पर साधारण रिकॉर्ड और वैल्यू रिकॉर्ड की तुलना करें।',keys:['2026-10-31-project-valhalla-value-objects']},
+        {id:'gc',title:'गार्बेज कलेक्टर की तुलना',description:'JDK के अनुसार कलेक्टर चुनें और एक ही आवंटन प्रोग्राम से बने GC लॉग पढ़ें।',keys:['2026-11-03-jdk-gc-evolution']},
+      ]},
     en: {label:'JDK feature guides',title:'Java Runtime Guides: Virtual Threads, MVC, Database Limits and Recovery',eyebrow:'JDK',
       description:'Follow virtual threads, MVC migration, DB admission, fallback and LGTM tracing, then inspect request context, GC and runtime compatibility.',
       intro:'Separate language/API status from the runtime you actually install. These articles include historical release events and preview material; use each recorded version and do not infer current support from an old release note.',
@@ -154,6 +167,12 @@ const paths = {
       ]},
   },
   util: {
+    hi: {label:'डेवलपमेंट टूल',title:'डेवलपमेंट टूल की मार्गदर्शिका',eyebrow:'डेवलपमेंट टूल',
+      description:'Grafana में लॉग और ट्रेस के बीच जाएँ और संबंधित अनुरोध का पता लगाएँ।',
+      intro:'स्थानीय उदाहरण से जाँचें कि किसी लॉग से सही ट्रेस कैसे खोलें और स्पैन से उसी अनुरोध के लॉग पर कैसे लौटें।',
+      groups:[
+        {id:'observability',title:'लॉग और ट्रेस जोड़ें',description:'Loki और Tempo में एक ही trace_id खोजें और जाँचें कि दोनों स्टोर को डेटा मिला है।',keys:crossCategoryKeys.util!},
+      ]},
     en: {label:'Development tool guides',title:'Development Tool Guides: HTTP Checks, Code Search and Diagrams',eyebrow:'Development tools',
       description:'Probe local HTTP responses, narrow a code search and keep editable draw.io sources with shared diagrams through small practical examples.',
       intro:'Use a small example to check a response, locate an implementation or preserve an editable diagram. Local fixtures and file-structure checks have narrower scope than a live service or a full editor round trip.',
@@ -183,25 +202,27 @@ const tipsCopy: Record<Language, {label:string; description:string}> = {
   de:{label:'Tipps',description:'Praktische Methoden für Entwicklung und alltägliche Arbeit.'},
   fr:{label:'Astuces',description:'Des méthodes pratiques pour le développement et le travail quotidien.'},
   ru:{label:'Советы',description:'Практические приёмы для разработки и повседневной работы.'},
+  hi:{label:'सुझाव',description:'विकास और रोज़मर्रा के काम के लिए व्यावहारिक तरीके।'},
   es:{label:'Consejos',description:'Técnicas prácticas para el desarrollo y el trabajo cotidiano.'},
 };
 export function categoryGuide(term:string,lang:Language,all:Entry[]):CategoryGuide|undefined {
   if(term==='tips') {
     const ordered=all.filter(e=>e.language===lang&&e.kind==='post'&&e.categories.includes(term)&&e.reviewStatus!=='example'&&e.publishedAt.getTime()<=Date.now());
     if(!ordered.length)return undefined;
-    const copy=tipsCopy[lang], localized=hasLocalizedGuide(lang)?guideLocales[lang].common:common[lang as 'en'|'ko'];
+    const copy=tipsCopy[lang], localized=hasLocalizedGuide(lang)?guideLocales[lang].common:common[lang as keyof typeof common];
     return {...copy,...localized,title:copy.label,eyebrow:copy.label,intro:copy.description,lang,url:`/${lang}/categories/tips/`,listAnchor:'articles',sections:[],extras:ordered,ordered,updatedAt:new Date(Math.max(...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
   }
 
+  if(term==='springboot')return springGuide(lang,all);
+  if(lang==='hi'&&term!=='util'&&term!=='jdk')return undefined;
   if(term==='security'&&lang!=='en'&&lang!=='ko')return undefined;
   if(term==='coding-test')return algorithmGuide(lang,all);
-  if(term==='springboot')return springGuide(lang,all);
   if(!Object.hasOwn(paths,term))return undefined;
   const native=paths[term as keyof typeof paths];
   const localized=hasLocalizedGuide(lang)?guideLocales[lang]:undefined;
   const translated=hasLocalizedGuide(lang)?(term==='linux'?guideLocales[lang].linux:term==='util'?toolGuideLocales[lang]:remainingGuideLocales[lang][term as keyof typeof remainingGuideLocales[typeof lang]]):undefined;
   const groupCopy=translated?.groups as Record<string,{title:string;description:string}>|undefined;
-  const definition=translated?{...translated,groups:native.en.groups.map(group=>({...group,...groupCopy![group.id]}))}:native[lang as 'en'|'ko'];
+  const definition=translated?{...translated,groups:native.en.groups.map(group=>({...group,...groupCopy![group.id]}))}:lang==='hi'&&'hi' in native?native.hi:native[lang as 'en'|'ko'];
   const copyUpdatedAt=term==='util'?toolGuidesUpdatedAt:term==='linux'?localizedGuidesUpdatedAt:remainingGuideLocalesUpdatedAt;
   const items=all.filter(e=>e.language===lang&&e.kind==='post'&&(e.categories.includes(term)||crossCategoryKeys[term]?.includes(e.translationKey))&&e.reviewStatus!=='example'&&e.publishedAt.getTime()<=Date.now());
   if(!items.length)return undefined;
