@@ -89,7 +89,7 @@ INSERT INTO cart_item VALUES (301, 101, 1);
 
 ### Copier le panier dans une commande
 
-![Panier 301 · 1 × SKU 101 → Vérifier la vente, le prix et le stock → Enregistrer la commande 9001 / Actualiser le prix](/assets/img/architecture/2026-11-30-own-store-architecture-part-1-fr.svg)
+![Panier 301 · 1 × SKU 101 → Vérifier la vente, le prix et le stock → Créer la commande 9001 / Actualiser le prix](/assets/img/architecture/2026-11-30-own-store-architecture-part-1-fr.svg)
 
 Le schéma suit la commande à un seul SKU du panier 301. Les valeurs `301`, `101`, `9001` et `18000` sont les entrées de l’exemple. L’application authentifie le propriétaire du panier et génère l’identifiant de commande côté serveur. Elle compare le prix accepté avec celui de la ligne SKU verrouillée et enregistre ce dernier. Ici, `pending` signifie « en attente de paiement ». Le stock reste disponible, sans réservation ni déduction.
 

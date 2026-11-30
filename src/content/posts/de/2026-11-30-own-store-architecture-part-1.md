@@ -89,7 +89,7 @@ INSERT INTO cart_item VALUES (301, 101, 1);
 
 ### Den Warenkorb als Bestellung speichern
 
-![Warenkorb 301 · 1 × SKU 101 → Angebot, Preis und Bestand prüfen → Bestellung 9001 speichern / Angebot aktualisieren](/assets/img/architecture/2026-11-30-own-store-architecture-part-1-de.svg)
+![Warenkorb 301 · 1 × SKU 101 → Angebot, Preis und Bestand prüfen → Bestellung 9001 anlegen / Angebot aktualisieren](/assets/img/architecture/2026-11-30-own-store-architecture-part-1-de.svg)
 
 Die Grafik verfolgt den Kauf einer einzelnen SKU aus Warenkorb 301. `301`, `101`, `9001` und `18000` sind Beispielparameter. Die Anwendung authentifiziert den Eigentümer des Warenkorbs und vergibt die Bestell-ID auf dem Server. Der bestätigte Preis dient zum Vergleich, gespeichert wird der Preis aus der gesperrten SKU-Zeile. `pending` bedeutet hier, dass die Zahlung aussteht. Bestand wird dabei weder reserviert noch abgebucht.
 

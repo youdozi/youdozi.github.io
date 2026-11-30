@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "own-store-architecture-series",
   "reviewedAt": "2026-11-30T13:10:57+09:00",
-  "baseCommit": "cdb2ae56e514d99daf071451ca6d8a4d71a0bc20",
+  "baseCommit": "1263d8823b4042246db1269f23cf473c21ab0aec",
   "scope": "Three original architecture articles and localized editions, with one example shop, shared SQL, translated flows, and reciprocal links in each language.",
   "newPublicArticles": 27,
   "articleHashes": {
@@ -11,8 +11,8 @@
       "en": "83ea8f987a92ddbdef009458a8d1d76cc432c9a664f47ceec6144e0681904fd5",
       "zh-CN": "0fe1192b34f8000005c4d2a31e0abc667026cb9e3d0efed0a6ca40ea53a78cd6",
       "ja": "58f38bd451305b6a3ef9769a1729d4d6b863bd7cc1e59df4310caf06beab8d1d",
-      "de": "6783d5034407c9323c5abe72345d82b550104d9731903adf4158ee0cc83c9940",
-      "fr": "f52ea18bc5aea19d56d5f6ffca57507783b6e1154696b9b234c21c78ba0f1182",
+      "de": "07446c1d7eb5e4d7e1ea06f2c5a86376577d6003324c3074ea85bbc19b239b77",
+      "fr": "2dee22dfa3e8cc485aeb3ec312c3adb54ba1403d6b3b907d3adf499acc02f635",
       "ru": "e01ad0ecaa0f484a5d0d19bdec64c30868e261e3db0f268e0004b9de54010e9a",
       "es": "e6de1d28533901fe18bfdd6c5a52dc8347e9a125d0a2d58dd2bee49174f1921a",
       "hi": "adeeb701d4c00fff046662812a733f3a90e358eb5f138bd424590a968acb45b8"

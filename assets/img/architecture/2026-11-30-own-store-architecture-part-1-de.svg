@@ -10,7 +10,7 @@
 <rect x="29" y="92" width="342" height="38" rx="8" fill="#ffffff" stroke="#688584"/>
 <text x="200" y="111" dominant-baseline="middle" text-anchor="middle">Angebot, Preis und Bestand prüfen</text>
 <rect x="9" y="178" width="185" height="38" rx="8" fill="#e5f4ee" stroke="#688584"/>
-<text x="101.5" y="197" dominant-baseline="middle" text-anchor="middle">Bestellung 9001 speichern</text>
+<text x="101.5" y="197" dominant-baseline="middle" text-anchor="middle">Bestellung 9001 anlegen</text>
 <rect x="206" y="178" width="185" height="38" rx="8" fill="#ffebda" stroke="#688584"/>
 <text x="298.5" y="197" dominant-baseline="middle" text-anchor="middle">Angebot aktualisieren</text>
   </g>
