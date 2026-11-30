@@ -31,7 +31,7 @@ En la primera puesta en producción, los módulos de productos, pedidos, stock, 
 
 | Datos nuevos | Restricción y responsabilidad |
 |---|---|
-| Reservas de stock | `inventory.reserved` queda entre cero y el stock físico. `stock_hold` guarda una fila por pedido y SKU, con cantidad y caducidad. |
+| Reservas de stock | `inventory.reserved` queda entre cero y `on_hand`. Este saldo de venta excluye las unidades ya comprometidas tras el cobro, aunque estén pendientes de envío. `stock_hold` guarda una fila por pedido y SKU, con cantidad y caducidad. |
 | Solicitudes e intentos de pago | `checkout_request` tiene una clave única por cliente y clave de solicitud, y guarda el hash y el ID de pedido. `payment_attempt` tiene clave foránea al pedido, clave de operación única, importe, moneda y el par único cuenta del proveedor e ID de pago. |
 | Webhooks, envíos y reembolsos | `webhook_inbox` tiene un par único de cuenta del proveedor e ID de evento. `shipment` tiene clave foránea al pedido y estado propio. `refund` tiene clave foránea al pago, importe positivo, clave de operación única y el par único cuenta del proveedor e ID de reembolso. |
 | Outbox y auditoría | En el ejemplo, `outbox` permite una fila por pedido y tipo de evento. La auditoría registra quién hizo el cambio, sobre qué, cuándo y por qué. |
@@ -112,7 +112,7 @@ El proceso lee el outbox después de la confirmación. Bloquea el pedido para co
 
 En un webhook, autentica el cuerpo sin modificar, la firma, la cuenta y el entorno permitidos. Persiste el ID del evento antes de responder. Concilia pedido, ID de pago, importe y moneda. Si la entrega es duplicada o desordenada, consulta el estado guardado o consulta al proveedor. La página de éxito del navegador sirve para mostrar el resultado. Stripe ilustra los contratos de claves y firmas específicos del proveedor.
 
-La caducidad y el cobro bloquean el mismo pedido. Si el cobro se confirma con reserva válida, reduce `reserved` y `on_hand` por esa cantidad, consume la reserva y habilita el envío. Al caducar, libera solo la reserva. Si la confirmación llega tras la liberación, bloquea el envío y concilia. Con un ID de operación estable, anula la autorización sin capturar o reembolsa el cobro capturado. En un reembolso parcial, bloquea la fila del pago y exige **reembolsos completados, en trámite y sin confirmar más el nuevo importe ≤ importe cobrado** antes de guardar. Si se pierde la respuesta, busca el reembolso anterior antes de crear otro.
+La caducidad y el cobro bloquean el mismo pedido. Si el cobro se confirma con reserva válida, reduce `reserved` y `on_hand` por esa cantidad, consume la reserva y guarda los cambios al confirmar el pedido. Después habilita el envío. Al caducar, libera solo la reserva. Si la confirmación llega tras la liberación, bloquea el envío y concilia. Con un ID de operación estable, anula la autorización sin capturar o reembolsa el cobro capturado. En un reembolso parcial, bloquea la fila del pago y exige **reembolsos completados, en trámite y sin confirmar más el nuevo importe ≤ importe cobrado** antes de guardar. Si se pierde la respuesta, busca el reembolso anterior antes de crear otro.
 
 ## Orden de la puesta en producción
 

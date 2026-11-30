@@ -31,7 +31,7 @@ For first production, use product, order, inventory, payment, and fulfillment mo
 
 | Addition | Constraint and responsibility |
 |---|---|
-| Stock holds | `inventory.reserved` ranges from zero to on-hand stock. `stock_hold` has one row per order and SKU, with a quantity and expiry. |
+| Stock holds | `inventory.reserved` ranges from zero to `on_hand`. This sales balance excludes units committed on payment capture, even if they are awaiting shipment. `stock_hold` has one row per order and SKU, with a quantity and expiry. |
 | Checkout requests and payment attempts | `checkout_request` has a unique customer and request-key pair. It stores the request hash and order ID. `payment_attempt` has an order FK, unique operation key, amount and currency, and a unique provider account and payment ID pair. |
 | Webhooks, shipments and refunds | `webhook_inbox` has a unique provider account and event ID pair. `shipment` has an order FK and its own status. `refund` has a payment FK, positive amount, unique refund operation key, and unique provider account and refund ID pair. |
 | Outbox and audit | Here `outbox` permits one row per order and event type. The operator audit log records the actor, target, time, and reason. |
@@ -112,7 +112,7 @@ A worker reads the outbox after commit. It locks the order to check that the hol
 
 Verify the raw webhook body, signature, and permitted account and environment. Persist the event ID durably before acknowledging. Match the order, payment ID, amount, and currency. Use the saved state or query the provider when delivery is duplicated or out of order. Treat the browser success page as a user interface. Stripe illustrates the provider-specific key and signature contracts.
 
-Expiry and approval lock the same order to settle a race. A confirmed capture with a valid hold reduces both `reserved` and `on_hand` by the held quantity, consumes the hold, and permits shipment. Expiry releases only the reservation. If payment confirmation arrives after release, block shipment and reconcile. Use a stable operation ID to void an uncaptured authorization or refund a capture. For a partial refund, lock the payment row and require **completed, pending, and unknown refund amounts plus the new amount ≤ captured amount** before saving the new operation. If the response is lost, look up that refund before creating another.
+Expiry and payment confirmation lock the same order to settle a race. A confirmed capture with a valid hold reduces both `reserved` and `on_hand` by the held quantity and consumes the hold. Commit these changes with order confirmation, then permit shipment. Expiry releases only the reservation. If payment confirmation arrives after release, block shipment and reconcile. Use a stable operation ID to void an uncaptured authorization or refund a capture. For a partial refund, lock the payment row and require **completed, pending, and unknown refund amounts plus the new amount ≤ captured amount** before saving the new operation. If the response is lost, look up that refund before creating another.
 
 ## Deployment sequence
 

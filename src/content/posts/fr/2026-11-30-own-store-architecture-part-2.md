@@ -31,7 +31,7 @@ Pour la première mise en production, regrouper les modules produits, commandes,
 
 | Données ajoutées | Contrainte et responsabilité |
 |---|---|
-| Réservations | `inventory.reserved` est compris entre zéro et le stock physique. `stock_hold` a une ligne par commande et SKU, avec quantité et échéance. |
+| Réservations | `inventory.reserved` est compris entre zéro et `on_hand`. Ce solde de vente exclut les unités déjà affectées à une commande encaissée, même avant leur expédition. `stock_hold` a une ligne par commande et SKU, avec quantité et échéance. |
 | Demandes de commande et tentatives de paiement | `checkout_request` associe une empreinte et un ID de commande au couple unique client et clé de requête. `payment_attempt` inclut une clé étrangère vers la commande, une clé d’opération unique, le montant, la devise et le couple unique compte du prestataire et ID de paiement. |
 | Webhooks, expédition et remboursements | `webhook_inbox` impose l’unicité du compte et de l’ID d’événement. `shipment` a une clé étrangère vers la commande et un état propre. `refund` a une clé étrangère vers le paiement, un montant positif, une clé d’opération unique et le couple unique compte et ID de remboursement du prestataire. |
 | Outbox et audit | Ici, `outbox` a une ligne par commande et type d’événement. L’audit indique qui a agi, sur quoi, quand et pourquoi. |
@@ -112,7 +112,7 @@ Le processus lit l’outbox après validation, puis verrouille la commande pour 
 
 Pour un webhook, vérifier le corps brut, la signature, le compte et l’environnement autorisés. Persister l’ID d’événement avant d’accuser réception. Faire correspondre commande, ID de paiement, montant et devise. En cas de doublon ou de réception dans le désordre, consulter l’état enregistré ou interroger le prestataire. La page de succès du navigateur sert à l’affichage. Stripe illustre les contrats de clé et de signature propres au prestataire.
 
-L’expiration et la confirmation de paiement verrouillent la même commande. Si l’encaissement est confirmé pendant une réservation valide, réduire `reserved` et `on_hand` de la quantité réservée, consommer la réservation et autoriser l’expédition. L’expiration libère la réservation seule. En cas de confirmation après libération, bloquer l’expédition et rapprocher le paiement. Avec un ID d’opération stable, annuler l’autorisation si elle n’a pas été encaissée ou rembourser si elle l’a été. Pour un remboursement partiel, verrouiller la ligne de paiement et imposer **remboursements terminés, en cours ou inconnus + nouveau montant ≤ montant encaissé**. En cas de réponse perdue, rechercher le remboursement avant d’en créer un autre.
+L’expiration et la confirmation de paiement verrouillent la même commande. Si l’encaissement est confirmé pendant une réservation valide, réduire `reserved` et `on_hand` de la quantité réservée, consommer la réservation et valider avec la confirmation de commande. L’expédition est ensuite autorisée. L’expiration libère la réservation seule. En cas de confirmation après libération, bloquer l’expédition et rapprocher le paiement. Avec un ID d’opération stable, annuler l’autorisation si elle n’a pas été encaissée ou rembourser si elle l’a été. Pour un remboursement partiel, verrouiller la ligne de paiement et imposer **remboursements terminés, en cours ou inconnus + nouveau montant ≤ montant encaissé**. En cas de réponse perdue, rechercher le remboursement avant d’en créer un autre.
 
 ## Ordre de déploiement
 

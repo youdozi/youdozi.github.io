@@ -31,7 +31,7 @@ Für die erste Produktion bleiben Produkt-, Bestell-, Bestands-, Zahlungs- und V
 
 | Neue Daten | Bedingung und Aufgabe |
 |---|---|
-| Reservierter Bestand | `inventory.reserved` liegt zwischen 0 und dem physischen Bestand. `stock_hold` enthält eine Zeile je Bestellung und SKU, mit Menge und Ablaufzeit. |
+| Reservierter Bestand | `inventory.reserved` liegt zwischen 0 und `on_hand`. Dieser Verkaufsbestand lässt bezahlte Stücke auch dann außen vor, wenn sie noch auf den Versand warten. `stock_hold` enthält eine Zeile je Bestellung und SKU, mit Menge und Ablaufzeit. |
 | Bestellanfragen und Zahlungsversuche | `checkout_request` speichert Anfrage-Hash und Bestell-ID mit eindeutigem Paar aus Kunde und Anfrageschlüssel. `payment_attempt` enthält Bestell-FK, eindeutigen Vorgangsschlüssel, Betrag und Währung. Dienstkonto und Zahlungs-ID bilden ein eindeutiges Paar. |
 | Webhooks, Versand und Erstattung | `webhook_inbox` hat einen eindeutigen Schlüssel aus Dienstkonto und Ereignis-ID. `shipment` hat einen Bestell-FK und einen eigenen Status. `refund` hat einen Zahlungs-FK, einen positiven Betrag, einen eindeutigen Vorgangsschlüssel und ein eindeutiges Paar aus Dienstkonto und Erstattungs-ID. |
 | Outbox und Audit | `outbox` erlaubt hier eine Zeile pro Bestellung und Ereignistyp. Das Audit erfasst Akteur, Ziel, Zeitpunkt und Grund. |
@@ -112,7 +112,7 @@ Der Hintergrundprozess liest die Outbox nach dem Commit. Er sperrt die Bestellun
 
 Beim Webhook werden unveränderter Anfrageinhalt, Signatur, Konto und Umgebung geprüft. Die Ereignis-ID wird vor der Antwort dauerhaft gespeichert. Bei der Verarbeitung werden Bestellung, Zahlungs-ID, Betrag und Währung abgeglichen. Bei doppelter oder vertauschter Zustellung helfen der gespeicherte Status und eine Abfrage beim Dienst. Die Erfolgsseite im Browser zeigt ein Ergebnis an. Stripe liefert ein Beispiel für dienstspezifische Schlüssel und Signaturen.
 
-Ablauf und Zahlungsbestätigung sperren dieselbe Bestellung. Geht das Geld bei gültiger Reservierung ein, werden `reserved` und `on_hand` um die Menge gesenkt, die Reservierung verbraucht und der Versand freigegeben. Beim Ablauf sinkt nur die Reservierung. Bei Zahlungsbestätigung nach Freigabe den Versand stoppen und den Status abgleichen. Mit stabiler Vorgangs-ID eine offene Autorisierung stornieren oder einen eingezogenen Betrag erstatten. Für Teilbeträge wird die Zahlungszeile gesperrt. **Abgeschlossene, laufende und ungeklärte Erstattungen plus neuer Betrag ≤ eingezogener Betrag** muss vor dem Speichern gelten. Geht die Antwort verloren, wird der alte Vorgang vor einer neuen Erstattung beim Dienst abgefragt.
+Ablauf und Zahlungsbestätigung sperren dieselbe Bestellung. Geht das Geld bei gültiger Reservierung ein, werden `reserved` und `on_hand` um die Menge gesenkt, und die Reservierung wird verbraucht. Diese Änderungen zusammen mit der Bestellbestätigung speichern und danach den Versand freigeben. Beim Ablauf sinkt nur die Reservierung. Bei Zahlungsbestätigung nach Freigabe den Versand stoppen und den Status abgleichen. Mit stabiler Vorgangs-ID eine offene Autorisierung stornieren oder einen eingezogenen Betrag erstatten. Für Teilbeträge wird die Zahlungszeile gesperrt. **Abgeschlossene, laufende und ungeklärte Erstattungen plus neuer Betrag ≤ eingezogener Betrag** muss vor dem Speichern gelten. Geht die Antwort verloren, wird der alte Vorgang vor einer neuen Erstattung beim Dienst abgefragt.
 
 ## Reihenfolge der Produktionsumstellung
 

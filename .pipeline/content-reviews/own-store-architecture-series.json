@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "own-store-architecture-series",
   "reviewedAt": "2026-11-30T13:10:57+09:00",
-  "baseCommit": "1263d8823b4042246db1269f23cf473c21ab0aec",
+  "baseCommit": "cdb2ae56e514d99daf071451ca6d8a4d71a0bc20",
   "scope": "Three original architecture articles and localized editions, with one example shop, shared SQL, translated flows, and reciprocal links in each language.",
   "newPublicArticles": 27,
   "articleHashes": {
@@ -18,15 +18,15 @@
       "hi": "adeeb701d4c00fff046662812a733f3a90e358eb5f138bd424590a968acb45b8"
     },
     "2026-11-30-own-store-architecture-part-2": {
-      "ko": "c9306a9eda3f8ff723c3f1f83a215b0e9caa030d455f2f0192bc91f3294d1df4",
-      "en": "7e1cffc67be32bc3a90e376a057d24ab883ba988b76b5f7b60a6922c08026fd0",
-      "zh-CN": "2df46e47fd014d6430ba8056035d390c71b28752b877f3501a5862886137ab6b",
-      "ja": "b8e557f853ba9cf07040432b9fd4adec3066720efe6c10a7c27805dd53d66a22",
-      "de": "1bbcd4f80a1f7927abfc625efa39dc195a7227d4f50017a42ca6f3ad539ec984",
-      "fr": "cc129cac638fbe82cd92cd743d7e2cc1ed19dadd75b47b7c2c577744b3351e48",
-      "ru": "ef65741f3ade58ea0fbf113c32fa79b746a2eba864a590063101e18ea2f7a1f8",
-      "es": "af637f87111a487eb526ffa24c96e6ab07406abb9ff76513c86992ceac280b44",
-      "hi": "ddcf49c8ea5f72f8aee1bfa205c59e331932b1e145abe919b3854275802a3161"
+      "ko": "1139c10058fa94b037860dc61815cad3b275d71e405c1dcd56dc14a8da1a4ed1",
+      "en": "d12c35b292bafb5764200a3c8d528d4b7cb2fe34f99bbdde21e14552976a7c07",
+      "zh-CN": "be9379023dc81c1ce42e696cbf1a23570e33b78ae4cd99fc02af2fc85a520c2e",
+      "ja": "da2b5f8cbd804117e282d6c2086aed58b6c5d5f13426ecdbec57f91f83109d7c",
+      "de": "cbbb454cc6ca59787b8520b08689ad7ac010fa432f1af4a9041f6fc410de5494",
+      "fr": "b0b06ee49965f527deab7b93b11ab06d0449594b85a32ac1685cb649e95aaae7",
+      "ru": "d868a725b73265584f7d3deee3e07feda46b2985d247d730ee4b22665ed3de12",
+      "es": "04529f9204ac13723a9312cb0b847fe62d38cb8cfc6b7bea1fa4a593ed2d485d",
+      "hi": "c823106bb57ce42b0e9f883cc8c6ff5c3efe5b330c70d2e07356dbd134e5f3b9"
     },
     "2026-11-30-own-store-architecture-part-3": {
       "ko": "c56da3747c5c505b3e749020a40381ca5ec69dd39c1db4e008a6145ec11b9e57",
