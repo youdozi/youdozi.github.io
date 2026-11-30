@@ -29,12 +29,16 @@
 
 **Kabelgebundene In-Ear-Kopfhörer mit 3,5-mm-Stecker schließt du am DualSense-Controller an.** PS5-kompatible kabellose Modelle wie die PULSE Explore verbinden sich über ihren eigenen USB-Adapter. Herkömmliche Bluetooth-Ohrhörer wie AirPods oder Galaxy Buds lassen sich nicht direkt mit der PS5 koppeln. Den Ton kannst du über einen kompatiblen Fernseher oder Audiosender hören. [PlayStation-Hinweis zu Bluetooth-Audio auf der PS5](https://www.playstation.com/de-de/support/error-codes/ps5/ce-109531-9/)
 
+<div class="earbud-connection-table" role="region" aria-label="Anschlussmöglichkeiten für Ohrhörer" tabindex="0">
+
 | Kopfhörer | Anschluss | Mikrofon für den Sprach-Chat |
 |---|---|---|
 | Kabelgebundene In-Ear-Kopfhörer mit 3,5-mm-Stecker | Buchse an der Unterseite des DualSense | Kompatibles Mikrofon am Kabel oder integriertes DualSense-Mikrofon |
 | PULSE Explore | PlayStation Link-USB-Adapter an der PS5 | Mikrofon der Ohrhörer |
 | PS5-kompatible kabellose USB-Ohrhörer | Mitgelieferter USB-Empfänger | PS5-Unterstützung in den Produktangaben prüfen |
 | AirPods, Galaxy Buds und ähnliche Modelle | Fernseher mit Bluetooth-Audioausgabe oder PS5-kompatibler USB-Audiosender | Beim Fernseher einen separaten Eingang wie den DualSense verwenden. Beim USB-Sender hängt es vom Modell ab |
+
+</div>
 
 ## 1. Kabelgebundene In-Ear-Kopfhörer an den DualSense anschließen
 

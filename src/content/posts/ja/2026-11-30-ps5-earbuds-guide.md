@@ -29,12 +29,16 @@
 
 **3.5 mmの有線イヤホンはDualSense ワイヤレスコントローラーに差し込みます。** PULSE ExploreなどPS5に対応するワイヤレスイヤホンは専用のUSBアダプターで接続します。AirPodsやGalaxy Budsなど一般的なBluetoothイヤホンはPS5本体と直接ペアリングできないため、対応するテレビやオーディオ送信機を経由します。 [PlayStationのPS5 Bluetoothオーディオ対応情報](https://www.playstation.com/ja-jp/support/error-codes/ps5/ce-109531-9/)
 
+<div class="earbud-connection-table" role="region" aria-label="イヤホンの接続方法の比較" tabindex="0">
+
 | イヤホン | 接続先 | ボイスチャット用マイク |
 |---|---|---|
 | 3.5 mmの有線イヤホン | DualSense下部の端子 | 対応するインラインマイク、またはDualSenseの内蔵マイク |
 | PULSE Explore | PS5に差し込んだPlayStation Link USBアダプター | イヤホンのマイク |
 | PS5対応のUSBワイヤレスイヤホン | 製品に付属する専用USBレシーバー | 製品のPS5対応仕様を確認 |
 | AirPods、Galaxy Budsなど | Bluetooth音声出力対応のテレビ、またはPS5対応のUSBオーディオ送信機 | テレビ経由ならDualSenseなど別の入力を使用。USB送信機は機種ごとに確認 |
+
+</div>
 
 ## 1. 3.5 mmの有線イヤホンをDualSenseに差し込む
 

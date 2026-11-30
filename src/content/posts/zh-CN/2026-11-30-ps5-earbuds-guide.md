@@ -29,12 +29,16 @@
 
 **3.5 毫米有线耳机可以直接插入 DualSense 无线控制器。** PULSE Explore 等支持 PS5 的无线耳机通过专用 USB 适配器连接。AirPods、Galaxy Buds 等普通蓝牙耳机无法直接与 PS5 主机配对，可以通过兼容的电视或音频发射器收听。 [PlayStation 的 PS5 蓝牙音频兼容性说明](https://www.playstation.com/zh-hans-cn/support/error-codes/ps5/ce-109531-9/)
 
+<div class="earbud-connection-table" role="region" aria-label="耳机连接方式对比" tabindex="0">
+
 | 耳机 | 连接位置 | 语音聊天麦克风 |
 |---|---|---|
 | 3.5 毫米有线耳机 | DualSense 底部的接口 | 兼容的线控麦克风或 DualSense 内置麦克风 |
 | PULSE Explore | 插在 PS5 上的 PlayStation Link USB 适配器 | 耳机麦克风 |
 | 与 PS5 兼容的 USB 无线耳机 | 产品随附的专用 USB 接收器 | 查看产品的 PS5 支持规格 |
 | AirPods、Galaxy Buds 等 | 支持蓝牙音频输出的电视或与 PS5 兼容的 USB 音频发射器 | 通过电视收听时使用 DualSense 等独立输入设备。USB 发射器需按型号确认 |
+
+</div>
 
 ## 1. 将 3.5 毫米有线耳机插入 DualSense
 

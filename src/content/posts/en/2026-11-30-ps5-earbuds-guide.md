@@ -29,12 +29,16 @@
 
 **Plug wired 3.5 mm earbuds into your DualSense controller.** Wireless earbuds that support PS5, such as PULSE Explore, connect through their dedicated USB adapter. For ordinary Bluetooth earbuds such as AirPods or Galaxy Buds, route the sound through a compatible TV or audio transmitter. The PS5 console cannot pair with them directly. [PlayStation’s PS5 Bluetooth audio compatibility notice](https://www.playstation.com/en-us/support/error-codes/ps5/ce-109531-9/)
 
+<div class="earbud-connection-table" role="region" aria-label="Earbud connection options" tabindex="0">
+
 | Earbuds | Where to connect | Voice chat microphone |
 |---|---|---|
 | Wired 3.5 mm earbuds | Jack on the bottom of the DualSense | Compatible inline mic or built-in DualSense mic |
 | PULSE Explore | PlayStation Link USB adapter plugged into the PS5 | Earbud mic |
 | PS5-compatible USB wireless earbuds | Dedicated USB receiver included with the product | Check the product’s PS5 specifications |
 | AirPods, Galaxy Buds and similar earbuds | TV with Bluetooth audio output or a PS5-compatible USB audio transmitter | With a TV, use a separate input such as the DualSense. Check support for your USB transmitter model |
+
+</div>
 
 ## 1. Plug wired 3.5 mm earbuds into the DualSense
 

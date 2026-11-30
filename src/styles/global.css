@@ -36,6 +36,14 @@ html:lang(zh-CN) .entry-card h2,html:lang(zh-CN) .article-heading h1,html:lang(j
   white-space: nowrap;
 }
 
+.earbud-connection-table {
+  overflow-x: auto;
+}
+.prose .earbud-connection-table table {
+  display: table;
+  min-width: 28rem;
+}
+
 @media (max-width: 520px) {
   .prose .api-method-table th:not(:first-child) {
     min-width: 18ch;

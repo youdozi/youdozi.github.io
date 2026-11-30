@@ -29,12 +29,16 @@
 
 **Conecta los auriculares con cable de 3,5 mm al mando DualSense.** Los auriculares inalámbricos compatibles con PS5, como los PULSE Explore, se conectan mediante su adaptador USB dedicado. Los auriculares Bluetooth convencionales, como los AirPods o Galaxy Buds, no se pueden emparejar directamente con la PS5. Puedes escuchar el sonido a través de un televisor o transmisor de audio compatible. [Información de PlayStation sobre la compatibilidad de audio Bluetooth de PS5](https://www.playstation.com/es-es/support/error-codes/ps5/ce-109531-9/)
 
+<div class="earbud-connection-table" role="region" aria-label="Opciones de conexión de auriculares" tabindex="0">
+
 | Auriculares | Dónde se conectan | Micrófono para el chat de voz |
 |---|---|---|
 | Auriculares con cable de 3,5 mm | Conector en la parte inferior del DualSense | Micrófono compatible en el cable o micrófono integrado del DualSense |
 | PULSE Explore | Adaptador USB PlayStation Link enchufado a la PS5 | Micrófono de los auriculares |
 | Auriculares inalámbricos USB compatibles con PS5 | Receptor USB dedicado incluido con el producto | Consulta la compatibilidad con PS5 en las especificaciones del producto |
 | AirPods, Galaxy Buds y modelos similares | Televisor con salida de audio Bluetooth o transmisor de audio USB compatible con PS5 | Con el televisor, usa una entrada separada, como la del DualSense. Si usas un transmisor USB, comprueba las especificaciones del modelo |
+
+</div>
 
 ## 1. Conectar auriculares con cable de 3,5 mm al DualSense
 

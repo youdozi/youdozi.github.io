@@ -29,12 +29,16 @@
 
 **3.5mm 유선 이어폰은 DualSense 컨트롤러에 꽂으면 됩니다.** PULSE Explore처럼 PS5를 지원하는 무선 이어폰은 전용 USB 어댑터로 연결합니다. 에어팟이나 갤럭시 버즈 같은 일반 블루투스 이어폰은 PS5 본체에 직접 페어링할 수 없으므로, TV나 호환 오디오 송신기를 거쳐야 합니다. [PlayStation의 PS5 오디오 호환 안내](https://www.playstation.com/ko-kr/support/error-codes/ps5/ce-109531-9/)
 
+<div class="earbud-connection-table" role="region" aria-label="이어폰 연결 방법 비교" tabindex="0">
+
 | 가지고 있는 이어폰 | 연결할 곳 | 음성 채팅 마이크 |
 |---|---|---|
 | 3.5mm 유선 이어폰 | DualSense 하단 단자 | 호환 인라인 마이크 또는 DualSense 내장 마이크 |
 | PULSE Explore | PS5에 꽂은 PlayStation Link USB 어댑터 | 이어버드 마이크 |
 | PS5 호환 USB 무선 이어폰 | 제품에 포함된 전용 USB 수신기 | 제품의 PS5 지원 사양 확인 |
 | 에어팟·갤럭시 버즈 등 | 블루투스 오디오를 지원하는 TV 또는 PS5 호환 USB 오디오 송신기 | TV 경유 시 DualSense 등 별도 입력 사용. USB 송신기는 모델별로 확인 |
+
+</div>
 
 ## 1. 3.5mm 유선 이어폰을 DualSense에 꽂기
 

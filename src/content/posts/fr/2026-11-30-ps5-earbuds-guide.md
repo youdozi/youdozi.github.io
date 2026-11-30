@@ -29,12 +29,16 @@
 
 **Branchez vos écouteurs filaires de 3,5 mm sur la manette DualSense.** Les écouteurs sans fil compatibles avec la PS5, comme les PULSE Explore, se connectent via leur adaptateur USB dédié. Les écouteurs Bluetooth classiques, comme les AirPods ou les Galaxy Buds, ne peuvent pas s’appairer directement avec la console. Vous pouvez écouter le son via un téléviseur ou un émetteur audio compatible. [Informations de PlayStation sur la compatibilité audio Bluetooth de la PS5](https://www.playstation.com/fr-fr/support/error-codes/ps5/ce-109531-9/)
 
+<div class="earbud-connection-table" role="region" aria-label="Options de connexion des écouteurs" tabindex="0">
+
 | Écouteurs | Où les connecter | Micro pour le chat vocal |
 |---|---|---|
 | Écouteurs filaires de 3,5 mm | Prise située sous la DualSense | Micro compatible sur le câble ou micro intégré de la DualSense |
 | PULSE Explore | Adaptateur USB PlayStation Link branché sur la PS5 | Micro des écouteurs |
 | Écouteurs sans fil USB compatibles PS5 | Récepteur USB dédié fourni avec le produit | Consultez les caractéristiques de compatibilité PS5 du produit |
 | AirPods, Galaxy Buds et modèles similaires | Téléviseur avec sortie audio Bluetooth ou émetteur audio USB compatible PS5 | Avec le téléviseur, utilisez une entrée distincte comme la DualSense. Pour un émetteur USB, vérifiez les caractéristiques du modèle |
+
+</div>
 
 ## 1. Brancher des écouteurs filaires de 3,5 mm sur la DualSense
 
