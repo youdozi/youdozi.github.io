@@ -1,0 +1,193 @@
+{
+  "date": "2026-11-26",
+  "publishedAt": "2026-11-26T12:53:10.877005+09:00",
+  "articles": [
+    {
+      "id": "ba666bacce57d97d",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/11/24/spring-ai-tool-call-confirmation-park-resume",
+      "publishedAt": "2026-11-24T00:00:00+00:00",
+      "tags": [
+        "ai",
+        "java"
+      ],
+      "editions": {
+        "en": {
+          "title": "Spring AI Tool Call Approval and Restart Recovery with Session Extensions",
+          "summary": "Spring AI 2.1.0 GA shipped on 2026-11-20 with tool call confirmation and the core Session API. The 2026-11-24 walkthrough shows how a marked call pauses the reply before any of its tools run. With the separately released, experimental community Session Extensions 0.11.0, an app can keep the pending question and turn state in a durable session log. After a restart or on another instance, it can read the question by session ID and submit an approval or denial to continue. Apps that require human approval must verify who may approve and close expired unanswered requests by explicitly denying them. Without a lease, a turn whose worker dies while running stays running until interrupted.",
+          "claims": [
+            {
+              "text": "Spring AI 2.1.0 GA shipped on 2026-11-20 with tool call confirmation and the core Session API. The 2026-11-24 walkthrough shows how a marked call pauses the reply before any of its tools run.",
+              "evidence": [
+                {
+                  "document_id": 1,
+                  "quote": "The Session API, with session memory"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "no tool call of that reply runs"
+                }
+              ]
+            },
+            {
+              "text": "With the separately released, experimental community Session Extensions 0.11.0, an app can keep the pending question and turn state in a durable session log. After a restart or on another instance, it can read the question by session ID and submit an approval or denial to continue.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "another process reads the question from the log"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "The project is experimental"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "also after a restart and on another instance"
+                }
+              ]
+            },
+            {
+              "text": "Apps that require human approval must verify who may approve and close expired unanswered requests by explicitly denying them. Without a lease, a turn whose worker dies while running stays running until interrupted.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "may approve this call"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "parked turn has no timeout"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "stays RUNNING until someone calls interrupt"
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              2
+            ],
+            "conditions": [
+              1,
+              2
+            ]
+          }
+        },
+        "ko": {
+          "title": "Spring AI 도구 호출 승인과 Session Extensions로 재시작 후 이어가기",
+          "summary": "2026-11-20에 정식 출시된 Spring AI 2.1.0에는 도구 호출 승인 기능과 코어 Session API가 들어 있습니다. 2026-11-24 해설에서는 승인 대상으로 지정한 호출이 나오면 그 응답의 도구를 실행하기 전에 멈추는 과정을 보여 줍니다. 별도로 출시된 실험적 커뮤니티 확장 Session Extensions 0.11.0을 쓰면 승인 요청과 턴 상태를 영속 세션 로그에 남길 수 있습니다. 앱을 재시작하거나 다른 인스턴스에서 처리할 때도 세션 ID로 요청을 읽고 승인 또는 거절 결정을 넘겨 이어갈 수 있습니다. 사람의 승인을 받는 앱은 승인 권한을 확인하고, 기한이 지난 미응답 요청은 명시적으로 거절해 닫아야 합니다. 리스가 없어 실행 중 프로세스가 죽으면 중단을 요청할 때까지 턴은 실행 중 상태로 남습니다.",
+          "claims": [
+            {
+              "text": "2026-11-20에 정식 출시된 Spring AI 2.1.0에는 도구 호출 승인 기능과 코어 Session API가 들어 있습니다. 2026-11-24 해설에서는 승인 대상으로 지정한 호출이 나오면 그 응답의 도구를 실행하기 전에 멈추는 과정을 보여 줍니다.",
+              "evidence": [
+                {
+                  "document_id": 1,
+                  "quote": "The Session API, with session memory"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "no tool call of that reply runs"
+                }
+              ]
+            },
+            {
+              "text": "별도로 출시된 실험적 커뮤니티 확장 Session Extensions 0.11.0을 쓰면 승인 요청과 턴 상태를 영속 세션 로그에 남길 수 있습니다. 앱을 재시작하거나 다른 인스턴스에서 처리할 때도 세션 ID로 요청을 읽고 승인 또는 거절 결정을 넘겨 이어갈 수 있습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "another process reads the question from the log"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "The project is experimental"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "also after a restart and on another instance"
+                }
+              ]
+            },
+            {
+              "text": "사람의 승인을 받는 앱은 승인 권한을 확인하고, 기한이 지난 미응답 요청은 명시적으로 거절해 닫아야 합니다. 리스가 없어 실행 중 프로세스가 죽으면 중단을 요청할 때까지 턴은 실행 중 상태로 남습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "may approve this call"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "parked turn has no timeout"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "stays RUNNING until someone calls interrupt"
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              2
+            ],
+            "conditions": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://spring.io/blog/2026/11/24/spring-ai-tool-call-confirmation-park-resume/",
+          "sha256": "ed9b1cc5e2b1c807f35c0ac513e759445fa0bef97f70d90ca64a59c8c36d1265"
+        },
+        {
+          "url": "https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/",
+          "sha256": "ef037f6575f0d8afee3f7caf79ced580eac0aafc840ed94e5c8d8da805f5c5b7"
+        },
+        {
+          "url": "https://github.com/spring-ai-community/spring-ai-session-extensions/releases/tag/v0.11.0",
+          "sha256": "aeb8510e5f1799082158545f5cd8133e418cc744e2018882b0b5cf660e2a757c"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "direct",
+        "priority": "normal",
+        "reasons": [
+          "jvm-spring"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    }
+  ]
+}
