@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" viewBox="0 0 400 418" width="400" height="418" role="img">
+  <title>ID 7 または 8 を検索し、名前があればそれを返し、空なら guest を呼んで Guest を返す。</title>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#466663"/></marker></defs>
+  <rect width="400" height="418" rx="12" fill="#f1f7f5"/>
+  <g fill="none" stroke="#466663" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M200 47 V67"/><path d="M200 103 V123"/><path d="M200 159 V179"/>
+    <path d="M200 215 V230 H98 V247"/><path d="M200 215 V230 H302 V247"/>
+    <path d="M98 283 V307"/><path d="M302 283 V307"/><path d="M302 343 V367"/>
+  </g>
+  <g fill="#173937" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+    <rect x="53" y="13" width="294" height="34" rx="8" fill="#ffffff" stroke="#688584"/>
+    <text x="200" y="30" dominant-baseline="middle">購入者 ID 7 または 8</text>
+    <rect x="53" y="69" width="294" height="34" rx="8" fill="#ffffff" stroke="#688584"/>
+    <text x="200" y="86" dominant-baseline="middle">findBuyer(id)</text>
+    <rect x="53" y="125" width="294" height="34" rx="8" fill="#ffffff" stroke="#688584"/>
+    <text x="200" y="142" dominant-baseline="middle">ofNullable(name)</text>
+    <rect x="53" y="181" width="294" height="34" rx="8" fill="#ffffff" stroke="#688584"/>
+    <text x="200" y="198" dominant-baseline="middle">orElseGet(…)</text>
+    <rect x="11" y="249" width="174" height="34" rx="8" fill="#ffffff" stroke="#688584"/>
+    <text x="98" y="266" dominant-baseline="middle">名前あり</text>
+    <rect x="215" y="249" width="174" height="34" rx="8" fill="#ffffff" stroke="#688584"/>
+    <text x="302" y="266" dominant-baseline="middle">空の結果</text>
+    <rect x="11" y="309" width="174" height="34" rx="8" fill="#e5f4ee" stroke="#688584"/>
+    <text x="98" y="326" dominant-baseline="middle">Mina を返す</text>
+    <rect x="215" y="309" width="174" height="34" rx="8" fill="#ffffff" stroke="#688584"/>
+    <text x="302" y="326" dominant-baseline="middle">guest を呼ぶ</text>
+    <rect x="215" y="369" width="174" height="34" rx="8" fill="#e5f4ee" stroke="#688584"/>
+    <text x="302" y="386" dominant-baseline="middle">Guest を返す</text>
+  </g>
+</svg>
