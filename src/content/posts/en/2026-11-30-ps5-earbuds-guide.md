@@ -8,12 +8,14 @@
   "kind": "post",
   "publishedAt": "2026-11-30T18:11:08+09:00",
   "categories": [
-    "tips",
     "troubleshooting"
   ],
   "tags": [
     "hardware"
   ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Compared PlayStation support documentation and Creative BT-W5 specifications. No hardware, compatibility or latency tests were performed.",
   "reviewSources": [
     "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109531-9/",
     "https://www.playstation.com/en-us/support/hardware/ps5-change-audio-output/",

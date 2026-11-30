@@ -8,12 +8,14 @@
   "kind": "post",
   "publishedAt": "2026-11-30T18:11:08+09:00",
   "categories": [
-    "tips",
     "troubleshooting"
   ],
   "tags": [
     "hardware"
   ],
+  "reviewedAt": "2026-11-30",
+  "reviewStatus": "source-audited",
+  "reviewScope": "PlayStation के सहायता दस्तावेज़ और Creative BT-W5 के विनिर्देश जाँचे गए। डिवाइस या संगतता का प्रत्यक्ष परीक्षण और देरी का माप नहीं किया गया।",
   "reviewSources": [
     "https://www.playstation.com/en-in/support/error-codes/ps5/ce-109531-9/",
     "https://www.playstation.com/en-in/support/hardware/ps5-change-audio-output/",
