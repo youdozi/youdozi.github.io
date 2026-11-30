@@ -12,6 +12,21 @@ function addRollbackKitNotice(content, fileURL) {
   return content.replace(rollbackBoundary, paragraph => `${paragraph}${rollbackKitNotice}\n\n`);
 }
 
+// Keep the translation source hash stable during the link placement experiment.
+function moveRollbackKitOffer(content, fileURL) {
+  if (!fileURL?.pathname.endsWith('/src/content/posts/en/2026-11-29-spring-postgres-rollback.md')) return content;
+
+  const offer = 'I sell the rollback kit for US$15. It includes the full local lab, two HTTP integration tests, and an editable release checklist. [View the rollback kit](https://dozi3.gumroad.com/l/cldhfl?utm_source=youdozi-blog&utm_medium=article&utm_campaign=rollback-readiness-kit&utm_content=spring-postgres-rollback-en)';
+  const failure = 'The rename preserved stored values. The old app still used `name` in its SQL, so GET and PUT both returned HTTP 500. [PostgreSQL 17 ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)';
+  const paragraphs = content.replace(/\n$/, '').split('\n\n');
+  const failureIndex = paragraphs.indexOf(failure);
+  if (paragraphs.at(-1) !== offer || failureIndex === -1 || !paragraphs[failureIndex + 1]?.startsWith('With the generated column,')) return content;
+
+  paragraphs.pop();
+  paragraphs.splice(failureIndex + 1, 0, offer.replace('utm_content=spring-postgres-rollback-en', 'utm_content=spring-postgres-rollback-en-after-failure'));
+  return paragraphs.join('\n\n') + (content.endsWith('\n') ? '\n' : '');
+}
+
 export function readerMarkdownProcessor() {
   const processor = satteri({hastPlugins:[articleImagePlugin(),localizedArticleLinks()]});
   return {
@@ -19,7 +34,10 @@ export function readerMarkdownProcessor() {
     options: processor.options,
     async createRenderer(shared) {
       const renderer = await processor.createRenderer(shared);
-      return {render: (content, options) => renderer.render(addRollbackKitNotice(readerMarkdown(content), options?.fileURL), options)};
+      return {render: (content, options) => {
+        const markdown = addRollbackKitNotice(readerMarkdown(content), options?.fileURL);
+        return renderer.render(moveRollbackKitOffer(markdown, options?.fileURL), options);
+      }};
     },
   };
 }
