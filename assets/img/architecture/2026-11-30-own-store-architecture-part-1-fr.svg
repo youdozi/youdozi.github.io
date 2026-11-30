@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#466663"/></marker></defs>
+  <rect width="400" height="240" rx="12" fill="#f1f7f5"/>
+  <g fill="none" stroke="#466663" stroke-width="1.6"><path d="M200 57 V90" marker-end="url(#arrow)"/>
+<path d="M200 130 V153 H101 V176" marker-end="url(#arrow)"/>
+<path d="M200 153 H298 V176" marker-end="url(#arrow)"/></g>
+  <g fill="#173937" font-family="system-ui, sans-serif" font-size="14" font-weight="600">
+    <rect x="29" y="19" width="342" height="38" rx="8" fill="#ffffff" stroke="#688584"/>
+<text x="200" y="38" dominant-baseline="middle" text-anchor="middle">Panier 301 · 1 × SKU 101</text>
+<rect x="29" y="92" width="342" height="38" rx="8" fill="#ffffff" stroke="#688584"/>
+<text x="200" y="111" dominant-baseline="middle" text-anchor="middle">Vérifier la vente, le prix et le stock</text>
+<rect x="9" y="178" width="185" height="38" rx="8" fill="#e5f4ee" stroke="#688584"/>
+<text x="101.5" y="197" dominant-baseline="middle" text-anchor="middle">Enregistrer la commande 9001</text>
+<rect x="206" y="178" width="185" height="38" rx="8" fill="#ffebda" stroke="#688584"/>
+<text x="298.5" y="197" dominant-baseline="middle" text-anchor="middle">Actualiser le prix</text>
+  </g>
+</svg>
