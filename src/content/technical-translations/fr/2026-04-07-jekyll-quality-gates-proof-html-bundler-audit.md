@@ -20,10 +20,10 @@
     "testing"
   ],
   "sourcePath": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-  "sourceSha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73",
-  "draftSha256": "7443394aeeb77e71a1f241f0a4e115d5eb7e802d0611072910428db018c2c229",
+  "sourceSha256": "4f3f376eb12a8ae6a5b3ffc8d8851e31f8fdecbe1b106257fba876c257b08ab6",
+  "draftSha256": "a401be36ff08b19135455c507bc4eb448cef2ceb1faaa5162492128a47eda805",
   "manifestPath": ".pipeline/technical-translations/batch-125/manifest.json",
-  "manifestSha256": "79ad5495944b82524e35461815d365ac8c995c5bb7e4ec6cf5e41eea45693a40",
+  "manifestSha256": "7458de1c95c10bbf58b89ad1a6ef7a3e0cbcab61f9483079f2838addb0d9da62",
   "publishedAt": "2026-10-31T15:35:43.034Z",
   "updatedAt": "2026-10-31T15:35:43.034Z",
   "approval": {
@@ -74,7 +74,7 @@ for commit in \
   bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
   2a4ad85b4c3d0e58b432823e7b546275c89515a0
 do
-  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
 done
 ```
 

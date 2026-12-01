@@ -23,7 +23,7 @@
   "sourceSha256": "12226531a63ffece862798351d0562f1f29cc2b14f9731dad4dd5fece0e77637",
   "draftSha256": "696d2e8b608a5dca46f809aaf8e9d6f4b3b712f03d287ef90896fe422a6355f3",
   "manifestPath": ".pipeline/technical-translations/batch-125/manifest.json",
-  "manifestSha256": "79ad5495944b82524e35461815d365ac8c995c5bb7e4ec6cf5e41eea45693a40",
+  "manifestSha256": "7458de1c95c10bbf58b89ad1a6ef7a3e0cbcab61f9483079f2838addb0d9da62",
   "publishedAt": "2026-10-31T15:35:43.034Z",
   "updatedAt": "2026-10-31T15:35:43.034Z",
   "approval": {

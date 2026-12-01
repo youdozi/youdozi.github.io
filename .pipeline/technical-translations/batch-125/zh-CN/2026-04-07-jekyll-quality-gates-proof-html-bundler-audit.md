@@ -5,7 +5,7 @@ translationKey: "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit"
 title: "Astro 质量关卡：为何 PR 通过仍未部署"
 description: "区分 Astro 验证与 GitHub Pages 发布。用 24 种模型情况和六种失败变异检查提交引用、成功依赖与部署条件。"
 sourcePath: "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md"
-sourceSha256: "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
+sourceSha256: "4f3f376eb12a8ae6a5b3ffc8d8851e31f8fdecbe1b106257fba876c257b08ab6"
 ---
 
 PR 构建通过说明配置的检查已通过。本网站不会因此发布候选：生产部署还要求 `main` 引用、允许的事件以及成功的构建依赖。 向 `main` 推送且满足条件时，站点可以复用 PR 成功运行中检查过的静态文件。
@@ -47,7 +47,7 @@ for commit in \
   bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
   2a4ad85b4c3d0e58b432823e7b546275c89515a0
 do
-  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
 done
 ```
 

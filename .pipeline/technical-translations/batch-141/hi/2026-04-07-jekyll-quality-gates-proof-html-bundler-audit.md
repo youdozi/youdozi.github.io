@@ -6,7 +6,7 @@
   "title": "Astro की गुणवत्ता जाँच: सफल PR अपने आप डिप्लॉय क्यों नहीं होता?",
   "description": "Astro की जाँच और GitHub Pages पर प्रकाशन की शर्तें अलग हैं। मॉडल के 24 मामलों और छह जानबूझकर किए गए बदलावों से कमिट रेफ़, बिल्ड की सफलता और डिप्लॉय की शर्तें जाँचें।",
   "sourcePath": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-  "sourceSha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
+  "sourceSha256": "4f3f376eb12a8ae6a5b3ffc8d8851e31f8fdecbe1b106257fba876c257b08ab6"
 }
 ---
 
@@ -49,7 +49,7 @@ for commit in \
   bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
   2a4ad85b4c3d0e58b432823e7b546275c89515a0
 do
-  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
 done
 ```
 

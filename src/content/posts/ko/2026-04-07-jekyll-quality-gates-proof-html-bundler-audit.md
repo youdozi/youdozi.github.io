@@ -77,7 +77,7 @@ for commit in \
   bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
   2a4ad85b4c3d0e58b432823e7b546275c89515a0
 do
-  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
 done
 ```
 

@@ -5,7 +5,7 @@ translationKey: "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit"
 title: "Astro-Qualitätsprüfungen: Was grüne PRs und Deployments belegen"
 description: "Validierung und Pages-Deployment trennen und Commit, Prüfungen, Artefakt und veröffentlichte URLs kontrollieren."
 sourcePath: "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md"
-sourceSha256: "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
+sourceSha256: "4f3f376eb12a8ae6a5b3ffc8d8851e31f8fdecbe1b106257fba876c257b08ab6"
 ---
 Ein bestandener PR-Build belegt, dass seine konfigurierten Prüfungen bestanden wurden. Auf dieser Website veröffentlicht dieses Ergebnis den Kandidaten nicht: Das Produktionsdeployment erfordert zusätzlich die Ref `main`, ein zulässiges Ereignis und eine erfolgreiche Build-Abhängigkeit. Bei einem Push auf `main`, der die Bedingungen erfüllt, kann die Website die in einem erfolgreichen PR-Lauf geprüften statischen Dateien wiederverwenden.
 
@@ -46,7 +46,7 @@ for commit in \
   bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
   2a4ad85b4c3d0e58b432823e7b546275c89515a0
 do
-  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
 done
 ```
 

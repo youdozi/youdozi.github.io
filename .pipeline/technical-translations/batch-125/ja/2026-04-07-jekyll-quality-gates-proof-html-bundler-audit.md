@@ -5,7 +5,7 @@ translationKey: "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit"
 title: "Astro 品質ゲート：PR が成功しても配備されない理由"
 description: "Astro の検証と GitHub Pages 公開を分ける。24 のモデルケースと6つの失敗変異でコミット参照、成功した依存ジョブ、配備条件を確認する。"
 sourcePath: "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md"
-sourceSha256: "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
+sourceSha256: "4f3f376eb12a8ae6a5b3ffc8d8851e31f8fdecbe1b106257fba876c257b08ab6"
 ---
 
 PR ビルドの成功は、設定された検査が通った意味です。このサイトはそれだけで候補を公開しません。本番配備には `main` 参照、許可したイベント、依存ビルドの成功も必要です。 条件を満たす `main` への push では、成功した PR 実行で検査した静的ファイルを再利用できます。
@@ -47,7 +47,7 @@ for commit in \
   bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
   2a4ad85b4c3d0e58b432823e7b546275c89515a0
 do
-  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
 done
 ```
 
