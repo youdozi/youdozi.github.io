@@ -17,12 +17,12 @@
     "job-queue"
   ],
   "sourcePath": "src/content/posts/en/2026-11-26-postgres-skip-locked-queue.md",
-  "sourceSha256": "47e798b84fdcc29b4f58d8c6e35bed1ea56c2145f4c9767e14b18888eee939d8",
-  "draftSha256": "fe37151c8a2c907057cf8e711fdb0b287f499edab763629a011c59340d7782df",
+  "sourceSha256": "38257c7e72b0467c999df9b9ad48d912649c820bd3c3fcec071c5b344dc045a2",
+  "draftSha256": "a23966beab6c7d32d2e09ef1e759bcbabd02967d33628d67313c81fa5e6bd80f",
   "manifestPath": ".pipeline/technical-translations/batch-2099/manifest.json",
-  "manifestSha256": "80bcd0f1141bc18b7aae220d9c061126e4788f8b902834069f1f0dd0eeb7984d",
+  "manifestSha256": "9a82ab8de029454ac6a6f777c376a7d56a2157bed67e751998acec9602b4f599",
   "publishedAt": "2026-11-26T08:25:16.518Z",
-  "updatedAt": "2026-11-26T08:25:16.518Z",
+  "updatedAt": "2026-12-01T02:24:56.445+00:00",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -33,7 +33,7 @@
 }
 ---
 
-Tant que A verrouille la première tâche, B peut prendre la suivante avec `SKIP LOCKED`. Si B s’arrête juste après avoir validé sa prise en charge, la tâche reste à l’état `running`. Les verrous de ligne permettent de répartir les tâches. La file doit aussi garder la trace du moment où un autre worker pourra prendre le relais.
+Quand plusieurs workers doivent prendre en charge des tâches distinctes, utilisez `FOR UPDATE SKIP LOCKED` dans une transaction courte. Avec deux tâches, A verrouille la première ligne et B récupère la seconde sans attendre ce verrou. Si B valide la transaction puis se déconnecte avant d’exécuter la tâche, celle-ci reste à l’état `running`. Enregistrez une échéance pour permettre à un autre worker de prendre le relais.
 
 ## Prendre une tâche par session
 
@@ -50,7 +50,7 @@ INSERT INTO queue_demo (status) VALUES ('pending'), ('pending');
 Exécutez le bloc suivant dans A et laissez la transaction ouverte. Exécutez ensuite le même bloc dans B. Gardez les deux transactions ouvertes jusqu’à ce que vous ayez vu les lignes renvoyées.
 
 ```sql
-BEGIN;
+BEGIN ISOLATION LEVEL READ COMMITTED;
 WITH next_job AS (
   SELECT id FROM queue_demo
   WHERE status = 'pending'
@@ -67,7 +67,9 @@ RETURNING job.id, job.status;
 
 ![A verrouille la tâche 1. B la saute et prend la tâche 2. Quand B valide et que A annule, la première tâche revient en attente et la seconde reste en cours.](/assets/diagrams/technical/fr-2026-11-26-postgres-skip-locked-queue.svg)
 
-`ORDER BY id` fixe l’ordre d’examen des tâches candidates. B peut valider en premier, donc les tâches peuvent se terminer dans un autre ordre. PostgreSQL décrit cet usage des verrous de ligne lorsque plusieurs consommateurs se disputent les lignes d’une file. [Clause de verrouillage de SELECT dans PostgreSQL](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)
+`ORDER BY id` fixe l’ordre d’examen des tâches candidates. B peut valider en premier, donc les tâches peuvent se terminer dans un autre ordre. PostgreSQL décrit cet usage des verrous de ligne lorsque plusieurs consommateurs se disputent les lignes d’une file. [Clause de verrouillage de SELECT dans PostgreSQL](https://www.postgresql.org/docs/17/sql-select.html#SQL-FOR-UPDATE-SHARE)
+
+Si B ne renvoie aucune ligne, vérifiez que les deux tâches en attente ont été enregistrées et que les deux sessions utilisent la même base. Si B attend, vérifiez la présence de `SKIP LOCKED` et recherchez un verrou de table incompatible. PostgreSQL ignore les verrous de ligne incompatibles et prend toujours les verrous de table nécessaires.
 
 ## Fermer la connexion après la validation
 
@@ -92,3 +94,5 @@ L’annulation dans A a défait le changement d’état. La validation dans B a 
 En production, enregistrez une échéance et un nouvel identifiant de tentative, puis incrémentez le compteur de tentatives dans la courte transaction de prise en charge. Effectuez le travail après la validation. Un worker de reprise verrouille la tâche en cours dont le délai a expiré et revérifie son état. S’il reste des tentatives, il lui attribue un nouvel identifiant de tentative et une nouvelle échéance. Si la limite est atteinte, marquez la tâche en échec pour examen.
 
 Pour enregistrer la fin d’une tâche, un worker qui revient tard vérifie dans la mise à jour l’identifiant de tâche, l’état en cours et son propre identifiant de tentative. Après réattribution, aucune ligne ne sera modifiée. Mais le worker peut envoyer un courriel et s’arrêter avant d’enregistrer la fin de la tâche. Réutilisez la même clé d’idempotence à chaque tentative d’envoi de ce courriel et faites dédupliquer les envois par le service de messagerie à partir de cette clé. L’identifiant de tentative change lors de la réattribution, la clé d’envoi reste la même.
+
+[Vérifier le plan de lecture des tâches en attente avec un index partiel](../2026-11-27-postgres-queue-partial-index/)

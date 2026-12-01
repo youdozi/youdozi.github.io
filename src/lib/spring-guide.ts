@@ -9,6 +9,11 @@ const groups = [
   {id:'data',keys:['2023-09-08-springboot3-migration','2023-09-05-querydsl-no-release','2023-09-09-springboot3-querydsl']},
   {id:'deliver',keys:['2026-10-31-webclient-restclient-comparison','2026-11-09-spring-mvc-webclient-execution','2026-11-01-webflux-coroutines-mvc-virtual-threads','2023-09-19-springboot-test-webclient','2026-10-30-webclient-timeout-retry','2021-07-23-multiple-gradle-build']},
 ] as const;
+const practice = {id:'practice',keys:['2026-11-28-spring-boot-request-validation','2026-11-29-spring-postgres-rollback']} as const;
+const practiceCopy = {
+  en:{title:'Validate requests and rehearse rollback',description:'Start with a missing JSON title at the HTTP boundary. Then check whether the previous application build can still read and write after a PostgreSQL migration.'},
+  ko:{title:'요청 검증과 롤백 실습',description:'JSON 제목이 누락된 요청부터 확인합니다. 이어서 PostgreSQL 스키마를 변경한 뒤 이전 앱 빌드가 데이터를 읽고 쓸 수 있는지 검사합니다.'},
+};
 const copy = {
   en:{label:'Spring Boot guides',title:'Spring Boot Guides: Setup, Persistence, Testing and Packaging',
     description:'Follow working Spring Boot examples from project setup and IDE checks to Jakarta persistence, query comparisons, HTTP tests and frontend packaging.',
@@ -50,13 +55,21 @@ export function springGuide(lang:Language,all:Entry[]):CategoryGuide|undefined {
   const definition=localized?{...springGuideLocales[lang],...guideLocales[lang].common,extra:springGuideLocales[lang].extra}:copy[lang];
   const items=eligible(lang,all);if(!items.length)return undefined;
   const byKey=new Map(items.map(e=>[e.translationKey,e]));let position=1;
-  const sections=groups.map(group=>{
+  const sections:CategoryGuide['sections']=groups.map(group=>{
     const entries=group.keys.flatMap(key=>byKey.has(key)?[byKey.get(key)!]:[]);
     const start=position;position+=entries.length;
     return {id:group.id,...definition.groups[group.id],entries,start};
   }).filter(group=>group.entries.length>0);
+  let practiceUpdatedAt=0;
+  if(lang==='en'||lang==='ko'){
+    const practiceEntries=practice.keys.flatMap(key=>byKey.has(key)?[byKey.get(key)!]:[]);
+    if(practiceEntries.length===practice.keys.length){
+      sections.push({id:practice.id,...practiceCopy[lang],entries:practiceEntries,start:position});
+      practiceUpdatedAt=Date.parse('2026-12-01T03:03:00Z');
+    }
+  }
   const selected=new Set(sections.flatMap(g=>g.entries.map(e=>e.translationKey)));
   const extras=items.filter(e=>!selected.has(e.translationKey));const ordered=[...sections.flatMap(g=>g.entries),...extras];
   return {...definition,lang,url:`/${lang}/categories/springboot/`,eyebrow:'Spring Boot',listAnchor:'articles',sections,extras,ordered,
-    updatedAt:new Date(Math.max(localized?springGuideLocalesUpdatedAt.getTime():Date.parse(lang==='hi'?'2026-11-29T13:15:01Z':'2026-10-27T00:00:00Z'),...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
+    updatedAt:new Date(Math.max(localized?springGuideLocalesUpdatedAt.getTime():Date.parse(lang==='hi'?'2026-11-29T13:15:01Z':'2026-10-27T00:00:00Z'),practiceUpdatedAt,...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
 }

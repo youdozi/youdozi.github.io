@@ -10,7 +10,7 @@ categories: ["architecture"]
 tags: ["postgresql", "sql", "job-queue"]
 ---
 
-Of 300,000 jobs, 297,000 were complete and only 3,000 were pending. To find the oldest 20 pending jobs, PostgreSQL could skip the sort once a partial index held just those pending rows in creation-time and ID order.
+When most jobs are complete, an index containing only pending rows can let PostgreSQL return the oldest 20 without sorting. Use a partial index on the ordering columns when the queue query consistently filters for pending jobs. Of the 300,000 rows in the fixture, 3,000 were pending.
 
 ## Run the same query twice
 
@@ -31,6 +31,36 @@ CREATE INDEX jobs_pending_created_idx ON jobs (created_at, id) WHERE status = 'p
 EXPLAIN (ANALYZE, BUFFERS) SELECT id FROM jobs WHERE status = 'pending' ORDER BY created_at, id LIMIT 20;
 ```
 
+To reproduce the in-memory run, save the SQL as `demo.sql` in an empty directory. In the same directory, install the pinned PGlite package with Node.js 24. Save the JavaScript as `demo.mjs` and run it there.
+
+```sh
+npm install @electric-sql/pglite@0.6.0
+```
+
+```javascript
+import { readFileSync } from 'node:fs';
+import { PGlite } from '@electric-sql/pglite';
+
+const db = new PGlite();
+try {
+  const version = await db.query('SHOW server_version');
+  console.log(version.rows[0].server_version);
+
+  const results = await db.exec(readFileSync('demo.sql', 'utf8'));
+  for (const result of results) {
+    for (const row of result.rows) {
+      console.log(row['QUERY PLAN']);
+    }
+  }
+} finally {
+  await db.close();
+}
+```
+
+```sh
+node demo.mjs
+```
+
 ## What changed in the plan?
 
 ![Before indexing: Seq Scan → Sort → Limit. With the partial index: Index Only Scan → Limit.](/assets/img/architecture/postgres-queue-partial-index-en.svg)
@@ -39,10 +69,14 @@ The first plan scans the table, discards completed jobs and sorts the remaining 
 
 | Execution plan | Before indexing | With the partial index |
 | --- | --- | --- |
-| Shared buffers at the top node | `shared hit=1911` | `shared hit=1 read=2` |
-| Scan node detail | `Rows Removed by Filter=297000` | `Heap Fetches=0` |
+| Shared buffers at the top node | `shared hit=1911` | `shared hit=13 read=2` |
+| Scan node detail | `Rows Removed by Filter=297000` | `Heap Fetches=20` |
 | Rows returned | 20 | 20 |
 
 Each query ran once in an isolated, in-memory PGlite instance using `@electric-sql/pglite 0.6.0`. `SHOW server_version` returned `19.0`. Here `read` counts blocks read into PostgreSQL’s shared buffers. This in-memory measurement does not establish physical disk I/O. [EXPLAIN](https://www.postgresql.org/docs/19/sql-explain.html) · [PGlite](https://pglite.dev/docs/about)
 
-The experiment measured a read query. Claiming jobs with `FOR UPDATE SKIP LOCKED`, updating their status and running workers concurrently need separate measurements. [Claim jobs with SKIP LOCKED in two sessions](/en/posts/2026-11-26-postgres-skip-locked-queue/)
+The runner executes the SQL as one batch and observed 20 heap fetches in the indexed plan. An index-only scan can still check the table when the visibility map does not mark a page all-visible. [PostgreSQL on index-only scans](https://www.postgresql.org/docs/19/indexes-index-only-scans.html)
+
+Both plans should report 20 actual rows at the top node. Look for `jobs_pending_created_idx` and the absence of a separate sort in the indexed plan. If the plan differs in your application, check the predicate and current statistics, then inspect the actual prepared plan. A generic prepared plan with `status = $1` cannot prove that the parameter always satisfies `status = 'pending'`. The share of pending rows and the cost estimates can also change the chosen plan.
+
+The experiment measured a read query. Claiming jobs with `FOR UPDATE SKIP LOCKED`, updating their status and running workers concurrently need separate measurements. [Claim jobs with SKIP LOCKED in two sessions](../2026-11-26-postgres-skip-locked-queue/)

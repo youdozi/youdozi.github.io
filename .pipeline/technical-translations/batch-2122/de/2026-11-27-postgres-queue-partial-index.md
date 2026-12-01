@@ -6,11 +6,11 @@
   "title": "Was bringt ein partieller Index, wenn sich erledigte Jobs in PostgreSQL ansammeln?",
   "description": "Ausführungspläne und Pufferzugriffe beim Abruf der ältesten wartenden Jobs vor und nach dem Anlegen eines partiellen Index.",
   "sourcePath": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-  "sourceSha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+  "sourceSha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
 }
 ---
 
-Von 300.000 Jobs waren 297.000 erledigt und nur 3.000 warteten noch. Für die Suche nach den ältesten 20 wartenden Jobs entfiel der Sortierschritt, sobald ein partieller Index die wartenden Zeilen nach Erstellungszeit und ID geordnet bereitstellte.
+Wenn die meisten Jobs abgeschlossen sind, kann ein Index mit ausschließlich wartenden Zeilen PostgreSQL die ältesten 20 ohne Sortierung liefern. Filtert die Abfrage stets nach wartenden Jobs, kommt ein partieller Index über die Sortierspalten infrage. Das Beispiel umfasst 300.000 Jobs insgesamt, davon 3.000 in der Warteschlange.
 
 ## Dieselbe Abfrage zweimal ausführen
 
@@ -31,6 +31,36 @@ CREATE INDEX jobs_pending_created_idx ON jobs (created_at, id) WHERE status = 'p
 EXPLAIN (ANALYZE, BUFFERS) SELECT id FROM jobs WHERE status = 'pending' ORDER BY created_at, id LIMIT 20;
 ```
 
+Speichern Sie die SQL-Anweisungen für den In-Memory-Test in einem leeren Verzeichnis als `demo.sql`. Installieren Sie dort mit Node.js 24 die angegebene PGlite-Version. Speichern Sie den JavaScript-Code als `demo.mjs` und führen Sie ihn dort aus.
+
+```sh
+npm install @electric-sql/pglite@0.6.0
+```
+
+```javascript
+import { readFileSync } from 'node:fs';
+import { PGlite } from '@electric-sql/pglite';
+
+const db = new PGlite();
+try {
+  const version = await db.query('SHOW server_version');
+  console.log(version.rows[0].server_version);
+
+  const results = await db.exec(readFileSync('demo.sql', 'utf8'));
+  for (const result of results) {
+    for (const row of result.rows) {
+      console.log(row['QUERY PLAN']);
+    }
+  }
+} finally {
+  await db.close();
+}
+```
+
+```sh
+node demo.mjs
+```
+
 ## Was ändert sich im Plan?
 
 ![Vor dem Anlegen des Index: Seq Scan → Sort → Limit. Mit partiellem Index: Index Only Scan → Limit.](2026-11-27-postgres-queue-partial-index.svg)
@@ -39,10 +69,14 @@ Der erste Plan liest die gesamte Tabelle, filtert erledigte Jobs aus und sortier
 
 | Ausführungsplan | Vor dem Anlegen des Index | Mit partiellem Index |
 | --- | --- | --- |
-| Gemeinsame Puffer am obersten Knoten | `shared hit=1911` | `shared hit=1 read=2` |
-| Messwert am Scan-Knoten | `Rows Removed by Filter=297000` | `Heap Fetches=0` |
+| Gemeinsame Puffer am obersten Knoten | `shared hit=1911` | `shared hit=13 read=2` |
+| Messwert am Scan-Knoten | `Rows Removed by Filter=297000` | `Heap Fetches=20` |
 | Ergebniszeilen | 20 | 20 |
 
 Jede Abfrage lief einmal in einer isolierten PGlite-Instanz im Arbeitsspeicher mit `@electric-sql/pglite 0.6.0`. `SHOW server_version` ergab `19.0`. Der Wert `read` zählt die in die gemeinsamen PostgreSQL-Puffer eingelesenen Blöcke. Daraus lässt sich bei diesem Versuch kein physischer Plattenzugriff ableiten. [EXPLAIN](https://www.postgresql.org/docs/19/sql-explain.html) · [PGlite](https://pglite.dev/docs/about)
 
-Gemessen wurde die Leseabfrage. Das Reservieren von Jobs mit `FOR UPDATE SKIP LOCKED`, Statusänderungen und der gleichzeitige Betrieb mehrerer Worker erfordern eigene Messungen. [Jobs in zwei Sitzungen mit SKIP LOCKED reservieren](/en/posts/2026-11-26-postgres-skip-locked-queue/)
+Das Skript führt das SQL in einem Stapel aus. Im Plan mit Index wurden 20 Heap-Zugriffe beobachtet. Auch ein Index-Only Scan muss die Tabelle prüfen, wenn die Visibility Map eine Seite nicht als vollständig sichtbar markiert. [PostgreSQL zu Index-Only Scans](https://www.postgresql.org/docs/19/indexes-index-only-scans.html)
+
+Beide Pläne sollten am obersten Knoten tatsächlich 20 Zeilen zurückgeben. Prüfen Sie, ob der Plan nach dem Indexaufbau `jobs_pending_created_idx` verwendet und ohne eigenen Sortierschritt auskommt. Weicht der Plan in Ihrer Anwendung ab, prüfen Sie das Prädikat und die aktuellen Statistiken und sehen Sie sich dann den tatsächlichen Plan der vorbereiteten Abfrage an. Ein generischer Plan mit `status = $1` kann nicht ableiten, dass der Parameter stets `status = 'pending'` erfüllt. Auch der Anteil wartender Zeilen und die Kostenschätzungen beeinflussen die Planwahl.
+
+Gemessen wurde die Leseabfrage. Das Reservieren von Jobs mit `FOR UPDATE SKIP LOCKED`, Statusänderungen und der gleichzeitige Betrieb mehrerer Worker erfordern eigene Messungen. [Jobs in zwei Sitzungen mit SKIP LOCKED reservieren](../2026-11-26-postgres-skip-locked-queue/)
