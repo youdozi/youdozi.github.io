@@ -12,98 +12,140 @@
       ],
       "editions": {
         "en": {
-          "title": "Spring AI 2.1 and BootUI 2.6.0 Updates",
-          "summary": "Spring AI 2.1 enables Java developers to build AI-powered applications directly within the Spring ecosystem. Spring AI 2.1 introduces the DecisionModel API to handle typed yes/no, choice, or score questions with probabilities. BootUI 2.6.0 releases as a local-only developer console for Spring Boot applications.",
+          "title": "Spring AI 2.1.0 DecisionModel and BootUI 2.6.0",
+          "summary": "The 12/1 This Week in Spring roundup highlighted DecisionModel after Spring AI 2.1.0 reached GA on 11/20 and the Spring AI team published its API walkthrough on 11/26. DecisionModel evaluates several questions about the same input in a single call using predefined yes/no, choice, or score answers, for example to classify and route support tickets, with per-option and per-level probabilities available when the provider returns them. BootUI 2.6.0, released on 11/27, updates a separate project's local developer console for Spring Boot so recorded-request investigations retain saved filters, and removes offline CLI archive commands in favor of the running app's browser UI or REST endpoints.",
           "claims": [
             {
-              "text": "Spring AI 2.1 enables Java developers to build AI-powered applications directly within the Spring ecosystem.",
+              "text": "The 12/1 This Week in Spring roundup highlighted DecisionModel after Spring AI 2.1.0 reached GA on 11/20 and the Spring AI team published its API walkthrough on 11/26.",
               "evidence": [
                 {
                   "document_id": 0,
-                  "quote": "Spring AI 2.1 Brings AI to Java Developers - The post says Spring AI 2.1 lets Java developers build AI-powered apps directly in the Spring ecosystem"
+                  "quote": "Spring AI 2.1 DecisionModel API Announcement"
+                },
+                {
+                  "document_id": 1,
+                  "quote": "Spring AI 2.1.0 has been released and is now available from Maven Central"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "Spring AI 2.1 adds a DecisionModel API for these decisions."
                 }
               ]
             },
             {
-              "text": "Spring AI 2.1 introduces the DecisionModel API to handle typed yes/no, choice, or score questions with probabilities.",
+              "text": "DecisionModel evaluates several questions about the same input in a single call using predefined yes/no, choice, or score answers, for example to classify and route support tickets, with per-option and per-level probabilities available when the provider returns them.",
               "evidence": [
                 {
-                  "document_id": 0,
-                  "quote": "Spring AI 2.1 DecisionModel API Announcement - Christian Tzolov announces Spring AI 2.1’s DecisionModel API, which lets developers ask typed yes/no, choice, or score questions and get probabilities back in a single call."
+                  "document_id": 2,
+                  "quote": "Three typed questions, three typed answers, in one call:"
+                },
+                {
+                  "document_id": 3,
+                  "quote": "when the provider reports them, the probability of each option."
+                },
+                {
+                  "document_id": 3,
+                  "quote": "When the provider reports them, getProbabilities() also has the probability of each level."
                 }
               ]
             },
             {
-              "text": "BootUI 2.6.0 releases as a local-only developer console for Spring Boot applications.",
+              "text": "BootUI 2.6.0, released on 11/27, updates a separate project's local developer console for Spring Boot so recorded-request investigations retain saved filters, and removes offline CLI archive commands in favor of the running app's browser UI or REST endpoints.",
               "evidence": [
                 {
                   "document_id": 0,
-                  "quote": "BootUI 2.6.0 Release Highlights - Julien Dubois announces BootUI 2.6.0, a local-only developer console for Spring Boot that helps inspect apps"
+                  "quote": "a local-only developer console for Spring Boot"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Recorded investigations retain saved filters, literal search"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Offline CLI archive commands are removed; use the running application's browser or REST endpoints"
                 }
               ]
             }
           ],
           "review": {
             "keyChange": [
-              0,
               1,
               2
             ],
             "affectedAudience": [
-              0,
               2
             ],
             "conditions": [
-              0,
               1,
               2
             ]
           }
         },
         "ko": {
-          "title": "Spring AI 2.1 및 BootUI 2.6.0 업데이트",
-          "summary": "Spring AI 2.1은 자바 개발자가 스프링 생태계 내에서 직접 인공지능 기반 애플리케이션을 구축할 수 있게 지원합니다. Spring AI 2.1은 단일 호출로 확률과 함께 형식화된 예/아니오, 선택 또는 점수 질문을 처리하는 DecisionModel API를 도입합니다. BootUI 2.6.0은 스프링 부트 애플리케이션을 위한 로컬 전용 개발자 콘솔로 출시되었습니다.",
+          "title": "Spring AI 2.1.0 DecisionModel과 BootUI 2.6.0",
+          "summary": "Spring AI 2.1.0은 11/20에 정식 출시됐고 Spring AI 팀은 11/26에 DecisionModel API 해설을 공개했으며, 12/1 Spring 주간 글에서 이 API를 소개했습니다. DecisionModel은 같은 입력에 대해 예/아니오·선택형·점수형으로 답이 정해진 여러 질문을 한 번에 평가해, 예를 들어 고객 문의를 분류하고 담당 팀에 배정하는 데 쓸 수 있으며, 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다. 독립 프로젝트인 BootUI는 Spring Boot용 로컬 개발자 콘솔로, 11/27 출시된 2.6.0에서는 기록된 요청을 조사할 때 저장한 필터가 유지되며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트에서 기록을 조회합니다.",
           "claims": [
             {
-              "text": "Spring AI 2.1은 자바 개발자가 스프링 생태계 내에서 직접 인공지능 기반 애플리케이션을 구축할 수 있게 지원합니다.",
+              "text": "Spring AI 2.1.0은 11/20에 정식 출시됐고 Spring AI 팀은 11/26에 DecisionModel API 해설을 공개했으며, 12/1 Spring 주간 글에서 이 API를 소개했습니다.",
               "evidence": [
                 {
                   "document_id": 0,
-                  "quote": "Spring AI 2.1 Brings AI to Java Developers - The post says Spring AI 2.1 lets Java developers build AI-powered apps directly in the Spring ecosystem"
+                  "quote": "Spring AI 2.1 DecisionModel API Announcement"
+                },
+                {
+                  "document_id": 1,
+                  "quote": "Spring AI 2.1.0 has been released and is now available from Maven Central"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "Spring AI 2.1 adds a DecisionModel API for these decisions."
                 }
               ]
             },
             {
-              "text": "Spring AI 2.1은 단일 호출로 확률과 함께 형식화된 예/아니오, 선택 또는 점수 질문을 처리하는 DecisionModel API를 도입합니다.",
+              "text": "DecisionModel은 같은 입력에 대해 예/아니오·선택형·점수형으로 답이 정해진 여러 질문을 한 번에 평가해, 예를 들어 고객 문의를 분류하고 담당 팀에 배정하는 데 쓸 수 있으며, 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다.",
               "evidence": [
                 {
-                  "document_id": 0,
-                  "quote": "Spring AI 2.1 DecisionModel API Announcement - Christian Tzolov announces Spring AI 2.1’s DecisionModel API, which lets developers ask typed yes/no, choice, or score questions and get probabilities back in a single call."
+                  "document_id": 2,
+                  "quote": "Three typed questions, three typed answers, in one call:"
+                },
+                {
+                  "document_id": 3,
+                  "quote": "when the provider reports them, the probability of each option."
+                },
+                {
+                  "document_id": 3,
+                  "quote": "When the provider reports them, getProbabilities() also has the probability of each level."
                 }
               ]
             },
             {
-              "text": "BootUI 2.6.0은 스프링 부트 애플리케이션을 위한 로컬 전용 개발자 콘솔로 출시되었습니다.",
+              "text": "독립 프로젝트인 BootUI는 Spring Boot용 로컬 개발자 콘솔로, 11/27 출시된 2.6.0에서는 기록된 요청을 조사할 때 저장한 필터가 유지되며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트에서 기록을 조회합니다.",
               "evidence": [
                 {
                   "document_id": 0,
-                  "quote": "BootUI 2.6.0 Release Highlights - Julien Dubois announces BootUI 2.6.0, a local-only developer console for Spring Boot that helps inspect apps"
+                  "quote": "a local-only developer console for Spring Boot"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Recorded investigations retain saved filters, literal search"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Offline CLI archive commands are removed; use the running application's browser or REST endpoints"
                 }
               ]
             }
           ],
           "review": {
             "keyChange": [
-              0,
               1,
               2
             ],
             "affectedAudience": [
-              0,
               2
             ],
             "conditions": [
-              0,
               1,
               2
             ]
@@ -116,6 +158,22 @@
         {
           "url": "https://spring.io/blog/2026/12/01/this-week-in-spring-december-1st-2026/",
           "sha256": "f2a03fab9d335f70e928a858bf8c49b73faca412d86a45e3e28062c055e5b0ac"
+        },
+        {
+          "url": "https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/",
+          "sha256": "ef037f6575f0d8afee3f7caf79ced580eac0aafc840ed94e5c8d8da805f5c5b7"
+        },
+        {
+          "url": "https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges/",
+          "sha256": "0d5f000ebbed51105b6e227c223dd9898b8e3ed36a19df25358c6f8a1fbd63f6"
+        },
+        {
+          "url": "https://docs.spring.io/spring-ai/reference/api/decision.html",
+          "sha256": "656138f0d129b86f48b511e55934a9ce9f4ae662c2a31440a1e34d62798d55ea"
+        },
+        {
+          "url": "https://github.com/jdubois/boot-ui/blob/main/CHANGELOG.md#260---2026-11-27",
+          "sha256": "abe2cd40251b4440480a6a68d61ea69761a7978f77100ecde42c8b34a39a5d4f"
         }
       ],
       "selection": {
@@ -125,234 +183,6 @@
         "priority": "normal",
         "reasons": [
           "jvm-spring"
-        ]
-      },
-      "editorial": {
-        "opinion": {
-          "en": "",
-          "ko": ""
-        },
-        "experiment": {
-          "status": "not_tested",
-          "reportUrl": null,
-          "environment": {
-            "en": "",
-            "ko": ""
-          },
-          "result": {
-            "en": "",
-            "ko": ""
-          }
-        }
-      }
-    },
-    {
-      "id": "3ce4d0c7a5380e05",
-      "source": "Spring Blog",
-      "url": "https://spring.io/blog/2026/11/30/spring-office-hours-podcast-S5E31",
-      "publishedAt": "2026-11-30T00:00:00+00:00",
-      "tags": [
-        "java"
-      ],
-      "editions": {
-        "en": {
-          "title": "Spring Boot 4.2.0 Is Available",
-          "summary": "Spring Boot version 4.2.0 is now available. RestTemplate is deprecated in Spring Boot 4.2.",
-          "claims": [
-            {
-              "text": "Spring Boot version 4.2.0 is now available.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "Spring Boot 4.2.0 available now"
-                }
-              ]
-            },
-            {
-              "text": "RestTemplate is deprecated in Spring Boot 4.2.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "RestTemplate Is Deprecated. Here's How to Upgrade Your App (Spring Boot 4.2)"
-                }
-              ]
-            }
-          ],
-          "review": {
-            "keyChange": [
-              0
-            ],
-            "affectedAudience": [],
-            "conditions": []
-          }
-        },
-        "ko": {
-          "title": "Spring Boot 4.2.0 출시",
-          "summary": "Spring Boot 4.2.0 버전이 이제 출시되었습니다. Spring Boot 4.2에서 RestTemplate이 더 이상 사용되지 않습니다.",
-          "claims": [
-            {
-              "text": "Spring Boot 4.2.0 버전이 이제 출시되었습니다.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "Spring Boot 4.2.0 available now"
-                }
-              ]
-            },
-            {
-              "text": "Spring Boot 4.2에서 RestTemplate이 더 이상 사용되지 않습니다.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "RestTemplate Is Deprecated. Here's How to Upgrade Your App (Spring Boot 4.2)"
-                }
-              ]
-            }
-          ],
-          "review": {
-            "keyChange": [
-              0
-            ],
-            "affectedAudience": [],
-            "conditions": []
-          }
-        }
-      },
-      "model": "gemini-3.5-flash-lite",
-      "verification": "source_consistency_checked",
-      "documents": [
-        {
-          "url": "https://spring.io/blog/2026/11/30/spring-office-hours-podcast-S5E31/",
-          "sha256": "0469b59d7974ac634e752f17971083e4ca5fbad334bb3d8df6199e7706704044"
-        }
-      ],
-      "selection": {
-        "audience": "java-spring-backend",
-        "method": "keyword-rules-v1",
-        "relevance": "direct",
-        "priority": "normal",
-        "reasons": [
-          "jvm-spring"
-        ]
-      },
-      "editorial": {
-        "opinion": {
-          "en": "",
-          "ko": ""
-        },
-        "experiment": {
-          "status": "not_tested",
-          "reportUrl": null,
-          "environment": {
-            "en": "",
-            "ko": ""
-          },
-          "result": {
-            "en": "",
-            "ko": ""
-          }
-        }
-      }
-    },
-    {
-      "id": "e8785c9534f6394f",
-      "source": "InfoQ",
-      "url": "https://www.infoq.com/news/2026/11/kuberay-cncf-sandbox/",
-      "publishedAt": "2026-11-30T22:51:00+00:00",
-      "tags": [
-        "cloud"
-      ],
-      "editions": {
-        "en": {
-          "title": "CNCF Accepts KubeRay as a Sandbox Project",
-          "summary": "The Cloud Native Computing Foundation accepted KubeRay as a sandbox project to bring it under CNCF governance. Sandbox is the entry-level project maturity stage for the CNCF and does not serve as a certification of production readiness.",
-          "claims": [
-            {
-              "text": "The Cloud Native Computing Foundation accepted KubeRay as a sandbox project to bring it under CNCF governance.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "The Cloud Native Computing Foundation (CNCF) has accepted KubeRay as a sandbox project."
-                },
-                {
-                  "document_id": 0,
-                  "quote": "while the move brings the project under CNCF governance"
-                }
-              ]
-            },
-            {
-              "text": "Sandbox is the entry-level project maturity stage for the CNCF and does not serve as a certification of production readiness.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "Sandbox is CNCF’s entry-level project maturity stage , rather than a certification of production readiness."
-                }
-              ]
-            }
-          ],
-          "review": {
-            "keyChange": [
-              0
-            ],
-            "affectedAudience": [],
-            "conditions": [
-              1
-            ]
-          }
-        },
-        "ko": {
-          "title": "CNCF가 큐브레이를 샌드박스 프로젝트로 승인",
-          "summary": "클라우드 네이티브 컴퓨팅 재단은 큐브레이를 샌드박스 프로젝트로 승인하여 CNCF 거버넌스 산하로 편입시켰습니다. 샌드박스는 CNCF의 입문 단계 프로젝트 성숙도 단계이며 프로덕션 준비 완료 인증은 아닙니다.",
-          "claims": [
-            {
-              "text": "클라우드 네이티브 컴퓨팅 재단은 큐브레이를 샌드박스 프로젝트로 승인하여 CNCF 거버넌스 산하로 편입시켰습니다.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "The Cloud Native Computing Foundation (CNCF) has accepted KubeRay as a sandbox project."
-                },
-                {
-                  "document_id": 0,
-                  "quote": "while the move brings the project under CNCF governance"
-                }
-              ]
-            },
-            {
-              "text": "샌드박스는 CNCF의 입문 단계 프로젝트 성숙도 단계이며 프로덕션 준비 완료 인증은 아닙니다.",
-              "evidence": [
-                {
-                  "document_id": 0,
-                  "quote": "Sandbox is CNCF’s entry-level project maturity stage , rather than a certification of production readiness."
-                }
-              ]
-            }
-          ],
-          "review": {
-            "keyChange": [
-              0
-            ],
-            "affectedAudience": [],
-            "conditions": [
-              1
-            ]
-          }
-        }
-      },
-      "model": "gemini-3.5-flash-lite",
-      "verification": "source_consistency_checked",
-      "documents": [
-        {
-          "url": "https://www.infoq.com/news/2026/11/kuberay-cncf-sandbox/",
-          "sha256": "0d11fa2e07b9704e40f309a48dbd8e021af1c674572d063b7bfac8f6a739adc0"
-        }
-      ],
-      "selection": {
-        "audience": "java-spring-backend",
-        "method": "keyword-rules-v1",
-        "relevance": "adjacent",
-        "priority": "normal",
-        "reasons": [
-          "backend-operations"
         ]
       },
       "editorial": {
