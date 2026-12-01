@@ -19,10 +19,10 @@
     "virtual-threads"
   ],
   "sourcePath": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-  "sourceSha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8",
-  "draftSha256": "a377223ae255c8d93773f07869a9aaf7b3a742b3f15c666412bbdb31958bc252",
+  "sourceSha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc",
+  "draftSha256": "38c779e86fe071bf6d508b196a4ff0fd41a7c947bc83d7b97db9f3aa44dc8fcd",
   "manifestPath": ".pipeline/technical-translations/batch-156/manifest.json",
-  "manifestSha256": "ed48dc20825daff8725d8eba3418b1ad885276b52c9752ba958f7a1705b24430",
+  "manifestSha256": "f5301d80a48ae9fa82108145f40640f111ca0855082bfcf360ef791467a203ca",
   "publishedAt": "2026-11-14T15:16:43.783Z",
   "updatedAt": "2026-11-14T15:16:43.783Z",
   "approval": {
@@ -60,7 +60,7 @@
 
 `retrieve().bodyToMono(...)` собирает конвейер запроса. На вновь созданный конвейер WebClient ниже нужно подписаться, чтобы начался HTTP-запрос. Повторная подписка может вызвать ещё один запрос, поэтому будьте осторожны с кодом, который сначала читает через `.block()`, а затем снова возвращает конвейер.
 
-MVC адаптирует `Mono` с одним значением подобно `DeferredResult`. Когда результат готов, он повторно диспетчеризуется в контейнер Servlet для завершения ответа. Пул может повторно использовать тот же поток, поэтому не предполагайте, что поток повторной диспетчеризации обязательно отличается от исходного. Пока ответ открыт, соединение и ресурсы асинхронного запроса также сохраняются. Возврат `Mono` не делает всю запись ответа Servlet неблокирующей. Пример возвращает JSON с одним значением; потоковая передача и SSE — другие случаи. [Асинхронная обработка MVC и реактивные возвращаемые типы](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC адаптирует `Mono` с одним значением подобно `DeferredResult`. Когда результат готов, он повторно диспетчеризуется в контейнер Servlet для завершения ответа. Пул может повторно использовать тот же поток, поэтому не предполагайте, что поток повторной диспетчеризации обязательно отличается от исходного. Пока ответ открыт, соединение и ресурсы асинхронного запроса также сохраняются. Возврат `Mono` не делает всю запись ответа Servlet неблокирующей. Пример возвращает JSON с одним значением; потоковая передача и SSE — другие случаи. [Асинхронная обработка MVC и реактивные возвращаемые типы](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## Два способа вызвать один внешний API
 
@@ -107,7 +107,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` повторно используется как bean и явно применяет коннектор Reactor Netty. `HttpClient.create()` в примере использует общие event loop и пул соединений по умолчанию; отдельный поток Netty для каждого исходящего запроса не создаётся. `callbackThread` — поток выполнения `map` после формирования тела ответа, не обязательно поток записи итогового Servlet-ответа. Переключение scheduler, например через `publishOn`, здесь не добавлено. [Коннекторы WebClient и общие ресурсы](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` повторно используется как bean и явно применяет коннектор Reactor Netty. `HttpClient.create()` в примере использует общие event loop и пул соединений по умолчанию; отдельный поток Netty для каждого исходящего запроса не создаётся. `callbackThread` — поток выполнения `map` после формирования тела ответа, не обязательно поток записи итогового Servlet-ответа. Переключение scheduler, например через `publishOn`, здесь не добавлено. [Коннекторы WebClient и общие ресурсы](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -193,7 +193,7 @@ public class DemoApplication {
 
 `/block` — путь для сравнения. Контроллер, способный завершиться асинхронным возвратом, может вернуть результирующий `Mono`, как `/async`, чтобы MVC подписался на него. Прямой вызов `.subscribe()` с немедленным ответом отделяет результат и ошибку исходящего вызова от первоначального HTTP-запроса. [Синхронный WebClient и возврат контроллера](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-Трёхсекундный `timeout` ограничивает период от подписки до получения значения. Он не настраивает отдельно ожидание соединения из пула, подключение или каждый тайм-аут чтения ответа. HTTP-ошибки преобразуются в 502, а тайм-аут конвейера — в 504. Для ошибок соединения, пустого тела и бизнес-ошибок нужны отдельные контракты. `retrieve()` по умолчанию обрабатывает HTTP 4xx и 5xx как ошибки. [Ошибки retrieve](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+Трёхсекундный `timeout` ограничивает период от подписки до получения значения. Он не настраивает отдельно ожидание соединения из пула, подключение или каждый тайм-аут чтения ответа. HTTP-ошибки преобразуются в 502, а тайм-аут конвейера — в 504. Для ошибок соединения, пустого тела и бизнес-ошибок нужны отдельные контракты. `retrieve()` по умолчанию обрабатывает HTTP 4xx и 5xx как ошибки. [Ошибки retrieve](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### Локальный запуск
 

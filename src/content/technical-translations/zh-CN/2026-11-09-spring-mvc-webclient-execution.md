@@ -19,10 +19,10 @@
     "virtual-threads"
   ],
   "sourcePath": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-  "sourceSha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8",
-  "draftSha256": "1a001beb0f13fcba3b340813ba9105cadd10c7722823186905ee29b98f32e4dd",
+  "sourceSha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc",
+  "draftSha256": "4c0e4c65025509c935fde001e1525b42bab4959ad4d26c96f38787062661e54b",
   "manifestPath": ".pipeline/technical-translations/batch-156/manifest.json",
-  "manifestSha256": "ed48dc20825daff8725d8eba3418b1ad885276b52c9752ba958f7a1705b24430",
+  "manifestSha256": "f5301d80a48ae9fa82108145f40640f111ca0855082bfcf360ef791467a203ca",
   "publishedAt": "2026-11-14T15:16:43.783Z",
   "updatedAt": "2026-11-14T15:16:43.783Z",
   "approval": {
@@ -60,7 +60,7 @@
 
 `retrieve().bodyToMono(...)` 组装请求管道。下方新建的 WebClient 管道必须被订阅才会发起 HTTP 请求。订阅两次可能再次发出请求，因此应注意使用 `.block()` 读取一次后又返回该管道的代码。
 
-MVC 对单值 `Mono` 的适配类似 `DeferredResult`。结果准备好后，MVC 向 Servlet 容器重新派发以完成响应。线程池可能复用同一线程，因此不要假设重新派发线程一定不同于初始线程。响应未关闭时，连接和异步请求资源也会保留。返回 `Mono` 不会使整个 Servlet 响应写入都变为非阻塞。此例返回单值 JSON；流式传输和 SSE 是不同情况。[MVC 异步处理与 reactive 返回类型](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC 对单值 `Mono` 的适配类似 `DeferredResult`。结果准备好后，MVC 向 Servlet 容器重新派发以完成响应。线程池可能复用同一线程，因此不要假设重新派发线程一定不同于初始线程。响应未关闭时，连接和异步请求资源也会保留。返回 `Mono` 不会使整个 Servlet 响应写入都变为非阻塞。此例返回单值 JSON；流式传输和 SSE 是不同情况。[MVC 异步处理与 reactive 返回类型](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## 用两种方式调用同一个外部 API
 
@@ -107,7 +107,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` 作为 bean 复用，并显式使用 Reactor Netty 连接器。示例的 `HttpClient.create()` 使用默认共享事件循环和连接池，不会为每个出站请求创建专属 Netty 线程。`callbackThread` 是响应体生成后执行 `map` 的线程，不一定是写入最终 Servlet 响应的线程。这里没有添加 `publishOn` 等调度器切换。[WebClient 连接器和共享资源](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` 作为 bean 复用，并显式使用 Reactor Netty 连接器。示例的 `HttpClient.create()` 使用默认共享事件循环和连接池，不会为每个出站请求创建专属 Netty 线程。`callbackThread` 是响应体生成后执行 `map` 的线程，不一定是写入最终 Servlet 响应的线程。这里没有添加 `publishOn` 等调度器切换。[WebClient 连接器和共享资源](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -193,7 +193,7 @@ public class DemoApplication {
 
 `/block` 是用于比较的路径。能够以异步返回结束的控制器可像 `/async` 一样返回结果 `Mono`，交给 MVC 订阅。直接调用 `.subscribe()` 并先返回响应，会使出站调用的结果和错误脱离原始 HTTP 请求。[同步使用 WebClient 和控制器返回值](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-示例中三秒的 `timeout` 限制从订阅到收到值的时间，没有分别配置连接池获取、连接或单次响应读取的超时。HTTP 错误映射为 502，管道超时映射为 504。连接失败、空响应体和业务错误需要单独定义契约。`retrieve()` 默认将 HTTP 4xx 和 5xx 视为错误。[retrieve 错误处理](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+示例中三秒的 `timeout` 限制从订阅到收到值的时间，没有分别配置连接池获取、连接或单次响应读取的超时。HTTP 错误映射为 502，管道超时映射为 504。连接失败、空响应体和业务错误需要单独定义契约。`retrieve()` 默认将 HTTP 4xx 和 5xx 视为错误。[retrieve 错误处理](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### 本地运行
 

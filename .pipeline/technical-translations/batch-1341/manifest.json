@@ -86,11 +86,11 @@
       "translationKey": "2026-11-09-spring-mvc-webclient-execution",
       "source": {
         "path": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+        "sha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-1341/hi/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "ad33cb75a455aff0cbf1feb3ccdc2ca3922f864a7ea83a6dc53103d086b99ce7"
+        "sha256": "a393d81bdf19f15162da26ed76101da8cf42956d18e20fc866f025776268d424"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-1341/hi/2026-11-09-spring-mvc-webclient-execution.svg",

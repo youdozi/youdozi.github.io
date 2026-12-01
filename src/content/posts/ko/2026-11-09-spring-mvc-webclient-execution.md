@@ -5,7 +5,7 @@ updatedAt: "2026-11-09T04:58:17.626544+00:00"
 reviewedAt: "2026-11-09"
 reviewStatus: source-audited
 reviewScope: "Self-reviewed Korean Spring MVC/Reactor Netty guide. Real embedded Tomcat and loopback HTTP: 8 tests each with platform and virtual request threads on Azul JDK 21.0.1, Gradle 8.14.3 and Boot 3.5.16. No throughput benchmark, production DB/TLS or remote side-effect cancellation validation."
-reviewSources: ["https://docs.spring.io/spring-boot/3.5/reference/web/reactive.html#web.reactive.webflux", "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html", "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html", "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html", "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html", "https://docs.spring.io/spring-boot/3.5/reference/features/spring-application.html#features.spring-application.virtual-threads", "https://projectreactor.io/docs/core/release/reference/coreFeatures/schedulers.html"]
+reviewSources: ["https://docs.spring.io/spring-boot/3.5/reference/web/reactive.html#web.reactive.webflux", "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title", "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html", "https://docs.spring.io/spring-boot/3.5/reference/features/spring-application.html#features.spring-application.virtual-threads", "https://projectreactor.io/docs/core/release/reference/coreFeatures/schedulers.html"]
 language: ko
 translationKey: 2026-11-09-spring-mvc-webclient-execution
 routeSlug: 2026-11-09-spring-mvc-webclient-execution
@@ -40,7 +40,7 @@ Boot 3.5에서는 `spring-boot-starter-web`과 `spring-boot-starter-webflux`를 
 
 `retrieve().bodyToMono(...)`는 요청 파이프라인을 조립합니다. 아래처럼 새로 만든 WebClient 파이프라인은 구독해야 HTTP 요청이 시작됩니다. 같은 파이프라인을 두 번 구독하면 요청도 다시 발생할 수 있으므로 `.block()`으로 한 번 읽고 다시 반환하는 코드는 주의해야 합니다.
 
-MVC의 단일 값 `Mono` 반환은 `DeferredResult`와 유사하게 적응됩니다. 결과가 준비되면 Servlet 컨테이너로 재디스패치해 응답을 마칩니다. 풀에서 같은 스레드를 다시 사용할 수도 있으므로 재디스패치 스레드가 최초 스레드와 반드시 다르다고 가정하지 않습니다. 응답이 열려 있는 동안 연결과 비동기 요청 자원도 남아 있습니다. `Mono` 반환도 Servlet 응답 쓰기 전체를 논블로킹으로 바꾸지는 않습니다. 이 예제는 단일 값 JSON이며 스트리밍·SSE와는 구분합니다. [MVC 비동기 처리와 reactive 반환 타입](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC의 단일 값 `Mono` 반환은 `DeferredResult`와 유사하게 적응됩니다. 결과가 준비되면 Servlet 컨테이너로 재디스패치해 응답을 마칩니다. 풀에서 같은 스레드를 다시 사용할 수도 있으므로 재디스패치 스레드가 최초 스레드와 반드시 다르다고 가정하지 않습니다. 응답이 열려 있는 동안 연결과 비동기 요청 자원도 남아 있습니다. `Mono` 반환도 Servlet 응답 쓰기 전체를 논블로킹으로 바꾸지는 않습니다. 이 예제는 단일 값 JSON이며 스트리밍·SSE와는 구분합니다. [MVC 비동기 처리와 reactive 반환 타입](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## 같은 외부 API를 두 방식으로 호출하기
 
@@ -87,7 +87,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient`는 빈으로 재사용하고 커넥터를 Reactor Netty로 명시합니다. 이 예제의 `HttpClient.create()`는 기본 공유 이벤트 루프와 연결 풀을 사용합니다. 외부 요청마다 전용 Netty 스레드가 하나씩 생기는 구조는 아닙니다. `callbackThread`는 응답 본문이 만들어진 뒤 실행하는 `map`의 스레드이며, 최종 Servlet 응답 쓰기 스레드를 뜻하지 않습니다. 이 코드에는 `publishOn` 같은 스케줄러 전환을 넣지 않았습니다. [WebClient 커넥터와 공유 자원](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient`는 빈으로 재사용하고 커넥터를 Reactor Netty로 명시합니다. 이 예제의 `HttpClient.create()`는 기본 공유 이벤트 루프와 연결 풀을 사용합니다. 외부 요청마다 전용 Netty 스레드가 하나씩 생기는 구조는 아닙니다. `callbackThread`는 응답 본문이 만들어진 뒤 실행하는 `map`의 스레드이며, 최종 Servlet 응답 쓰기 스레드를 뜻하지 않습니다. 이 코드에는 `publishOn` 같은 스케줄러 전환을 넣지 않았습니다. [WebClient 커넥터와 공유 자원](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -173,7 +173,7 @@ public class DemoApplication {
 
 `/block`은 동작 비교용 경로입니다. 비동기 반환으로 끝낼 수 있는 컨트롤러라면 `/async`처럼 결과 `Mono`를 반환해 MVC가 구독하도록 할 수 있습니다. 직접 `.subscribe()`를 호출하고 먼저 응답하면 외부 호출의 결과·오류가 원래 HTTP 요청과 분리됩니다. [WebClient 동기 사용과 컨트롤러 반환](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-예제의 `timeout(3초)`는 구독 후 값이 전달될 때까지의 제한입니다. 커넥션 풀 획득·연결·각 응답 읽기 제한을 각각 설정한 것은 아닙니다. HTTP 오류는 502, 이 파이프라인의 시간 초과는 504로 바꿉니다. 연결 실패·빈 본문·업무 오류의 계약은 별도로 정해야 합니다. `retrieve()`는 기본적으로 HTTP 4xx·5xx를 오류로 처리합니다. [retrieve의 오류 처리](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+예제의 `timeout(3초)`는 구독 후 값이 전달될 때까지의 제한입니다. 커넥션 풀 획득·연결·각 응답 읽기 제한을 각각 설정한 것은 아닙니다. HTTP 오류는 502, 이 파이프라인의 시간 초과는 504로 바꿉니다. 연결 실패·빈 본문·업무 오류의 계약은 별도로 정해야 합니다. `retrieve()`는 기본적으로 HTTP 4xx·5xx를 오류로 처리합니다. [retrieve의 오류 처리](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### 로컬에서 실행하기
 
