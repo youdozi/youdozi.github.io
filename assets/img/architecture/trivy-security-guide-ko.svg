@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 400 194" width="400" height="194" role="img" aria-labelledby="title">
+  <title id="title">PR의 소스·설정을 검사해 JSON으로 저장합니다. 최종 이미지에서는 취약점과 SBOM을 각각 기록하고, CI 예시에서 HIGH·CRITICAL 탐지를 배포 판단에 사용합니다.</title>
+  <rect width="400" height="194" rx="12" fill="#eef4f7"/>
+  <rect x="10" y="10" width="380" height="42" rx="8" fill="#234b64"/>
+  <rect x="10" y="76" width="380" height="42" rx="8" fill="#fff" stroke="#9bb4c3"/>
+  <rect x="10" y="142" width="380" height="42" rx="8" fill="#fff" stroke="#9bb4c3"/>
+  <path d="M200 52v20m-5-5 5 5 5-5m-5 51v20m-5-5 5 5 5-5" fill="none" stroke="#4b697b" stroke-width="2"/>
+  <g text-anchor="middle" dominant-baseline="middle" font-family="system-ui,sans-serif" font-size="15">
+    <text x="200" y="32" fill="#fff">PR 소스·설정 → JSON 보고서</text>
+    <text x="200" y="98" fill="#183a50">최종 이미지 → 취약점 보고서·SBOM</text>
+    <text x="200" y="164" fill="#183a50">CI → HIGH·CRITICAL이면 종료 코드 1</text>
+  </g>
+</svg>
