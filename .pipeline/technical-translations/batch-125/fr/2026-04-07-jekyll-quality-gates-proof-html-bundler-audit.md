@@ -5,11 +5,11 @@ translationKey: "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit"
 title: "Contrôles qualité Astro : ce que prouvent les PR verts et les déploiements"
 description: "Séparer validation et déploiement Pages, puis contrôler le commit, les vérifications, l’artefact et les URL publiées."
 sourcePath: "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md"
-sourceSha256: "f5c09678ab191654be64bc9fd457df828066c7f199625a6b32c5d94a02200363"
+sourceSha256: "4f3f376eb12a8ae6a5b3ffc8d8851e31f8fdecbe1b106257fba876c257b08ab6"
 ---
-Une construction PR réussie établit que ses contrôles configurés ont réussi. Sur ce site, ce résultat ne publie pas le candidat : le déploiement en production exige en plus la ref `main`, un événement autorisé et une dépendance de construction réussie.
+Une construction PR réussie établit que ses contrôles configurés ont réussi. Sur ce site, ce résultat ne publie pas le candidat : le déploiement en production exige en plus la ref `main`, un événement autorisé et une dépendance de construction réussie. Lorsqu’un push sur `main` remplit les conditions, le site peut réutiliser les fichiers statiques vérifiés par une exécution réussie du PR.
 
-L’ancienne configuration Jekyll utilisait `proof-html` et `bundler-audit`. Le parcours Astro actuel utilise `site-checks.yml` pour la validation et `site-quality-gates.yml` pour le déploiement Pages. Les contrôles Ruby concernent toujours l’ancienne chaîne d’outils ; ils n’auditent pas les dépendances npm utilisées pour construire ce site.
+**Ancien exercice avec Jekyll.** La configuration Jekyll utilisait `proof-html` et `bundler-audit`. Le parcours Astro actuel utilise `site-checks.yml` pour la validation et `site-quality-gates.yml` pour le déploiement Pages. Les contrôles Ruby concernent toujours l’ancienne chaîne d’outils ; ils n’auditent pas les dépendances npm utilisées pour construire ce site.
 
 ## Séparer validation et déploiement
 
@@ -27,6 +27,28 @@ Les contrôles configurés couvrent des échecs différents :
 | `npm run build` | Sortie statique, liens internes, images, ancres et couverture de migration |
 
 Un contrôle de lien interne n’établit pas la disponibilité des URL externes. Un exemple réussi n’établit pas tous les comportements de production, et un article bien formé peut toujours contenir une affirmation sans preuve. Le workflow actif n’exécute pas non plus d’audit général des vulnérabilités npm.
+
+## Quand GitHub Pages réutilise un build de PR
+
+Après un nouveau build dont les vérifications ont réussi, le workflow conserve `dist` dans deux artefacts Actions. `site-build-output` contient les fichiers générés, y compris les fichiers cachés. `site-build-evidence` enregistre le dépôt, l’identifiant d’exécution et le numéro de tentative, le commit extrait, l’identifiant de l’arbre Git et l’empreinte du site. Le schéma ci-dessus et l’exemple JavaScript ci-dessous décrivent les conditions de déploiement. Le [workflow réutilisable](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/.github/workflows/site-checks.yml) et le [script de gestion des artefacts](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/ci_artifact.py) décident de la réutilisation.
+
+**Rechercher un candidat.** Après le checkout, le workflow recherche un candidat uniquement pour un push sur `main` qui demande un artefact Pages. Il examine les PR associées au commit extrait et exige une PR fusionnée dans `main`, dont les deux branches appartiennent au même dépôt et dont le `merge_commit_sha` correspond au SHA extrait. Il consulte jusqu’à 20 exécutions réussies de `pull_request` dans `site-quality-gates.yml` dont le `head_sha` correspond au `head.sha` actuel de la PR. Il retient la première avec exactement un artefact non expiré de chaque nom et une preuve qui passe la vérification suivante.
+
+**Vérifier la preuve avant de télécharger le site.** Le script vérifie la taille de l’archive et compare son SHA-256 à l’empreinte publiée par GitHub. Il lit l’unique fichier JSON de l’archive, également soumis à une limite de taille. Il vérifie le schéma, le dépôt, l’identifiant d’exécution et la tentative, le chemin du workflow, l’événement et la réussite. L’exécution et son dépôt de tête doivent appartenir à ce même dépôt. Il compare ensuite l’identifiant d’arbre enregistré à `HEAD^{tree}`. Cet identifiant désigne l’instantané suivi par Git, avec les chemins, le contenu et le mode des fichiers. Le SHA de la branche de la PR permet de retrouver les exécutions. Le test de la PR peut utiliser le commit de fusion provisoire de GitHub, dont le SHA peut différer du commit final même si leurs arbres coïncident. Le SHA extrait est enregistré pour référence et l’identifiant d’arbre sert à la comparaison. À ce stade, le script vérifie le format de l’empreinte du site.
+
+**Vérifier le site téléchargé ou relancer le build.** Si la recherche ne trouve aucune preuve recevable, ou si la recherche ou le contrôle de la preuve rencontre une erreur gérée, le workflow lance le build et ses vérifications. Une exécution manuelle sur `main` suit directement ce parcours. Une fois l’exécution sélectionnée, le workflow télécharge `site-build-output`, contrôle de nouveau l’arbre et recalcule l’empreinte du site à partir des chemins triés et de leurs SHA-256, fichiers cachés compris. Le script compare l’empreinte recalculée à celle de la preuve. Il rejette les liens symboliques, les fichiers de métadonnées du dépôt, les sites vides et ceux sans `index.html`. Si le téléchargement ou la vérification échoue à ce stade, le job échoue et le déploiement est bloqué. Si le parcours choisi réussit, le workflow empaquette le `dist` obtenu pour Pages. Les [tests du script](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py) couvrent l’admissibilité des candidats, les incohérences de la preuve et les changements d’empreinte des fichiers.
+
+**Observation sur la PR #255.** L’[exécution de la PR](https://github.com/youdozi/youdozi.github.io/actions/runs/46573221259) a construit le site à partir du commit de fusion provisoire de GitHub et enregistré la preuve. Son job de déploiement a été ignoré. L’[exécution du push sur main](https://github.com/youdozi/youdozi.github.io/actions/runs/46575656879) a choisi cette exécution de la PR, puis téléchargé et vérifié son site. Elle a terminé le déploiement sur Pages sans nouveau build. Les commandes en lecture seule ci-dessous nécessitent une GitHub CLI authentifiée. La première colonne a montré deux SHA de commit distincts et la deuxième un identifiant d’arbre identique, `669e716061122e3a8c2ea50cad00816be60a2216`. Ces commandes comparent les métadonnées Git des deux exécutions. Les journaux Actions consignent la vérification de l’artefact et le déploiement.
+
+```sh
+repo=youdozi/youdozi.github.io
+for commit in \
+  bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
+  2a4ad85b4c3d0e58b432823e7b546275c89515a0
+do
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
+done
+```
 
 ## Reproduire les contrats de déploiement sélectionnés
 
@@ -111,6 +133,8 @@ C’est un modèle de la condition ref/événement sélectionnée et d’une dé
 
 Après approbation et fusion d’un candidat, inspectez le commit, le résultat de construction et le job de déploiement de l’exécution principale. Une exécution PR verte avec `deploy: skipped` est attendue ; une construction réussie seule ne prouve pas la publication. Le job Pages utilise l’artefact vérifié selon le [modèle de déploiement Astro Pages](https://docs.astro.build/en/guides/deploy/github/).
 
-Ouvrez l’article public et ses liens de langue, puis vérifiez l’URL canonique, les dates des sources et l’entrée du sitemap. IndexNow s’exécute après le déploiement avec des étapes tolérant les échecs : il peut donc échouer alors que Pages réussit. L’acceptation d’une notification et la présence dans le sitemap ne prouvent pas non plus l’indexation ou les impressions dans les moteurs de recherche.
+Une fois le job de déploiement réussi, ouvrez l’article public et ses liens de langue, puis vérifiez l’URL canonique, les dates des sources et l’entrée du sitemap. IndexNow s’exécute après le déploiement avec des étapes tolérant les échecs : il peut donc échouer alors que Pages réussit. L’acceptation d’une notification et la présence dans le sitemap ne prouvent pas non plus l’indexation ou les impressions dans les moteurs de recherche.
 
 L’[article sur le workflow des candidats](/en/posts/2026-04-07-jekyll-github-actions-content-pipeline/) explique la revue Draft PR préalable. Conservez les contrôles techniques et la décision de publication comme responsabilités distinctes ; aucun ne remplace la vérification des affirmations de l’article.
+
+Le [guide de vérification d’un déploiement Pages public](../2026-11-29-github-pages-live-check/) décrit les contrôles sur le site publié.

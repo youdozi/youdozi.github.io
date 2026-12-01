@@ -5,12 +5,12 @@ translationKey: "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit"
 title: "Astro 品質ゲート：PR が成功しても配備されない理由"
 description: "Astro の検証と GitHub Pages 公開を分ける。24 のモデルケースと6つの失敗変異でコミット参照、成功した依存ジョブ、配備条件を確認する。"
 sourcePath: "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md"
-sourceSha256: "f5c09678ab191654be64bc9fd457df828066c7f199625a6b32c5d94a02200363"
+sourceSha256: "4f3f376eb12a8ae6a5b3ffc8d8851e31f8fdecbe1b106257fba876c257b08ab6"
 ---
 
-PR ビルドの成功は、設定された検査が通った意味です。このサイトはそれだけで候補を公開しません。本番配備には `main` 参照、許可したイベント、依存ビルドの成功も必要です。
+PR ビルドの成功は、設定された検査が通った意味です。このサイトはそれだけで候補を公開しません。本番配備には `main` 参照、許可したイベント、依存ビルドの成功も必要です。 条件を満たす `main` への push では、成功した PR 実行で検査した静的ファイルを再利用できます。
 
-以前の Jekyll は `proof-html` と `bundler-audit` を使っていました。現行 Astro は `site-checks.yml` で検証し、`site-quality-gates.yml` で Pages を配備します。Ruby の検査は旧ツール向けで、サイト構築用の npm 依存は監査しません。
+**以前の Jekyll 実習。** Jekyll は `proof-html` と `bundler-audit` を使っていました。現行 Astro は `site-checks.yml` で検証し、`site-quality-gates.yml` で Pages を配備します。Ruby の検査は旧ツール向けで、サイト構築用の npm 依存は監査しません。
 
 ## 検証と配備を分ける
 
@@ -28,6 +28,28 @@ PR ビルドの成功は、設定された検査が通った意味です。こ�
 | `npm run build` | 静的出力、内部リンク、画像、アンカー、移行範囲 |
 
 内部リンク検査は外部 URL の利用可否を証明しません。例が通っても全本番動作を保証せず、形式が正しい記事にも根拠のない主張はあり得ます。現行処理は一般的な npm 脆弱性監査も行いません。
+
+## GitHub Pages が PR のビルドを再利用する条件
+
+新規ビルドが検査を通過すると、ワークフローは `dist` を 二つの Actions アーティファクトに分けて保存します。`site-build-output` には隠しファイルを含む生成ファイルが入り、`site-build-evidence` にはリポジトリ、実行 ID と試行番号、チェックアウトしたコミット、Git ツリー ID、サイトのダイジェストが入ります。上の図と下の JavaScript の例はデプロイ条件を扱います。再利用の判定は[再利用可能なワークフロー](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/.github/workflows/site-checks.yml)と[アーティファクト検証スクリプト](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/ci_artifact.py)が行います。
+
+**候補を探す。** チェックアウト後、Pages アーティファクトが要求された `main` への push に限って候補を探します。チェックアウトしたコミットに関連する PR のうち、`main` にマージ済みで、両ブランチが同じリポジトリにあり、`merge_commit_sha` がチェックアウトした SHA と一致する PR が対象です。`head_sha` が PR の現在の `head.sha` と一致する `pull_request` について、成功した `site-quality-gates.yml` の実行を最大 20 件取得します。有効期限内のアーティファクトが名前ごとに一つずつあり、次の証跡検証に通った最初の実行を選びます。
+
+**サイトをダウンロードする前に証跡を検証する。** スクリプトは証跡のアーカイブのサイズを確認し、SHA-256 を GitHub が返した値と照合します。中にはサイズ制限付きの JSON ファイルが一つだけ入ります。スキーマ、リポジトリ、実行 ID と試行番号、ワークフローのパス、イベントと成功結果を確認します。実行のリポジトリと head 側のリポジトリもこのリポジトリである必要があります。そのうえで記録されたツリー ID を `HEAD^{tree}` と比較します。ツリー ID は Git が追跡するファイルのパス、内容、モードを含むスナップショットを示します。PR ブランチの head SHA は実行の検索に使います。PR の検査で GitHub のテストマージコミットをチェックアウトした場合、最終コミットと同じツリーでも SHA は異なることがあります。証跡には参照用にコミット SHA を記録し、この比較にはツリー ID を使います。この時点で確認するサイトのダイジェストは形式だけです。
+
+**取得したサイトを検証するか、新たにビルドする。** 条件を満たす証跡がない場合や、検索や証跡の確認で処理対象のエラーが発生した場合は、新規ビルドと設定済みの検査を実行します。`main` の手動実行も直接この経路に入ります。実行を選べた場合は `site-build-output` をダウンロードし、ツリーを再確認します。隠しファイルを含むファイルのパスをソートし、各ファイルの SHA-256 とともにサイトのダイジェストを再計算し、証跡に記録された値と照合します。シンボリックリンク、リポジトリのメタデータ、空のサイト、`index.html` のないサイトは拒否します。この段階でダウンロードや検証に失敗するとジョブが失敗し、デプロイは止まります。選ばれた経路が成功すると、できあがった `dist` を Pages 用にまとめます。[スクリプトのテスト](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py)では候補の条件、証跡の不一致、ファイルのハッシュ変更を検査します。
+
+**PR #255 の実行記録。** [PR の実行](https://github.com/youdozi/youdozi.github.io/actions/runs/46573221259)は GitHub のテストマージコミットをチェックアウトしてビルドし、証跡を保存しました。デプロイジョブはスキップされました。[main への push の実行](https://github.com/youdozi/youdozi.github.io/actions/runs/46575656879)はその PR 実行を選び、サイトをダウンロードして検証しました。新規ビルドをスキップし、Pages へのデプロイジョブを完了しました。下の読み取り専用コマンドには認証済みの GitHub CLI が必要です。確認結果では、最初の列のコミット SHA は異なり、次の列のツリー ID は両方とも `669e716061122e3a8c2ea50cad00816be60a2216` でした。コマンドで比較するのはこの 二つの実行の Git メタデータです。アーティファクトの検証とデプロイは Actions のログで確認できます。
+
+```sh
+repo=youdozi/youdozi.github.io
+for commit in \
+  bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
+  2a4ad85b4c3d0e58b432823e7b546275c89515a0
+do
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | @tsv'
+done
+```
 
 ## 選んだ配備契約を再現する
 
@@ -112,6 +134,8 @@ console.log(`${cases} policy-model combinations and ${mutations.length} rejected
 
 承認してマージしたら main のコミット、ビルド結果、配備ジョブを調べます。成功 PR の `deploy: skipped` は想定どおりで、ビルド成功だけでは公開の証拠になりません。Pages は [Astro Pages 配備パターン](https://docs.astro.build/en/guides/deploy/github/)に沿って検査済み成果物を使います。
 
-公開記事と言語リンクを開き、canonical URL、情報源の日付、サイトマップを確認します。IndexNow は配備後の失敗許容ステップなので Pages 成功でも失敗し得ます。通知受付やサイトマップ掲載は検索の登録、表示の証明ではありません。
+デプロイジョブが成功したら、公開サイトを確認します。公開記事と言語リンクを開き、canonical URL、情報源の日付、サイトマップを確認します。IndexNow は配備後の失敗許容ステップなので Pages 成功でも失敗し得ます。通知受付やサイトマップ掲載は検索の登録、表示の証明ではありません。
 
 [候補ワークフローの記事](/en/posts/2026-04-07-jekyll-github-actions-content-pipeline/)が前段の Draft PR レビューを説明します。技術検査と公開判断は別の責任として保ち、どちらも主張の確認の代わりにはしません。
+
+[GitHub Pages の公開結果を確認するガイド](../2026-11-29-github-pages-live-check/)では、公開サイトの確認手順を説明します。
