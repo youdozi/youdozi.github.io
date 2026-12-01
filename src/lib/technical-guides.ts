@@ -256,7 +256,8 @@ export function categoryGuide(term:string,lang:Language,all:Entry[]):CategoryGui
   const selected=new Set(sections.flatMap(s=>s.entries.map(e=>e.translationKey)));
   const extras=items.filter(e=>!selected.has(e.translationKey));const ordered=[...sections.flatMap(s=>s.entries),...extras];
   const commonCopy=localized?.common||common[lang as 'en'|'ko'];
-  return {...definition,...commonCopy,extra:'extra' in definition?definition.extra:commonCopy.extra,lang,url:`/${lang}/categories/${term}/`,listAnchor:'articles',sections,extras,ordered,
+  const extra='extra' in definition&&typeof definition.extra==='string'?definition.extra:commonCopy.extra;
+  return {...definition,...commonCopy,extra,lang,url:`/${lang}/categories/${term}/`,listAnchor:'articles',sections,extras,ordered,
     updatedAt:new Date(Math.max(pathUpdatedAt[term]||0,localized?copyUpdatedAt.getTime():updatedAt.getTime(),...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
 }
 export function categoryGuideAlternates(term:string,all:Entry[]) {
