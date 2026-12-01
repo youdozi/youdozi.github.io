@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-01",
+  "publishedAt": "2026-12-01T19:19:51.360344+09:00",
+  "articles": [
+    {
+      "id": "a4a6da4ee9dbb2cb",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/01/this-week-in-spring-december-1st-2026",
+      "publishedAt": "2026-12-01T00:00:00+00:00",
+      "tags": [
+        "java"
+      ],
+      "editions": {
+        "en": {
+          "title": "Spring AI 2.1.0 DecisionModel and BootUI 2.6.0",
+          "summary": "The 12/1 This Week in Spring roundup highlighted DecisionModel after Spring AI 2.1.0 reached GA on 11/20 and the Spring AI team published its API walkthrough on 11/26. DecisionModel evaluates several questions about the same input in a single call using predefined yes/no, choice, or score answers, for example to classify and route support tickets, with per-option and per-level probabilities available when the provider returns them. BootUI 2.6.0, released on 11/27, updates a separate project's local developer console for Spring Boot so recorded-request investigations retain saved filters, and removes offline CLI archive commands in favor of the running app's browser UI or REST endpoints.",
+          "claims": [
+            {
+              "text": "The 12/1 This Week in Spring roundup highlighted DecisionModel after Spring AI 2.1.0 reached GA on 11/20 and the Spring AI team published its API walkthrough on 11/26.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Spring AI 2.1 DecisionModel API Announcement"
+                },
+                {
+                  "document_id": 1,
+                  "quote": "Spring AI 2.1.0 has been released and is now available from Maven Central"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "Spring AI 2.1 adds a DecisionModel API for these decisions."
+                }
+              ]
+            },
+            {
+              "text": "DecisionModel evaluates several questions about the same input in a single call using predefined yes/no, choice, or score answers, for example to classify and route support tickets, with per-option and per-level probabilities available when the provider returns them.",
+              "evidence": [
+                {
+                  "document_id": 2,
+                  "quote": "Three typed questions, three typed answers, in one call:"
+                },
+                {
+                  "document_id": 3,
+                  "quote": "when the provider reports them, the probability of each option."
+                },
+                {
+                  "document_id": 3,
+                  "quote": "When the provider reports them, getProbabilities() also has the probability of each level."
+                }
+              ]
+            },
+            {
+              "text": "BootUI 2.6.0, released on 11/27, updates a separate project's local developer console for Spring Boot so recorded-request investigations retain saved filters, and removes offline CLI archive commands in favor of the running app's browser UI or REST endpoints.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "a local-only developer console for Spring Boot"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Recorded investigations retain saved filters, literal search"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Offline CLI archive commands are removed; use the running application's browser or REST endpoints"
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              1,
+              2
+            ],
+            "affectedAudience": [
+              2
+            ],
+            "conditions": [
+              1,
+              2
+            ]
+          }
+        },
+        "ko": {
+          "title": "Spring AI 2.1.0 DecisionModel과 BootUI 2.6.0",
+          "summary": "Spring AI 2.1.0은 11/20에 정식 출시됐고 Spring AI 팀은 11/26에 DecisionModel API 해설을 공개했으며, 12/1 Spring 주간 글에서 이 API를 소개했습니다. DecisionModel은 같은 입력에 대해 예/아니오·선택형·점수형으로 답이 정해진 여러 질문을 한 번에 평가해, 예를 들어 고객 문의를 분류하고 담당 팀에 배정하는 데 쓸 수 있으며, 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다. 독립 프로젝트인 BootUI는 Spring Boot용 로컬 개발자 콘솔로, 11/27 출시된 2.6.0에서는 기록된 요청을 조사할 때 저장한 필터가 유지되며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트에서 기록을 조회합니다.",
+          "claims": [
+            {
+              "text": "Spring AI 2.1.0은 11/20에 정식 출시됐고 Spring AI 팀은 11/26에 DecisionModel API 해설을 공개했으며, 12/1 Spring 주간 글에서 이 API를 소개했습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Spring AI 2.1 DecisionModel API Announcement"
+                },
+                {
+                  "document_id": 1,
+                  "quote": "Spring AI 2.1.0 has been released and is now available from Maven Central"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "Spring AI 2.1 adds a DecisionModel API for these decisions."
+                }
+              ]
+            },
+            {
+              "text": "DecisionModel은 같은 입력에 대해 예/아니오·선택형·점수형으로 답이 정해진 여러 질문을 한 번에 평가해, 예를 들어 고객 문의를 분류하고 담당 팀에 배정하는 데 쓸 수 있으며, 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다.",
+              "evidence": [
+                {
+                  "document_id": 2,
+                  "quote": "Three typed questions, three typed answers, in one call:"
+                },
+                {
+                  "document_id": 3,
+                  "quote": "when the provider reports them, the probability of each option."
+                },
+                {
+                  "document_id": 3,
+                  "quote": "When the provider reports them, getProbabilities() also has the probability of each level."
+                }
+              ]
+            },
+            {
+              "text": "독립 프로젝트인 BootUI는 Spring Boot용 로컬 개발자 콘솔로, 11/27 출시된 2.6.0에서는 기록된 요청을 조사할 때 저장한 필터가 유지되며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트에서 기록을 조회합니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "a local-only developer console for Spring Boot"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Recorded investigations retain saved filters, literal search"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "Offline CLI archive commands are removed; use the running application's browser or REST endpoints"
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              1,
+              2
+            ],
+            "affectedAudience": [
+              2
+            ],
+            "conditions": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://spring.io/blog/2026/12/01/this-week-in-spring-december-1st-2026/",
+          "sha256": "f2a03fab9d335f70e928a858bf8c49b73faca412d86a45e3e28062c055e5b0ac"
+        },
+        {
+          "url": "https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/",
+          "sha256": "ef037f6575f0d8afee3f7caf79ced580eac0aafc840ed94e5c8d8da805f5c5b7"
+        },
+        {
+          "url": "https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges/",
+          "sha256": "0d5f000ebbed51105b6e227c223dd9898b8e3ed36a19df25358c6f8a1fbd63f6"
+        },
+        {
+          "url": "https://docs.spring.io/spring-ai/reference/api/decision.html",
+          "sha256": "656138f0d129b86f48b511e55934a9ce9f4ae662c2a31440a1e34d62798d55ea"
+        },
+        {
+          "url": "https://github.com/jdubois/boot-ui/blob/main/CHANGELOG.md#260---2026-11-27",
+          "sha256": "abe2cd40251b4440480a6a68d61ea69761a7978f77100ecde42c8b34a39a5d4f"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "direct",
+        "priority": "normal",
+        "reasons": [
+          "jvm-spring"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    }
+  ]
+}
