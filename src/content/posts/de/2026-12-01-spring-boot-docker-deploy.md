@@ -155,7 +155,8 @@ Wiederholen Sie die Health-Anfrage, während die Anwendung startet. Die Antworte
 ```bash
 (
   set -e
-  curl -fsS --retry 12 --retry-connrefused --max-time 5 http://127.0.0.1:8080/actuator/health
+  curl -fsS --retry 12 --retry-delay 2 --retry-max-time 30 --retry-connrefused \
+    --max-time 5 http://127.0.0.1:8080/actuator/health
   printf '\n'
   curl -fsS --max-time 5 http://127.0.0.1:8080/
   printf '\n'
