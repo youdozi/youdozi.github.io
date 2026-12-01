@@ -8,7 +8,7 @@
   "kind": "post",
   "publishedAt": "2026-11-30T22:16:27+09:00",
   "categories": [
-    "troubleshooting"
+    "tips"
   ],
   "tags": [
     "hardware"
