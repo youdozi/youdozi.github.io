@@ -37,7 +37,7 @@ Use Docker Desktop’s Linux VM to rehearse replacing and rolling back a Spring 
 
 ![Build two release images and push them to a local registry. Record the push digests, run Compose pull and up, then check health and version. Repeat with the previous digest after the replacement.](/assets/img/architecture/spring-docker-rehearsal-en.svg)
 
-If the replacement fails, run the same checks with the last known good digest. After a successful replacement, switch back as well to rehearse recovery.
+The first three steps in the diagram apply to each release. If the replacement fails, run the same checks with the last known good digest. After a successful replacement, switch back as well to rehearse recovery.
 
 ## What to verify in each environment
 
@@ -227,7 +227,7 @@ ExecStop=/usr/bin/docker compose -p spring-rehearsal --env-file release-current.
 WantedBy=multi-user.target
 ```
 
-Verify and register the unit. Check its initial service status and HTTP responses, then reboot the test VM to exercise the boot path.
+Verify and register the unit. Run the status and HTTP checks below before rebooting the test VM, then repeat them after it starts.
 
 ```bash
 (

@@ -37,7 +37,7 @@ Docker Desktop의 Linux VM에서 Spring Boot 이미지 교체와 복구를 연�
 
 ![두 릴리스 이미지를 빌드하고 로컬 레지스트리에 푸시합니다. 푸시 다이제스트를 저장하고 Compose pull과 up을 실행한 뒤 헬스와 버전을 확인합니다. 교체 뒤에는 직전 다이제스트로 같은 절차를 반복합니다.](/assets/img/architecture/spring-docker-rehearsal-ko.svg)
 
-교체에 실패하면 직전 정상 다이제스트로 같은 검사를 반복합니다. 정상 교체 뒤에도 마지막에 이전 버전으로 돌아가 복구 절차를 연습합니다.
+그림의 첫 세 단계는 두 릴리스 각각에 적용합니다. 교체에 실패하면 직전 정상 다이제스트로 같은 검사를 반복합니다. 정상 교체 뒤에도 마지막에 이전 버전으로 돌아가 복구 절차를 연습합니다.
 
 ## 환경별로 확인할 항목
 
@@ -227,7 +227,7 @@ ExecStop=/usr/bin/docker compose -p spring-rehearsal --env-file release-current.
 WantedBy=multi-user.target
 ```
 
-유닛을 검사하고 등록합니다. 시작한 서비스의 상태와 HTTP를 확인한 후 실습 VM을 재부팅해 부팅 경로를 시험합니다.
+유닛을 검사하고 등록합니다. 아래 상태·HTTP 검사 블록을 먼저 실행하고, 실습 VM을 재부팅한 뒤 같은 블록을 다시 실행합니다.
 
 ```bash
 (

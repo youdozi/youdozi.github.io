@@ -37,7 +37,7 @@ La VM Linux de Docker Desktop permet de répéter le remplacement d’une image 
 
 ![Construire deux images de version et les pousser vers le registre local. Enregistrer les digests du push, lancer Compose pull puis up et vérifier l’état de santé et la version. Après le remplacement, répéter avec le digest précédent.](/assets/img/architecture/spring-docker-rehearsal-fr.svg)
 
-Si le remplacement échoue, répétez les vérifications avec le dernier digest dont le fonctionnement a été confirmé. Même après un remplacement réussi, revenez à l’ancienne version pour répéter la procédure de reprise.
+Les trois premières étapes du schéma s’appliquent à chaque version. Si le remplacement échoue, répétez les vérifications avec le dernier digest dont le fonctionnement a été confirmé. Même après un remplacement réussi, revenez à l’ancienne version pour répéter la procédure de reprise.
 
 ## Que vérifier dans chaque environnement
 
@@ -227,7 +227,7 @@ ExecStop=/usr/bin/docker compose -p spring-rehearsal --env-file release-current.
 WantedBy=multi-user.target
 ```
 
-Vérifiez et enregistrez l’unité. Contrôlez d’abord l’état du service et les réponses HTTP, puis redémarrez la VM de test pour vérifier le démarrage automatique.
+Vérifiez et enregistrez l’unité. Lancez les contrôles d’état et des réponses HTTP ci-dessous avant de redémarrer la VM de test, puis répétez-les après le démarrage.
 
 ```bash
 (

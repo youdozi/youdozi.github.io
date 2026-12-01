@@ -37,7 +37,7 @@ La máquina virtual Linux de Docker Desktop permite ensayar el reemplazo de una 
 
 ![Construir las imágenes de dos versiones y subirlas al registro local. Guardar los digests de la subida, ejecutar Compose pull y up y comprobar el estado y la versión. Tras el reemplazo, repetir con el digest anterior.](/assets/img/architecture/spring-docker-rehearsal-es.svg)
 
-Si el reemplazo falla, repite las comprobaciones con el último digest que funcionaba. Si sale bien, vuelve igualmente a la versión anterior al final para ensayar la recuperación.
+Los tres primeros pasos del diagrama se aplican a cada versión. Si el reemplazo falla, repite las comprobaciones con el último digest que funcionaba. Si sale bien, vuelve igualmente a la versión anterior al final para ensayar la recuperación.
 
 ## Qué comprobar en cada entorno
 
@@ -227,7 +227,7 @@ ExecStop=/usr/bin/docker compose -p spring-rehearsal --env-file release-current.
 WantedBy=multi-user.target
 ```
 
-Verifica y registra la unidad. Comprueba el estado inicial del servicio y las respuestas HTTP, luego reinicia la VM de pruebas para ensayar el arranque.
+Verifica y registra la unidad. Ejecuta las comprobaciones de estado y de respuestas HTTP que aparecen a continuación antes de reiniciar la VM de pruebas y repítelas después del arranque.
 
 ```bash
 (

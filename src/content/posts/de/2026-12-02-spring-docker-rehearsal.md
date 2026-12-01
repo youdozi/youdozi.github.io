@@ -37,7 +37,7 @@ In der Linux-VM von Docker Desktop lässt sich der Austausch eines Spring-Boot-I
 
 ![Zwei Release-Images bauen und in die lokale Registry pushen. Die ausgegebenen Digests speichern, Compose pull und up ausführen und Health und Version prüfen. Nach dem Austausch mit dem vorherigen Digest wiederholen.](/assets/img/architecture/spring-docker-rehearsal-de.svg)
 
-Schlägt der Austausch fehl, folgen dieselben Prüfungen mit dem letzten funktionsfähigen Digest. Auch nach einem erfolgreichen Austausch wird zur Übung auf die alte Version zurückgewechselt.
+Die ersten drei Schritte im Diagramm gelten für jedes Release. Schlägt der Austausch fehl, folgen dieselben Prüfungen mit dem letzten funktionsfähigen Digest. Auch nach einem erfolgreichen Austausch wird zur Übung auf die alte Version zurückgewechselt.
 
 ## Was in welcher Umgebung geprüft werden kann
 
@@ -227,7 +227,7 @@ ExecStop=/usr/bin/docker compose -p spring-rehearsal --env-file release-current.
 WantedBy=multi-user.target
 ```
 
-Die Unit prüfen und registrieren. Zunächst den Dienststatus und die HTTP-Antworten prüfen, danach die Test-VM neu starten, um den Bootpfad zu testen.
+Die Unit prüfen und registrieren. Die folgenden Status- und HTTP-Prüfungen vor dem Neustart der Test-VM ausführen und nach dem Boot wiederholen.
 
 ```bash
 (

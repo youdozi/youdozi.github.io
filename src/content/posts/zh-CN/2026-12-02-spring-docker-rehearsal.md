@@ -37,7 +37,7 @@
 
 ![构建两个版本的镜像并推送到本地镜像仓库。保存推送返回的摘要，执行 Compose pull 和 up，再检查健康状态与版本。替换后用上一个摘要重复操作。](/assets/img/architecture/spring-docker-rehearsal-zh-CN.svg)
 
-替换失败时，使用上一个已知正常的摘要重新检查。即使替换成功，最后也切回旧版本，演练恢复过程。
+图中的前三步对两个版本分别执行。替换失败时，使用上一个已知正常的摘要重新检查。即使替换成功，最后也切回旧版本，演练恢复过程。
 
 ## 各环境的检查项
 
@@ -227,7 +227,7 @@ ExecStop=/usr/bin/docker compose -p spring-rehearsal --env-file release-current.
 WantedBy=multi-user.target
 ```
 
-验证并注册单元。先检查服务状态和 HTTP 响应，再重启测试虚拟机以验证开机路径。
+验证并注册单元。先运行下方的状态和 HTTP 检查，重启测试虚拟机后再运行一遍。
 
 ```bash
 (
