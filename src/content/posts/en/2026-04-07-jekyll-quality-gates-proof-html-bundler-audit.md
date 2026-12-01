@@ -29,10 +29,15 @@ reviewSources:
   - https://github.com/youdozi/youdozi.github.io/blob/main/.github/workflows/dev-content-pipeline.yml
   - https://github.com/youdozi/youdozi.github.io/blob/main/.github/workflows/site-quality-gates.yml
   - https://github.com/youdozi/youdozi.github.io/blob/main/.github/workflows/site-checks.yml
+  - https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/.github/workflows/site-checks.yml
+  - https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/ci_artifact.py
+  - https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py
+  - https://github.com/youdozi/youdozi.github.io/actions/runs/46573221259
+  - https://github.com/youdozi/youdozi.github.io/actions/runs/46575656879
 ---
-A passing PR build establishes that its configured checks passed. On this site, that result does not publish the candidate: production deployment additionally requires the `main` ref, an allowed event and a successful build dependency.
+A passing PR build establishes that its configured checks passed. On this site, that result does not publish the candidate: production deployment additionally requires the `main` ref, an allowed event and a successful build dependency. On a qualifying `main` push, the site can reuse the static files checked by a successful PR run.
 
-The earlier Jekyll setup used `proof-html` and `bundler-audit`. The current Astro path uses `site-checks.yml` for validation and `site-quality-gates.yml` for Pages deployment. Ruby checks still concern the legacy toolchain; they do not audit the npm dependencies used to build this site.
+**Earlier Jekyll exercise.** The Jekyll setup used `proof-html` and `bundler-audit`. The current Astro path uses `site-checks.yml` for validation and `site-quality-gates.yml` for Pages deployment. Ruby checks still concern the legacy toolchain; they do not audit the npm dependencies used to build this site.
 
 ## Separate validation from deployment
 
@@ -50,6 +55,28 @@ The configured checks cover different failures:
 | `npm run build` | Static output plus internal links, images, anchors and migration coverage |
 
 An internal-link check does not establish external URL availability. A passing example does not establish every production behavior, and a well-formed article can still make an unsupported claim. The active workflow also does not run a general npm vulnerability audit.
+
+## When GitHub Pages reuses a PR build
+
+After a fresh build passes its checks, the workflow seals `dist` into two Actions artifacts. `site-build-output` contains the generated files, including hidden ones. `site-build-evidence` records the repository, run and attempt IDs, checked-out commit, Git tree ID and site digest. The diagram above and the JavaScript example below cover the deployment gate. The [reusable workflow](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/.github/workflows/site-checks.yml) and [artifact helper](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/ci_artifact.py) implement the reuse decision.
+
+**Find the candidate.** After checkout, the workflow looks for a candidate only on a `main` push that requested a Pages artifact. It looks up PRs associated with the checked-out commit and requires a merged PR into `main`, with both branches in this repository and `merge_commit_sha` equal to the checked-out SHA. It searches up to 20 successful `pull_request` runs of `site-quality-gates.yml` for the PR's current `head_sha` and requires exactly one unexpired artifact of each name in the candidate run.
+
+**Check the evidence before downloading the site.** The helper checks the evidence archive size and SHA-256 against the digest reported by GitHub, then reads its sole, size-limited JSON file. It checks the schema, repository, run ID and attempt, workflow path, event and success, and compares the recorded tree ID with `HEAD^{tree}`. That ID identifies the tracked snapshot, including paths, file contents and modes. A PR branch head SHA selects the runs. The PR checkout can be GitHub's test merge commit, whose SHA can differ from the final commit even when both have the same tree. The evidence records the checked-out commit SHA for reference and uses the tree ID for this comparison. At this point the helper has checked the format of the recorded site digest.
+
+**Verify the downloaded site or build anew.** If discovery finds no eligible evidence, or the lookup or evidence check throws a handled error, the workflow runs the build and its configured checks. A manual `main` run goes straight to that path. Once discovery selects a run, the workflow downloads `site-build-output`, checks the tree again and recomputes the site digest from sorted file paths and their SHA-256 hashes, including hidden files. The helper rejects symlinks, repository metadata files, and an empty site or a missing `index.html`. A download or verification failure at this stage fails the job and blocks deployment. Once the selected path succeeds, the workflow packages the resulting `dist` for Pages. The [helper tests](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py) exercise candidate eligibility, evidence mismatches and file digest changes.
+
+**Observed in PR #255.** The [PR run](https://github.com/youdozi/youdozi.github.io/actions/runs/46573221259) built and sealed the result of checking out GitHub's test merge commit. Its deploy job was skipped. The [main push run](https://github.com/youdozi/youdozi.github.io/actions/runs/46575656879) selected that PR run, downloaded and verified its site, skipped the new build and completed the Pages deploy job. The read-only commands below use an authenticated GitHub CLI. The first column showed two different commit SHAs and the second showed the same tree ID, `669e716061122e3a8c2ea50cad00816be60a2216`. These commands compare Git metadata from that run pair. The Actions logs record the artifact verification and deployment.
+
+```sh
+repo=youdozi/youdozi.github.io
+for commit in \
+  bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
+  2a4ad85b4c3d0e58b432823e7b546275c89515a0
+do
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+done
+```
 
 ## Reproduce the selected deployment contracts
 
@@ -134,6 +161,8 @@ This is a model of the selected ref/event condition plus a successful build depe
 
 After approving and merging a candidate, inspect the main run's commit, build result and deploy job. A green PR run with `deploy: skipped` is expected; a successful build alone is not proof of publication. The Pages job uses the checked artifact, following the [Astro Pages deployment pattern](https://docs.astro.build/en/guides/deploy/github/).
 
-Open the public article and its language links, then check the canonical URL, source dates and sitemap entry. IndexNow runs after deployment with failure-tolerant steps, so it can fail while Pages succeeds. Notification acceptance and sitemap presence also do not prove search-engine indexing or impressions.
+After the deploy job succeeds, open the public article and its language links, then check the canonical URL, source dates and sitemap entry. IndexNow runs after deployment with failure-tolerant steps, so it can fail while Pages succeeds. Notification acceptance and sitemap presence also do not prove search-engine indexing or impressions.
 
 The [candidate workflow article](/en/posts/2026-04-07-jekyll-github-actions-content-pipeline/) explains the preceding Draft PR review. Keep technical checks and the decision to publish as separate responsibilities; neither replaces checking the article's claims.
+
+The [guide to checking a live Pages deployment](../2026-11-29-github-pages-live-check/) walks through the public checks.

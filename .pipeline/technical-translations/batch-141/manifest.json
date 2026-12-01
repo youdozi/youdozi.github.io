@@ -73,11 +73,11 @@
       "translationKey": "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit",
       "source": {
         "path": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "f5c09678ab191654be64bc9fd457df828066c7f199625a6b32c5d94a02200363"
+        "sha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-141/hi/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "dcafc2286206d4e043405c17534591b6f88ae7366d051b25a7405989b7e5d508"
+        "sha256": "420fa43a5699c73bf12cd97fb65d3c9df6a9fae3df5751b071ee39290683ecd5"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-141/hi/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.diagram.json",

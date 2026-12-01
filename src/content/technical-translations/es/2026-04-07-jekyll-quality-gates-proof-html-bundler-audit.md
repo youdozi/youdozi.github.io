@@ -20,10 +20,10 @@
     "testing"
   ],
   "sourcePath": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-  "sourceSha256": "f5c09678ab191654be64bc9fd457df828066c7f199625a6b32c5d94a02200363",
-  "draftSha256": "dfb665d0db7f893f4017d2534c6fd7f88170fccce93e9f76ac60fc940fc344f8",
+  "sourceSha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19",
+  "draftSha256": "07b55b510c1394b907ee706b3b38cf9e10806842593ccc7976df60124501df63",
   "manifestPath": ".pipeline/technical-translations/batch-125/manifest.json",
-  "manifestSha256": "1934910c02dbe893b786124f1d296d7adf9efbe921d40b3d2cfbceb8f70b4b33",
+  "manifestSha256": "95d29f11bcf1053d1a6e8ce3159904b1d51fc9c56082b83a586b5b0cef50e59c",
   "publishedAt": "2026-10-31T15:35:43.034Z",
   "updatedAt": "2026-10-31T15:35:43.034Z",
   "approval": {
@@ -31,14 +31,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 125,
     "approvedAt": "2026-10-31T15:35:43.034Z",
-    "basis": "User explicitly requested applying all missing technical-post languages, review, verification and deployment on 2026-11-01, with standing PR merge authorization. Human approval denotes publication authorization; linguistic review is performed by AI, not human/native review."
+    "basis": "User explicitly requested applying all missing technical-post languages, review, verification and deployment on 2026-11-01, with standing PR merge authorization. Human approval denotes publication authorization; linguistic review is performed by AI, not human/native review. The editorial revision and updated hashes are submitted for review in the Pages build reuse PR."
   }
 }
 ---
 
-Una compilación PR correcta demuestra que pasaron sus controles configurados. Aquí no publica al candidato: producción requiere además ref `main`, evento permitido y dependencia de compilación correcta.
+Una compilación PR correcta demuestra que pasaron sus controles configurados. Aquí no publica al candidato: producción requiere además ref `main`, evento permitido y dependencia de compilación correcta. Si un push a `main` cumple las condiciones, el sitio puede reutilizar los archivos estáticos verificados en una ejecución exitosa del PR.
 
-Jekyll antes usaba `proof-html` y `bundler-audit`. Astro ahora usa `site-checks.yml` para validar y `site-quality-gates.yml` para Pages. Los controles Ruby afectan a las herramientas antiguas; no auditan las dependencias npm del sitio.
+**Práctica anterior con Jekyll.** Jekyll usaba `proof-html` y `bundler-audit`. Astro ahora usa `site-checks.yml` para validar y `site-quality-gates.yml` para Pages. Los controles Ruby afectan a las herramientas antiguas; no auditan las dependencias npm del sitio.
 
 ## Separar validación y despliegue
 
@@ -56,6 +56,28 @@ Las comprobaciones configuradas cubren fallos distintos:
 | `npm run build` | Salida estática, enlaces internos, imágenes, anclas y cobertura de migración |
 
 Comprobar enlaces internos no demuestra disponibilidad externa. Un ejemplo aprobado no verifica todo comportamiento productivo y un artículo válido puede tener afirmaciones sin respaldo. El workflow tampoco ejecuta una auditoría general de vulnerabilidades npm.
+
+## Cuándo reutiliza GitHub Pages una compilación del PR
+
+Tras una compilación nueva que supera las comprobaciones, el flujo conserva `dist` en dos artefactos de Actions. `site-build-output` contiene los archivos generados, incluidos los ocultos. `site-build-evidence` registra el repositorio, el ID de la ejecución y su intento, el commit extraído, el ID del árbol de Git y el resumen criptográfico del sitio. El diagrama anterior y el ejemplo de JavaScript de abajo describen las condiciones de despliegue. El [flujo reutilizable](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/.github/workflows/site-checks.yml) y el [script de artefactos](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/ci_artifact.py) deciden si se puede reutilizar la compilación.
+
+**Buscar un candidato.** Tras extraer el código, el flujo solo busca un candidato en un push a `main` que solicite un artefacto de Pages. Consulta los PR asociados al commit extraído y exige que el PR esté fusionado en `main`, que ambas ramas pertenezcan al mismo repositorio y que `merge_commit_sha` coincida con el SHA del commit extraído. Para el `head_sha` actual del PR, consulta hasta 20 ejecuciones exitosas de `pull_request` en `site-quality-gates.yml`. La ejecución candidata debe tener exactamente un artefacto vigente de cada nombre.
+
+**Comprobar la evidencia antes de descargar el sitio.** El script comprueba el tamaño y el SHA-256 del archivo de evidencia con el resumen que devuelve GitHub. El ZIP debe contener un único JSON, también con un límite de tamaño. Comprueba el esquema, el repositorio, el ID de ejecución y el intento, la ruta del flujo, el evento y el éxito. Compara el ID de árbol registrado con `HEAD^{tree}`. El ID identifica la instantánea de archivos que sigue Git, con sus rutas, contenidos y modos. El SHA de la rama del PR sirve para buscar ejecuciones. El PR puede analizar el commit de fusión de prueba de GitHub, cuyo SHA puede diferir del definitivo aunque el árbol coincida. El SHA extraído queda registrado como referencia y el árbol se usa para esta comparación. En este punto se comprueba el formato del resumen del sitio.
+
+**Verificar el sitio descargado o compilar de nuevo.** Si la búsqueda no encuentra evidencia admisible, o la consulta o comprobación de evidencia produce un error que el script contempla, el flujo ejecuta la compilación y sus comprobaciones. Una ejecución manual en `main` pasa directamente a esta ruta. Una vez seleccionada una ejecución, el flujo descarga `site-build-output`, comprueba el árbol otra vez y vuelve a calcular el resumen del sitio con las rutas ordenadas y sus hashes SHA-256, incluidos los archivos ocultos. El script rechaza enlaces simbólicos, archivos de metadatos del repositorio y sitios vacíos o sin `index.html`. Si falla la descarga o la verificación en esta fase, falla el job y se bloquea el despliegue. Si la ruta elegida termina correctamente, el flujo empaqueta el `dist` resultante para Pages. Las [pruebas del script](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py) cubren la admisión de candidatos, las discrepancias en la evidencia y los cambios en los hashes de archivos.
+
+**Observado en el PR #255.** La [ejecución del PR](https://github.com/youdozi/youdozi.github.io/actions/runs/46573221259) compiló el commit de fusión de prueba de GitHub y guardó la evidencia. El job de despliegue se omitió. La [ejecución del push a main](https://github.com/youdozi/youdozi.github.io/actions/runs/46575656879) seleccionó esa ejecución, descargó y verificó el sitio, omitió la compilación nueva y completó el despliegue de Pages. Los siguientes comandos de solo lectura requieren GitHub CLI autenticada. La primera columna mostró dos SHA de commit distintos y la segunda mostró el mismo ID de árbol, `669e716061122e3a8c2ea50cad00816be60a2216`. Los comandos comparan metadatos de Git de esas ejecuciones. Los registros de Actions documentan la verificación y el despliegue.
+
+```sh
+repo=youdozi/youdozi.github.io
+for commit in \
+  bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
+  2a4ad85b4c3d0e58b432823e7b546275c89515a0
+do
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+done
+```
 
 ## Reproducir los contratos de despliegue seleccionados
 
@@ -140,6 +162,8 @@ Es un modelo del ref/evento y dependencia correcta, no un intérprete Actions. P
 
 Tras aprobar y fusionar, inspecciona commit de main, compilación y tarea deploy. Un PR verde con `deploy: skipped` es normal; compilar bien no demuestra publicación. Pages usa el artefacto comprobado según el [patrón Astro Pages](https://docs.astro.build/en/guides/deploy/github/).
 
-Abre el artículo público y sus enlaces de idiomas; comprueba canonical, fechas y sitemap. IndexNow corre después con pasos tolerantes a fallos, así que puede fallar aunque Pages funcione. Aceptación de notificaciones y presencia en sitemap tampoco demuestran indexación ni impresiones.
+Tras completarse el job de despliegue, comprueba el sitio público. Abre el artículo público y sus enlaces de idiomas; comprueba canonical, fechas y sitemap. IndexNow corre después con pasos tolerantes a fallos, así que puede fallar aunque Pages funcione. Aceptación de notificaciones y presencia en sitemap tampoco demuestran indexación ni impresiones.
 
 El [artículo del flujo candidato](/en/posts/2026-04-07-jekyll-github-actions-content-pipeline/) explica la revisión Draft PR previa. Separa controles técnicos y decisión de publicar; ninguno sustituye comprobar las afirmaciones.
+
+La [guía para verificar un despliegue público en Pages](../2026-11-29-github-pages-live-check/) detalla cómo comprobar el sitio publicado.

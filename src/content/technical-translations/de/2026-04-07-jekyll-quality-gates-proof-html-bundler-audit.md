@@ -20,10 +20,10 @@
     "testing"
   ],
   "sourcePath": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-  "sourceSha256": "f5c09678ab191654be64bc9fd457df828066c7f199625a6b32c5d94a02200363",
-  "draftSha256": "3bb8d96491ac756684299a40381aed31c2d495e18c714828859d7845a05f1847",
+  "sourceSha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19",
+  "draftSha256": "c50f419141aab1726c4d5756fe54cabf6062396f7491aa5a987ddef01e967c5c",
   "manifestPath": ".pipeline/technical-translations/batch-125/manifest.json",
-  "manifestSha256": "1934910c02dbe893b786124f1d296d7adf9efbe921d40b3d2cfbceb8f70b4b33",
+  "manifestSha256": "95d29f11bcf1053d1a6e8ce3159904b1d51fc9c56082b83a586b5b0cef50e59c",
   "publishedAt": "2026-10-31T15:35:43.034Z",
   "updatedAt": "2026-10-31T15:35:43.034Z",
   "approval": {
@@ -31,13 +31,13 @@
     "reviewedBy": "youdozi",
     "pullRequest": 125,
     "approvedAt": "2026-10-31T15:35:43.034Z",
-    "basis": "User explicitly requested applying all missing technical-post languages, review, verification and deployment on 2026-11-01, with standing PR merge authorization. Human approval denotes publication authorization; linguistic review is performed by AI, not human/native review."
+    "basis": "User explicitly requested applying all missing technical-post languages, review, verification and deployment on 2026-11-01, with standing PR merge authorization. Human approval denotes publication authorization; linguistic review is performed by AI, not human/native review. The editorial revision and updated hashes are submitted for review in the Pages build reuse PR."
   }
 }
 ---
-Ein bestandener PR-Build belegt, dass seine konfigurierten Prüfungen bestanden wurden. Auf dieser Website veröffentlicht dieses Ergebnis den Kandidaten nicht: Das Produktionsdeployment erfordert zusätzlich die Ref `main`, ein zulässiges Ereignis und eine erfolgreiche Build-Abhängigkeit.
+Ein bestandener PR-Build belegt, dass seine konfigurierten Prüfungen bestanden wurden. Auf dieser Website veröffentlicht dieses Ergebnis den Kandidaten nicht: Das Produktionsdeployment erfordert zusätzlich die Ref `main`, ein zulässiges Ereignis und eine erfolgreiche Build-Abhängigkeit. Bei einem Push auf `main`, der die Bedingungen erfüllt, kann die Website die in einem erfolgreichen PR-Lauf geprüften statischen Dateien wiederverwenden.
 
-Die frühere Jekyll-Einrichtung verwendete `proof-html` und `bundler-audit`. Der aktuelle Astro-Ablauf verwendet `site-checks.yml` zur Validierung und `site-quality-gates.yml` zum Pages-Deployment. Ruby-Prüfungen betreffen weiterhin die alte Toolchain; sie auditieren nicht die npm-Abhängigkeiten, mit denen diese Website gebaut wird.
+**Frühere Jekyll-Übung.** Die Jekyll-Einrichtung verwendete `proof-html` und `bundler-audit`. Der aktuelle Astro-Ablauf verwendet `site-checks.yml` zur Validierung und `site-quality-gates.yml` zum Pages-Deployment. Ruby-Prüfungen betreffen weiterhin die alte Toolchain; sie auditieren nicht die npm-Abhängigkeiten, mit denen diese Website gebaut wird.
 
 ## Validierung und Deployment trennen
 
@@ -55,6 +55,28 @@ Die konfigurierten Prüfungen decken unterschiedliche Fehler ab:
 | `npm run build` | Statische Ausgabe sowie interne Links, Bilder, Anker und Migrationsabdeckung |
 
 Eine Prüfung interner Links belegt keine Erreichbarkeit externer URLs. Ein bestandenes Beispiel belegt nicht jedes Produktionsverhalten, und ein formal korrekter Artikel kann weiterhin unbelegte Aussagen enthalten. Der aktive Workflow führt auch kein allgemeines npm-Schwachstellenaudit aus.
+
+## Wann GitHub Pages einen PR-Build wiederverwendet
+
+Nach einem neuen Build mit bestandenen Prüfungen hält der Workflow `dist` in zwei Actions-Artefakten fest. `site-build-output` enthält die generierten Dateien einschließlich versteckter Dateien. `site-build-evidence` speichert Repository, Lauf-ID und Versuch, ausgecheckten Commit, Git-Tree-ID und den Hash der Website. Das Diagramm oben und das JavaScript-Beispiel unten zeigen die Deployment-Bedingungen. Der [wiederverwendbare Workflow](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/.github/workflows/site-checks.yml) und das [Hilfsskript für Artefakte](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/ci_artifact.py) entscheiden über die Wiederverwendung.
+
+**Kandidaten suchen.** Nach dem Checkout sucht der Workflow nur bei einem Push auf `main` nach einem Kandidaten, wenn ein Pages-Artefakt angefordert wurde. Er sucht PRs zum ausgecheckten Commit und verlangt einen in `main` gemergten PR, dessen beide Branches im selben Repository liegen und dessen `merge_commit_sha` der ausgecheckten SHA entspricht. Er fragt für die aktuelle `head_sha` des PR bis zu 20 erfolgreiche `pull_request`-Läufe von `site-quality-gates.yml` ab. Der jeweilige Lauf muss je ein nicht abgelaufenes Artefakt mit beiden Namen enthalten.
+
+**Nachweis vor dem Download der Website prüfen.** Das Skript prüft die Archivgröße und vergleicht den SHA-256-Hash mit dem von GitHub gemeldeten Wert. Dann liest es die einzige JSON-Datei im Archiv, ebenfalls mit Größenlimit. Es prüft Schema, Repository, Lauf-ID und Versuch, Workflow-Pfad, Ereignis und Erfolg. Die gespeicherte Tree-ID vergleicht es mit `HEAD^{tree}`. Diese ID bezeichnet den Stand der von Git erfassten Dateien mit Pfaden, Dateiinhalten und Modi. Die Head-SHA des PR-Branches dient der Suche nach Läufen. Der PR-Checkout kann auf GitHubs Test-Merge-Commit zeigen. Dessen SHA kann trotz identischem Tree vom endgültigen Commit abweichen. Die gespeicherte Commit-SHA dient als Referenz, für den Vergleich zählt die Tree-ID. Vom gespeicherten Website-Hash prüft das Skript hier zunächst das Format.
+
+**Heruntergeladene Website prüfen oder neu bauen.** Findet die Suche keinen geeigneten Nachweis oder tritt dabei oder bei der Nachweisprüfung ein behandelter Fehler auf, führt der Workflow den Build und die konfigurierten Prüfungen aus. Ein manueller Lauf auf `main` geht direkt diesen Weg. Hat die Suche einen Lauf ausgewählt, lädt der Workflow `site-build-output` herunter, prüft den Tree erneut und berechnet den Website-Hash aus sortierten Dateipfaden und ihren SHA-256-Hashes neu, einschließlich versteckter Dateien. Das Skript weist symbolische Links, Repository-Metadaten, eine leere Website und eine fehlende `index.html` zurück. Scheitert hier der Download oder die Prüfung, schlägt der Job fehl und das Deployment bleibt blockiert. Nach erfolgreichem Abschluss des gewählten Pfads verpackt der Workflow das resultierende `dist` für Pages. Die [Tests des Hilfsskripts](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py) prüfen die Eignung der Kandidaten, Abweichungen beim Nachweis und veränderte Datei-Hashes.
+
+**Beobachtet bei PR #255.** Der [PR-Lauf](https://github.com/youdozi/youdozi.github.io/actions/runs/46573221259) baute GitHubs Test-Merge-Commit und speicherte den Nachweis. Der Deployment-Job wurde übersprungen. Der [Lauf nach dem Push auf main](https://github.com/youdozi/youdozi.github.io/actions/runs/46575656879) wählte diesen PR-Lauf, lud dessen Website herunter, prüfte sie und schloss den Pages-Deployment-Job ohne neuen Build ab. Die folgenden Nur-Lese-Befehle erfordern eine authentifizierte GitHub CLI. Die erste Spalte zeigte zwei verschiedene Commit-SHAs, die zweite dieselbe Tree-ID `669e716061122e3a8c2ea50cad00816be60a2216`. Die Befehle vergleichen Git-Metadaten dieses Laufpaars. Die Actions-Protokolle dokumentieren die Artefaktprüfung und das Deployment.
+
+```sh
+repo=youdozi/youdozi.github.io
+for commit in \
+  bdd1aa2324d32ef52e0774d0af3ba2c584b8ce13 \
+  2a4ad85b4c3d0e58b432823e7b546275c89515a0
+do
+  gh api "repos/$repo/git/commits/$commit" --jq '[.sha, .tree.sha] | undefined'
+done
+```
 
 ## Die ausgewählten Deployment-Verträge reproduzieren
 
@@ -142,3 +164,5 @@ Prüfen Sie nach Freigabe und Zusammenführung eines Kandidaten Commit, Build-Er
 Öffnen Sie den öffentlichen Artikel und seine Sprachlinks und prüfen Sie anschließend kanonische URL, Quelldaten und Sitemap-Eintrag. IndexNow läuft nach dem Deployment mit fehlertoleranten Schritten und kann daher scheitern, während Pages erfolgreich ist. Auch die Annahme einer Benachrichtigung und das Vorhandensein in der Sitemap belegen weder Suchmaschinenindexierung noch Impressionen.
 
 Der [Artikel zum Kandidatenworkflow](/en/posts/2026-04-07-jekyll-github-actions-content-pipeline/) erläutert die vorgelagerte Draft-PR-Prüfung. Halten Sie technische Prüfungen und Veröffentlichungsentscheidung als getrennte Verantwortlichkeiten fest; keines ersetzt die Prüfung der Artikelaussagen.
+
+Die [Anleitung zur Prüfung einer veröffentlichten Pages-Website](../2026-11-29-github-pages-live-check/) zeigt die Schritte am öffentlichen Ergebnis.
