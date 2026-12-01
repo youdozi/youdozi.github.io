@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional 用法与反模式：逐个方法看返回契约",
-  "description": "以买家查询为例，比较 Java Optional 的创建、转换、默认值求值、异常、流和 Java 8 至 11 的方法版本。",
+  "title": "Java Optional 如何处理缺失值：选择 orElse 还是 orElseGet",
+  "description": "用 Java Optional 表示正常查询中没有匹配项的情况，保留查询错误，并通过买家示例比较 orElse 和 orElseGet。",
   "language": "zh-CN",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "核对了 Oracle Java 8 和 25 API 的契约及引入版本，并在 Zulu OpenJDK 21.0.1 上运行了示例。"
+  "reviewScope": "核对了 Oracle Java 8 和 25 API 的契约及引入版本，并在 Zulu OpenJDK 21.0.1 上运行了示例。",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-如果买家 ID 查不到对应记录是正常情况，查询就可以返回 `Optional<Buyer>`。调用方可以明确处理有值和无值两种情况。`Optional` 引用本身必须始终指向一个实例。如果把查询故障或校验失败也变成 `empty()`，调用方就分不清正常缺失和错误了。用异常保留失败原因，或用能区分成功和失败的结果类型表达。
+如果查询成功但可能找不到匹配项，就返回 `Optional`。示例用 `Optional<String>` 返回买家姓名。默认值已准备好时用 `orElse`，只想在结果为空时计算默认值就用 `orElseGet`。查询或校验失败时抛出异常或返回明确的错误结果，并始终返回 `Optional` 实例。 [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## 创建：`empty`、`of`、`ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+输出中，ID 7 已找到 `Mina`，但仍会打印 `fallback: eager`。对同一个 ID 调用 `orElseGet` 时，程序打印 `lazy: Mina`，没有调用 `guest`。只有对 ID 8 调用 `orElseGet` 时，才会打印 `fallback: missing` 并返回 `Guest`。
 
 ## 方法速查
 

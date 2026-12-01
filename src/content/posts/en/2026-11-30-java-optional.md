@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional methods and antipatterns: handling a missing result",
-  "description": "A buyer lookup illustrates Java Optional creation, transformations, fallback evaluation, exceptions, streams, and method availability from Java 8 through 11.",
+  "title": "Java Optional: when to use orElseGet for a missing result",
+  "description": "Use Java Optional for an expected missing result, preserve lookup failures, and choose between orElse and orElseGet. The buyer example targets Java 11.",
   "language": "en",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Compared the contracts and release availability in the Oracle Java 8 and 25 API docs. Ran the example on Zulu OpenJDK 21.0.1."
+  "reviewScope": "Compared the contracts and release availability in the Oracle Java 8 and 25 API docs. Ran the example on Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-If a buyer ID can legitimately have no match, the lookup can return `Optional<Buyer>`. The caller can handle the presence and absence of a result explicitly. The `Optional` reference itself must always point to an instance. Turning lookup outages or validation failures into `empty()` erases the distinction between normal absence and an error. Preserve the failure reason with an exception or a result type that distinguishes success from failure.
+Return an `Optional` when a lookup can succeed without finding a match. The example returns `Optional<String>` for a buyer’s name. Use `orElse` for a ready-made default and `orElseGet` to compute a default only when the lookup is empty. Let lookup and validation failures surface as exceptions or explicit error results, and always return an `Optional` instance. [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## Creating an Optional with `empty`, `of`, and `ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+In the output, ID 7 triggers `fallback: eager` even though `Mina` exists. The `orElseGet` call for ID 7 prints `lazy: Mina` without calling `guest`. Only the `orElseGet` call for ID 8 prints `fallback: missing` and returns `Guest`.
 
 ## Method reference
 

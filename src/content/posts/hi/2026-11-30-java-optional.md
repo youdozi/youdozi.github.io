@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional के मेथड: इस्तेमाल और आम गलतियाँ",
-  "description": "खरीदार खोजने के उदाहरण से Java Optional बनाना, मान बदलना, वैकल्पिक मान निकालना, अपवाद, स्ट्रीम और Java 8 से 11 तक मेथड की उपलब्धता समझें।",
+  "title": "Java Optional में नतीजा न मिलने पर orElse या orElseGet चुनें",
+  "description": "सफल खोज में नतीजा न मिलने पर Java Optional इस्तेमाल करें, खोज की त्रुटियाँ आगे पहुँचाएँ और खरीदार के उदाहरण से orElse और orElseGet की तुलना करें।",
   "language": "hi",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Oracle Java 8 और 25 की API से अनुबंध और मेथड के वर्शन मिलाए। उदाहरण Zulu OpenJDK 21.0.1 पर चलाया।"
+  "reviewScope": "Oracle Java 8 और 25 की API से अनुबंध और मेथड के वर्शन मिलाए। उदाहरण Zulu OpenJDK 21.0.1 पर चलाया।",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-अगर किसी खरीदार ID का न मिलना सामान्य है, तो खोज मेथड `Optional<Buyer>` लौटा सकता है। कॉल करने वाला कोड परिणाम मिलने और न मिलने के मामलों को अलग-अलग संभाल सकता है। `Optional` का रेफ़रेंस हमेशा किसी इंस्टेंस को इंगित करना चाहिए। खोज में आई खराबी या सत्यापन की विफलता को `empty()` में बदलने से सामान्य अनुपस्थिति और त्रुटि का फ़र्क मिट जाता है। विफलता का कारण अपवाद में रखें या ऐसा परिणाम टाइप चुनें जो सफलता और विफलता में अंतर रखता हो।
+जब खोज सफल हो सकती है और फिर भी कोई मेल न मिले, तो `Optional` लौटाएँ। इस उदाहरण में खरीदार का नाम `Optional<String>` के रूप में लौटता है। पहले से तैयार डिफ़ॉल्ट मान के लिए `orElse` इस्तेमाल करें। डिफ़ॉल्ट मान की गणना सिर्फ़ खाली नतीजे पर करनी हो, तो `orElseGet` इस्तेमाल करें। खोज या सत्यापन विफल होने पर एक्सेप्शन या स्पष्ट त्रुटि वाला नतीजा दें और हमेशा `Optional` का एक इंस्टेंस लौटाएँ। [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## बनाना: `empty`, `of` और `ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+ID 7 के लिए `Mina` मिलने के बावजूद `fallback: eager` छपता है। उसी ID पर `orElseGet`, `guest` को कॉल किए बिना `lazy: Mina` छापता है। सिर्फ़ ID 8 पर `orElseGet` से `fallback: missing` छपता है और `Guest` लौटता है।
 
 ## मेथड की सूची
 
