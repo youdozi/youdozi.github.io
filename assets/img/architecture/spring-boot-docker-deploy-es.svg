@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" viewBox="0 0 408 360" width="408" height="360" role="img" aria-labelledby="title">
+  <title id="title">Maven verifica el código y crea un JAR ejecutable. Compila y publica la imagen, registra su digest y despliégala con Compose. Comprueba el estado y la ruta de la aplicación. Si algo falla, recupera el último digest que funcionaba y repite las comprobaciones.</title>
+  <rect width="408" height="360" rx="12" fill="#eef4f7"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker></defs>
+  <rect x="12" y="10" width="384" height="40" rx="8" fill="#234b64" stroke="#829dae"/>
+  <path d="M204 50v11" stroke="#4b697b" marker-end="url(#arrow)"/>
+  <text x="204" y="35" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="16">Código → Maven verify → JAR ejecutable</text>
+  <rect x="12" y="63" width="384" height="40" rx="8" fill="#fff" stroke="#829dae"/>
+  <path d="M204 103v11" stroke="#4b697b" marker-end="url(#arrow)"/>
+  <text x="204" y="88" text-anchor="middle" fill="#183a50" font-family="system-ui,sans-serif" font-size="16">Compilar la imagen en varias etapas</text>
+  <rect x="12" y="116" width="384" height="40" rx="8" fill="#fff" stroke="#829dae"/>
+  <path d="M204 156v11" stroke="#4b697b" marker-end="url(#arrow)"/>
+  <text x="204" y="141" text-anchor="middle" fill="#183a50" font-family="system-ui,sans-serif" font-size="16">Publicar en el registro → guardar digest</text>
+  <rect x="12" y="169" width="384" height="40" rx="8" fill="#fff" stroke="#829dae"/>
+  <path d="M204 209v11" stroke="#4b697b" marker-end="url(#arrow)"/>
+  <text x="204" y="194" text-anchor="middle" fill="#183a50" font-family="system-ui,sans-serif" font-size="16">Compose pull / up por digest</text>
+  <rect x="12" y="222" width="384" height="40" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="204" y="247" text-anchor="middle" fill="#183a50" font-family="system-ui,sans-serif" font-size="16">Comprobar estado y ruta de la app</text>
+  <rect x="12" y="284" width="186" height="40" rx="8" fill="#234b64" stroke="#829dae"/>
+  <text x="105" y="309" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="16">Correcto → desplegada</text>
+  <rect x="210" y="284" width="186" height="40" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="303" y="309" text-anchor="middle" fill="#183a50" font-family="system-ui,sans-serif" font-size="16">Fallo → digest anterior</text>
+  <path d="M204 262v9H105v11" fill="none" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M204 271h99v11" fill="none" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M303 324v24h97V189h-4" fill="none" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
