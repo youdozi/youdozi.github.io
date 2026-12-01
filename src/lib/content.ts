@@ -4,11 +4,19 @@ import {checkTechnicalPublications} from '../../scripts/technical-publication.mj
 import extraText from './localized-ui.json' with {type:'json'};
 import {nativeLanguages,translationLanguages,localeInfo,type Language,type NativeLanguage} from './locales';
 import {translatedEdition,validateTranslationSource} from './translation-schema';
+import * as springBoot42Ko from '../content/renewal-updates/spring-boot-42-ko.md';
+import * as springBoot42En from '../content/renewal-updates/spring-boot-42-en.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
 export const languages = nativeLanguages;
 export const SITE = "youdozi's memory";
+// The original renewal is pinned by translation review records.
+export const springBoot42Release = {
+  renewalId: '568305543e6754fa',
+  updatedAt: new Date(springBoot42Ko.frontmatter.updatedAt),
+  editions: {ko: springBoot42Ko, en: springBoot42En},
+};
 export type Entry = {
   title: string; language: Language; translationKey: string; slug: string; kind: 'post' | 'digest';
   publishedAt: Date; updatedAt?: Date; categories: string[]; tags: string[]; description: string; url: string;
@@ -48,9 +56,10 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
       const d=renewal.data;
       for (const language of languages) {
         const edition=d.editions[language];
+        const release=d.id===springBoot42Release.renewalId ? springBoot42Release : undefined;
         result.push({title:edition.title,language,translationKey:`renewal-${d.id}`,slug:d.slug,kind:'digest',
-          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:new Date(d.updatedAt),
-          categories:['dev','digest'],tags:d.tags,description:edition.claims[0].text,
+          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:release?.updatedAt ?? new Date(d.updatedAt),
+          categories:['dev','digest'],tags:d.tags,description:release?.editions[language].frontmatter.description ?? edition.claims[0].text,
           url:`/${language}/digest/${d.slug}/`,renewal,renewalEdition:edition,renewalFocus:d.reviewFocus[language]});
       }
     }
