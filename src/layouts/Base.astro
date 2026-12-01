@@ -32,10 +32,12 @@ const navItems=[
 const current=(href:string)=>Astro.url.pathname===href?'page':Astro.url.pathname.startsWith(href)?'location':undefined;
 const isArticle = /^\/[^/]+\/(posts|digest)\/[^/]+\/$/.test(Astro.url.pathname);
 const currentPath = Astro.url.pathname.startsWith(`/${lang}/`) ? Astro.url.pathname : `/${lang}/`;
+const isPaginatedDigest = /^\/[^/]+\/digest\/page\/\d+\/$/.test(currentPath);
 const categoryTerm = /^\/[^/]+\/categories\/[^/]+\/$/.test(currentPath) &&
   allEntries.find(entry => entry.language===lang && entry.categories.some(term=>taxonomyUrl(lang,'categories',term)===currentPath))
     ?.categories.find(term=>taxonomyUrl(lang,'categories',term)===currentPath);
 const languageTarget=(other:Language)=>alternates.find(a=>a.language===other)?.url ||
+  (isPaginatedDigest && hasSection(allEntries,other,'digest') ? `/${other}/digest/` : undefined) ||
   (categoryTerm && allEntries.some(entry=>entry.language===other && entry.categories.includes(categoryTerm))
     ? taxonomyUrl(other,'categories',categoryTerm) : undefined);
 ---

@@ -115,6 +115,29 @@ try{
       await choose(page,'ko');
       assert.equal(new URL(page.url()).searchParams.get('q'),'WebClient','selecting the current language preserves search state');
     });
+    await run(`digest-listing-choices-${width}`,{viewport:{width,height:950},hasTouch:width===320},async page=>{
+      const first='/ko/digest/';
+      assert.equal((await page.goto(base+first)).status(),200);
+      const editions=await page.locator('link[hreflang]:not([hreflang="x-default"])').evaluateAll(links=>links.map(link=>link.hreflang));
+      for(const [source,language] of [[first,'en'],[first+'page/2/','en'],[first+'page/3/','de'],[first+'page/3/','ja'],[first+'page/2/','zh-CN'],['/en/digest/page/2/','ko']]){
+        assert.equal((await page.goto(base+source)).status(),200,source);
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io'+source);
+        if(source.includes('/page/'))assert.equal(await page.locator('link[hreflang]').count(),0,'page slices are not alternate editions');
+        assert.equal(await page.locator('.language-menu a[aria-current=page]').getAttribute('href'),source);
+        for(const edition of editions.filter(edition=>edition!==source.split('/')[1])){
+          assert.equal(await page.locator(`.language-menu a[data-language-choice="${edition}"]`).getAttribute('href'),`/${edition}/digest/`);
+        }
+        if(!editions.includes('hi'))assert.equal(await page.locator('.language-menu a[data-language-choice=hi]').count(),0);
+        const destination=`/${language}/digest/`;
+        const response=page.waitForResponse(response=>new URL(response.url()).pathname===destination&&response.request().isNavigationRequest());
+        await choose(page,language);
+        assert.equal((await response).status(),200,destination);
+        await page.waitForURL(url=>url.pathname===destination);
+        assert.equal(await page.locator('html').getAttribute('lang'),language);
+        assert.ok(await page.locator('[data-article-listing] .entry-card').count(),destination);
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io'+destination);
+      }
+    });
   }
   await run('priority-and-saved-validation',{locale:'en-US'},async page=>{
     await root(page,'fr');
