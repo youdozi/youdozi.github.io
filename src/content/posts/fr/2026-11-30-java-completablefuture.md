@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java CompletableFuture en pratique — Exécuter les mêmes tâches sur des threads de plateforme et des threads virtuels",
-  "description": "Exécutez le même traitement de commande sur deux exécuteurs de Java 21 pour composer les résultats, traiter les échecs et gérer les délais.",
+  "title": "Java CompletableFuture : choisir un exécuteur et gérer les délais",
+  "description": "Exécuter le même traitement Java 21 sur des threads de plateforme et virtuels, puis vérifier si une tâche peut finir après l’expiration du CompletableFuture.",
   "language": "fr",
   "translationKey": "2026-11-30-java-completablefuture",
   "routeSlug": "2026-11-30-java-completablefuture",
@@ -21,13 +21,14 @@
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html",
     "https://openjdk.org/jeps/444"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1."
+  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-`CompletableFuture` relie les résultats asynchrones aux étapes suivantes. `ExecutorService` détermine où s’exécutent les tâches soumises. Sous Java 21, on peut passer le même traitement de commande à un pool de threads de plateforme, puis à un exécuteur de threads virtuels. Les deux exécutions ajoutent les frais de port de 3000 KRW au prix de 20000 KRW de la commande 42 et produisent un reçu de 23000 KRW. [API CompletableFuture de Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [API ExecutorService de Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+Indiquez à l’aide d’un `ExecutorService` où les tâches asynchrones s’exécutent, puis reliez leurs résultats avec `CompletableFuture`. L’exemple Java 21 traite la même commande sur des threads de plateforme et sur des threads virtuels. Dans les deux cas, le reçu s’élève à 23000 KRW. Un autre exemple montre que la tâche soumise peut aller à son terme même si `join()` a déjà levé une exception dont la cause est `TimeoutException`. [API CompletableFuture de Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [API ExecutorService de Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## Choisir une méthode
 
@@ -134,17 +135,19 @@ public class FutureExample {
 
 `whenComplete` journalise l’échec et transmet le résultat initial si son rappel se termine normalement. Ici, l’échec atteint `exceptionally`, qui renvoie 3000. `handle` s’attache à l’étape initiale en échec et la transforme en `unavailable`. Pour une facturation réelle, n’appliquez des frais de port de secours que si un contrat explicite le prévoit.
 
-Dans le premier exemple, aucune tâche ne termine le Future. `completeOnTimeout` fixe un délai de 30 ms et le termine normalement avec `fallback`. Dans le second, `orTimeout` termine le même type de Future avec une `TimeoutException`. Le dépassement du délai d’un Future n’annule pas automatiquement un appel HTTP ou un accès à la base de données. Configurez les délais et l’annulation séparément dans le client HTTP ou le pilote de base de données. [API CompletableFuture de Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+Dans le premier exemple, `completeOnTimeout` termine normalement un Future en attente avec `fallback` après 30 ms. Dans le second, la tâche soumise attend sur un `CountDownLatch` jusqu’à ce que `orTimeout` termine le Future avec `TimeoutException`. Une fois la tâche libérée, elle se termine et `complete` renvoie `false`, car le délai du Future a déjà expiré. Configurez les délais et l’annulation des opérations HTTP ou de base de données dans le client ou le pilote qui les exécute. Dans cet exemple, le délai commence après le démarrage de la tâche. [API CompletableFuture de Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 `FutureFailureExample.java`
 
 ```java
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class FutureFailureExample {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         var failed = CompletableFuture.<Integer>failedFuture(
                 new IllegalStateException("shipping unavailable"));
 
@@ -159,12 +162,24 @@ public class FutureFailureExample {
                 error == null ? "ok: " + value : "unavailable").join();
         System.out.println(status);
 
-        try {
-            new CompletableFuture<Integer>()
-                    .orTimeout(30, TimeUnit.MILLISECONDS)
-                    .join();
-        } catch (CompletionException e) {
-            System.out.println(e.getCause().getClass().getSimpleName());
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var result = new CompletableFuture<String>();
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var task = executor.submit(() -> {
+                started.countDown();
+                release.await();
+                return result.complete("finished");
+            });
+            try {
+                started.await();
+                result.orTimeout(30, TimeUnit.MILLISECONDS).join();
+            } catch (CompletionException e) {
+                System.out.println(e.getCause().getClass().getSimpleName());
+            } finally {
+                release.countDown();
+            }
+            System.out.println("task finished, late value accepted: " + task.get());
         }
     }
 }
@@ -203,6 +218,7 @@ failed: true
 recovered: 3000
 unavailable
 TimeoutException
+task finished, late value accepted: false
 ```
 
 Les tâches `order`, `shipping` et `receipt` doivent afficher `virtual=false` sur les threads de plateforme et `virtual=true` sur les threads virtuels. Les deux exécutions doivent afficher le même reçu de 23000 KRW. L’ordre d’affichage des tâches indépendantes et du journal d’audit peut varier. `submit` renvoie le `Future` d’une tâche, et `get` attend sa valeur. Le test affiche le résultat de `isVirtual()` pour cette tâche.

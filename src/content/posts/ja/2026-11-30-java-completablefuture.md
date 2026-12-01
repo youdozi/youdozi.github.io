@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java CompletableFuture 実践 — プラットフォームスレッドと仮想スレッドで同じ処理を実行する",
-  "description": "Java 21 の二つのエグゼキューターで同じ注文処理を実行し、結果の合成、失敗からの回復、タイムアウトを確認します。",
+  "title": "Java CompletableFuture で実行先を選び、タイムアウトを扱う",
+  "description": "Java 21 で同じ処理をプラットフォームスレッドと仮想スレッドで実行し、Future のタイムアウト後もタスクが完了できるか確認します。",
   "language": "ja",
   "translationKey": "2026-11-30-java-completablefuture",
   "routeSlug": "2026-11-30-java-completablefuture",
@@ -21,13 +21,14 @@
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html",
     "https://openjdk.org/jeps/444"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1."
+  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-`CompletableFuture` は、非同期処理の結果を後続のステージにつなぎます。`ExecutorService` は、投入されたタスクの実行先を決めます。Java 21 で同じ注文処理をプラットフォームスレッドのプールと仮想スレッドのエグゼキューターに渡して、その役割を確かめます。どちらも注文 42 の商品代金 20000 KRW に送料 3000 KRW を加え、合計 23000 KRW の領収書を作ります。[Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+非同期タスクの実行先は `ExecutorService` で明示し、結果は `CompletableFuture` でつなぎます。Java 21 の例では同じ注文処理をプラットフォームスレッドと仮想スレッドで実行し、どちらも 23000 KRW の領収書を出力します。別の例では、`join()` で発生した例外の原因が `TimeoutException` でも、投入したタスクは最後まで実行できることを確認します。 [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## メソッドの選び方
 
@@ -134,17 +135,19 @@ public class FutureExample {
 
 `whenComplete` で失敗を記録します。コールバックが正常に戻れば元の結果が引き継がれます。この例では失敗が `exceptionally` に届き、戻り値は 3000 になります。`handle` は元の失敗したステージにつなぎ、`unavailable` に変換します。実際の請求に代替送料を使うのは、明示的な契約で認められている場合に限ります。
 
-最初の例では、完了させるタスクが存在しない Future に `completeOnTimeout` で 30 ms の期限を設定し、`fallback` で正常に完了させます。次の例では、同じ条件で `orTimeout` が `TimeoutException` で例外完了させます。Future がタイムアウトしても、実際の HTTP リクエストや DB 呼び出しは自動で取り消されません。期限とキャンセルは HTTP クライアントや DB ドライバーで個別に設定します。[Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+最初の例では、`completeOnTimeout` が 30 ms 後に保留中の Future を `fallback` で正常に完了させます。次の例では、投入したタスクは `orTimeout` が Future を `TimeoutException` で完了させるまでラッチで待ちます。ラッチが開くとタスクは完了し、Future はすでにタイムアウトしているため `complete` は `false` を返します。HTTP やデータベース操作の期限とキャンセルは、その操作を担うクライアントやドライバーで設定します。 タイムアウトの例では、タスクの開始を待ってから期限を設定します。 [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 `FutureFailureExample.java`
 
 ```java
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class FutureFailureExample {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         var failed = CompletableFuture.<Integer>failedFuture(
                 new IllegalStateException("shipping unavailable"));
 
@@ -159,12 +162,24 @@ public class FutureFailureExample {
                 error == null ? "ok: " + value : "unavailable").join();
         System.out.println(status);
 
-        try {
-            new CompletableFuture<Integer>()
-                    .orTimeout(30, TimeUnit.MILLISECONDS)
-                    .join();
-        } catch (CompletionException e) {
-            System.out.println(e.getCause().getClass().getSimpleName());
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var result = new CompletableFuture<String>();
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var task = executor.submit(() -> {
+                started.countDown();
+                release.await();
+                return result.complete("finished");
+            });
+            try {
+                started.await();
+                result.orTimeout(30, TimeUnit.MILLISECONDS).join();
+            } catch (CompletionException e) {
+                System.out.println(e.getCause().getClass().getSimpleName());
+            } finally {
+                release.countDown();
+            }
+            System.out.println("task finished, late value accepted: " + task.get());
         }
     }
 }
@@ -203,6 +218,7 @@ failed: true
 recovered: 3000
 unavailable
 TimeoutException
+task finished, late value accepted: false
 ```
 
 想定される結果は、`order`、`shipping`、`receipt` がプラットフォームスレッドで `virtual=false`、仮想スレッドで `virtual=true` を表示することです。どちらの実行も、23000 KRW の領収書を出力します。独立したタスクと監査ログの出力順は変わることがあります。`submit` は単一タスクの `Future` を返し、`get` はその値を待って取得します。ここではそのタスクの `isVirtual()` の結果も確認します。

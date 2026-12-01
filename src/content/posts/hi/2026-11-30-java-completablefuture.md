@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java CompletableFuture का अभ्यास — प्लेटफ़ॉर्म और वर्चुअल थ्रेड पर वही काम चलाएँ",
-  "description": "Java 21 के दो एक्ज़ीक्यूटर पर एक ही ऑर्डर प्रक्रिया चलाकर परिणाम जोड़ना, विफलता से उबरना और टाइमआउट लगाना सीखें।",
+  "title": "Java CompletableFuture में एक्ज़ीक्यूटर चुनना और टाइमआउट सँभालना",
+  "description": "Java 21 का एक ही वर्कफ़्लो प्लेटफ़ॉर्म और वर्चुअल थ्रेड पर चलाएँ। फिर देखें कि CompletableFuture के टाइमआउट के बाद भी टास्क पूरा हो सकता है या नहीं।",
   "language": "hi",
   "translationKey": "2026-11-30-java-completablefuture",
   "routeSlug": "2026-11-30-java-completablefuture",
@@ -21,13 +21,14 @@
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html",
     "https://openjdk.org/jeps/444"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1."
+  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-`CompletableFuture` असिंक्रोनस काम के परिणाम को आगे के चरणों से जोड़ता है। `ExecutorService` तय करता है कि सबमिट किए गए काम कहाँ चलेंगे। इस अंतर को देखने के लिए Java 21 में वही ऑर्डर प्रक्रिया पहले प्लेटफ़ॉर्म थ्रेड पूल को और फिर वर्चुअल थ्रेड एक्ज़ीक्यूटर को दें। दोनों बार ऑर्डर 42 की वस्तु की कीमत 20000 KRW और डिलीवरी शुल्क 3000 KRW जोड़कर 23000 KRW की रसीद बनती है। [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+असिंक्रोनस टास्क कहाँ चलेंगे, यह तय करने के लिए `ExecutorService` दें और उनके नतीजे `CompletableFuture` से जोड़ें। Java 21 के उदाहरण में वही ऑर्डर प्लेटफ़ॉर्म और वर्चुअल थ्रेड पर चलता है। दोनों बार रसीद 23000 KRW की बनती है। एक अलग उदाहरण दिखाता है कि `join()` से आए एक्सेप्शन का कारण `TimeoutException` होने के बाद भी सबमिट किया गया टास्क पूरा हो सकता है। [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## सही मेथड चुनें
 
@@ -134,17 +135,19 @@ public class FutureExample {
 
 `whenComplete` विफलता दर्ज करता है। कॉलबैक सामान्य रूप से लौटे, तो मूल परिणाम आगे जाता है। यहाँ विफलता `exceptionally` तक पहुँचती है और वह 3000 लौटाता है। `handle` मूल विफल चरण से जुड़कर उसे `unavailable` में बदलता है। असली बिलिंग में वैकल्पिक डिलीवरी शुल्क तभी इस्तेमाल करें जब स्पष्ट अनुबंध इसकी अनुमति देता हो।
 
-पहले उदाहरण में Future को पूरा करने वाला कोई काम नहीं है। `completeOnTimeout` 30 ms की समय सीमा लगाता है और उसे `fallback` के साथ सामान्य रूप से पूरा करता है। दूसरे उदाहरण में उसी स्थिति में `orTimeout` उसे `TimeoutException` के साथ पूरा करता है। किसी Future का टाइमआउट असली HTTP अनुरोध या डेटाबेस कॉल अपने आप रद्द नहीं करता। समय सीमा और रद्द करने का तरीका HTTP क्लाइंट या डेटाबेस ड्राइवर में अलग से सेट करें। [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+पहले उदाहरण में `completeOnTimeout` 30 ms के बाद लंबित Future को `fallback` के साथ सामान्य रूप से पूरा करता है। दूसरे उदाहरण में सबमिट किया गया टास्क `CountDownLatch` पर तब तक इंतज़ार करता है, जब तक `orTimeout` Future को `TimeoutException` के साथ पूरा नहीं करता। लैच खुलने पर टास्क पूरा होता है। Future का टाइमआउट पहले ही हो चुका है, इसलिए `complete`, `false` लौटाता है। HTTP या डेटाबेस ऑपरेशन की समय-सीमा और रद्द करने का विकल्प उसी क्लाइंट या ड्राइवर में सेट करें जो ऑपरेशन चलाता है। टाइमआउट का उदाहरण समय-सीमा लगाने से पहले टास्क शुरू होने का इंतज़ार करता है. [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 `FutureFailureExample.java`
 
 ```java
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class FutureFailureExample {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         var failed = CompletableFuture.<Integer>failedFuture(
                 new IllegalStateException("shipping unavailable"));
 
@@ -159,12 +162,24 @@ public class FutureFailureExample {
                 error == null ? "ok: " + value : "unavailable").join();
         System.out.println(status);
 
-        try {
-            new CompletableFuture<Integer>()
-                    .orTimeout(30, TimeUnit.MILLISECONDS)
-                    .join();
-        } catch (CompletionException e) {
-            System.out.println(e.getCause().getClass().getSimpleName());
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var result = new CompletableFuture<String>();
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var task = executor.submit(() -> {
+                started.countDown();
+                release.await();
+                return result.complete("finished");
+            });
+            try {
+                started.await();
+                result.orTimeout(30, TimeUnit.MILLISECONDS).join();
+            } catch (CompletionException e) {
+                System.out.println(e.getCause().getClass().getSimpleName());
+            } finally {
+                release.countDown();
+            }
+            System.out.println("task finished, late value accepted: " + task.get());
         }
     }
 }
@@ -203,6 +218,7 @@ failed: true
 recovered: 3000
 unavailable
 TimeoutException
+task finished, late value accepted: false
 ```
 
 प्लेटफ़ॉर्म थ्रेड पर `order`, `shipping` और `receipt` से `virtual=false` और वर्चुअल थ्रेड पर `virtual=true` दिखना चाहिए। दोनों रन में 23000 KRW की एक जैसी रसीद दिखती है। स्वतंत्र काम और ऑडिट लॉग के आउटपुट का क्रम बदल सकता है। `submit` एक काम का `Future` लौटाता है और `get` उसके परिणाम की प्रतीक्षा करता है। परीक्षण उस काम का `isVirtual()` परिणाम दिखाता है।

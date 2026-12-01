@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional 사용법과 안티패턴: 메서드별 반환 계약",
-  "description": "구매자 조회 예제로 Java Optional의 생성, 변환, 기본값 평가, 예외, 스트림과 Java 8–11 메서드 도입 버전을 비교한다.",
+  "title": "Java Optional에서 값이 없을 때 orElse와 orElseGet 고르기",
+  "description": "정상적으로 값이 없는 조회에는 Java Optional을 사용하고, 조회 실패는 그대로 전달합니다. 구매자 예제로 orElse와 orElseGet의 차이를 확인합니다.",
   "language": "ko",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Oracle Java 8·25 API의 계약과 도입 버전을 대조했다. Zulu OpenJDK 21.0.1에서 본문 예제를 실행했다."
+  "reviewScope": "Oracle Java 8·25 API의 계약과 도입 버전을 대조했다. Zulu OpenJDK 21.0.1에서 본문 예제를 실행했다.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-구매자 ID에 해당하는 사람이 없는 일이 정상이라면 조회 메서드의 반환형을 `Optional<Buyer>`로 선언할 수 있다. 호출자는 값이 있을 때와 없을 때를 코드에서 구분할 수 있다. 반환하는 `Optional` 참조 자체는 항상 유효한 인스턴스여야 한다. 조회 장애나 검증 실패까지 `empty()`로 바꾸면 호출자가 정상적인 부재와 오류를 구분할 수 없다. 실패 원인은 예외로 전달하거나 성공과 실패를 구분하는 결과 타입에 담는다.
+조회는 성공했지만 일치하는 값이 없을 수 있다면 `Optional`을 반환한다. 예제에서 구매자 이름의 반환형은 `Optional<String>`이다. 이미 준비한 기본값에는 `orElse`를, 값이 없을 때만 계산할 기본값에는 `orElseGet`을 쓴다. 조회나 검증이 실패하면 예외나 오류를 명시한 결과로 전달하고, `Optional` 자체는 항상 인스턴스로 반환한다. [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## 생성: `empty`, `of`, `ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+출력에서 ID 7의 이름은 `Mina`인데도 `fallback: eager`가 찍힌다. 같은 ID에 대한 `orElseGet`은 `guest`를 호출하지 않고 `lazy: Mina`를 출력한다. `orElseGet`이 `fallback: missing`을 찍고 `Guest`를 반환하는 경우는 ID 8뿐이다.
 
 ## 메서드 요약
 

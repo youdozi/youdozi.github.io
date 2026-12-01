@@ -6,8 +6,8 @@
   "translationKey": "2026-11-29-spring-postgres-rollback",
   "routeSlug": "2026-11-29-spring-postgres-rollback",
   "kind": "post",
-  "title": "PostgreSQL 架构变更后，还能回滚 Spring Boot 应用吗？",
-  "description": "在已完成迁移的 PostgreSQL 数据库中演练 Spring Boot 回滚，验证旧版应用能否读取和更新新版应用写入的行。",
+  "title": "如何验证 PostgreSQL 架构变更后的 Spring Boot 回滚",
+  "description": "将实际的回滚构建连接到迁移后的 PostgreSQL，确认旧版应用能读取和更新新版写入的记录，并检查派生值。",
   "categories": [
     "springboot"
   ],
@@ -17,23 +17,23 @@
     "rollback"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "07bbab3de5c44fd2f2c9f7d5b2fb37fd1f83b154306e2ebb1e465561721d93ea",
-  "draftSha256": "54aa2c941535526c73356428fc010e05b740f0a5ff19e30ed22f77328e0f32b0",
+  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801",
+  "draftSha256": "084b135c433d157fa16cce13bf8753d1ad0554e4770f3fb945a24e39755abfca",
   "manifestPath": ".pipeline/technical-translations/batch-171/manifest.json",
-  "manifestSha256": "bd71f12d582f16b42590b0bdf8f11481a79d3f1edb4d4d28ae2ede42426f8c81",
+  "manifestSha256": "2cf1ff1827caecf1db111635b7a9571743442fd6b86c437f096d11bcc2e625a3",
   "publishedAt": "2026-11-29T13:12:20.818Z",
-  "updatedAt": "2026-11-29T13:12:20.818Z",
+  "updatedAt": "2026-12-01T01:10:36.493Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
     "pullRequest": 238,
     "approvedAt": "2026-11-29T13:12:20.818Z",
-    "basis": "The owner explicitly requested publication of seven missing translations of this existing article. Approval covers the translations and the localized diagrams for this topic."
+    "basis": "The owner explicitly requested publication of seven missing translations of this existing article. Approval covers the translations and the localized diagrams for this topic. The original publication approval remains on record. The owner-requested editorial revision and its revised hashes are subject to a separate PR review."
   }
 }
 ---
 
-PostgreSQL 提交架构变更后，即使回滚 Spring Boot 应用，迁移后的数据库架构也会保留。发布前，请用实际要部署的回滚构建产物在迁移后的数据库中演练读写。先让新版应用写入一行，再验证旧版能否读取和更新这一行。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+把回滚当作针对迁移后数据库的兼容性测试。即使切回旧的 Spring Boot 构建，PostgreSQL 仍会保留已提交的架构。发布前先用新版写入一行，再用实际的回滚构建读取并更新同一行。更新后检查存储值和派生值。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## 两种迁移，两种结果
 
@@ -50,7 +50,7 @@ ALTER TABLE items
 
 重命名列后，已存储的值保持不变。旧版应用的 SQL 仍引用 `name`，所以 GET 和 PUT 都返回 HTTP 500。 [PostgreSQL 17 ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
 
-添加生成列后，旧版应用的读写请求都返回 HTTP 200。两个版本都向 `name` 写入，PostgreSQL 负责计算并存储 `display_name`。新版应用写入一行后，重启的旧版应用可以读取并更新这一行。 [PostgreSQL 17 生成列](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
+添加生成列后，旧版应用的读写请求都返回 HTTP 200。两个版本都向 `name` 写入，PostgreSQL 负责计算并存储 `display_name`。新版应用写入一行后，重启的旧版应用可以读取并更新这一行。在生成列示例中，回滚窗口内两个应用版本都必须继续向 `name` 写入数据。PostgreSQL 会计算 `display_name`，并拒绝直接为该列指定值。如果新版需要直接写入 `display_name`，这种迁移无法满足该要求。 [PostgreSQL 17 生成列](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
 
 ![直接重命名会使旧版应用的 GET 和 PUT 返回 HTTP 500。保留 name 并添加生成列后，旧版应用可以读取和更新新版应用写入的行。](/assets/diagrams/technical/zh-CN-2026-11-29-spring-postgres-rollback.svg)
 
@@ -60,6 +60,19 @@ ALTER TABLE items
 
 1. 在测试数据库中应用并提交计划中的迁移。确认回滚构建产物启动时会应用哪些架构初始化设置，以及会运行哪些迁移工具。 [Spring Boot 3.5 数据库初始化](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html)
 2. 让新版应用写入一行。将实际要用于回滚的构建产物连接到同一个已迁移的数据库并启动。
-3. 通过旧版 API 读取并更新该行。检查 HTTP 响应是否符合预期，再读回该值，确认更新已经持久化。
+3. 通过旧版 API 读取并更新该行。核对 HTTP 响应，再读回该行，验证存储值和派生值。
+
+要检查生成列分支，请在空的测试数据库中运行下面的 SQL。更新后的预期行是 `42 | after | after`。这段 SQL 单独检查 PostgreSQL 的行为。前面的 HTTP 结果来自 Spring Boot 实验。这条 SQL 在 PGlite 的 PostgreSQL 17.5 上返回了预期记录。
+
+```sql
+BEGIN;
+CREATE TEMP TABLE items (id integer PRIMARY KEY, name text NOT NULL);
+ALTER TABLE items
+  ADD COLUMN display_name text GENERATED ALWAYS AS (name) STORED;
+INSERT INTO items (id, name) VALUES (42, 'before');
+UPDATE items SET name = 'after' WHERE id = 42;
+SELECT id, name, display_name FROM items WHERE id = 42;
+ROLLBACK;
+```
 
 这次实验只验证了这些操作在本地环境中的兼容性。生产环境中的锁和表重写影响、大表、备份恢复以及零停机均不在测试范围内。
