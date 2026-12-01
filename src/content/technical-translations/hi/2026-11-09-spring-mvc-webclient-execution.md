@@ -19,10 +19,10 @@
     "virtual-threads"
   ],
   "sourcePath": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-  "sourceSha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8",
-  "draftSha256": "ad33cb75a455aff0cbf1feb3ccdc2ca3922f864a7ea83a6dc53103d086b99ce7",
+  "sourceSha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc",
+  "draftSha256": "a393d81bdf19f15162da26ed76101da8cf42956d18e20fc866f025776268d424",
   "manifestPath": ".pipeline/technical-translations/batch-1341/manifest.json",
-  "manifestSha256": "c799b6f94efb991d515ad7d285b737aad0702b220d0e539fdf6b3bc60d7efb56",
+  "manifestSha256": "c1f54e8175ed7d12699914eac572ce95a107cf082991a57bd6159ef462e06ff8",
   "publishedAt": "2026-11-27T08:44:35.252Z",
   "updatedAt": "2026-11-27T08:44:35.252Z",
   "approval": {
@@ -60,7 +60,7 @@ Boot 3.5 में `spring-boot-starter-web` और `spring-boot-starter-webflux
 
 `retrieve().bodyToMono(...)` अनुरोध की पाइपलाइन तैयार करता है। नीचे की WebClient पाइपलाइन HTTP अनुरोध शुरू करने से पहले सदस्यता चाहती है। दोबारा सदस्यता लेने पर एक और अनुरोध जा सकता है। इसलिए पहले `.block()` से पढ़कर फिर वही पाइपलाइन लौटाने वाले कोड पर ध्यान दें।
 
-MVC एक मान देने वाले `Mono` को `DeferredResult` की तरह सँभालता है। परिणाम तैयार होने पर वह रिस्पॉन्स पूरा करने के लिए Servlet कंटेनर को फिर डिस्पैच करता है। पूल वही थ्रेड फिर इस्तेमाल कर सकता है, इसलिए दोबारा डिस्पैच होने पर अलग थ्रेड मिलना ज़रूरी नहीं है। जब तक रिस्पॉन्स खुला है तब तक कनेक्शन और असिंक्रोनस अनुरोध के संसाधन भी रहते हैं। `Mono` लौटाने से Servlet रिस्पॉन्स लिखने का पूरा काम नॉन-ब्लॉकिंग नहीं हो जाता। यहाँ एक मान वाला JSON लौटता है। स्ट्रीमिंग और SSE अलग मामले हैं। [MVC में असिंक्रोनस प्रोसेसिंग और रिएक्टिव रिटर्न टाइप](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC एक मान देने वाले `Mono` को `DeferredResult` की तरह सँभालता है। परिणाम तैयार होने पर वह रिस्पॉन्स पूरा करने के लिए Servlet कंटेनर को फिर डिस्पैच करता है। पूल वही थ्रेड फिर इस्तेमाल कर सकता है, इसलिए दोबारा डिस्पैच होने पर अलग थ्रेड मिलना ज़रूरी नहीं है। जब तक रिस्पॉन्स खुला है तब तक कनेक्शन और असिंक्रोनस अनुरोध के संसाधन भी रहते हैं। `Mono` लौटाने से Servlet रिस्पॉन्स लिखने का पूरा काम नॉन-ब्लॉकिंग नहीं हो जाता। यहाँ एक मान वाला JSON लौटता है। स्ट्रीमिंग और SSE अलग मामले हैं। [MVC में असिंक्रोनस प्रोसेसिंग और रिएक्टिव रिटर्न टाइप](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## एक ही बाहरी API को दो तरीकों से कॉल करें
 
@@ -107,7 +107,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` को बीन के रूप में फिर इस्तेमाल किया जाता है और इसमें Reactor Netty कनेक्टर स्पष्ट रूप से चुना गया है। उदाहरण में `HttpClient.create()` डिफ़ॉल्ट साझा इवेंट लूप और कनेक्शन पूल इस्तेमाल करता है। हर बाहरी अनुरोध के लिए अलग Netty थ्रेड नहीं बनता। `callbackThread` उस थ्रेड का नाम है जो रिस्पॉन्स बॉडी बनने के बाद `map` चलाता है। अंतिम Servlet रिस्पॉन्स कोई दूसरा थ्रेड भी लिख सकता है। यहाँ `publishOn` जैसा शेड्यूलर बदलाव नहीं जोड़ा गया है। [WebClient के कनेक्टर और साझा संसाधन](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` को बीन के रूप में फिर इस्तेमाल किया जाता है और इसमें Reactor Netty कनेक्टर स्पष्ट रूप से चुना गया है। उदाहरण में `HttpClient.create()` डिफ़ॉल्ट साझा इवेंट लूप और कनेक्शन पूल इस्तेमाल करता है। हर बाहरी अनुरोध के लिए अलग Netty थ्रेड नहीं बनता। `callbackThread` उस थ्रेड का नाम है जो रिस्पॉन्स बॉडी बनने के बाद `map` चलाता है। अंतिम Servlet रिस्पॉन्स कोई दूसरा थ्रेड भी लिख सकता है। यहाँ `publishOn` जैसा शेड्यूलर बदलाव नहीं जोड़ा गया है। [WebClient के कनेक्टर और साझा संसाधन](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -193,7 +193,7 @@ public class DemoApplication {
 
 `/block` तुलना के लिए है। जो कंट्रोलर असिंक्रोनस परिणाम लौटा सकता है, वह `/async` की तरह परिणामी `Mono` लौटा सकता है ताकि MVC सदस्यता ले। खुद `.subscribe()` कॉल करके पहले ही जवाब देने से बाहरी कॉल का परिणाम और त्रुटि मूल HTTP अनुरोध से अलग हो जाते हैं। [सिंक्रोनस WebClient और कंट्रोलर से लौटने वाले मान](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-उदाहरण का तीन सेकंड का `timeout` सदस्यता और मान मिलने के बीच का समय सीमित करता है। इससे पूल में कनेक्शन मिलने, कनेक्शन बनने या हर रीड की समय सीमा अलग से सेट नहीं होती। HTTP त्रुटि पर 502 और पाइपलाइन टाइमआउट पर 504 मिलता है। कनेक्शन विफलता, खाली बॉडी और व्यावसायिक त्रुटियों का व्यवहार अलग तय करें। `retrieve()` डिफ़ॉल्ट रूप से HTTP 4xx और 5xx को त्रुटि मानता है। [retrieve में त्रुटियाँ सँभालना](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+उदाहरण का तीन सेकंड का `timeout` सदस्यता और मान मिलने के बीच का समय सीमित करता है। इससे पूल में कनेक्शन मिलने, कनेक्शन बनने या हर रीड की समय सीमा अलग से सेट नहीं होती। HTTP त्रुटि पर 502 और पाइपलाइन टाइमआउट पर 504 मिलता है। कनेक्शन विफलता, खाली बॉडी और व्यावसायिक त्रुटियों का व्यवहार अलग तय करें। `retrieve()` डिफ़ॉल्ट रूप से HTTP 4xx और 5xx को त्रुटि मानता है। [retrieve में त्रुटियाँ सँभालना](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### स्थानीय मशीन पर चलाएँ
 

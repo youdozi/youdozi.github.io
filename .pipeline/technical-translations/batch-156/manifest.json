@@ -67,11 +67,11 @@
       "translationKey": "2026-11-09-spring-mvc-webclient-execution",
       "source": {
         "path": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+        "sha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "1a001beb0f13fcba3b340813ba9105cadd10c7722823186905ee29b98f32e4dd"
+        "sha256": "4c0e4c65025509c935fde001e1525b42bab4959ad4d26c96f38787062661e54b"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-09-spring-mvc-webclient-execution.svg",
@@ -268,11 +268,11 @@
       "translationKey": "2026-11-09-spring-mvc-webclient-execution",
       "source": {
         "path": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+        "sha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/ja/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "b9650ece5ad04e4f0adb9be4c9b33d702ef86c02b7fc4d27da7e29c83ddabfcd"
+        "sha256": "bdc94e53e3797e3b9371433c400688398b18a4512cf19219046286e98c4f9463"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/ja/2026-11-09-spring-mvc-webclient-execution.svg",
@@ -469,11 +469,11 @@
       "translationKey": "2026-11-09-spring-mvc-webclient-execution",
       "source": {
         "path": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+        "sha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/de/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "d2ed3d144edec9530d5752f65d776e571ae1d4f1172f5fefad391f06fad5daec"
+        "sha256": "18941b4d8b9a953be7039733e5bf05cc6beec475d6634e70eeb7c7c882d585f1"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/de/2026-11-09-spring-mvc-webclient-execution.svg",
@@ -670,11 +670,11 @@
       "translationKey": "2026-11-09-spring-mvc-webclient-execution",
       "source": {
         "path": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+        "sha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/fr/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "4e564e1dffe80014460d19d681851f083f27df79c3bd5c415a83475cca14b59f"
+        "sha256": "ff6b1fd96e0cb0aa89c3387043a270a59a961b439259ba7c928737c4c3c83ae8"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/fr/2026-11-09-spring-mvc-webclient-execution.svg",
@@ -871,11 +871,11 @@
       "translationKey": "2026-11-09-spring-mvc-webclient-execution",
       "source": {
         "path": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+        "sha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/ru/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "a377223ae255c8d93773f07869a9aaf7b3a742b3f15c666412bbdb31958bc252"
+        "sha256": "38c779e86fe071bf6d508b196a4ff0fd41a7c947bc83d7b97db9f3aa44dc8fcd"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/ru/2026-11-09-spring-mvc-webclient-execution.svg",
@@ -1072,11 +1072,11 @@
       "translationKey": "2026-11-09-spring-mvc-webclient-execution",
       "source": {
         "path": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+        "sha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/es/2026-11-09-spring-mvc-webclient-execution.md",
-        "sha256": "f8662437437bada9658be755fa8d82a49026d97eb50c22d06354baf235c5bb39"
+        "sha256": "bd2138777d63b12779d1ae701a26919e763ac4bc46caa65340fb0c1fe2683043"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/es/2026-11-09-spring-mvc-webclient-execution.svg",

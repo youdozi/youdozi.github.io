@@ -5,7 +5,7 @@ updatedAt: "2026-11-09T04:58:17.626544+00:00"
 reviewedAt: "2026-11-09"
 reviewStatus: source-audited
 reviewScope: "Self-reviewed Korean Spring MVC/Reactor Netty guide. Real embedded Tomcat and loopback HTTP: 8 tests each with platform and virtual request threads on Azul JDK 21.0.1, Gradle 8.14.3 and Boot 3.5.16. No throughput benchmark, production DB/TLS or remote side-effect cancellation validation."
-reviewSources: ["https://docs.spring.io/spring-boot/3.5/reference/web/reactive.html#web.reactive.webflux", "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html", "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html", "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html", "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html", "https://docs.spring.io/spring-boot/3.5/reference/features/spring-application.html#features.spring-application.virtual-threads", "https://projectreactor.io/docs/core/release/reference/coreFeatures/schedulers.html"]
+reviewSources: ["https://docs.spring.io/spring-boot/3.5/reference/web/reactive.html#web.reactive.webflux", "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html", "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title", "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html", "https://docs.spring.io/spring-boot/3.5/reference/features/spring-application.html#features.spring-application.virtual-threads", "https://projectreactor.io/docs/core/release/reference/coreFeatures/schedulers.html"]
 language: "en"
 translationKey: 2026-11-09-spring-mvc-webclient-execution
 routeSlug: 2026-11-09-spring-mvc-webclient-execution
@@ -40,7 +40,7 @@ Green shows Servlet and MVC responsibilities; blue shows Reactor Netty. The two 
 
 `retrieve().bodyToMono(...)` assembles the request pipeline. The newly created WebClient pipeline below must be subscribed to before it starts an HTTP request. Subscribing twice can cause another request, so be careful with code that reads once using `.block()` and then returns the pipeline again.
 
-MVC adapts a single-value `Mono` similarly to `DeferredResult`. When the result is ready, it redispatches to the Servlet container to finish the response. The pool may reuse the same thread, so do not assume the redispatch thread must differ from the original. The connection and asynchronous request resources also remain while the response is open. Returning `Mono` does not make the entire Servlet response write non-blocking. This example returns single-value JSON; streaming and SSE are different cases. [MVC async processing and reactive return types](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC adapts a single-value `Mono` similarly to `DeferredResult`. When the result is ready, it redispatches to the Servlet container to finish the response. The pool may reuse the same thread, so do not assume the redispatch thread must differ from the original. The connection and asynchronous request resources also remain while the response is open. Returning `Mono` does not make the entire Servlet response write non-blocking. This example returns single-value JSON; streaming and SSE are different cases. [MVC async processing and reactive return types](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## Call the same external API in two ways
 
@@ -87,7 +87,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` is reused as a bean and explicitly uses the Reactor Netty connector. This example’s `HttpClient.create()` uses the default shared event loop and connection pool; it does not create a dedicated Netty thread for each outbound request. `callbackThread` is the thread running `map` after the response body is produced, not necessarily the thread writing the final Servlet response. No scheduler switch such as `publishOn` is added here. [WebClient connectors and shared resources](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` is reused as a bean and explicitly uses the Reactor Netty connector. This example’s `HttpClient.create()` uses the default shared event loop and connection pool; it does not create a dedicated Netty thread for each outbound request. `callbackThread` is the thread running `map` after the response body is produced, not necessarily the thread writing the final Servlet response. No scheduler switch such as `publishOn` is added here. [WebClient connectors and shared resources](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -173,7 +173,7 @@ public class DemoApplication {
 
 `/block` is a comparison path. A controller that can finish with an asynchronous return can return the resulting `Mono`, as `/async` does, for MVC to subscribe to. Calling `.subscribe()` directly and responding first separates the outbound result and error from the original HTTP request. [Synchronous WebClient use and controller returns](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-The example’s three-second `timeout` limits the interval from subscription until a value is delivered. It does not separately configure connection-pool acquisition, connection or individual response-read timeouts. HTTP errors are mapped to 502, and a pipeline timeout to 504. Define separate contracts for connection failures, empty response bodies and business errors. `retrieve()` treats HTTP 4xx and 5xx as errors by default. [Error handling in retrieve](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+The example’s three-second `timeout` limits the interval from subscription until a value is delivered. It does not separately configure connection-pool acquisition, connection or individual response-read timeouts. HTTP errors are mapped to 502, and a pipeline timeout to 504. Define separate contracts for connection failures, empty response bodies and business errors. `retrieve()` treats HTTP 4xx and 5xx as errors by default. [Error handling in retrieve](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### Running locally
 

@@ -5,7 +5,7 @@ translationKey: "2026-11-09-spring-mvc-webclient-execution"
 title: "WebClient dans Spring MVC : traitements bloquant et asynchrone"
 description: "Comprendre WebClient et Reactor Netty dans Spring MVC : .block(), retour Mono, Servlet asynchrone et threads virtuels."
 sourcePath: "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md"
-sourceSha256: "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+sourceSha256: "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
 ---
 
 **WebClient peut utiliser une communication HTTP non bloquante dans Spring MVC, mais appeler `.block()` dans un contrôleur fait attendre le thread de requête MVC.** Renvoyer le `Mono` permet à MVC de l’adapter au traitement asynchrone Servlet et de libérer le thread initial. Communication client et traitement serveur sont deux responsabilités distinctes.
@@ -33,7 +33,7 @@ Le vert indique les responsabilités Servlet et MVC ; le bleu représente Reacto
 
 `retrieve().bodyToMono(...)` assemble le pipeline de requête. Le pipeline WebClient nouvellement créé ci-dessous doit recevoir une souscription avant de lancer une requête HTTP. Deux souscriptions peuvent provoquer une autre requête ; attention au code qui lit une fois avec `.block()` puis renvoie le pipeline.
 
-MVC adapte un `Mono` à valeur unique de façon similaire à `DeferredResult`. Lorsque le résultat est prêt, il redistribue vers le conteneur Servlet pour terminer la réponse. Le pool peut réutiliser le même thread ; ne supposez donc pas que celui de la redistribution doit être différent de l’original. La connexion et les ressources asynchrones restent également présentes tant que la réponse est ouverte. Renvoyer `Mono` ne rend pas toute l’écriture de la réponse Servlet non bloquante. L’exemple renvoie un JSON à valeur unique ; streaming et SSE sont des cas distincts. [Traitement MVC asynchrone et types réactifs](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC adapte un `Mono` à valeur unique de façon similaire à `DeferredResult`. Lorsque le résultat est prêt, il redistribue vers le conteneur Servlet pour terminer la réponse. Le pool peut réutiliser le même thread ; ne supposez donc pas que celui de la redistribution doit être différent de l’original. La connexion et les ressources asynchrones restent également présentes tant que la réponse est ouverte. Renvoyer `Mono` ne rend pas toute l’écriture de la réponse Servlet non bloquante. L’exemple renvoie un JSON à valeur unique ; streaming et SSE sont des cas distincts. [Traitement MVC asynchrone et types réactifs](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## Appeler la même API externe de deux façons
 
@@ -80,7 +80,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` est réutilisé comme bean et emploie explicitement le connecteur Reactor Netty. Dans cet exemple, `HttpClient.create()` utilise l’event loop et le pool de connexions partagés par défaut ; il ne crée pas un thread Netty dédié à chaque requête sortante. `callbackThread` exécute `map` après production du corps, sans être nécessairement le thread écrivant la réponse Servlet finale. Aucun changement de scheduler comme `publishOn` n’est ajouté. [Connecteurs WebClient et ressources partagées](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` est réutilisé comme bean et emploie explicitement le connecteur Reactor Netty. Dans cet exemple, `HttpClient.create()` utilise l’event loop et le pool de connexions partagés par défaut ; il ne crée pas un thread Netty dédié à chaque requête sortante. `callbackThread` exécute `map` après production du corps, sans être nécessairement le thread écrivant la réponse Servlet finale. Aucun changement de scheduler comme `publishOn` n’est ajouté. [Connecteurs WebClient et ressources partagées](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -166,7 +166,7 @@ public class DemoApplication {
 
 `/block` est un chemin de comparaison. Un contrôleur pouvant terminer avec un retour asynchrone peut renvoyer le `Mono` résultant comme `/async`, pour que MVC y souscrive. Appeler directement `.subscribe()` puis répondre d’abord sépare le résultat sortant et son erreur de la requête HTTP d’origine. [Usage synchrone de WebClient et retours contrôleur](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-Le `timeout` de trois secondes de l’exemple limite l’intervalle entre souscription et livraison d’une valeur. Il ne configure pas séparément les délais d’acquisition du pool, de connexion ou de chaque lecture de réponse. Les erreurs HTTP deviennent 502 et un délai de pipeline expiré devient 504. Définissez des contrats distincts pour erreurs de connexion, corps vides et erreurs métier. Par défaut, `retrieve()` traite les réponses HTTP 4xx et 5xx comme erreurs. [Erreurs de retrieve](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+Le `timeout` de trois secondes de l’exemple limite l’intervalle entre souscription et livraison d’une valeur. Il ne configure pas séparément les délais d’acquisition du pool, de connexion ou de chaque lecture de réponse. Les erreurs HTTP deviennent 502 et un délai de pipeline expiré devient 504. Définissez des contrats distincts pour erreurs de connexion, corps vides et erreurs métier. Par défaut, `retrieve()` traite les réponses HTTP 4xx et 5xx comme erreurs. [Erreurs de retrieve](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### Exécution locale
 
