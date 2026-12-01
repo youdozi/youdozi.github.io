@@ -23,7 +23,7 @@
 }
 ---
 
-주문을 취소할 수 없는 이유를 메서드 앞부분에서 반환하면, 중첩된 `if` 안을 따라가지 않고 위에서 아래로 취소 조건을 읽을 수 있습니다. **Early return(조기 반환)**은 메서드 끝에 이르기 전에 `return`으로 빠져나오는 방식입니다. **가드 절(guard clause)**은 다음 단계로 진행할 수 없는 조건을 처리하는 절입니다. 이 예제에서는 각 가드 절이 취소를 거절하는 이유를 바로 반환합니다. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+주문을 취소할 수 없는 이유를 메서드 앞부분에서 반환하면, 중첩된 `if` 안을 따라가지 않고 위에서 아래로 취소 조건을 읽을 수 있습니다. Early return(조기 반환)은 메서드 끝에 이르기 전에 `return`으로 빠져나오는 방식입니다. 가드 절(guard clause)은 다음 단계로 진행할 수 없는 조건을 처리하는 절입니다. 이 예제에서는 각 가드 절이 취소를 거절하는 이유를 바로 반환합니다. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## 중첩 `if`를 가드 절로 바꾸기
 

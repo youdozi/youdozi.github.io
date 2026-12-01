@@ -23,7 +23,7 @@
 }
 ---
 
-把订单无法取消的原因放在方法开头返回，检查逻辑就能从上往下读。**提前返回（early return）**是指在执行到方法末尾前，通过 `return` 退出。**守卫子句（guard clause）**处理无法继续执行下一步的条件。在这个例子中，每个守卫子句都会直接返回拒绝取消的原因。 [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+把订单无法取消的原因放在方法开头返回，检查逻辑就能从上往下读。提前返回（early return）是指在执行到方法末尾前，通过 `return` 退出。守卫子句（guard clause）处理无法继续执行下一步的条件。在这个例子中，每个守卫子句都会直接返回拒绝取消的原因。 [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## 把嵌套 `if` 改成守卫子句
 
