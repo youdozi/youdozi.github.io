@@ -7,17 +7,18 @@ import type { CategoryGuide } from './category-guide';
 import { algorithmGuide } from './algorithm-guide.ts';
 import { springGuide } from './spring-guide.ts';
 
-export const guideTerms = ['coding-test', 'jdk', 'springboot', 'linux', 'util', 'automation', 'jenkins', 'jekyll', 'security', 'tips'] as const;
+export const guideTerms = ['coding-test', 'jdk', 'springboot', 'postgresql', 'linux', 'util', 'automation', 'jenkins', 'jekyll', 'security', 'tips'] as const;
 const updatedAt = new Date('2026-10-30T10:10:46.396668+00:00');
-const pathUpdatedAt: Record<string,number> = {jdk:Date.parse('2026-11-06T01:49:27.840067+00:00'),util:Date.parse('2026-11-03T05:43:22.606306+00:00')};
+const pathUpdatedAt: Record<string,number> = {jdk:Date.parse('2026-11-06T01:49:27.840067+00:00'),util:Date.parse('2026-11-03T05:43:22.606306+00:00'),postgresql:Date.parse('2026-12-01T03:03:00Z')};
+const postgresQueueKeys = ['2026-11-26-postgres-skip-locked-queue','2026-11-27-postgres-queue-partial-index'] as const;
 const nativeGuideIndexCopy = {
   hi: { label:'मार्गदर्शिकाएँ',title:'तकनीकी मार्गदर्शिकाएँ',description:'व्यावहारिक उदाहरणों के साथ विकास और रखरखाव से जुड़े लेख पढ़ें।',intro:'जिस समस्या को हल करना चाहते हैं, उससे जुड़ी मार्गदर्शिका चुनें। उदाहरण आज़माने से पहले लेख में दिया गया परिवेश और जाँच की सीमा देखें।',home:'मुखपृष्ठ',open:'मार्गदर्शिका पढ़ें' },
   en: { label: 'Guides', title: 'Technical Learning Guides',
-    description: 'Choose a reading path through Java exercises, Spring Boot, shell automation, JDK features, development tools, reviewed publishing, Jenkins recovery, legacy Ruby diagnostics and runtime security, with code and scoped checks.',
+    description: 'Choose a reading path through Java exercises, Spring Boot, PostgreSQL, shell automation, JDK features, development tools, reviewed publishing, Jenkins recovery, legacy Ruby diagnostics and runtime security, with code and scoped checks.',
     intro: 'Choose the problem you want to solve. Each path connects available articles with code and recorded checks. Read each article’s environment and limits before reusing an example.',
     home: 'Home', open: 'Explore the guide' },
   ko: { label: '학습 안내', title: '기술 학습 안내',
-    description: 'Java 문제 풀이·Spring Boot·셸 자동화·JDK·개발 도구·검토 후 게시·Jenkins 복구·과거 Ruby 환경 진단·런타임 보안을 읽는 순서로 연결합니다. 코드와 검증 범위를 확인하며 학습하세요.',
+    description: 'Java 문제 풀이·Spring Boot·PostgreSQL·셸 자동화·JDK·개발 도구·검토 후 게시·Jenkins 복구·과거 Ruby 환경 진단·런타임 보안을 읽는 순서로 연결합니다. 코드와 검증 범위를 확인하며 학습하세요.',
     intro: '해결하려는 문제에서 시작하세요. 각 안내는 코드와 확인 범위가 있는 실제 글을 연결합니다. 예제를 적용하기 전에 해당 글의 실행 환경과 한계를 확인하세요.',
     home: '홈', open: '안내 읽기' },
 };
@@ -28,11 +29,30 @@ const common = {
   ko: { extra: '다른 글', home: '홈', categories: '카테고리' },
 };
 const crossCategoryKeys: Partial<Record<string, readonly string[]>> = {
+  postgresql: [...postgresQueueKeys,'2026-11-29-spring-postgres-rollback'],
   jekyll: ['2026-04-07-ruby-rbenv-jekyll-build-troubleshooting'],
   jdk: ['2026-11-03-jdk-gc-evolution','2026-11-01-webflux-coroutines-mvc-virtual-threads','2026-10-31-failure-fallback','2026-11-02-grafana-lgtm-log-trace'],
   util: ['2026-11-02-grafana-lgtm-log-trace'],
 };
 const paths = {
+  postgresql: {
+    en: {label:'PostgreSQL guides',title:'PostgreSQL Practice: Job Queues and Partial Indexes',eyebrow:'PostgreSQL',
+      description:'Claim two jobs from separate sessions, then compare the reads with and without a partial index.',
+      intro:'Start with two rows and two sessions to see what happens to each claim after commit or rollback. Then use PGlite to check when a partial index removes the sort from a pending-job query.',
+      extra:'Spring Boot deployment practice',
+      groups:[
+        {id:'claim',title:'Start with two workers',description:'Follow the locks and status changes for two jobs.',keys:[postgresQueueKeys[0]]},
+        {id:'plan',title:'Compare query plans',description:'Check the scan and sort when the query reads the oldest pending rows.',keys:[postgresQueueKeys[1]]},
+      ]},
+    ko: {label:'PostgreSQL 학습 안내',title:'PostgreSQL 실습: 작업 큐와 부분 인덱스',eyebrow:'PostgreSQL',
+      description:'두 세션에서 작업을 선점한 뒤 부분 인덱스 생성 전후의 조회 계획을 비교합니다.',
+      intro:'두 행과 두 세션으로 시작해 커밋과 롤백 뒤의 작업 상태를 확인합니다. 이어서 PGlite에서 부분 인덱스를 만들고 대기 작업 조회에서 정렬 단계가 사라지는 조건을 살펴봅니다.',
+      extra:'Spring Boot 배포 실습',
+      groups:[
+        {id:'claim',title:'두 워커로 시작하기',description:'작업 두 건의 행 잠금과 상태 변화를 따라갑니다.',keys:[postgresQueueKeys[0]]},
+        {id:'plan',title:'조회 계획 비교하기',description:'오래된 대기 행을 읽을 때의 스캔과 정렬을 확인합니다.',keys:[postgresQueueKeys[1]]},
+      ]},
+  },
   security: {
     en: {label:'Security guides',title:'Security Guides: Runtime Patches, JVM Trust and AI Agent Permissions',eyebrow:'Runtime and agent security',
       description:'Check runtime upgrade evidence and JVM certificate trust, then constrain AI agent permissions and publication approvals.',
@@ -214,6 +234,7 @@ export function categoryGuide(term:string,lang:Language,all:Entry[]):CategoryGui
   }
 
   if(term==='springboot')return springGuide(lang,all);
+  if(term==='postgresql'&&lang!=='en'&&lang!=='ko')return undefined;
   if(lang==='hi'&&term!=='util'&&term!=='jdk')return undefined;
   if(term==='security'&&lang!=='en'&&lang!=='ko')return undefined;
   if(term==='coding-test')return algorithmGuide(lang,all);
@@ -227,13 +248,15 @@ export function categoryGuide(term:string,lang:Language,all:Entry[]):CategoryGui
   const items=all.filter(e=>e.language===lang&&e.kind==='post'&&(e.categories.includes(term)||crossCategoryKeys[term]?.includes(e.translationKey))&&e.reviewStatus!=='example'&&e.publishedAt.getTime()<=Date.now());
   if(!items.length)return undefined;
   const byKey=new Map(items.map(e=>[e.translationKey,e]));let position=1;
+  if(term==='postgresql'&&!byKey.has(postgresQueueKeys[0]))return undefined;
   const sections=definition.groups.map(group=>{
     const entries=group.keys.flatMap(key=>byKey.has(key)?[byKey.get(key)!]:[]);const start=position;position+=entries.length;
     return {id:group.id,title:group.title,description:group.description,entries,start};
   }).filter(group=>group.entries.length>0);
   const selected=new Set(sections.flatMap(s=>s.entries.map(e=>e.translationKey)));
   const extras=items.filter(e=>!selected.has(e.translationKey));const ordered=[...sections.flatMap(s=>s.entries),...extras];
-  return {...definition,...(localized?.common||common[lang as 'en'|'ko']),lang,url:`/${lang}/categories/${term}/`,listAnchor:'articles',sections,extras,ordered,
+  const commonCopy=localized?.common||common[lang as 'en'|'ko'];
+  return {...definition,...commonCopy,extra:'extra' in definition?definition.extra:commonCopy.extra,lang,url:`/${lang}/categories/${term}/`,listAnchor:'articles',sections,extras,ordered,
     updatedAt:new Date(Math.max(pathUpdatedAt[term]||0,localized?copyUpdatedAt.getTime():updatedAt.getTime(),...ordered.map(e=>(e.updatedAt||e.publishedAt).getTime())))};
 }
 export function categoryGuideAlternates(term:string,all:Entry[]) {

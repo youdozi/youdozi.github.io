@@ -4,6 +4,21 @@ import {articleLearningPath,learningPathCopy} from '../src/lib/article-learning.
 const make=(key,language='en',more={})=>({translationKey:key,title:key,url:`/${language}/posts/${key}/`,language,kind:'post',categories:['linux'],tags:[],publishedAt:new Date('2020-01-01Z'),...more});
 const keys=['2023-09-20-linux-shellscript-function-error','2021-07-27-parse-yaml','2023-11-17-linux-shellscript-version-compare','2023-09-23-linux-shellscript-github-latest'];
 
+test('Spring and PostgreSQL practices use their own same-language reading neighbors',()=>{
+ const keys=['2026-11-28-spring-boot-request-validation','2026-11-29-spring-postgres-rollback','2026-11-26-postgres-skip-locked-queue','2026-11-27-postgres-queue-partial-index'];
+ for(const language of ['en','ko']){
+  const items=keys.map((key,i)=>make(key,language,{categories:[i<2?'springboot':'architecture']}));
+  const [validation,rollback,claim,index]=items.map(entry=>articleLearningPath(entry,items));
+  assert.equal(validation.next.url,items[1].url);
+  assert.equal(rollback.previous.url,items[0].url);
+  assert.equal(rollback.guide.url,`/${language}/categories/springboot/`);
+  assert.equal(claim.guide.url,`/${language}/categories/postgresql/`);
+  assert.equal(claim.next.url,items[3].url);
+  assert.equal(index.previous.url,items[2].url);
+  assert.equal(index.next,undefined);
+ }
+});
+
 test('runtime reading sequence stays continuous across Spring, JDK and operations in every language',()=>{
  const runtime=[['2026-10-31-virtual-threads-jdk21-jdk25','jdk'],['2026-11-01-webflux-coroutines-mvc-virtual-threads','springboot'],['2026-11-03-virtual-threads-db-semaphore','jdk'],['2026-10-31-failure-fallback','architecture'],['2026-11-02-grafana-lgtm-log-trace','architecture']];
  for(const lang of ['en','ko','zh-CN','ja','de','fr','ru','es']){

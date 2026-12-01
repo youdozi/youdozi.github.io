@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {categoryGuide,categoryGuideAlternates,technicalGuides,guideIndexAlternates,guideIndexStructuredData,guideTerms,additionalArticleGuides} from '../src/lib/technical-guides.ts';
+import {categoryGuide,categoryGuideAlternates,technicalGuides,guideIndexAlternates,guideIndexStructuredData,additionalArticleGuides} from '../src/lib/technical-guides.ts';
 const entry=(key,language='en',category='linux',more={})=>({translationKey:key,language,title:key,slug:key,kind:'post',publishedAt:new Date('2021-01-01Z'),categories:[category],tags:[],description:'Example.',url:`/${language}/posts/${key}/`,...more});
 test('paths and index alternates use actual eligible entries without phantom languages',()=>{
  const items=[entry('2021-07-27-parse-yaml','ko'),entry('future','en','linux',{publishedAt:new Date('2999-01-01Z')}),entry('example','en','jdk',{reviewStatus:'example'}),entry('digest','en','util',{kind:'digest'}),entry('other','en','other')];
@@ -23,7 +23,22 @@ test('existing algorithm and Spring paths remain in the registry with actual cou
  const guides=technicalGuides('en',items);
  assert.deepEqual(guides.map(g=>g.url),['/en/categories/coding-test/','/en/categories/jdk/','/en/categories/springboot/','/en/categories/util/']);
  assert.deepEqual(guides.map(g=>g.ordered.length),[1,1,1,1]);
- assert.equal(guideTerms.length,10);
+});
+test('PostgreSQL opens with the two-session lab and keeps Spring rollback supplementary',()=>{
+ const claim='2026-11-26-postgres-skip-locked-queue';
+ const index='2026-11-27-postgres-queue-partial-index';
+ const rollback='2026-11-29-spring-postgres-rollback';
+ const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
+ const items=languages.flatMap(lang=>[entry(rollback,lang,'springboot'),entry(index,lang,'architecture'),entry(claim,lang,'architecture')]);
+ for(const lang of languages){
+  const guide=categoryGuide('postgresql',lang,items);
+  if(lang==='en'||lang==='ko'){
+   assert.deepEqual(guide.sections.flatMap(s=>s.entries.map(e=>e.url)),[claim,index].map(key=>`/${lang}/posts/${key}/`));
+   assert.deepEqual(guide.extras.map(e=>e.translationKey),[rollback]);
+   assert.equal(categoryGuide('postgresql',lang,items.filter(e=>e.translationKey!==claim)),undefined);
+  }else assert.equal(guide,undefined);
+ }
+ assert.deepEqual(categoryGuideAlternates('postgresql',items).map(e=>e.language),['en','ko']);
 });
 test('index schema preserves the visible path order and locale-specific URLs',()=>{
  const items=[entry('2021-08-06-search-github','ko','util'),entry('2023-09-20-jdk-21-release','ko','jdk')];
