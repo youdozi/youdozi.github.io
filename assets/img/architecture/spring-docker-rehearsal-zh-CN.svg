@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 408 352" width="408" height="352" role="img" aria-labelledby="title">
+  <title id="title">构建两个版本的镜像并推送到本地镜像仓库。保存推送返回的摘要，执行 Compose pull 和 up，再检查健康状态与版本。替换后用上一个摘要重复操作。</title>
+  <rect width="408" height="352" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" stroke="none">
+  <rect x="12" y="12" width="352" height="36" rx="8" fill="#234b64" stroke="#829dae"/>
+  <text x="188" y="35" fill="#fff">构建两个版本的镜像</text>
+  <path d="M188 49v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="64" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="87" fill="#183a50">推送到本地镜像仓库</text>
+  <path d="M188 101v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="116" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="139" fill="#183a50">记录推送返回的摘要</text>
+  <path d="M188 153v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="168" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="191" fill="#183a50">Compose pull → up</text>
+  <path d="M188 205v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="220" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="243" fill="#183a50">健康状态 UP 且版本一致</text>
+  <rect x="12" y="297" width="352" height="36" rx="8" fill="#234b64" stroke="#829dae"/>
+  <text x="188" y="320" fill="#fff">用上一个摘要重复步骤</text>
+    <path d="M188 257v12"/>
+    <path d="M188 269h-22v25" marker-end="url(#arrow)"/>
+    <path d="M188 269h22v25" marker-end="url(#arrow)"/>
+    <text x="123" y="284" fill="#183a50">1.0.0 ✓</text>
+    <text x="253" y="284" fill="#183a50">1.0.0 ×</text>
+    <path d="M364 316h24V186h-21" marker-end="url(#arrow)"/>
+  </g>
+  <style>g > path { stroke: #4b697b; stroke-width: 1.5; fill: none; }</style>
+</svg>
