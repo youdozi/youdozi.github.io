@@ -18,6 +18,7 @@
   ],
   "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
+  "reviewScope": "Die offizielle Dokumentation wurde abgeglichen. Die Prüfung des Beispiel-Dockerfiles, der Scan des öffentlichen Alpine-Images und die SBOM-Erzeugung liefen unter macOS ARM64. Für das CI-Beispiel wurde die Shell-Syntax geprüft.",
   "reviewSources": [
     "https://trivy.dev/docs/latest/getting-started/installation/",
     "https://trivy.dev/docs/latest/guide/target/filesystem/",

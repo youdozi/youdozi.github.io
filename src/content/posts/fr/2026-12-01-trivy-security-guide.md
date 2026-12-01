@@ -18,6 +18,7 @@
   ],
   "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
+  "reviewScope": "La documentation officielle a été vérifiée. L’analyse du Dockerfile de démonstration, l’analyse de l’image Alpine publique et la génération de la SBOM ont été exécutées sous macOS ARM64. La syntaxe shell de l’exemple de CI a été vérifiée.",
   "reviewSources": [
     "https://trivy.dev/docs/latest/getting-started/installation/",
     "https://trivy.dev/docs/latest/guide/target/filesystem/",

@@ -18,6 +18,7 @@
   ],
   "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
+  "reviewScope": "核对了官方文档，并在 macOS ARM64 上实际执行了示例 Dockerfile 检查、公开 Alpine 镜像扫描和 SBOM 生成。检查了 CI 示例的 Shell 语法。",
   "reviewSources": [
     "https://trivy.dev/docs/latest/getting-started/installation/",
     "https://trivy.dev/docs/latest/guide/target/filesystem/",

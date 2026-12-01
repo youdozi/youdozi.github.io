@@ -18,6 +18,7 @@
   ],
   "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
+  "reviewScope": "Checked the official documentation and ran the synthetic Dockerfile check, public Alpine image scan, and SBOM generation on macOS ARM64. Checked the CI example's shell syntax.",
   "reviewSources": [
     "https://trivy.dev/docs/latest/getting-started/installation/",
     "https://trivy.dev/docs/latest/guide/target/filesystem/",

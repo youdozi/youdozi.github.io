@@ -18,6 +18,7 @@
   ],
   "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
+  "reviewScope": "Сверены официальные документы. Проверка учебного Dockerfile, сканирование публичного образа Alpine и создание SBOM выполнены на macOS ARM64. Для примера CI проверен синтаксис команд оболочки.",
   "reviewSources": [
     "https://trivy.dev/docs/latest/getting-started/installation/",
     "https://trivy.dev/docs/latest/guide/target/filesystem/",

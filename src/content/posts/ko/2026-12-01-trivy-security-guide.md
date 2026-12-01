@@ -18,6 +18,7 @@
   ],
   "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
+  "reviewScope": "공식 문서를 대조하고 macOS ARM64에서 합성 Dockerfile과 공개 Alpine 이미지의 검사 및 SBOM 생성을 직접 확인했습니다. CI 예시는 셸 문법을 확인했습니다.",
   "reviewSources": [
     "https://trivy.dev/docs/latest/getting-started/installation/",
     "https://trivy.dev/docs/latest/guide/target/filesystem/",

@@ -18,6 +18,7 @@
   ],
   "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
+  "reviewScope": "आधिकारिक दस्तावेज़ों से मिलान किया गया। macOS ARM64 पर अभ्यास वाले Dockerfile की जाँच, सार्वजनिक Alpine इमेज का स्कैन और SBOM बनाना चलाकर देखा गया। CI उदाहरण का शेल सिंटैक्स जाँचा गया।",
   "reviewSources": [
     "https://trivy.dev/docs/latest/getting-started/installation/",
     "https://trivy.dev/docs/latest/guide/target/filesystem/",
