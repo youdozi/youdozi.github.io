@@ -1,6 +1,36 @@
 {
   "date": "2026-10-25",
   "publishedAt": "2026-10-25T00:06:35.491173+09:00",
+  "editorNote": {
+    "en": {
+      "title": "Spring AI 2.1’s release candidate and Spring Boot 4.0 and 4.1 patches",
+      "description": "Spring AI’s October release candidate introduced session memory and tool confirmation. Spring Boot shipped patches for its 4.0 and 4.1 lines.",
+      "body": "On October 23, Spring published Spring AI 2.1.0-RC1 and 2.0.2 alongside separate Spring Boot 4.0.9 and 4.1.2 announcements. The AI release candidate added session memory and tool call confirmation and used Spring Boot 4.2.0-RC1. Its announcement listed several chat memory stores and JDBC dialects that lacked a session equivalent at that point. For teams upgrading an app built on ChatMemory, we suggest checking the replacement for the store the app actually uses and testing conversation continuity on a sample session before changing production. For a Boot patch alone, start with the release notes for the line the app already runs. See Spring’s November walkthrough for the later 2.1 GA context."
+    },
+    "ko": {
+      "title": "Spring AI 2.1 릴리스 후보와 Spring Boot 4.0·4.1 패치",
+      "description": "세션 메모리와 도구 호출 확인이 추가된 Spring AI의 10월 릴리스 후보와 Spring Boot 두 계열의 패치를 살펴봅니다.",
+      "body": "Spring은 10월 23일 Spring AI 2.1.0-RC1과 2.0.2를 공개하고, 별도 공지에서 Spring Boot 4.0.9와 4.1.2를 발표했습니다. Spring AI 릴리스 후보에는 세션 메모리와 도구 호출 확인이 추가됐고 빌드에는 Spring Boot 4.2.0-RC1을 사용했습니다. 당시 일부 채팅 메모리 저장소와 JDBC 방언에는 세션용 대응 구현이 없었습니다. ChatMemory를 쓰는 팀이라면 실제 저장소에 대응하는 구현이 있는지 확인하고 예제 세션에서 대화가 이어지는지 살핀 뒤 운영 환경에 적용하는 편이 좋습니다. Boot 패치만 적용한다면 현재 쓰는 계열의 릴리스 노트부터 보세요. 2.1 정식 버전 이후의 사용법은 Spring의 11월 글에서 확인할 수 있습니다."
+    },
+    "sources": [
+      {
+        "name": "Spring AI 2.1.0-RC1",
+        "url": "https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/"
+      },
+      {
+        "name": "Spring Boot 4.0.9",
+        "url": "https://spring.io/blog/2026/10/23/spring-boot-4-0-9-available-now/"
+      },
+      {
+        "name": "Spring Boot 4.1.2",
+        "url": "https://spring.io/blog/2026/10/23/spring-boot-4-1-2-available-now/"
+      },
+      {
+        "name": "Spring AI 2.1 GA",
+        "url": "https://spring.io/blog/2026/11/24/spring-ai-tool-call-confirmation-park-resume/"
+      }
+    ]
+  },
   "articles": [
     {
       "id": "965781ab8524cba0",

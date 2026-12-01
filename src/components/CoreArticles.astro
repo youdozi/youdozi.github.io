@@ -1,22 +1,40 @@
 ---
-import {coreArticles,runtimeArticles} from '../lib/core-articles';
+import {coreArticles,practiceArticles,runtimeArticles} from '../lib/core-articles';
 import type {Entry,Language} from '../lib/content';
 interface Props {lang:Language;all:Entry[];}
 const {lang,all}=Astro.props;
 const headings={en:'Java Runtime and Operations',ko:'Java 런타임과 운영', 'zh-CN':'Java 运行时与运维',ja:'Java ランタイムと運用',de:'Java-Laufzeit und Betrieb',fr:'Exécution Java et exploitation',ru:'Среда выполнения Java и эксплуатация',hi:'Java रनटाइम और संचालन',es:'Entorno de ejecución Java y operaciones'};
+const practiceCopy = {
+  en:{heading:'Practical Guides with Code',rollback:'Check whether the previous Spring Boot release still works after a PostgreSQL schema migration.'},
+  ko:{heading:'코드로 확인하는 기술 가이드',rollback:'PostgreSQL 스키마를 변경한 뒤 이전 Spring Boot 버전으로 되돌릴 수 있는지 확인합니다.'},
+  'zh-CN':{heading:'动手实践指南',rollback:'验证 PostgreSQL 表结构迁移后，上一版 Spring Boot 应用能否继续运行。'},
+  ja:{heading:'コードで試す技術ガイド',rollback:'PostgreSQL のスキーマ移行後も、旧版の Spring Boot アプリが動くか確認します。'},
+  de:{heading:'Praxisleitfäden mit Code',rollback:'Prüfen, ob die vorherige Version der Spring-Boot-Anwendung nach einer PostgreSQL-Schemamigration noch läuft.'},
+  fr:{heading:'Guides pratiques avec du code',rollback:'Vérifier si la version précédente de l’application Spring Boot fonctionne encore après une migration du schéma PostgreSQL.'},
+  ru:{heading:'Практические руководства с кодом',rollback:'Проверьте, работает ли предыдущая версия приложения Spring Boot после миграции схемы PostgreSQL.'},
+  hi:{heading:'कोड के साथ व्यावहारिक मार्गदर्शिकाएँ',rollback:'जाँचें कि PostgreSQL स्कीमा माइग्रेशन के बाद Spring Boot ऐप का पिछला संस्करण काम करता है या नहीं।'},
+  es:{heading:'Guías prácticas con código',rollback:'Comprueba si la versión anterior de la aplicación Spring Boot sigue funcionando tras migrar el esquema de PostgreSQL.'},
+};
+const practice = practiceArticles(lang,all);
+const practiceDescriptions = new Map([
+  ['2026-11-28-spring-boot-request-validation',lang==='ko'?'필수 JSON 필드가 빠졌을 때 나는 500 오류를 400으로 바꾸고 저장이 호출되지 않는지 검증합니다.':'Return HTTP 400 for missing JSON fields that used to cause 500, and verify that invalid requests never reach storage.'],
+  ['2026-11-29-spring-postgres-rollback',practiceCopy[lang].rollback],
+]);
 const groups=[
+  {id:'core-articles',heading:practiceCopy[lang].heading,items:[...practice,...coreArticles(lang,all)]},
   {id:'runtime-articles',heading:headings[lang],items:runtimeArticles(lang,all)},
-  {id:'core-articles',heading:lang==='ko'?'코드로 확인하는 기술 가이드':'Practical Guides with Code',items:coreArticles(lang,all)},
 ].filter(group=>group.items.length>0);
 ---
 {groups.map(group=><section class="core-articles" aria-labelledby={`${group.id}-heading`} data-guide-articles={group.id}>
   <h2 id={`${group.id}-heading`}>{group.heading}</h2>
-  {group.id==='core-articles'&&<p>{lang==='ko'?'셸 입력 검증부터 Java·Spring 실행 예제까지, 해결하려는 문제에서 시작하세요. 각 글에서 재현 환경과 확인 범위를 설명합니다.':'Start with the problem you need to solve, from shell input checks to Java and Spring examples. Each guide records its reproduction environment and limits.'}</p>}
-  <ol>{group.items.map(entry=><li><a href={entry.url}>{entry.title}</a></li>)}</ol>
+  <ol>{group.items.map(entry=><li>
+    <a href={entry.url}>{entry.title}</a>
+    {group.id==='core-articles'&&practiceDescriptions.has(entry.translationKey)&&<p>{practiceDescriptions.get(entry.translationKey)}</p>}
+  </li>)}</ol>
 </section>)}
 <style>
 .core-articles{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:40px}
-h2{font-size:24px;line-height:1.5}p{color:var(--muted);line-height:1.8}
+h2{font-size:24px;line-height:1.5}p{color:var(--muted);line-height:1.6;margin:4px 0 0}
 ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 36px;padding-left:24px;margin-top:24px}
 li{padding-left:4px;line-height:1.7;overflow-wrap:anywhere}a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){ol{grid-template-columns:1fr}}

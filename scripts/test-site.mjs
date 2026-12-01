@@ -354,11 +354,18 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.ok(sitemap.includes(`<loc>https://youdozi.github.io${hubPath}</loc>`));
     }
     const coreRegistry=JSON.parse(await readFile('content/seo/core-articles.json','utf8'));
-    for(const lang of ['en','ko']) {
+    for(const lang of ['en','ko','zh-CN','ja','de','fr','ru','hi','es']) {
       const home=await readFile(`dist/${lang}/index.html`,'utf8');
       const featured=home.match(/<section[^>]*data-guide-articles="core-articles"[^>]*>[\s\S]*?<\/section>/)?.[0];
-      assert.ok(featured,'Native home exposes the selected practical guides');
-      assert.deepEqual([...featured.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),coreRegistry.articles.map(a=>`/${lang}/posts/${a.key}/`));
+      assert.ok(featured,'Each home exposes practical guides available in that language');
+      const native=lang==='en'||lang==='ko';
+      const keys=[
+        ...(native?['2026-11-28-spring-boot-request-validation']:[]),
+        '2026-11-29-spring-postgres-rollback',
+        ...(native?coreRegistry.articles.map(a=>a.key):[]),
+      ];
+      assert.deepEqual([...featured.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),keys.map(key=>`/${lang}/posts/${key}/`));
+      assert.equal([...featured.matchAll(/<p(?:\s[^>]*)?>/g)].length,native?2:1);
     }
     const runtimeRegistry=JSON.parse(await readFile('content/seo/runtime-articles.json','utf8'));
     assert.equal(runtimeRegistry.articles.length,6);
@@ -369,7 +376,6 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.deepEqual([...featured.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),runtimeRegistry.articles.map(a=>`/${lang}/posts/${a.key}/`));
     }
     const japaneseHome=await readFile('dist/ja/index.html','utf8');
-    assert.ok(!japaneseHome.includes('core-articles-heading'));
     assert.equal(japaneseHome.includes('href="/ja/guides/"'),sitemap.includes('<loc>https://youdozi.github.io/ja/guides/</loc>'),'Guide index links follow actual published availability');
 
 
