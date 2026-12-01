@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="hi" viewBox="0 0 392 340" width="392" height="340" role="img" aria-labelledby="title">
+  <title id="title">ऑर्डर लें और क्रम से जाँचें कि वह null है, उसका भुगतान नहीं हुआ है या उसे भेज दिया गया है। जो शर्त पहले सही हो, उसके अनुसार NOT_FOUND, NOT_PAID या ALREADY_SHIPPED लौटाएँ। तीनों शर्तें गलत हों, तो ALLOWED लौटाएँ।</title>
+  <rect width="392" height="340" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">
+    <rect x="10" y="12" width="196" height="34" rx="7" fill="#234b64"/>
+    <text x="108" y="34" fill="#fff">ऑर्डर इनपुट</text>
+    <path d="M108 47v19" marker-end="url(#arrow)"/>
+    <rect x="10" y="68" width="196" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="108" y="90" fill="#183a50">order == null</text>
+    <path d="M206 85h41" marker-end="url(#arrow)"/>
+    <text x="227" y="80" font-size="12" fill="#183a50">हाँ</text>
+    <rect x="250" y="68" width="132" height="34" rx="7" fill="#fff2e8" stroke="#b18462"/>
+    <text x="316" y="90" fill="#592d17">NOT_FOUND</text>
+    <path d="M108 103v39" marker-end="url(#arrow)"/>
+    <text x="118" y="126" text-anchor="start" font-size="12" fill="#183a50">नहीं</text>
+    <rect x="10" y="144" width="196" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="108" y="166" fill="#183a50">order.status() != Status.PAID</text>
+    <path d="M206 161h41" marker-end="url(#arrow)"/>
+    <text x="227" y="156" font-size="12" fill="#183a50">हाँ</text>
+    <rect x="250" y="144" width="132" height="34" rx="7" fill="#fff2e8" stroke="#b18462"/>
+    <text x="316" y="166" fill="#592d17">NOT_PAID</text>
+    <path d="M108 179v39" marker-end="url(#arrow)"/>
+    <text x="118" y="202" text-anchor="start" font-size="12" fill="#183a50">नहीं</text>
+    <rect x="10" y="220" width="196" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="108" y="242" fill="#183a50">order.shipped()</text>
+    <path d="M206 237h41" marker-end="url(#arrow)"/>
+    <text x="227" y="232" font-size="12" fill="#183a50">हाँ</text>
+    <rect x="250" y="220" width="132" height="34" rx="7" fill="#fff2e8" stroke="#b18462"/>
+    <text x="316" y="242" fill="#592d17">ALREADY_SHIPPED</text>
+    <path d="M108 255v39" marker-end="url(#arrow)"/>
+    <text x="118" y="278" text-anchor="start" font-size="12" fill="#183a50">नहीं</text>
+    <rect x="10" y="296" width="196" height="34" rx="7" fill="#234b64"/>
+    <text x="108" y="318" fill="#fff">ALLOWED</text>
+  </g>
+  <style>g > path { stroke: #4b697b; stroke-width: 1.5; fill: none; }</style>
+</svg>
