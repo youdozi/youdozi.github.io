@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="fr" viewBox="0 0 408 352" width="408" height="352" role="img" aria-labelledby="title">
+  <title id="title">Construire deux images de version et les pousser vers le registre local. Enregistrer les digests du push, lancer Compose pull puis up et vérifier l’état de santé et la version. Après le remplacement, répéter avec le digest précédent.</title>
+  <rect width="408" height="352" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" stroke="none">
+  <rect x="12" y="12" width="352" height="36" rx="8" fill="#234b64" stroke="#829dae"/>
+  <text x="188" y="35" fill="#fff">Construire les deux images</text>
+  <path d="M188 49v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="64" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="87" fill="#183a50">Pousser vers le registre local</text>
+  <path d="M188 101v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="116" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="139" fill="#183a50">Enregistrer les digests renvoyés</text>
+  <path d="M188 153v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="168" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="191" fill="#183a50">Compose pull → up</text>
+  <path d="M188 205v12" marker-end="url(#arrow)"/>
+  <rect x="12" y="220" width="352" height="36" rx="8" fill="#fff" stroke="#829dae"/>
+  <text x="188" y="243" fill="#183a50">État UP et version exacte</text>
+  <rect x="12" y="297" width="352" height="36" rx="8" fill="#234b64" stroke="#829dae"/>
+  <text x="188" y="320" fill="#fff">Réessayer avec le digest précédent</text>
+    <path d="M188 257v12"/>
+    <path d="M188 269h-22v25" marker-end="url(#arrow)"/>
+    <path d="M188 269h22v25" marker-end="url(#arrow)"/>
+    <text x="123" y="284" fill="#183a50">1.0.0 ✓</text>
+    <text x="253" y="284" fill="#183a50">1.0.0 ×</text>
+    <path d="M364 316h24V186h-21" marker-end="url(#arrow)"/>
+  </g>
+  <style>g > path { stroke: #4b697b; stroke-width: 1.5; fill: none; }</style>
+</svg>
