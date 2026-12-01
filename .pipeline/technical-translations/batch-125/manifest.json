@@ -2009,11 +2009,11 @@
       "translationKey": "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit",
       "source": {
         "path": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
+        "sha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-125/zh-CN/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "1cd471613d2231bf3a53d819e81d8a5255092b5be4d2cfa1398e71d77bb92900"
+        "sha256": "6736e5ce331d76df2e88ec792cce9fd2bdeb9f772c8a2c5c19c8d0851ee91943"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-125/zh-CN/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.diagram.json",
@@ -2034,11 +2034,11 @@
       "translationKey": "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit",
       "source": {
         "path": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
+        "sha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-125/ja/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "f65b815564488a7aebd32ace895e9dc3b82c2583f3dcc4534d3581c0c208030f"
+        "sha256": "a3336210379534a6da48cea8a40a36fe11ec19c8f0c45b7a5dc7eed8cf1a7a67"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-125/ja/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.diagram.json",
@@ -2059,11 +2059,11 @@
       "translationKey": "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit",
       "source": {
         "path": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
+        "sha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-125/de/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "c50f419141aab1726c4d5756fe54cabf6062396f7491aa5a987ddef01e967c5c"
+        "sha256": "ad3948742ca47c49cf92b92857093f5bbd1b0ff796c14d1ac27e562497f577cc"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-125/de/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.diagram.json",
@@ -2084,11 +2084,11 @@
       "translationKey": "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit",
       "source": {
         "path": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
+        "sha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-125/fr/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "a61aaa6c35d74678f1bd43842b05f18a355041ee2e90a50af00b05fb26759756"
+        "sha256": "7443394aeeb77e71a1f241f0a4e115d5eb7e802d0611072910428db018c2c229"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-125/fr/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.diagram.json",
@@ -2109,11 +2109,11 @@
       "translationKey": "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit",
       "source": {
         "path": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
+        "sha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-125/ru/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "bd2d3077ed1a3b320d67348abe6d6f1f7c611d42ffd8c988f4e71aa1e177fd33"
+        "sha256": "7b79174f432de6181076d4f6a8c024ab72027ae5ab72d2404769b690622351b2"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-125/ru/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.diagram.json",
@@ -2134,11 +2134,11 @@
       "translationKey": "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit",
       "source": {
         "path": "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
+        "sha256": "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-125/es/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md",
-        "sha256": "07b55b510c1394b907ee706b3b38cf9e10806842593ccc7976df60124501df63"
+        "sha256": "d4fd7c353a177c018c1da7a9480989253b8b6c57da9514dc19ccf0c30d2c5e47"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-125/es/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.diagram.json",

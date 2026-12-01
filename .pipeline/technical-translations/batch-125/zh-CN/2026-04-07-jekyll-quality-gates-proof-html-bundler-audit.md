@@ -5,7 +5,7 @@ translationKey: "2026-04-07-jekyll-quality-gates-proof-html-bundler-audit"
 title: "Astro 质量关卡：为何 PR 通过仍未部署"
 description: "区分 Astro 验证与 GitHub Pages 发布。用 24 种模型情况和六种失败变异检查提交引用、成功依赖与部署条件。"
 sourcePath: "src/content/posts/en/2026-04-07-jekyll-quality-gates-proof-html-bundler-audit.md"
-sourceSha256: "fe88d1fe175e4c57d9b3e02b9032fae60453eb0da024783eba8ad4f1bfb96e19"
+sourceSha256: "89fe7ec5cdd3938796400b66e5bf593e4cc4b11e6792726be8e40044ef6ddf73"
 ---
 
 PR 构建通过说明配置的检查已通过。本网站不会因此发布候选：生产部署还要求 `main` 引用、允许的事件以及成功的构建依赖。 向 `main` 推送且满足条件时，站点可以复用 PR 成功运行中检查过的静态文件。
@@ -33,11 +33,11 @@ PR 构建通过说明配置的检查已通过。本网站不会因此发布候�
 
 新构建通过检查后，工作流将 `dist` 保存为两份 Actions 产物。`site-build-output` 包含生成的站点文件，包括隐藏文件。`site-build-evidence` 记录仓库、运行 ID、尝试编号、检出的提交、Git 树 ID 和站点摘要。上图和下方的 JavaScript 示例说明部署条件。复用判断由[可复用工作流](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/.github/workflows/site-checks.yml)和[产物验证脚本](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/ci_artifact.py)执行。
 
-**查找候选。** 检出代码后，只有向 `main` 推送且请求了 Pages 产物时，工作流才查找候选。它查询与检出提交关联的 PR，要求 PR 已合并到 `main`、两个分支都在同一仓库中，而且 `merge_commit_sha` 与检出的 SHA 一致。它按 PR 当前的 `head_sha` 查询 `pull_request` 触发的 `site-quality-gates.yml` 成功运行，最多查 20 条。候选运行必须有两个指定名称的未过期产物，每个名称恰好一份。
+**查找候选。** 检出代码后，只有向 `main` 推送且请求了 Pages 产物时，工作流才查找候选。它查询与检出提交关联的 PR，要求 PR 已合并到 `main`、两个分支都在同一仓库中，而且 `merge_commit_sha` 与检出的 SHA 一致。它查询 `head_sha` 与 PR 当前的 `head.sha` 一致且由 `pull_request` 触发的 `site-quality-gates.yml` 成功运行，最多查 20 条。它选取首个同时具备两种未过期产物且通过下述证据检查的运行，每个名称须恰好一份。
 
-**下载站点前验证证据。** 脚本检查证据压缩包的大小，并将 SHA-256 与 GitHub 提供的值比对。包内只能有一个 JSON 文件，且该文件也有大小上限。脚本验证模式版本、仓库、运行 ID 和尝试编号、工作流路径、事件及成功状态，再将记录的树 ID 与 `HEAD^{tree}` 比对。该 ID 标识 Git 跟踪的快照，包含路径、文件内容和模式。PR 分支的 head SHA 用来查找运行。PR 检查可能检出 GitHub 的测试合并提交；即使树相同，其 SHA 也可能与最终提交不同。证据保存检出的提交 SHA 以供查阅，这里用树 ID 判断是否匹配。站点摘要此时只检查格式。
+**下载站点前验证证据。** 脚本检查证据压缩包的大小，并将 SHA-256 与 GitHub 提供的值比对。包内只能有一个 JSON 文件，且该文件也有大小上限。脚本验证模式版本、仓库、运行 ID 和尝试编号、工作流路径、事件及成功状态。运行所属仓库和来源分支的仓库也都必须是当前仓库。随后将记录的树 ID 与 `HEAD^{tree}` 比对。该 ID 标识 Git 跟踪的快照，包含路径、文件内容和模式。PR 分支的 head SHA 用来查找运行。PR 检查可能检出 GitHub 的测试合并提交；即使树相同，其 SHA 也可能与最终提交不同。证据保存检出的提交 SHA 以供查阅，这里用树 ID 判断是否匹配。站点摘要此时只检查格式。
 
-**验证下载的站点或重新构建。** 找不到符合条件的证据，或者查询、验证证据时发生脚本捕获的错误，工作流就重新构建并运行配置的检查。在 `main` 上手动运行也直接走此流程。选中运行后，工作流下载 `site-build-output`，再次检查 Git 树，并用排序后的文件路径及各文件的 SHA-256 重新计算站点摘要，隐藏文件也参与计算。脚本拒绝符号链接、仓库元数据文件、空站点或缺少 `index.html` 的站点。这时如果下载或验证失败，任务失败并阻止部署。所选流程成功后，工作流将得到的 `dist` 打包供 Pages 使用。[脚本测试](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py)覆盖候选资格、证据不匹配和文件哈希变化。
+**验证下载的站点或重新构建。** 找不到符合条件的证据，或者查询、验证证据时发生脚本捕获的错误，工作流就重新构建并运行配置的检查。在 `main` 上手动运行也直接走此流程。选中运行后，工作流下载 `site-build-output`，再次检查 Git 树，并用排序后的文件路径及各文件的 SHA-256 重新计算站点摘要，隐藏文件也参与计算。脚本将重新计算的摘要与证据中的值比对。脚本拒绝符号链接、仓库元数据文件、空站点或缺少 `index.html` 的站点。这时如果下载或验证失败，任务失败并阻止部署。所选流程成功后，工作流将得到的 `dist` 打包供 Pages 使用。[脚本测试](https://github.com/youdozi/youdozi.github.io/blob/2a4ad85b4c3d0e58b432823e7b546275c89515a0/scripts/test_ci_artifact.py)覆盖候选资格、证据不匹配和文件哈希变化。
 
 **PR #255 的运行记录。** [PR 运行](https://github.com/youdozi/youdozi.github.io/actions/runs/46573221259)检出 GitHub 的测试合并提交，构建站点并保存证据。部署任务被跳过。[main 推送运行](https://github.com/youdozi/youdozi.github.io/actions/runs/46575656879)选中了这次 PR 运行，下载并验证其站点，跳过重新构建并完成 Pages 部署任务。以下只读命令需要已认证的 GitHub CLI。实测第一列的提交 SHA 不同，第二列的树 ID 都是 `669e716061122e3a8c2ea50cad00816be60a2216`。命令比较的是这两次运行的 Git 元数据。产物验证和部署可在 Actions 日志中查看。
 
