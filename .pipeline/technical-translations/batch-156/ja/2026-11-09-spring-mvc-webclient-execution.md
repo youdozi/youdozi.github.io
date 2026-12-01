@@ -5,7 +5,7 @@ translationKey: "2026-11-09-spring-mvc-webclient-execution"
 title: "Spring MVC の WebClient：.block() と Mono 返却時のスレッド"
 description: "Spring MVC と Reactor Netty の役割を分け、実際の Tomcat 例で WebClient の .block()、Mono 返却、仮想スレッドを比較します。"
 sourcePath: "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md"
-sourceSha256: "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+sourceSha256: "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
 ---
 
 **Spring MVC でも WebClient はノンブロッキング HTTP 通信を使えますが、コントローラーで `.block()` を呼ぶと MVC リクエストスレッドは結果を待ちます。** `Mono` を返せば MVC が Servlet 非同期処理に適応し、初期リクエストスレッドを解放できます。クライアント通信とサーバーのリクエスト処理は別の責務です。
@@ -33,7 +33,7 @@ Boot 3.5 では `spring-boot-starter-web` と `spring-boot-starter-webflux` を�
 
 `retrieve().bodyToMono(...)` はリクエストのパイプラインを組み立てます。以下の新しい WebClient パイプラインは、購読されて初めて HTTP リクエストを開始します。二回購読すると再びリクエストが発生し得るため、`.block()` で一度読み取ってから同じパイプラインを返すコードに注意します。
 
-MVC は単一値 `Mono` を `DeferredResult` と同様に適応します。結果が準備できると Servlet コンテナへ再ディスパッチして応答を完了します。プールは同じスレッドを再利用し得るため、再ディスパッチのスレッドが初期スレッドと必ず異なるとは限りません。応答が開いている間は接続と非同期リクエストの資源も残ります。`Mono` を返しても Servlet 応答の書き込み全体がノンブロッキングになるわけではありません。この例は単一値 JSON であり、ストリーミングや SSE とは異なります。[MVC 非同期処理と reactive 戻り値](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC は単一値 `Mono` を `DeferredResult` と同様に適応します。結果が準備できると Servlet コンテナへ再ディスパッチして応答を完了します。プールは同じスレッドを再利用し得るため、再ディスパッチのスレッドが初期スレッドと必ず異なるとは限りません。応答が開いている間は接続と非同期リクエストの資源も残ります。`Mono` を返しても Servlet 応答の書き込み全体がノンブロッキングになるわけではありません。この例は単一値 JSON であり、ストリーミングや SSE とは異なります。[MVC 非同期処理と reactive 戻り値](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## 同じ外部 API を二つの方法で呼び出す
 
@@ -80,7 +80,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` は bean として再利用し、Reactor Netty コネクターを明示します。例の `HttpClient.create()` はデフォルトの共有イベントループと接続プールを使い、外部要求ごとに専用 Netty スレッドを作るわけではありません。`callbackThread` は応答本文の生成後に `map` を実行するスレッドであり、最終 Servlet 応答を書き込むスレッドとは限りません。ここでは `publishOn` のようなスケジューラー切り替えは加えていません。[WebClient コネクターと共有資源](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` は bean として再利用し、Reactor Netty コネクターを明示します。例の `HttpClient.create()` はデフォルトの共有イベントループと接続プールを使い、外部要求ごとに専用 Netty スレッドを作るわけではありません。`callbackThread` は応答本文の生成後に `map` を実行するスレッドであり、最終 Servlet 応答を書き込むスレッドとは限りません。ここでは `publishOn` のようなスケジューラー切り替えは加えていません。[WebClient コネクターと共有資源](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -166,7 +166,7 @@ public class DemoApplication {
 
 `/block` は比較用の経路です。非同期返却で完了できるコントローラーは `/async` のように結果の `Mono` を返し、MVC に購読させられます。`.subscribe()` を直接呼んで先に応答すると、外部呼び出しの結果とエラーは元の HTTP リクエストから切り離されます。[同期的な WebClient の利用とコントローラーの返却](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-例の三秒の `timeout` は購読から値が届くまでの区間を制限します。接続プールの取得、接続、各応答読み取りのタイムアウトを別々に設定したものではありません。HTTP エラーは 502、パイプラインのタイムアウトは 504 に変換します。接続失敗、空の応答本文、業務エラーの契約は別途決めます。`retrieve()` はデフォルトで HTTP 4xx と 5xx をエラーとして扱います。[retrieve のエラー処理](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+例の三秒の `timeout` は購読から値が届くまでの区間を制限します。接続プールの取得、接続、各応答読み取りのタイムアウトを別々に設定したものではありません。HTTP エラーは 502、パイプラインのタイムアウトは 504 に変換します。接続失敗、空の応答本文、業務エラーの契約は別途決めます。`retrieve()` はデフォルトで HTTP 4xx と 5xx をエラーとして扱います。[retrieve のエラー処理](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### ローカルで実行する
 

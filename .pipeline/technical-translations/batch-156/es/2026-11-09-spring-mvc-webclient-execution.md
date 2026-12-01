@@ -6,7 +6,7 @@
   "title": "Cómo funciona WebClient en Spring MVC: block, Mono e hilos virtuales",
   "description": "Comprende la comunicación de WebClient con Reactor Netty en Spring MVC, compara block y Mono y verifica qué cambia con hilos virtuales.",
   "sourcePath": "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md",
-  "sourceSha256": "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+  "sourceSha256": "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
 }
 ---
 
@@ -35,7 +35,7 @@ El verde muestra las responsabilidades de Servlet y MVC; el azul las de Reactor 
 
 `retrieve().bodyToMono(...)` ensambla la canalización de la solicitud. Hay que suscribirse a la nueva canalización de WebClient antes de que inicie una solicitud HTTP. Suscribirse dos veces puede producir otra solicitud: cuidado con leer una vez con `.block()` y volver a devolver la canalización.
 
-MVC adapta un `Mono` de un único valor de forma similar a `DeferredResult`. Cuando el resultado está listo, vuelve a despachar al contenedor Servlet para completar la respuesta. El pool puede reutilizar el mismo hilo, por lo que no debe suponerse que el hilo de redespacho sea distinto del inicial. La conexión y los recursos de solicitud asíncrona también permanecen mientras la respuesta está abierta. Devolver `Mono` no hace no bloqueante toda la escritura de la respuesta Servlet. Este ejemplo devuelve JSON de un único valor; streaming y SSE son casos distintos. [Procesamiento asíncrono MVC y tipos reactivos](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC adapta un `Mono` de un único valor de forma similar a `DeferredResult`. Cuando el resultado está listo, vuelve a despachar al contenedor Servlet para completar la respuesta. El pool puede reutilizar el mismo hilo, por lo que no debe suponerse que el hilo de redespacho sea distinto del inicial. La conexión y los recursos de solicitud asíncrona también permanecen mientras la respuesta está abierta. Devolver `Mono` no hace no bloqueante toda la escritura de la respuesta Servlet. Este ejemplo devuelve JSON de un único valor; streaming y SSE son casos distintos. [Procesamiento asíncrono MVC y tipos reactivos](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## Llamar a la misma API externa de dos formas
 
@@ -82,7 +82,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` se reutiliza como bean y utiliza explícitamente el conector Reactor Netty. `HttpClient.create()` en este ejemplo usa el event loop y el pool de conexiones compartidos predeterminados; no crea un hilo Netty dedicado por solicitud saliente. `callbackThread` es el hilo que ejecuta `map` después de producirse el cuerpo, no necesariamente el hilo que escribe la respuesta Servlet final. No se añade ningún cambio de scheduler como `publishOn`. [Conectores y recursos compartidos de WebClient](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` se reutiliza como bean y utiliza explícitamente el conector Reactor Netty. `HttpClient.create()` en este ejemplo usa el event loop y el pool de conexiones compartidos predeterminados; no crea un hilo Netty dedicado por solicitud saliente. `callbackThread` es el hilo que ejecuta `map` después de producirse el cuerpo, no necesariamente el hilo que escribe la respuesta Servlet final. No se añade ningún cambio de scheduler como `publishOn`. [Conectores y recursos compartidos de WebClient](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -168,7 +168,7 @@ public class DemoApplication {
 
 `/block` es una ruta de comparación. Un controlador que puede finalizar con una devolución asíncrona puede devolver el `Mono` resultante, como `/async`, para que MVC se suscriba. Llamar directamente a `.subscribe()` y responder primero separa el resultado y error de la llamada saliente de la solicitud HTTP original. [Uso síncrono de WebClient y devolución de controladores](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-El `timeout` de tres segundos del ejemplo limita el intervalo entre la suscripción y la entrega de un valor. No configura por separado la adquisición de conexión del pool, la conexión ni cada tiempo límite de lectura de respuesta. Los errores HTTP se asignan a 502 y el tiempo agotado de la canalización a 504. Define contratos independientes para errores de conexión, cuerpos vacíos y errores de negocio. `retrieve()` trata por defecto HTTP 4xx y 5xx como errores. [Errores de retrieve](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+El `timeout` de tres segundos del ejemplo limita el intervalo entre la suscripción y la entrega de un valor. No configura por separado la adquisición de conexión del pool, la conexión ni cada tiempo límite de lectura de respuesta. Los errores HTTP se asignan a 502 y el tiempo agotado de la canalización a 504. Define contratos independientes para errores de conexión, cuerpos vacíos y errores de negocio. `retrieve()` trata por defecto HTTP 4xx y 5xx como errores. [Errores de retrieve](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### Ejecución local
 

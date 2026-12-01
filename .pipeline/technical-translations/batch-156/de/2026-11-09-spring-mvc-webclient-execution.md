@@ -5,7 +5,7 @@ translationKey: "2026-11-09-spring-mvc-webclient-execution"
 title: "WebClient in Spring MVC: blockierende und asynchrone Verarbeitung"
 description: "Verstehen, wie WebClient und Reactor Netty mit Spring MVC arbeiten: .block(), Mono-Rückgabe, Servlet-Async und virtuelle Threads."
 sourcePath: "src/content/posts/en/2026-11-09-spring-mvc-webclient-execution.md"
-sourceSha256: "6f81dd9e98a391f7b05ca1d0fef8c01ca8288550531caf852ae518c60843dba8"
+sourceSha256: "d64e8677323f2f854c5f7a961ef1562535462791adf786362ac58af9c7f117cc"
 ---
 
 **WebClient kann in Spring MVC nichtblockierendes HTTP verwenden; ein `.block()` im Controller lässt jedoch den MVC-Anfrage-Thread auf das Ergebnis warten.** Gibt der Controller das `Mono` zurück, kann MVC es an asynchrone Servlet-Verarbeitung anpassen und den ursprünglichen Anfrage-Thread freigeben. Client-Kommunikation und serverseitige Anfrageverarbeitung sind getrennte Fragen.
@@ -33,7 +33,7 @@ Grün zeigt Servlet- und MVC-Aufgaben, Blau Reactor Netty. Die beiden Zweige des
 
 `retrieve().bodyToMono(...)` setzt die Anfrage-Pipeline zusammen. Die unten neu erstellte WebClient-Pipeline muss abonniert werden, bevor sie eine HTTP-Anfrage startet. Zweifaches Abonnieren kann eine weitere Anfrage auslösen; Vorsicht daher bei Code, der einmal mit `.block()` liest und anschließend die Pipeline erneut zurückgibt.
 
-MVC passt ein `Mono` mit einem Wert ähnlich wie `DeferredResult` an. Ist das Ergebnis bereit, verteilt MVC erneut an den Servlet-Container, um die Antwort abzuschließen. Der Pool kann denselben Thread wiederverwenden; nehmen Sie daher nicht an, dass der Thread der erneuten Verteilung zwingend ein anderer ist. Verbindung und Ressourcen der asynchronen Anfrage bleiben bei offener Antwort ebenfalls bestehen. Die Rückgabe von `Mono` macht nicht das gesamte Schreiben der Servlet-Antwort nichtblockierend. Dieses Beispiel liefert JSON mit einem Wert; Streaming und SSE sind andere Fälle. [Asynchrone MVC-Verarbeitung und reaktive Rückgabetypen](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-async.html)
+MVC passt ein `Mono` mit einem Wert ähnlich wie `DeferredResult` an. Ist das Ergebnis bereit, verteilt MVC erneut an den Servlet-Container, um die Antwort abzuschließen. Der Pool kann denselben Thread wiederverwenden; nehmen Sie daher nicht an, dass der Thread der erneuten Verteilung zwingend ein anderer ist. Verbindung und Ressourcen der asynchronen Anfrage bleiben bei offener Antwort ebenfalls bestehen. Die Rückgabe von `Mono` macht nicht das gesamte Schreiben der Servlet-Antwort nichtblockierend. Dieses Beispiel liefert JSON mit einem Wert; Streaming und SSE sind andere Fälle. [Asynchrone MVC-Verarbeitung und reaktive Rückgabetypen](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-reactive-types)
 
 ## Dieselbe externe API auf zwei Arten aufrufen
 
@@ -80,7 +80,7 @@ spring:
       request-timeout: 5s
 ```
 
-`WebClient` wird als Bean wiederverwendet und nutzt ausdrücklich den Reactor-Netty-Connector. Das `HttpClient.create()` dieses Beispiels verwendet standardmäßig den gemeinsamen Event-Loop und Verbindungspool; es erzeugt nicht pro ausgehender Anfrage einen eigenen Netty-Thread. `callbackThread` führt `map` nach Bereitstellung des Antwortkörpers aus und ist nicht zwingend der Thread, der die endgültige Servlet-Antwort schreibt. Ein Scheduler-Wechsel wie `publishOn` wird hier nicht ergänzt. [WebClient-Connectoren und gemeinsame Ressourcen](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)
+`WebClient` wird als Bean wiederverwendet und nutzt ausdrücklich den Reactor-Netty-Connector. Das `HttpClient.create()` dieses Beispiels verwendet standardmäßig den gemeinsamen Event-Loop und Verbindungspool; es erzeugt nicht pro ausgehender Anfrage einen eigenen Netty-Thread. `callbackThread` führt `map` nach Bereitstellung des Antwortkörpers aus und ist nicht zwingend der Thread, der die endgültige Servlet-Antwort schreibt. Ein Scheduler-Wechsel wie `publishOn` wird hier nicht ergänzt. [WebClient-Connectoren und gemeinsame Ressourcen](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-resources)
 
 ### `src/main/java/example/DemoApplication.java`
 
@@ -166,7 +166,7 @@ public class DemoApplication {
 
 `/block` ist ein Vergleichspfad. Ein Controller, der mit einer asynchronen Rückgabe abschließen kann, kann wie `/async` das resultierende `Mono` zurückgeben, damit MVC es abonniert. Ein direkter Aufruf von `.subscribe()` mit vorheriger Antwort trennt ausgehendes Ergebnis und Fehler von der ursprünglichen HTTP-Anfrage. [Synchrone WebClient-Nutzung und Controller-Rückgaben](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-synchronous.html)
 
-Das `timeout` des Beispiels von drei Sekunden begrenzt den Zeitraum vom Abonnement bis zur Lieferung eines Werts. Zeitüberschreitungen für Pool-Erwerb, Verbindung oder einzelne Lesevorgänge der Antwort werden nicht gesondert konfiguriert. HTTP-Fehler werden auf 502 und Pipeline-Timeouts auf 504 abgebildet. Definieren Sie für Verbindungsfehler, leere Antwortkörper und fachliche Fehler eigene Verträge. `retrieve()` behandelt HTTP 4xx und 5xx standardmäßig als Fehler. [Fehlerbehandlung bei retrieve](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-retrieve.html)
+Das `timeout` des Beispiels von drei Sekunden begrenzt den Zeitraum vom Abonnement bis zur Lieferung eines Werts. Zeitüberschreitungen für Pool-Erwerb, Verbindung oder einzelne Lesevorgänge der Antwort werden nicht gesondert konfiguriert. HTTP-Fehler werden auf 502 und Pipeline-Timeouts auf 504 abgebildet. Definieren Sie für Verbindungsfehler, leere Antwortkörper und fachliche Fehler eigene Verträge. `retrieve()` behandelt HTTP 4xx und 5xx standardmäßig als Fehler. [Fehlerbehandlung bei retrieve](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html#page-title)
 
 ### Lokal ausführen
 
