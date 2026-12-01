@@ -61,5 +61,20 @@ try{
       checks.push({path,width,...result,isolation:summary()});
     }finally{await context.close();}
   }
+  const digestList='/ko/digest/page/3/';
+  const width=320;
+  const {context,summary}=await isolatedContext(browser,{viewport:{width,height:800},hasTouch:true,isMobile:true});
+  try{
+    await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.fallback():route.abort());
+    const page=await context.newPage();
+    assert.equal((await page.goto(base+digestList)).status(),200);
+    const article=page.locator('[data-article-listing] .entry-card h2 a').first();
+    const articlePath=await article.getAttribute('href');
+    await article.tap();
+    await page.waitForURL(base+articlePath);
+    await page.locator('.article-heading .eyebrow').tap();
+    assert.equal(page.url(),base+digestList,'digest article returns to the list page it was opened from');
+    checks.push({path:digestList,width,isolation:summary()});
+  }finally{await context.close();}
   console.log(JSON.stringify({scope:'Local mobile reading regression and synthetic resource budget; no field Core Web Vitals or complete WCAG conformance claim',checks},null,2));
 }finally{if(browser)await browser.close();await new Promise(done=>server.close(done));}

@@ -16,6 +16,7 @@ import ArticleLearningPath from './ArticleLearningPath.astro';
 import {articleLearningPath} from '../lib/article-learning';
 import {articleSections,articleUi,visibleModified} from '../lib/article-navigation';
 import {articleMetadata} from '../lib/page-metadata';
+import {listingPage} from '../lib/listing-metadata';
 import macSocialImage from '../lib/mac-for-ai-agents-social.json';
 import {categoryGuide,additionalArticleGuides} from '../lib/technical-guides';
 import { entries, text, alternateLinks, formatDate, taxonomyUrl, type Entry } from '../lib/content';
@@ -26,6 +27,9 @@ const editorNote = entry.digest?.data.editorNote;
 const digestNote = editorNote?.[lang as NativeLanguage];
 const download = exampleDownload(entry);
 const all = await entries();
+const digestPages = entry.kind === 'digest'
+  ? listingPage(all.filter(candidate => candidate.language === lang && candidate.kind === 'digest'), 1).totalPages
+  : undefined;
 const rendered = entry.post ? await render(entry.post) : undefined;
 const Content = rendered?.Content;
 const sections=articleSections(entry.kind,rendered?.headings);
@@ -60,7 +64,7 @@ const hasTopics = all.some(candidate => candidate.language === lang && candidate
 ---
 <Base title={entry.title} description={entry.description} lang={lang} structuredData={articleData} socialImage={socialImage} articleMetadata={entry.reviewStatus === 'example' ? undefined : metadata} noindex={entry.reviewStatus === 'example'} alternates={alternateLinks(entry, all)}>
   <article class="article">
-    <header class="article-heading"><a class="eyebrow" href={`/${lang}/${entry.kind === 'digest' ? 'digest' : 'posts'}/`}>← {text[lang][entry.kind === 'digest' ? 'digest' : 'posts']}</a><h1>{entry.title}</h1><div class="entry-meta"><span class="publication-date">{text[lang].published}: <time datetime={entry.publishedAt.toISOString()}>{formatDate(entry.publishedAt, lang)}</time></span>{modified && <span class="modification-date">{articleUi[lang].updated}: <time datetime={modified.toISOString()}>{formatDate(modified,lang)}</time></span>}<a class="author-link" href={authorPath(lang)} rel="author" lang={profileLanguage(lang)}>youdozi</a>{download && <a class="example-download" href={download} download>{lang==='ko'?'예제 파일 다운로드 (.zip)':'Download example files (.zip)'}</a>}</div></header>
+    <header class="article-heading"><a class="eyebrow" data-digest-pages={digestPages} href={`/${lang}/${entry.kind === 'digest' ? 'digest' : 'posts'}/`}>← {text[lang][entry.kind === 'digest' ? 'digest' : 'posts']}</a><h1>{entry.title}</h1><div class="entry-meta"><span class="publication-date">{text[lang].published}: <time datetime={entry.publishedAt.toISOString()}>{formatDate(entry.publishedAt, lang)}</time></span>{modified && <span class="modification-date">{articleUi[lang].updated}: <time datetime={modified.toISOString()}>{formatDate(modified,lang)}</time></span>}<a class="author-link" href={authorPath(lang)} rel="author" lang={profileLanguage(lang)}>youdozi</a>{download && <a class="example-download" href={download} download>{lang==='ko'?'예제 파일 다운로드 (.zip)':'Download example files (.zip)'}</a>}</div></header>
     {entry.reviewStatus === 'example' && <aside class="notice">예제 데이터 — 실제 뉴스로 취급하지 마세요.</aside>}
     <ArticleContents sections={sections} label={articleUi[lang].toc} />
     <div class="prose">
@@ -79,4 +83,18 @@ const hasTopics = all.some(candidate => candidate.language === lang && candidate
   {related.length > 0 && <section class="related"><h2>{text[lang].related}</h2><EntryList items={related} lang={lang} /></section>}
   <Comments entry={entry} />
 </Base>
-<script>import '../scripts/article-code';</script>
+<script>
+  import '../scripts/article-code';
+
+  const backLink = document.querySelector<HTMLAnchorElement>('a[data-digest-pages]');
+  if (backLink && document.referrer) {
+    const from = new URL(document.referrer);
+    const root = backLink.pathname;
+    if (from.origin === window.location.origin && from.pathname.startsWith(root)) {
+      const page = Number(/^page\/([1-9]\d*)\/$/.exec(from.pathname.slice(root.length))?.[1]);
+      if (page > 1 && page <= Number(backLink.dataset.digestPages)) {
+        backLink.href = from.pathname;
+      }
+    }
+  }
+</script>
