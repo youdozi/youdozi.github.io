@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-  "sourceSha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b",
-  "draftSha256": "d36eb9e2b99db7de671da14b2d1588d39f254f6b6ef9426c99ed33cc3f09b325",
+  "sourceSha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87",
+  "draftSha256": "ad97914e724fae40531112f35b63d4c8e8463e304046f106a5b28126a9c8ba18",
   "manifestPath": ".pipeline/technical-translations/batch-160/manifest.json",
-  "manifestSha256": "05a4a0eff6fab5c8cb6c0fe2ec174031ba7678910e0a3dd7391fb048e9a96935",
+  "manifestSha256": "0cbc43dd7bf2dd3032e888a7dc64a435e3e08fe3aceb38f344fcb0cd1202dd16",
   "publishedAt": "2026-11-28T07:59:07.913Z",
   "updatedAt": "2026-11-28T07:59:07.913Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 230,
     "approvedAt": "2026-11-28T07:59:07.913Z",
-    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages."
+    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages. Original publication approval is recorded in PR #230. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-Блог или портфолио можно опубликовать на **GitHub Pages или Cloudflare Pages**. Если посетители должны сохранять заметки, API можно запустить в **Cloudflare Workers или Render**, а данные хранить в PostgreSQL у **Neon или Supabase**. Для учебного задания или демонстрации с известной датой окончания подойдёт и Render Postgres, которым можно пользоваться 30 дней.
+Выбирайте бесплатный хостинг по тому, что предстоит запускать. Статическому блогу нужно место для файлов сборки, а API — среда, подходящая для обработки запросов. Для PostgreSQL проверьте объём хранилища и срок, в течение которого данные будут доступны.
 
-Бесплатные тарифы по-разному ведут себя при исчерпании квот и при простое. Хостинг статических сайтов может заблокировать новые сборки, а API после простоя может медленнее ответить на первый запрос. Одни базы просыпаются при следующем запросе, другие нужно возобновить вручную через панель управления.
+В таблицах сравниваются лимиты сборок, порядок возобновления работы после простоя и условия приостановки или истечения срока работы базы.
 
 **По официальной документации и тарифам на 28 ноября 2026 года. Приведены примеры конфигураций. Мы не регистрировали аккаунты, не развёртывали примеры и не измеряли время ответа.**
 
@@ -80,3 +80,8 @@
 - **Личный проект с авторизацией пользователей.** Интерфейс на Cloudflare Pages можно подключить к Supabase Auth и Data API. Войдите под двумя учётными записями и проверьте, что ни одна не позволяет читать или редактировать чужие заметки.
 
 После открытия главной страницы **сохраните новую запись, повторно разверните API и прочитайте ту же запись**. Если данные понадобятся и после демонстрации, уточните срок действия бесплатного тарифа и способ экспорта.
+
+## По теме
+
+- [Подготовиться к лимитам и резервному копированию](../2026-12-01-free-hosting-zero-cost/)
+- [Развернуть приложение для заметок с Cloudflare Workers и Neon](../2026-11-28-cloudflare-workers-neon-notes/)

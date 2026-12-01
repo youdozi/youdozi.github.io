@@ -1,6 +1,28 @@
 {
   "date": "2026-10-26",
   "publishedAt": "2026-10-26T08:42:37.489290+09:00",
+  "editorNote": {
+    "en": {
+      "title": "PingCAP’s incident report and more detailed Copilot usage metrics",
+      "description": "What PingCAP confirmed about customer records and what GitHub changed in the Copilot usage metrics API.",
+      "body": "PingCAP’s October 19 report confirms that copied records included customer data. Its finding about command execution applies to the production systems reviewed. Teams operating TiDB Cloud should check the notice for their organization and forward the confirmed scope to their incident owner. Separately, GitHub’s October 22 changelog says organization-created tools now appear by name and each breakdown can return up to 25 entries, with activity beyond that grouped as other. Our suggestion for dashboard owners is to check client version requirements and test that existing reports still handle both named entries and the remainder bucket."
+    },
+    "ko": {
+      "title": "PingCAP 사고 보고와 Copilot 사용량 집계 변경",
+      "description": "PingCAP이 확인한 고객 기록 노출 범위와 GitHub Copilot 사용량 API의 집계 변경을 정리했습니다.",
+      "body": "PingCAP은 10월 19일 보고서에서 복사된 기록에 고객 데이터가 포함됐다고 밝혔습니다. 명령 실행 증거를 찾지 못했다는 조사 결과는 검토 대상 운영 시스템에 한정됩니다. TiDB Cloud 운영팀이라면 소속 조직에 전달된 통지를 확인하고, 확인된 영향 범위를 사고 대응 담당자에게 공유하는 편이 좋습니다. 별도로 GitHub는 10월 22일 조직에서 만든 도구가 사용량 API에 이름으로 표시되고, 각 분류 목록에 최대 25개 항목이 나오며 나머지는 other로 합산된다고 안내했습니다. 대시보드 담당자는 클라이언트 버전 요건과 기존 보고서가 이름이 표시된 항목과 나머지 집계를 모두 처리하는지 점검해 보세요."
+    },
+    "sources": [
+      {
+        "name": "PingCAP Trust Hub",
+        "url": "https://www.pingcap.com/trust-hub/security/security-update-october-2026/"
+      },
+      {
+        "name": "GitHub Changelog",
+        "url": "https://github.blog/changelog/2026-10-22-custom-skills-agents-and-mcp-servers-in-usage-metrics-api/"
+      }
+    ]
+  },
   "articles": [
     {
       "id": "53a59f4bc4ce98a9",

@@ -6,13 +6,13 @@
   "title": "Cloudflare Workers と Neon でメモアプリをデプロイする",
   "description": "Cloudflare Pages で画面と API を同一オリジンから配信し、再デプロイ後も Neon に保存したメモを読み出せるか確かめます。",
   "sourcePath": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-  "sourceSha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+  "sourceSha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
 }
 ---
 
-静的な画面は Cloudflare Pages で配信し、`/api/notes` は Workers 上で動く Pages Functions で処理します。画面と API が同一オリジンなので、ブラウザーは CORS の追加設定なしでメモ一覧を取得できます。保存先は Neon PostgreSQL です。 [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+練習用のメモアプリをデプロイします。Cloudflare Pages が静的ページを配信し、Workers 上の Pages Function が `/api/notes` を処理します。データは Neon PostgreSQL に保存します。ページと API は同じオリジンなので、ブラウザーは追加の CORS 設定なしで一覧を取得できます。 [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-一覧は誰でも読めますが、書き込みにはトークンが必要です。練習用のメモだけを保存してください。以下の応答はデプロイ後に期待される結果です。
+メモを保存し、同じ DB に接続したまま API を再デプロイして、同じメモを読み直せるか試します。一覧は誰でも閲覧でき、書き込みにはトークンが必要です。練習用データを使ってください。以下は記載の構成でクラウドにデプロイした場合の想定レスポンスです。
 
 ## メモのテーブルと API を作る
 
@@ -137,4 +137,8 @@ curl -i "$BASE_URL/api/notes"
 
 書き込みの応答で 201 とメモの ID を確認します。同じデータベースに接続したまま、同じプロジェクトの本番ブランチに再デプロイし、取得リクエストをもう一度送ります。200 と同じ ID・本文が返れば、新しい API から既存のメモを読み出せています。ブラウザーにも表示されること、トークンなしの書き込みが 401 になることを確認します。
 
-[無料デプロイ環境の比較](../2026-11-28-free-deployment-guide/) · [メモアプリのセルフホスティング](../2026-11-28-self-hosting-ai-notes/)
+## 関連記事
+
+- [プロジェクトに合う無料ホスティングを比較する](../2026-11-28-free-deployment-guide/)
+- [無料枠の上限とバックアップに備える](../2026-12-01-free-hosting-zero-cost/)
+- [メモアプリのセルフホスティング](../2026-11-28-self-hosting-ai-notes/)

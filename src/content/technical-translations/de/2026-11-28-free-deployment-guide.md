@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-  "sourceSha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b",
-  "draftSha256": "4a78fc39b521a4c0a00cb4a2931687744875c341598ecf8872127edd0e2bedd5",
+  "sourceSha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87",
+  "draftSha256": "31b556df88ed1ada3849777526ffd5714bb6689e84a19bc838a9aee813bf9552",
   "manifestPath": ".pipeline/technical-translations/batch-160/manifest.json",
-  "manifestSha256": "05a4a0eff6fab5c8cb6c0fe2ec174031ba7678910e0a3dd7391fb048e9a96935",
+  "manifestSha256": "0cbc43dd7bf2dd3032e888a7dc64a435e3e08fe3aceb38f344fcb0cd1202dd16",
   "publishedAt": "2026-11-28T07:59:07.913Z",
   "updatedAt": "2026-11-28T07:59:07.913Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 230,
     "approvedAt": "2026-11-28T07:59:07.913Z",
-    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages."
+    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages. Original publication approval is recorded in PR #230. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-Ein Blog oder Portfolio lässt sich auf **GitHub Pages oder Cloudflare Pages** veröffentlichen. Soll die Anwendung auch Notizen speichern, kann die API auf **Cloudflare Workers oder Render** laufen und PostgreSQL auf **Neon oder Supabase** die Daten speichern. Für eine Aufgabe oder Demo mit festem Enddatum kommt auch Render Postgres mit einer Laufzeit von 30 Tagen infrage.
+Wähle das kostenlose Hosting danach aus, was dein Projekt ausführen muss. Ein statisches Blog braucht Platz für die Build-Dateien, eine API eine passende Laufzeitumgebung. Bei PostgreSQL zählen der Speicherplatz und die Frage, wie lange die Daten verfügbar bleiben.
 
-Bei kostenlosen Tarifen lohnt sich der Blick auf das Verhalten bei Inaktivität und beim Erreichen eines Limits. Ein statischer Hoster kann neue Builds blockieren. Eine API kann nach einer Pause länger für die erste Antwort brauchen. Manche Datenbanken wachen bei der nächsten Abfrage auf, andere muss man im Dashboard wieder aktivieren.
+Vergleiche in den Tabellen die Build-Limits, das Wiederanlaufen nach einer Pause und die Bedingungen, unter denen eine Datenbank pausiert oder abläuft.
 
 **Grundlage sind die offiziellen Dokumentationen und Preislisten vom 28. November 2026. Die Konfigurationen sind Beispiele. Wir haben keine Konten angelegt, Beispiele bereitgestellt oder Antwortzeiten gemessen.**
 
@@ -80,3 +80,8 @@ Wer einen eigenen API-Server betreiben und direkt SQL schreiben will, kann zuers
 - **Privates Projekt mit Anmeldung.** Die Oberfläche auf Cloudflare Pages bereitstellen und mit Supabase Auth und der Data API verbinden. Mit zwei Konten prüfen, dass keines die Notizen des anderen lesen oder bearbeiten kann.
 
 Sobald die Startseite lädt, **einen neuen Datensatz speichern, die API erneut bereitstellen und denselben Datensatz wieder abrufen**. Werden die Daten nach der Demo noch gebraucht, auch das Ablaufdatum des kostenlosen Tarifs und die Exportmöglichkeiten prüfen.
+
+## Weitere Beiträge
+
+- [Auf kostenlose Kontingente und Backups vorbereitet sein](../2026-12-01-free-hosting-zero-cost/)
+- [Die Notiz-App mit Cloudflare Workers und Neon deployen](../2026-11-28-cloudflare-workers-neon-notes/)

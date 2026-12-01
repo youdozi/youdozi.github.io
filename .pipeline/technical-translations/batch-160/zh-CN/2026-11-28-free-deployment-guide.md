@@ -6,13 +6,13 @@
   "title": "免费部署怎么选：静态网站、后端 API 和 PostgreSQL 分别放在哪里？",
   "description": "从构建限额、空闲后的首次请求和数据保留期限，比较博客、笔记应用和演示项目的免费部署方案。",
   "sourcePath": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-  "sourceSha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+  "sourceSha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
 }
 ---
 
-博客或作品集可以部署在 **GitHub Pages 或 Cloudflare Pages**。如果还需要保存笔记，可以在 **Cloudflare Workers 或 Render** 上运行 API，将数据存入 **Neon 或 Supabase** 的 PostgreSQL。对于有明确截止日期的作业或演示，可使用 30 天的 Render Postgres 也是一个选择。
+根据项目需要运行的内容选择免费托管。静态博客需要存放构建产物，API 需要适合处理请求的运行环境。使用 PostgreSQL 时，要确认存储容量和数据保留期限能满足项目需求。
 
-免费套餐对超额或闲置的处理方式各不相同。静态网站可能无法再发起构建，API 闲置后的首次响应可能较慢。有的数据库收到下一次查询就会自动唤醒，有的则需要在控制台手动恢复。
+下表比较构建额度、服务闲置后的恢复方式，以及数据库暂停或到期的条件。
 
 **依据 2026年11月28日的官方文档和价格表。下文列举的是配置示例，未注册服务、实际部署示例或测量响应时间。**
 
@@ -57,3 +57,8 @@
 - **需要登录的个人项目**可以将界面部署到 Cloudflare Pages，接入 Supabase Auth 和 Data API。分别用两个账号登录，检查各自都无法读取或修改对方的笔记。
 
 部署完成后，除了打开首页，还要**保存一条新记录，重新部署 API，再读取同一条记录**。如果演示结束后还需要这些数据，也请确认免费套餐的到期时间和数据导出方式。
+
+## 相关阅读
+
+- [提前应对免费额度耗尽并准备备份](../2026-12-01-free-hosting-zero-cost/)
+- [用 Cloudflare Workers 和 Neon 部署笔记应用](../2026-11-28-cloudflare-workers-neon-notes/)

@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-  "sourceSha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52",
-  "draftSha256": "6eafafb901a2237634d70d77f33e88ab7559068e8df812b5b5da323230f9851a",
+  "sourceSha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94",
+  "draftSha256": "e4728d33b8843dbfb3bf593a6540cbd4a81f72e41c6a7987a263ee00e3b97915",
   "manifestPath": ".pipeline/technical-translations/batch-166/manifest.json",
-  "manifestSha256": "3b0976e942a459217960a1711811aa1009c06cbf4a3d6f7f61ce5865c5ea7e3b",
+  "manifestSha256": "e98b334dda0f091ddc089baf213db6f5f3382ff87010eab2e323a5a4e1bf5e89",
   "publishedAt": "2026-11-28T14:03:21.816Z",
   "updatedAt": "2026-11-28T14:03:21.816Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 231,
     "approvedAt": "2026-11-28T14:03:21.816Z",
-    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166)."
+    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166). Original publication approval is recorded in PR #231. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-静态页面托管在 Cloudflare Pages 上，`/api/notes` 由运行在 Workers 上的 Pages Function 处理。页面和 API 同源，浏览器无需额外配置 CORS 就能读取笔记列表。笔记存储在 Neon PostgreSQL 中。 [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+部署一个练习用的笔记应用。Cloudflare Pages 提供静态页面，Workers 上的 Pages Function 处理 `/api/notes`，Neon PostgreSQL 存储数据。页面和 API 同源，浏览器读取列表时无需额外配置 CORS。 [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-任何人都能查看列表，写入则需要令牌。请只保存练习用的笔记。下文给出的是部署后的预期响应。
+保存一条笔记，用同一个数据库重新部署 API，再尝试读取这条笔记。任何人都能读取列表，写入需要令牌。请使用练习数据。下文给出按此配置部署到云端后的预期响应。
 
 ## 创建笔记表和 API
 
@@ -160,4 +160,8 @@ curl -i "$BASE_URL/api/notes"
 
 检查写入响应是否包含状态码 201 和笔记 ID。保持数据库连接目标不变，重新部署到同一项目的生产分支，再次发送读取请求。若返回 200 且 ID 和正文一致，说明新部署的 API 能读取原有笔记。检查浏览器能否显示该笔记，以及不带令牌的写入请求是否返回 401。
 
-[免费部署方案比较](../2026-11-28-free-deployment-guide/) · [自行托管笔记应用](../2026-11-28-self-hosting-ai-notes/)
+## 相关阅读
+
+- [比较适合项目的免费托管方案](../2026-11-28-free-deployment-guide/)
+- [提前应对免费额度耗尽并准备备份](../2026-12-01-free-hosting-zero-cost/)
+- [自行托管笔记应用](../2026-11-28-self-hosting-ai-notes/)

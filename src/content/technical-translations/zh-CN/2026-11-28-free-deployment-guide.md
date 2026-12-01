@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-  "sourceSha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b",
-  "draftSha256": "3b24eb5556aedff4e70b2343456fc52ab53d8106b56c389ad4ed50dec8f0d802",
+  "sourceSha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87",
+  "draftSha256": "00db754dbc5944dd94866782a0b8575e10d6e4257e0faebf3e2ae2350ad1211f",
   "manifestPath": ".pipeline/technical-translations/batch-160/manifest.json",
-  "manifestSha256": "05a4a0eff6fab5c8cb6c0fe2ec174031ba7678910e0a3dd7391fb048e9a96935",
+  "manifestSha256": "0cbc43dd7bf2dd3032e888a7dc64a435e3e08fe3aceb38f344fcb0cd1202dd16",
   "publishedAt": "2026-11-28T07:59:07.913Z",
   "updatedAt": "2026-11-28T07:59:07.913Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 230,
     "approvedAt": "2026-11-28T07:59:07.913Z",
-    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages."
+    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages. Original publication approval is recorded in PR #230. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-博客或作品集可以部署在 **GitHub Pages 或 Cloudflare Pages**。如果还需要保存笔记，可以在 **Cloudflare Workers 或 Render** 上运行 API，将数据存入 **Neon 或 Supabase** 的 PostgreSQL。对于有明确截止日期的作业或演示，可使用 30 天的 Render Postgres 也是一个选择。
+根据项目需要运行的内容选择免费托管。静态博客需要存放构建产物，API 需要适合处理请求的运行环境。使用 PostgreSQL 时，要确认存储容量和数据保留期限能满足项目需求。
 
-免费套餐对超额或闲置的处理方式各不相同。静态网站可能无法再发起构建，API 闲置后的首次响应可能较慢。有的数据库收到下一次查询就会自动唤醒，有的则需要在控制台手动恢复。
+下表比较构建额度、服务闲置后的恢复方式，以及数据库暂停或到期的条件。
 
 **依据 2026年11月28日的官方文档和价格表。下文列举的是配置示例，未注册服务、实际部署示例或测量响应时间。**
 
@@ -80,3 +80,8 @@
 - **需要登录的个人项目**可以将界面部署到 Cloudflare Pages，接入 Supabase Auth 和 Data API。分别用两个账号登录，检查各自都无法读取或修改对方的笔记。
 
 部署完成后，除了打开首页，还要**保存一条新记录，重新部署 API，再读取同一条记录**。如果演示结束后还需要这些数据，也请确认免费套餐的到期时间和数据导出方式。
+
+## 相关阅读
+
+- [提前应对免费额度耗尽并准备备份](../2026-12-01-free-hosting-zero-cost/)
+- [用 Cloudflare Workers 和 Neon 部署笔记应用](../2026-11-28-cloudflare-workers-neon-notes/)

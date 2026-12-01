@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-  "sourceSha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52",
-  "draftSha256": "8e9453c9ee852dd1ec94cff494494717450a2bb5f8edb1fcf654cf563c8dec0a",
+  "sourceSha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94",
+  "draftSha256": "ce1d01269ae2410df2145972ad9c731f0ae811e49b920eefd9c04acbbb0fbe89",
   "manifestPath": ".pipeline/technical-translations/batch-166/manifest.json",
-  "manifestSha256": "3b0976e942a459217960a1711811aa1009c06cbf4a3d6f7f61ce5865c5ea7e3b",
+  "manifestSha256": "e98b334dda0f091ddc089baf213db6f5f3382ff87010eab2e323a5a4e1bf5e89",
   "publishedAt": "2026-11-28T14:03:21.816Z",
   "updatedAt": "2026-11-28T14:03:21.816Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 231,
     "approvedAt": "2026-11-28T14:03:21.816Z",
-    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166)."
+    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166). Original publication approval is recorded in PR #231. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-Cloudflare Pages отдаёт статическую страницу, а запросы к `/api/notes` обрабатывает функция Pages в среде Workers. У страницы и API один источник, поэтому браузер может загрузить список без дополнительной настройки CORS. Заметки хранятся в Neon PostgreSQL. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+Разверните учебное приложение для заметок. Cloudflare Pages отдаёт статическую страницу, Pages Function на Workers обрабатывает `/api/notes`, а Neon PostgreSQL хранит данные. Страница и API находятся на одном источнике, поэтому браузер читает список без дополнительных настроек CORS. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-Список открыт для всех, а для записи нужен токен. Сохраняйте только учебные заметки. Ниже приведены ожидаемые ответы после развёртывания.
+Сохраните заметку, разверните API заново с той же базой и попробуйте её прочитать. Список доступен всем, для записи нужен токен. Используйте учебные данные. Ниже приведены ожидаемые ответы для описанной конфигурации в облаке.
 
 ## Создание таблицы заметок и API
 
@@ -160,4 +160,8 @@ curl -i "$BASE_URL/api/notes"
 
 При записи проверьте код 201 и идентификатор заметки. Повторно разверните тот же проект в рабочей ветке с той же базой и ещё раз отправьте запрос на чтение. Ответ 200 с прежними идентификатором и текстом означает, что новая версия API читает сохранённую заметку. Проверьте, что она отображается в браузере, а запрос на запись без токена возвращает 401.
 
-[Сравнение бесплатных вариантов размещения](../2026-11-28-free-deployment-guide/) · [Приложение для заметок на своём сервере](../2026-11-28-self-hosting-ai-notes/)
+## По теме
+
+- [Сравнить варианты бесплатного хостинга](../2026-11-28-free-deployment-guide/)
+- [Подготовиться к лимитам и резервному копированию](../2026-12-01-free-hosting-zero-cost/)
+- [Приложение для заметок на своём сервере](../2026-11-28-self-hosting-ai-notes/)

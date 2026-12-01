@@ -2,13 +2,19 @@ import registry from '../../content/seo/core-articles.json' with {type:'json'};
 import runtimeRegistry from '../../content/seo/runtime-articles.json' with {type:'json'};
 import type {Entry,Language} from './content';
 
-export function coreArticles(lang:Language,all:Entry[]) {
-  if(lang!=='en'&&lang!=='ko')return [];
+function selectArticles(lang:Language,all:Entry[],keys:readonly string[]) {
   const eligible=new Map(all.filter(e=>e.language===lang&&e.kind==='post'&&e.reviewStatus!=='example'&&e.publishedAt.getTime()<=Date.now()).map(e=>[e.translationKey,e]));
-  return registry.articles.flatMap(({key})=>eligible.has(key)?[eligible.get(key)!]:[]);
+  return keys.flatMap(key=>eligible.has(key)?[eligible.get(key)!]:[]);
+}
+
+export function coreArticles(lang:Language,all:Entry[]) {
+  return lang==='en'||lang==='ko' ? selectArticles(lang,all,registry.articles.map(({key})=>key)) : [];
+}
+
+export function practiceArticles(lang:Language,all:Entry[]) {
+  return selectArticles(lang,all,['2026-11-28-spring-boot-request-validation','2026-11-29-spring-postgres-rollback']);
 }
 
 export function runtimeArticles(lang:Language,all:Entry[]) {
-  const eligible=new Map(all.filter(e=>e.language===lang&&e.kind==='post'&&e.reviewStatus!=='example'&&e.publishedAt.getTime()<=Date.now()).map(e=>[e.translationKey,e]));
-  return runtimeRegistry.articles.flatMap(({key})=>eligible.has(key)?[eligible.get(key)!]:[]);
+  return selectArticles(lang,all,runtimeRegistry.articles.map(({key})=>key));
 }

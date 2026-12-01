@@ -29,11 +29,11 @@
       "translationKey": "2026-11-28-cloudflare-workers-neon-notes",
       "source": {
         "path": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+        "sha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-166/zh-CN/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "6eafafb901a2237634d70d77f33e88ab7559068e8df812b5b5da323230f9851a"
+        "sha256": "e4728d33b8843dbfb3bf593a6540cbd4a81f72e41c6a7987a263ee00e3b97915"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-166/zh-CN/2026-11-28-cloudflare-workers-neon-notes.svg",
@@ -50,11 +50,11 @@
       "translationKey": "2026-11-28-cloudflare-workers-neon-notes",
       "source": {
         "path": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+        "sha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-166/ja/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "0419cb5b92a795432659c5e9d6064db237072e9f6b9ab6207fd24daf9e7e493b"
+        "sha256": "61af298b675c6ada4dfc0ce6e01ae996785174d93123b9cd7508aff4f0f39658"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-166/ja/2026-11-28-cloudflare-workers-neon-notes.svg",
@@ -71,11 +71,11 @@
       "translationKey": "2026-11-28-cloudflare-workers-neon-notes",
       "source": {
         "path": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+        "sha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-166/de/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "60b9b50c8256c47b736fba6a67f9bd2e926414cdcaabcd561c810361e3bef6dd"
+        "sha256": "2eeba9ac393760a71f6973af97504899f5b4f70493536cfb10da0b99f29dbdf2"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-166/de/2026-11-28-cloudflare-workers-neon-notes.svg",
@@ -92,11 +92,11 @@
       "translationKey": "2026-11-28-cloudflare-workers-neon-notes",
       "source": {
         "path": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+        "sha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-166/fr/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "076859ba510a6e3b18d87e906e722fcdb6311aa78eb1310dce74b209bc51f930"
+        "sha256": "cda8f3b10f339e98ccc458465b94a2fc9ec6eddf63e9b1e7439ae68270ce6b48"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-166/fr/2026-11-28-cloudflare-workers-neon-notes.svg",
@@ -113,11 +113,11 @@
       "translationKey": "2026-11-28-cloudflare-workers-neon-notes",
       "source": {
         "path": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+        "sha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-166/ru/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "8e9453c9ee852dd1ec94cff494494717450a2bb5f8edb1fcf654cf563c8dec0a"
+        "sha256": "ce1d01269ae2410df2145972ad9c731f0ae811e49b920eefd9c04acbbb0fbe89"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-166/ru/2026-11-28-cloudflare-workers-neon-notes.svg",
@@ -134,11 +134,11 @@
       "translationKey": "2026-11-28-cloudflare-workers-neon-notes",
       "source": {
         "path": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+        "sha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-166/es/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "35c6ae48f19a1eaf8518dbec6f32cba4c9aec44da919d8fd0838b7bcde00b380"
+        "sha256": "d5293004e51063720290d9498aea95dcb40a16db90244e6e3f5f4efdecf3d042"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-166/es/2026-11-28-cloudflare-workers-neon-notes.svg",
@@ -155,11 +155,11 @@
       "translationKey": "2026-11-28-cloudflare-workers-neon-notes",
       "source": {
         "path": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+        "sha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-166/hi/2026-11-28-cloudflare-workers-neon-notes.md",
-        "sha256": "9ca975fb84b26243fbe1ce581a261437a975f88f28d34aa08b5214d4b6e43045"
+        "sha256": "fb78a2c22282e09fbe537b828d6651bb3daa84b2de73cef564abe61aaed3d082"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-166/hi/2026-11-28-cloudflare-workers-neon-notes.svg",

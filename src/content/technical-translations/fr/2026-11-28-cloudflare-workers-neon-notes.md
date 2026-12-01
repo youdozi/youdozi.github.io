@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-  "sourceSha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52",
-  "draftSha256": "076859ba510a6e3b18d87e906e722fcdb6311aa78eb1310dce74b209bc51f930",
+  "sourceSha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94",
+  "draftSha256": "cda8f3b10f339e98ccc458465b94a2fc9ec6eddf63e9b1e7439ae68270ce6b48",
   "manifestPath": ".pipeline/technical-translations/batch-166/manifest.json",
-  "manifestSha256": "3b0976e942a459217960a1711811aa1009c06cbf4a3d6f7f61ce5865c5ea7e3b",
+  "manifestSha256": "e98b334dda0f091ddc089baf213db6f5f3382ff87010eab2e323a5a4e1bf5e89",
   "publishedAt": "2026-11-28T14:03:21.816Z",
   "updatedAt": "2026-11-28T14:03:21.816Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 231,
     "approvedAt": "2026-11-28T14:03:21.816Z",
-    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166)."
+    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166). Original publication approval is recorded in PR #231. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-Cloudflare Pages sert la page statique. Une fonction Pages exécutée sur Workers traite les requêtes vers `/api/notes`. La page et l’API ayant la même origine, le navigateur peut lire la liste sans configuration CORS supplémentaire. Neon PostgreSQL conserve les notes. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+Déployez une application de notes d’exercice. Cloudflare Pages sert la page statique, une Pages Function sur Workers traite `/api/notes` et Neon PostgreSQL conserve les données. La page et l’API ont la même origine, ce qui permet au navigateur de lire la liste sans configuration CORS supplémentaire. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-La liste est publique et l’écriture nécessite un jeton. Enregistrez uniquement des notes d’exercice. Les réponses ci-dessous sont celles attendues après le déploiement.
+Enregistrez une note, redéployez l’API en gardant la même base, puis essayez de relire la note. La liste est publique et l’écriture exige un jeton. Utilisez des données d’exercice. Les réponses ci-dessous sont celles attendues avec la configuration cloud décrite.
 
 ## Créer la table des notes et l’API
 
@@ -160,4 +160,8 @@ curl -i "$BASE_URL/api/notes"
 
 Vérifiez que l’écriture renvoie le statut 201 et l’identifiant de la note. Gardez la même base, redéployez sur la branche de production du même projet et répétez la lecture. Une réponse 200 contenant le même identifiant et le même texte confirme que l’API redéployée peut lire la note enregistrée. Vérifiez son affichage dans le navigateur et assurez-vous qu’une écriture sans jeton renvoie 401.
 
-[Comparer les hébergements gratuits](../2026-11-28-free-deployment-guide/) · [Auto-héberger une application de notes](../2026-11-28-self-hosting-ai-notes/)
+## À lire aussi
+
+- [Comparer les options d’hébergement gratuit](../2026-11-28-free-deployment-guide/)
+- [Anticiper les quotas et préparer les sauvegardes](../2026-12-01-free-hosting-zero-cost/)
+- [Auto-héberger une application de notes](../2026-11-28-self-hosting-ai-notes/)

@@ -28,9 +28,9 @@
 }
 ---
 
-Cloudflare Pages serves the static interface. A Pages Function running on Workers handles `/api/notes`. Because the page and API share an origin, the browser can read the list without extra CORS configuration. Neon PostgreSQL stores the notes. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+Deploy a practice notes app with a static page on Cloudflare Pages, a Pages Function on Workers at `/api/notes`, and Neon PostgreSQL for storage. The page and API share an origin, so the browser can read the list without extra CORS configuration. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-Anyone can read the list. Writing requires a token, so use this example only for practice notes. The responses below are what to expect after deployment.
+Save a note, redeploy the API with the same database, then try reading that note again. Anyone can read the list and writes require a token. Use practice data. The hosted responses below are expected results from the documented setup.
 
 ## Create the notes table and API
 
@@ -155,4 +155,8 @@ curl -i "$BASE_URL/api/notes"
 
 Look for 201 and the note ID in the write response. Redeploy to the same project and production branch with the same database, then repeat the read request. A 200 response containing the same ID and body shows the new API can read the saved note. Check that the browser displays it and that writing without a token returns 401.
 
-[Compare free deployment options](../2026-11-28-free-deployment-guide/) · [Self-host a notes app](../2026-11-28-self-hosting-ai-notes/)
+## Related articles
+
+- [Compare free hosting options](../2026-11-28-free-deployment-guide/)
+- [Plan for free-tier limits and backups](../2026-12-01-free-hosting-zero-cost/)
+- [Self-host a notes app](../2026-11-28-self-hosting-ai-notes/)

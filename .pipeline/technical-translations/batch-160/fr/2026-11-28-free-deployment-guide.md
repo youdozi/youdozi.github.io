@@ -6,13 +6,13 @@
   "title": "Hébergement gratuit : où déployer un site statique, une API et une base PostgreSQL ?",
   "description": "Pour héberger un blog, une application de notes ou une démo, comparez les quotas de compilation, la mise en veille et la durée de conservation des données.",
   "sourcePath": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-  "sourceSha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+  "sourceSha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
 }
 ---
 
-Pour publier un blog ou un portfolio, **GitHub Pages ou Cloudflare Pages** peuvent suffire. Si les visiteurs doivent aussi pouvoir enregistrer des notes, vous pouvez héberger l’API sur **Cloudflare Workers ou Render** et les données dans une base PostgreSQL chez **Neon ou Supabase**. Pour un devoir ou une démo avec une échéance précise, Render Postgres est aussi une option pendant 30 jours.
+Choisissez l’hébergement gratuit selon ce que le projet doit exécuter. Un blog statique doit héberger les fichiers générés, tandis qu’une API a besoin d’un environnement adapté au traitement des requêtes. Pour PostgreSQL, vérifiez que la capacité et la durée de conservation couvrent les besoins du projet.
 
-Les offres gratuites réagissent différemment aux dépassements de quota et à l’inactivité. Un hébergeur de sites statiques peut bloquer les nouvelles compilations. Une API en veille peut tarder à répondre au premier appel. Certaines bases redémarrent à la requête suivante, d’autres nécessitent une intervention dans le tableau de bord.
+Les tableaux comparent les quotas de compilation, la reprise après une période d’inactivité et les conditions de mise en pause ou d’expiration des bases.
 
 **Comparaison fondée sur les documentations et tarifs officiels au 28 novembre 2026. Les configurations sont données à titre d’exemple. Nous n’avons ni créé de compte, ni déployé ces exemples, ni mesuré les temps de réponse.**
 
@@ -57,3 +57,8 @@ Si vous prévoyez d’exécuter votre propre serveur d’API et d’écrire dire
 - **Projet personnel avec connexion utilisateur.** Déployez l’interface sur Cloudflare Pages et reliez-la à Supabase Auth et à la Data API. Connectez-vous avec deux comptes pour vérifier qu’aucun ne peut lire ni modifier les notes de l’autre.
 
 Une fois la page d’accueil accessible, **enregistrez une nouvelle donnée, redéployez l’API et relisez cette même donnée**. Si vous en avez encore besoin après la démo, vérifiez également la date d’expiration de l’offre gratuite et la procédure d’export.
+
+## À lire aussi
+
+- [Anticiper les quotas et préparer les sauvegardes](../2026-12-01-free-hosting-zero-cost/)
+- [Déployer l’application de notes avec Cloudflare Workers et Neon](../2026-11-28-cloudflare-workers-neon-notes/)

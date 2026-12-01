@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-  "sourceSha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52",
-  "draftSha256": "9ca975fb84b26243fbe1ce581a261437a975f88f28d34aa08b5214d4b6e43045",
+  "sourceSha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94",
+  "draftSha256": "fb78a2c22282e09fbe537b828d6651bb3daa84b2de73cef564abe61aaed3d082",
   "manifestPath": ".pipeline/technical-translations/batch-166/manifest.json",
-  "manifestSha256": "3b0976e942a459217960a1711811aa1009c06cbf4a3d6f7f61ce5865c5ea7e3b",
+  "manifestSha256": "e98b334dda0f091ddc089baf213db6f5f3382ff87010eab2e323a5a4e1bf5e89",
   "publishedAt": "2026-11-28T14:03:21.816Z",
   "updatedAt": "2026-11-28T14:03:21.816Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 231,
     "approvedAt": "2026-11-28T14:03:21.816Z",
-    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166)."
+    "basis": "User directly requested publication of the approved Cloudflare Workers and Neon notes app manuscript in nine languages (item 166). Original publication approval is recorded in PR #231. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-Cloudflare Pages से स्टैटिक पेज मिलता है। Workers पर चलने वाला Pages Function `/api/notes` के अनुरोधों को संभालता है। पेज और API का ऑरिजिन एक होने से ब्राउज़र बिना किसी अतिरिक्त CORS सेटिंग के सूची पढ़ सकता है। नोट्स Neon PostgreSQL में सहेजे जाते हैं। [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+अभ्यास के लिए नोट्स ऐप डिप्लॉय करें। Cloudflare Pages स्टैटिक पेज देता है, Workers पर एक Pages Function `/api/notes` संभालता है और Neon PostgreSQL डेटा सहेजता है। पेज और API का ओरिजिन एक है, इसलिए ब्राउज़र अलग CORS कॉन्फ़िगरेशन के बिना सूची पढ़ सकता है। [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-सूची कोई भी पढ़ सकता है। लिखने के लिए टोकन चाहिए। इसमें केवल अभ्यास के लिए नोट्स सहेजें। नीचे बताए गए जवाब डिप्लॉयमेंट के बाद अपेक्षित हैं।
+एक नोट सहेजें, उसी डेटाबेस के साथ API फिर डिप्लॉय करें और वही नोट दोबारा पढ़कर देखें। सूची सबके लिए खुली है और लिखने के लिए टोकन चाहिए। अभ्यास का डेटा इस्तेमाल करें। नीचे दिए जवाब बताई गई क्लाउड कॉन्फ़िगरेशन में अपेक्षित हैं।
 
 ## नोट्स की टेबल और API बनाएँ
 
@@ -160,4 +160,8 @@ curl -i "$BASE_URL/api/notes"
 
 लिखने के जवाब में 201 और नोट का ID देखें। उसी डेटाबेस का इस्तेमाल करते हुए उसी प्रोजेक्ट की प्रोडक्शन ब्रांच पर दोबारा डिप्लॉय करें और पढ़ने का अनुरोध फिर से भेजें। 200 के साथ वही ID और टेक्स्ट मिलने पर पता चलता है कि नया API सहेजा हुआ नोट पढ़ सकता है। जाँचें कि नोट ब्राउज़र में भी दिखता है और बिना टोकन के लिखने पर 401 मिलता है।
 
-[मुफ़्त होस्टिंग के विकल्पों की तुलना](../2026-11-28-free-deployment-guide/) · [अपने सर्वर पर नोट्स ऐप चलाएँ](../2026-11-28-self-hosting-ai-notes/)
+## संबंधित लेख
+
+- [मुफ़्त होस्टिंग विकल्पों की तुलना करें](../2026-11-28-free-deployment-guide/)
+- [मुफ़्त कोटा और बैकअप की तैयारी करें](../2026-12-01-free-hosting-zero-cost/)
+- [अपने सर्वर पर नोट्स ऐप चलाएँ](../2026-11-28-self-hosting-ai-notes/)

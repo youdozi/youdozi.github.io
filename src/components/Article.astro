@@ -22,6 +22,8 @@ import { entries, text, alternateLinks, formatDate, taxonomyUrl, type Entry } fr
 interface Props { entry: Entry; }
 const { entry } = Astro.props;
 const lang = entry.language;
+const editorNote = entry.digest?.data.editorNote;
+const digestNote = editorNote?.[lang as NativeLanguage];
 const download = exampleDownload(entry);
 const all = await entries();
 const rendered = entry.post ? await render(entry.post) : undefined;
@@ -64,6 +66,11 @@ const hasTopics = all.some(candidate => candidate.language === lang && candidate
     <div class="prose">
       {Content && <Content />}
       {entry.renewal && <ArchiveRenewal article={entry.renewal.data} lang={lang} edition={entry.renewalEdition!} />}
+      {digestNote && editorNote && <section class="digest-article">
+        <h2>{lang === 'ko' ? '편집 해설' : 'Editor’s note'}</h2>
+        <p>{digestNote.body}</p>
+        <ul>{editorNote.sources.map(source => <li><a href={source.url}>{source.name}</a></li>)}</ul>
+      </section>}
       {entry.digest && entry.digest.data.articles.map((article, index) => <DigestSection article={article} index={index} lang={lang as NativeLanguage} />)}
     </div>
     {learningPath&&<ArticleLearningPath path={learningPath} lang={lang} />}

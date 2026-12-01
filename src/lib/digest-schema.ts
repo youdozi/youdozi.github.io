@@ -32,6 +32,11 @@ function normalizedUrl(value: string) {
 const koreanDate = (date: Date) => new Date(date.getTime() + 9*3600*1000).toISOString().slice(0,10);
 export const digestSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), publishedAt: timestamp, updatedAt: timestamp.optional(),
+  editorNote: z.object({
+    en: z.object({ title: nonempty.max(120), description: nonempty.max(200), body: nonempty.max(1500) }),
+    ko: z.object({ title: nonempty.max(120), description: nonempty.max(200), body: nonempty.max(1500) }),
+    sources: z.array(z.object({ name: nonempty, url: httpsUrl })).min(1),
+  }).optional(),
   articles: z.array(z.object({
     id: nonempty, source: nonempty, url: httpsUrl, publishedAt: timestamp, tags: z.array(z.string()),
     editions: z.object({ en: edition('en'), ko: edition('ko') }),

@@ -29,11 +29,11 @@
       "translationKey": "2026-11-28-free-deployment-guide",
       "source": {
         "path": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-        "sha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+        "sha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-160/zh-CN/2026-11-28-free-deployment-guide.md",
-        "sha256": "3b24eb5556aedff4e70b2343456fc52ab53d8106b56c389ad4ed50dec8f0d802"
+        "sha256": "00db754dbc5944dd94866782a0b8575e10d6e4257e0faebf3e2ae2350ad1211f"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-160/zh-CN/2026-11-28-free-deployment-guide.svg",
@@ -50,11 +50,11 @@
       "translationKey": "2026-11-28-free-deployment-guide",
       "source": {
         "path": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-        "sha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+        "sha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-160/ja/2026-11-28-free-deployment-guide.md",
-        "sha256": "48e7051f270b63077e2bf46288cfe6c9fe340758a6e9ad7f4e6c638ce79d1c50"
+        "sha256": "f74b90c38d9217e750d1f0445833ac21cfd4da13b029640638e96fd702448690"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-160/ja/2026-11-28-free-deployment-guide.svg",
@@ -71,11 +71,11 @@
       "translationKey": "2026-11-28-free-deployment-guide",
       "source": {
         "path": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-        "sha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+        "sha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-160/de/2026-11-28-free-deployment-guide.md",
-        "sha256": "4a78fc39b521a4c0a00cb4a2931687744875c341598ecf8872127edd0e2bedd5"
+        "sha256": "31b556df88ed1ada3849777526ffd5714bb6689e84a19bc838a9aee813bf9552"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-160/de/2026-11-28-free-deployment-guide.svg",
@@ -92,11 +92,11 @@
       "translationKey": "2026-11-28-free-deployment-guide",
       "source": {
         "path": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-        "sha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+        "sha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-160/fr/2026-11-28-free-deployment-guide.md",
-        "sha256": "c6a190667ac09bdfc6ad535ab52c271989414e2b3869152f39fa987cfb1414c2"
+        "sha256": "442e41ee99ab26efb35618c7304235eab3a6b9777e875d3653cc36b9035d9919"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-160/fr/2026-11-28-free-deployment-guide.svg",
@@ -113,11 +113,11 @@
       "translationKey": "2026-11-28-free-deployment-guide",
       "source": {
         "path": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-        "sha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+        "sha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-160/ru/2026-11-28-free-deployment-guide.md",
-        "sha256": "d36eb9e2b99db7de671da14b2d1588d39f254f6b6ef9426c99ed33cc3f09b325"
+        "sha256": "ad97914e724fae40531112f35b63d4c8e8463e304046f106a5b28126a9c8ba18"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-160/ru/2026-11-28-free-deployment-guide.svg",
@@ -134,11 +134,11 @@
       "translationKey": "2026-11-28-free-deployment-guide",
       "source": {
         "path": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-        "sha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+        "sha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-160/es/2026-11-28-free-deployment-guide.md",
-        "sha256": "e4d4d36943604e8f0f3e861b71646aca291a375b73274142dd3b0b772d978e25"
+        "sha256": "c9d282160e641e1fd37993f779cc3d97f5a960720b0486bd04aefb6d62cb0889"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-160/es/2026-11-28-free-deployment-guide.svg",
@@ -155,11 +155,11 @@
       "translationKey": "2026-11-28-free-deployment-guide",
       "source": {
         "path": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-        "sha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+        "sha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-160/hi/2026-11-28-free-deployment-guide.md",
-        "sha256": "b4c6ecb90282509972f8b23ae9333d4fb80692421f48ad2f7f32a435a07f5392"
+        "sha256": "abcb1d6654f6654902921e2986201a0a8c37ace98d7938dbb4a0224f42dd0cbf"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-160/hi/2026-11-28-free-deployment-guide.svg",
