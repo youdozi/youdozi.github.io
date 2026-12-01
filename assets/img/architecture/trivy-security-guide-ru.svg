@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" viewBox="0 0 400 194" width="400" height="194" role="img" aria-labelledby="title">
+  <title id="title">Сохраняйте результаты проверки кода и конфигурации PR в отчёт JSON. Отдельно фиксируйте уязвимости и SBOM итогового образа. В примере CI находки HIGH и CRITICAL определяют, можно ли продолжить развёртывание.</title>
+  <rect width="400" height="194" rx="12" fill="#eef4f7"/>
+  <rect x="10" y="10" width="380" height="42" rx="8" fill="#234b64"/>
+  <rect x="10" y="76" width="380" height="42" rx="8" fill="#fff" stroke="#9bb4c3"/>
+  <rect x="10" y="142" width="380" height="42" rx="8" fill="#fff" stroke="#9bb4c3"/>
+  <path d="M200 52v20m-5-5 5 5 5-5m-5 51v20m-5-5 5 5 5-5" fill="none" stroke="#4b697b" stroke-width="2"/>
+  <g text-anchor="middle" dominant-baseline="middle" font-family="system-ui,sans-serif" font-size="15">
+    <text x="200" y="32" fill="#fff">Код и конфигурация PR → отчёт JSON</text>
+    <text x="200" y="98" fill="#183a50">Итоговый образ → уязвимости и SBOM</text>
+    <text x="200" y="164" fill="#183a50">CI → код 1 при HIGH или CRITICAL</text>
+  </g>
+</svg>
