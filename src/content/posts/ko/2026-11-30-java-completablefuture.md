@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java CompletableFuture 실습 — 플랫폼 스레드와 가상 스레드로 같은 작업 실행하기",
-  "description": "Java 21에서 같은 주문 처리 코드를 두 실행기로 돌리고, 결과 합성·실패 복구·타임아웃을 확인한다.",
+  "title": "Java CompletableFuture의 실행기 선택과 타임아웃 처리",
+  "description": "Java 21에서 같은 작업을 플랫폼·가상 스레드로 실행하고, CompletableFuture가 타임아웃된 뒤 제출한 작업이 끝나는지 확인합니다.",
   "language": "ko",
   "translationKey": "2026-11-30-java-completablefuture",
   "routeSlug": "2026-11-30-java-completablefuture",
@@ -21,13 +21,14 @@
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html",
     "https://openjdk.org/jeps/444"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Java 21 API와 JEP 444를 대조하고 Zulu OpenJDK 21.0.1에서 본문의 두 예제를 컴파일하고 실행했다."
+  "reviewScope": "Java 21 API와 JEP 444를 대조하고 Zulu OpenJDK 21.0.1에서 본문의 두 예제를 컴파일하고 실행했다.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-`CompletableFuture`는 비동기 작업의 결과와 후속 단계를 연결한다. `ExecutorService`는 제출받은 작업을 어디서 실행할지 정한다. Java 21에서 같은 주문 처리 코드를 플랫폼 스레드 풀과 가상 스레드 실행기에 넘겨 이 차이를 확인한다. 두 실행 모두 주문 42의 상품값 20000 KRW와 배송비 3000 KRW를 합쳐 23000 KRW 영수증을 만든다. [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+비동기 작업을 어디서 실행할지는 `ExecutorService`를 명시해 정하고, 작업 결과는 `CompletableFuture`로 연결한다. Java 21에서 같은 주문을 플랫폼 스레드와 가상 스레드로 처리해도 영수증 금액은 23000 KRW로 같다. 별도 예제에서는 `join()`에서 발생한 예외의 원인이 `TimeoutException`이어도 제출한 작업은 끝까지 실행될 수 있음을 확인한다. [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## 메서드 선택표
 
@@ -134,17 +135,19 @@ public class FutureExample {
 
 `whenComplete`는 실패를 기록하고 콜백이 정상 반환하면 원래 결과를 전달한다. 이 예에서 실패는 그대로 이어져 `exceptionally`가 3000을 돌려준다. `handle`은 복구된 단계 대신 원래 실패 단계에 연결해 `unavailable`로 바꾼다. 실제 과금에 쓰는 배송비는 명시된 계약이 있을 때만 대체값을 사용한다.
 
-첫 예제의 `completeOnTimeout`은 완료시킬 작업이 없는 Future에 30ms 기한을 걸어 `fallback`으로 정상 완료한다. 둘째 예제의 `orTimeout`은 같은 조건에서 `TimeoutException`으로 예외 완료한다. Future의 시간 초과는 실제 HTTP 요청이나 DB 호출을 자동 취소하지 않는다. 외부 작업의 기한과 취소는 사용하는 HTTP 클라이언트나 DB 드라이버에서 별도로 설정한다. [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+첫 예제에서 `completeOnTimeout`은 30ms가 지나면 대기 중인 Future를 `fallback`으로 정상 완료한다. 둘째 예제에서 제출한 작업은 `orTimeout`이 Future를 `TimeoutException`으로 완료할 때까지 래치에서 기다린다. 래치가 열리면 작업은 끝나고, 이미 타임아웃된 Future의 `complete`는 `false`를 반환한다. HTTP나 DB 작업의 기한과 취소는 그 작업을 맡은 클라이언트나 드라이버에서 설정한다. 타임아웃 예제는 작업 시작을 확인한 뒤 기한을 설정한다. [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 `FutureFailureExample.java`
 
 ```java
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class FutureFailureExample {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         var failed = CompletableFuture.<Integer>failedFuture(
                 new IllegalStateException("shipping unavailable"));
 
@@ -159,12 +162,24 @@ public class FutureFailureExample {
                 error == null ? "ok: " + value : "unavailable").join();
         System.out.println(status);
 
-        try {
-            new CompletableFuture<Integer>()
-                    .orTimeout(30, TimeUnit.MILLISECONDS)
-                    .join();
-        } catch (CompletionException e) {
-            System.out.println(e.getCause().getClass().getSimpleName());
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var result = new CompletableFuture<String>();
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var task = executor.submit(() -> {
+                started.countDown();
+                release.await();
+                return result.complete("finished");
+            });
+            try {
+                started.await();
+                result.orTimeout(30, TimeUnit.MILLISECONDS).join();
+            } catch (CompletionException e) {
+                System.out.println(e.getCause().getClass().getSimpleName());
+            } finally {
+                release.countDown();
+            }
+            System.out.println("task finished, late value accepted: " + task.get());
         }
     }
 }
@@ -203,6 +218,7 @@ failed: true
 recovered: 3000
 unavailable
 TimeoutException
+task finished, late value accepted: false
 ```
 
 의도한 결과는 각 실행에서 `order`, `shipping`, `receipt`가 플랫폼 스레드이면 `virtual=false`, 가상 스레드이면 `virtual=true`를 표시하고, 같은 23000 KRW 영수증을 출력하는 것이다. 독립 작업과 감사 로그의 출력 순서는 실행마다 달라질 수 있다. `submit`은 단일 작업의 `Future`를 반환하고 `get`은 값을 기다려 꺼낸다. 여기서는 그 한 작업의 `isVirtual()` 결과도 확인한다.

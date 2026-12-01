@@ -4,11 +4,12 @@ publishedAt: "2026-11-29T01:15:54Z"
 language: "ko"
 translationKey: "2026-11-29-spring-postgres-rollback"
 routeSlug: "2026-11-29-spring-postgres-rollback"
-title: "PostgreSQL 스키마 변경 후 Spring Boot 앱을 롤백할 수 있을까?"
-description: "스키마를 변경한 PostgreSQL에서 이전 Spring Boot 앱이 새 앱이 쓴 행을 읽고 수정할 수 있는지 확인합니다."
+title: "PostgreSQL 스키마 변경 후 Spring Boot 롤백을 검증하는 방법"
+description: "마이그레이션한 PostgreSQL에 실제 롤백 빌드를 연결합니다. 이전 앱이 새 앱이 쓴 행을 읽고 수정하는지, 파생 값까지 갱신됐는지 확인합니다."
 categories: ["springboot"]
 tags: ["postgresql", "database-migrations", "rollback"]
-reviewedAt: "2026-11-29"
+updatedAt: "2026-12-01T01:10:36.493Z"
+reviewedAt: "2026-12-01"
 reviewStatus: "source-audited"
 reviewScope: "PostgreSQL DDL과 Spring Boot 데이터베이스 초기화 동작을 공식 문서와 대조했습니다. HTTP 결과는 합성 예제를 사용한 로컬 실습에서 얻었습니다."
 reviewSources:
@@ -18,7 +19,7 @@ reviewSources:
   - "https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html"
 ---
 
-PostgreSQL에서 스키마 변경을 커밋하면 Spring Boot 앱을 이전 버전으로 되돌려도 변경된 스키마는 그대로 남습니다. 배포 전에 실제로 롤백에 사용할 빌드로 마이그레이션을 마친 데이터베이스에서 읽기와 쓰기를 확인하세요. 새 앱으로 행을 하나 쓴 뒤 이전 앱에서 그 행을 읽고 수정할 수 있어야 합니다. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+롤백은 마이그레이션한 데이터베이스에 이전 앱을 연결해 호환성을 확인하는 일입니다. Spring Boot 앱을 이전 빌드로 바꿔도 PostgreSQL에는 커밋한 스키마가 남습니다. 배포 전에 새 앱으로 행을 하나 쓰고, 실제로 롤백에 사용할 빌드로 같은 행을 읽고 수정하세요. 수정 뒤에는 저장된 값과 파생 값을 모두 확인합니다. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## 두 가지 스키마 변경의 결과
 
@@ -35,7 +36,7 @@ ALTER TABLE items
 
 열 이름을 바꿔도 저장된 값은 그대로였습니다. 이전 앱은 SQL에서 여전히 `name`을 사용했기 때문에 GET과 PUT 모두 HTTP 500을 반환했습니다. [PostgreSQL 17 ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
 
-생성 열을 추가한 경우 이전 앱의 읽기와 쓰기는 HTTP 200을 반환했습니다. 두 버전 모두 `name`에 썼고, PostgreSQL이 `display_name`을 계산해 저장했습니다. 새 앱이 행을 쓴 뒤 이전 앱을 다시 시작하니 그 행을 읽고 수정할 수 있었습니다. [PostgreSQL 17 생성 열](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
+생성 열을 추가한 경우 이전 앱의 읽기와 쓰기는 HTTP 200을 반환했습니다. 두 버전 모두 `name`에 썼고, PostgreSQL이 `display_name`을 계산해 저장했습니다. 새 앱이 행을 쓴 뒤 이전 앱을 다시 시작하니 그 행을 읽고 수정할 수 있었습니다. 생성 열을 사용하는 예제에서 롤백이 가능한 동안에는 두 앱 버전 모두 `name`에 써야 합니다. PostgreSQL이 `display_name`을 계산하며, 이 열에 값을 직접 지정하면 거부합니다. 새 앱이 `display_name`에 직접 써야 한다면 이 마이그레이션 방식으로는 그 요구를 충족할 수 없습니다. [PostgreSQL 17 생성 열](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
 
 ![열 이름을 바로 바꾸면 이전 앱의 GET과 PUT은 HTTP 500을 반환합니다. name을 유지하고 생성 열을 추가하면 이전 앱이 새 앱이 쓴 행을 읽고 수정할 수 있습니다.](/assets/img/architecture/spring-postgres-rollback-ko.svg)
 
@@ -45,7 +46,20 @@ ALTER TABLE items
 
 1. 테스트 데이터베이스에서 예정된 마이그레이션을 적용하고 커밋합니다. 롤백에 사용할 빌드를 시작할 때 어떤 스키마 초기화 설정이 적용되고 어떤 마이그레이션 도구가 실행되는지 확인합니다. [Spring Boot 3.5 데이터베이스 초기화](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html)
 2. 새 앱으로 행을 하나 씁니다. 같은 데이터베이스에 연결해 실제 롤백에 사용할 빌드를 시작합니다.
-3. 이전 API로 그 행을 읽고 수정합니다. HTTP 응답이 예상과 일치하는지 확인하고 값을 다시 읽어 수정 내용이 저장됐는지 확인합니다.
+3. 이전 API로 그 행을 읽고 수정합니다. HTTP 응답이 예상과 일치하는지 확인하고 행을 다시 읽어 저장 값과 파생 값을 검증합니다.
+
+생성 열이 있는 경로를 확인하려면 빈 테스트 데이터베이스에서 아래 SQL을 실행하세요. 수정 후 예상 행은 `42 | after | after`입니다. SQL은 PostgreSQL 동작만 따로 확인합니다. 앞의 HTTP 결과는 Spring Boot 실습에서 얻었습니다. PGlite의 PostgreSQL 17.5에서 SQL을 실행해 예상한 행을 확인했습니다.
+
+```sql
+BEGIN;
+CREATE TEMP TABLE items (id integer PRIMARY KEY, name text NOT NULL);
+ALTER TABLE items
+  ADD COLUMN display_name text GENERATED ALWAYS AS (name) STORED;
+INSERT INTO items (id, name) VALUES (42, 'before');
+UPDATE items SET name = 'after' WHERE id = 42;
+SELECT id, name, display_name FROM items WHERE id = 42;
+ROLLBACK;
+```
 
 이 실습에서 확인한 범위는 로컬 환경에서의 읽기와 쓰기 호환성입니다. 운영 환경에서의 잠금과 테이블 재작성 영향, 대용량 테이블, 백업 복원, 무중단 배포는 테스트 범위에서 제외했습니다.
 

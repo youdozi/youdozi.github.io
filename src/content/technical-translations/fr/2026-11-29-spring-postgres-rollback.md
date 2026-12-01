@@ -6,8 +6,8 @@
   "translationKey": "2026-11-29-spring-postgres-rollback",
   "routeSlug": "2026-11-29-spring-postgres-rollback",
   "kind": "post",
-  "title": "Peut-on revenir à une version antérieure de Spring Boot après une modification du schéma PostgreSQL ?",
-  "description": "Testez un retour arrière de Spring Boot sur la base PostgreSQL migrée en lisant et en modifiant une ligne écrite par la nouvelle version.",
+  "title": "Vérifier le retour à une ancienne version de Spring Boot après une migration PostgreSQL",
+  "description": "Tester l’artefact de retour arrière sur PostgreSQL après la migration, puis vérifier que l’ancienne application lit et modifie une ligne écrite par la nouvelle ainsi que sa valeur dérivée.",
   "categories": [
     "springboot"
   ],
@@ -17,23 +17,23 @@
     "rollback"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "07bbab3de5c44fd2f2c9f7d5b2fb37fd1f83b154306e2ebb1e465561721d93ea",
-  "draftSha256": "fd29fa918b93f3e5ff838484d4311978d9b7316cdff7477b32f561b9e6b9669b",
+  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801",
+  "draftSha256": "eb7937e8766616bce0b44f9816648b95f79548398d3fcbd87108343085e2466d",
   "manifestPath": ".pipeline/technical-translations/batch-171/manifest.json",
-  "manifestSha256": "bd71f12d582f16b42590b0bdf8f11481a79d3f1edb4d4d28ae2ede42426f8c81",
+  "manifestSha256": "2cf1ff1827caecf1db111635b7a9571743442fd6b86c437f096d11bcc2e625a3",
   "publishedAt": "2026-11-29T13:12:20.818Z",
-  "updatedAt": "2026-11-29T13:12:20.818Z",
+  "updatedAt": "2026-12-01T01:10:36.493Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
     "pullRequest": 238,
     "approvedAt": "2026-11-29T13:12:20.818Z",
-    "basis": "The owner explicitly requested publication of seven missing translations of this existing article. Approval covers the translations and the localized diagrams for this topic."
+    "basis": "The owner explicitly requested publication of seven missing translations of this existing article. Approval covers the translations and the localized diagrams for this topic. The original publication approval remains on record. The owner-requested editorial revision and its revised hashes are subject to a separate PR review."
   }
 }
 ---
 
-Une fois la modification du schéma validée par un commit dans PostgreSQL, le schéma migré reste en place même si vous revenez à l’ancienne version de l’application Spring Boot. Avant la mise en production, testez les lectures et écritures sur la base migrée avec l’artefact exact que vous utiliseriez pour revenir en arrière. Faites écrire une ligne par la nouvelle application, puis vérifiez que l’ancienne peut la lire et la modifier. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Vérifiez la compatibilité de l’ancienne version avec la base de données migrée. PostgreSQL conserve le schéma validé lorsque vous revenez à l’ancienne version de Spring Boot. Avant le déploiement, écrivez une ligne avec la nouvelle application, puis lisez et modifiez cette même ligne avec l’artefact exact prévu pour le retour arrière. Vérifiez ensuite la valeur enregistrée et la valeur dérivée. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## Deux migrations, deux résultats
 
@@ -50,7 +50,7 @@ ALTER TABLE items
 
 Le renommage a conservé les valeurs stockées. L’ancienne application utilisait toujours `name` dans ses requêtes SQL. GET et PUT ont donc tous deux renvoyé le statut HTTP 500. [PostgreSQL 17 ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
 
-Avec la colonne générée, les lectures et écritures de l’ancienne application ont renvoyé le statut HTTP 200. Les deux versions écrivaient dans `name` et PostgreSQL calculait et stockait `display_name`. Une fois qu’une ligne avait été écrite par la nouvelle application, l’ancienne a pu la lire et la modifier après redémarrage. [Colonnes générées dans PostgreSQL 17](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
+Avec la colonne générée, les lectures et écritures de l’ancienne application ont renvoyé le statut HTTP 200. Les deux versions écrivaient dans `name` et PostgreSQL calculait et stockait `display_name`. Une fois qu’une ligne avait été écrite par la nouvelle application, l’ancienne a pu la lire et la modifier après redémarrage. Dans l’exemple avec une colonne générée, les deux versions doivent continuer à écrire dans `name` tant que le retour arrière est possible. PostgreSQL calcule `display_name` et refuse les valeurs fournies directement pour cette colonne. Si la nouvelle application doit écrire directement dans `display_name`, cette migration ne répond pas à ce besoin. [Colonnes générées dans PostgreSQL 17](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
 
 ![Un renommage direct fait échouer les requêtes GET et PUT de l’ancienne application avec un statut HTTP 500. En conservant name et en ajoutant une colonne générée, l’ancienne application peut lire et modifier une ligne écrite par la nouvelle.](/assets/diagrams/technical/fr-2026-11-29-spring-postgres-rollback.svg)
 
@@ -60,6 +60,19 @@ Les deux branches partent du schéma initial. La branche avec colonne générée
 
 1. Appliquez la migration prévue sur une base de test et validez-la par un commit. Vérifiez quels paramètres d’initialisation du schéma s’appliqueront et quels outils de migration s’exécuteront au démarrage de l’artefact de retour arrière. [Initialisation de la base dans Spring Boot 3.5](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html)
 2. Faites écrire une ligne par la nouvelle application. Démarrez l’artefact exact prévu pour le retour arrière sur la même base migrée.
-3. Lisez et modifiez cette ligne via l’ancienne API. Vérifiez que les réponses HTTP correspondent aux réponses attendues, puis relisez la valeur pour confirmer que la modification a été enregistrée.
+3. Lisez et modifiez cette ligne via l’ancienne API. Vérifiez les réponses HTTP, puis relisez la ligne pour contrôler la valeur enregistrée et la valeur dérivée.
+
+Pour vérifier le cas de la colonne générée, exécutez le SQL ci-dessous dans une base de test vide. La ligne attendue après la mise à jour est `42 | after | after`. Le SQL vérifie le comportement de PostgreSQL de façon isolée. Les résultats HTTP précédents proviennent de l’exercice Spring Boot. Le test SQL a renvoyé cette ligne sur PostgreSQL 17.5 dans PGlite.
+
+```sql
+BEGIN;
+CREATE TEMP TABLE items (id integer PRIMARY KEY, name text NOT NULL);
+ALTER TABLE items
+  ADD COLUMN display_name text GENERATED ALWAYS AS (name) STORED;
+INSERT INTO items (id, name) VALUES (42, 'before');
+UPDATE items SET name = 'after' WHERE id = 42;
+SELECT id, name, display_name FROM items WHERE id = 42;
+ROLLBACK;
+```
 
 L’essai établit la compatibilité locale de ces opérations. Les effets des verrous et de la réécriture de tables en production, les tables volumineuses, les restaurations de sauvegardes et l’absence d’interruption de service étaient hors du périmètre des tests.

@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional: Methoden, Einsatz und Antimuster",
-  "description": "Eine Käufersuche zeigt, wie Java Optional Werte erzeugt, transformiert, ersetzt und in Streams überführt und welche Methoden seit Java 8 bis 11 verfügbar sind.",
+  "title": "Java Optional bei fehlenden Werten: orElse oder orElseGet?",
+  "description": "Mit Java Optional einen regulär fehlenden Treffer ausdrücken, Suchfehler weitergeben und orElse sowie orElseGet am Beispiel einer Käufersuche vergleichen.",
   "language": "de",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "API-Verträge und Einführungsversionen in Oracle Java 8 und 25 abgeglichen. Das Beispiel mit Zulu OpenJDK 21.0.1 ausgeführt."
+  "reviewScope": "API-Verträge und Einführungsversionen in Oracle Java 8 und 25 abgeglichen. Das Beispiel mit Zulu OpenJDK 21.0.1 ausgeführt.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-Wenn zu einer Käufer-ID regulär kein Treffer vorliegen kann, bietet sich `Optional<Buyer>` als Rückgabetyp an. Der Aufrufer kann dann beide Fälle ausdrücklich behandeln. Die `Optional`-Referenz selbst muss stets auf eine Instanz zeigen. Wer Suchausfälle oder Validierungsfehler in `empty()` umwandelt, macht reguläres Fehlen und Fehler ununterscheidbar. Eine Ausnahme oder ein Ergebnistyp mit getrennten Fällen für Erfolg und Fehler bewahrt den Grund.
+Wenn eine erfolgreiche Suche ohne Treffer enden kann, geben Sie ein `Optional` zurück. Im Beispiel liefert die Suche den Käufernamen als `Optional<String>`. Verwenden Sie `orElse` für einen bereits vorliegenden Standardwert und `orElseGet`, wenn der Standardwert erst bei einem leeren Ergebnis berechnet werden soll. Geben Sie Such- und Validierungsfehler als Ausnahme oder ausdrückliches Fehlerergebnis weiter und liefern Sie stets eine `Optional`-Instanz zurück. [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## Erzeugen mit `empty`, `of` und `ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+Obwohl ID 7 den Namen `Mina` liefert, erscheint `fallback: eager`. Bei derselben ID gibt der `orElseGet`-Aufruf `lazy: Mina` aus, ohne `guest` aufzurufen. Nur bei ID 8 gibt der `orElseGet`-Aufruf `fallback: missing` aus und liefert `Guest` zurück.
 
 ## Methodenübersicht
 

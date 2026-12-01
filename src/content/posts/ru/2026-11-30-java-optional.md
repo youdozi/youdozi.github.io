@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional: методы, примеры и антипаттерны",
-  "description": "На примере поиска покупателя разбираем создание и преобразование Optional, вычисление запасного значения, исключения, потоки и версии Java 8–11.",
+  "title": "Java Optional: когда использовать orElseGet при отсутствии результата",
+  "description": "Java Optional для штатного отсутствия результата с сохранением ошибок поиска. Пример с покупателем показывает разницу между orElse и orElseGet.",
   "language": "ru",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Контракты и версии сверены с Oracle Java 8 и 25 API. Пример выполнен на Zulu OpenJDK 21.0.1."
+  "reviewScope": "Контракты и версии сверены с Oracle Java 8 и 25 API. Пример выполнен на Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-Если отсутствие покупателя с заданным ID является штатным случаем, метод поиска может возвращать `Optional<Buyer>`. Вызывающий код явно обработает наличие и отсутствие результата. Сама ссылка `Optional` всегда должна указывать на экземпляр. Если превращать сбой поиска или ошибку проверки в `empty()`, отличить штатное отсутствие от ошибки будет невозможно. Сохраняйте причину в исключении или в типе результата, который различает успех и сбой.
+Возвращайте `Optional`, если поиск может завершиться успешно и ничего не найти. В примере имя покупателя возвращается как `Optional<String>`. Используйте `orElse` для готового значения по умолчанию и `orElseGet`, чтобы вычислить его только при пустом результате. Передавайте ошибки поиска или проверки через исключение или явный результат с ошибкой и всегда возвращайте экземпляр `Optional`. [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## Создание: `empty`, `of`, `ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+Для ID 7 выводится `fallback: eager`, хотя имя `Mina` найдено. Вызов `orElseGet` с тем же ID выводит `lazy: Mina` без вызова `guest`. Только при ID 8 вызов `orElseGet` выводит `fallback: missing` и возвращает `Guest`.
 
 ## Справочник по методам
 
