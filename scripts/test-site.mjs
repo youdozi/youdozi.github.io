@@ -406,6 +406,10 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     assert.deepEqual(renewals.map(f=>f.replace(/\.json$/,'')).sort(),manifest.items.filter(r=>r.status==='published').map(r=>r.id).sort());
     for(const file of renewals){
       const article=JSON.parse(await readFile(`src/content/renewals/${file}`,'utf8'));
+      const releaseUpdate=article.id==='568305543e6754fa'
+        ? YAML.parse((await readFile('src/content/renewal-updates/spring-boot-42-ko.md','utf8')).split('---\n')[1])
+        : undefined;
+      const updatedAt=new Date(releaseUpdate?.updatedAt ?? article.updatedAt);
       for(const lang of ['en','ko']){
         const url=`https://youdozi.github.io/${lang}/digest/${article.slug}/`;
         const html=await readFile(`dist/${lang}/digest/${article.slug}/index.html`,'utf8');
@@ -417,7 +421,7 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
         for(const document of article.documents)assert.ok(html.includes(document.url.replaceAll('&','&amp;')),'Reader source links must remain available');
         const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).find(item=>item['@type']==='BlogPosting');
         assert.equal(data.datePublished,new Date(article.editionPublishedAt[lang]).toISOString());
-        assert.equal(data.dateModified,new Date(article.updatedAt).toISOString());
+        assert.equal(data.dateModified,updatedAt.toISOString());
         assert.equal(data.inLanguage,lang);assert.equal(data.temporalCoverage,article.archiveDate);
         assert.ok(sitemap.includes(`<loc>${url}</loc>`));
         const feed=await readFile(`dist/${lang}/feed.xml`,'utf8');
@@ -425,10 +429,10 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
         assert.ok(feedItems.length<=30);
         const cutoff=Math.min(...feedItems.map(item=>Date.parse(item.match(/<atom:updated>(.*?)<\/atom:updated>/)[1])));
         const feedItem=feedItems.find(item=>item.includes(`<guid isPermaLink="true">${url}</guid>`));
-        if(feedItems.length<30 || Date.parse(article.updatedAt)>cutoff)assert.ok(feedItem,`latest renewal omitted from RSS: ${url}`);
+        if(feedItems.length<30 || updatedAt.getTime()>cutoff)assert.ok(feedItem,`latest renewal omitted from RSS: ${url}`);
         if(feedItem){
           assert.ok(feedItem.includes(`<pubDate>${new Date(article.editionPublishedAt[lang]).toUTCString()}</pubDate>`));
-          assert.ok(feedItem.includes(`<atom:updated>${new Date(article.updatedAt).toISOString()}</atom:updated>`));
+          assert.ok(feedItem.includes(`<atom:updated>${updatedAt.toISOString()}</atom:updated>`));
         }
         const index=lang==='en'?englishIndex:koreanIndex;
         assert.ok(index.some(e=>e.url===`/${lang}/digest/${article.slug}/` && e.content.includes(article.editions[lang].claims[0].text)));
