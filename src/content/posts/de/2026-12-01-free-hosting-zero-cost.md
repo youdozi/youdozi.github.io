@@ -36,9 +36,7 @@
 }
 ---
 
-Für ein persönliches Blog, eine Dokumentation oder ein Portfolio genügt **GitHub Pages oder Cloudflare Pages**. Soll die Anwendung Notizen oder Lesezeichen speichern, bietet sich **Cloudflare Pages + Workers Free + D1 Free** an. Für Anwendungen, die bereits PostgreSQL nutzen, kommt **Cloudflare Pages + Workers Free + Neon Free** infrage.
-
-Mit der vom Hoster bereitgestellten Adresse sparst du die Kosten für eine eigene Domain. Ist das kostenlose Build-Kontingent aufgebraucht, kann sich das nächste Deployment verzögern. Erreicht die API oder die Datenbank ein Limit, kann das Speichern auch in einer bereits veröffentlichten App fehlschlagen.
+Plane für den Fall, dass das kostenlose Kontingent aufgebraucht ist. Ein Build-Limit kann die Veröffentlichung verzögern. Ein API- oder Datenbanklimit kann offenlassen, ob Nutzerdaten gespeichert wurden. Lege fest, wie die App einen fehlgeschlagenen Speichervorgang meldet, welche Verbrauchswerte du beobachtest und wann du ein Backup exportierst und testweise wiederherstellst. Die Beispiele nutzen die mitgelieferte Adresse. Eine eigene Domain ist optional.
 
 | Kombination | Zuerst prüfen |
 | --- | --- |
@@ -104,9 +102,7 @@ Neon Free umfasst pro Projekt monatlich 100 CU-Stunden, 1 GB PostgreSQL-Speicher
 - Erfasse die Workers-Anfragen und bei D1 die gelesenen und geschriebenen Zeilen oder bei Neon den Rechenverbrauch und die übertragene Datenmenge. Zeige Erfolg erst an, wenn das Speichern bestätigt ist.
 - Exportiere vor Erreichen eines Limits D1 mit `wrangler d1 export` oder PostgreSQL mit `pg_dump`. Stelle das Backup in einer separaten Umgebung wieder her und prüfe die Tabellen und typische Abfragen. Entscheide anhand des tatsächlichen Verbrauchs und der tolerierbaren Ausfallzeit, wann du migrierst oder auf einen kostenpflichtigen Tarif wechselst. [D1 exportieren und importieren](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [Exportbedingungen bei Neon](https://neon.com/docs/introduction/plans)
 
-Beginne mit statischem Hosting und ergänze API und Datenbank, sobald Besucher Daten speichern müssen.
-
 ## Weitere Beiträge
 
-- [Kostenlose Deployment-Plattformen im Vergleich](/de/posts/2026-11-28-free-deployment-guide/)
-- [Eine Notiz-App mit Cloudflare Workers und Neon bauen](/de/posts/2026-11-28-cloudflare-workers-neon-notes/)
+- [Kostenlose Hostingangebote für dein Projekt vergleichen](/de/posts/2026-11-28-free-deployment-guide/)
+- [Die Notiz-App mit Cloudflare Workers und Neon deployen](/de/posts/2026-11-28-cloudflare-workers-neon-notes/)

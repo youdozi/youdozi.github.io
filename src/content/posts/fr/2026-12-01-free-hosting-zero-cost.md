@@ -36,9 +36,7 @@
 }
 ---
 
-Pour un blog personnel, un site de documentation ou un portfolio, **GitHub Pages ou Cloudflare Pages** suffit. Pour enregistrer des notes ou des favoris, envisagez **Cloudflare Pages + Workers Free + D1 Free**. Si l’application utilise déjà PostgreSQL, envisagez **Cloudflare Pages + Workers Free + Neon Free**.
-
-En utilisant l’adresse fournie par l’hébergeur, vous économisez l’achat d’un nom de domaine. Une fois le quota gratuit de builds atteint, le prochain déploiement peut être retardé. Si l’API ou la base de données atteint sa limite, les enregistrements peuvent échouer même sur une application déjà en ligne.
+Prévoyez le moment où vous atteindrez un quota gratuit. Un quota de compilation peut retarder une mise en ligne. Si l’API ou la base atteint sa limite, les utilisateurs risquent d’ignorer si leurs données ont été enregistrées. Décidez comment signaler un échec, quelles métriques suivre et quand exporter puis tester la restauration d’une sauvegarde. Les exemples utilisent l’adresse fournie par l’hébergeur. Acheter un domaine reste facultatif.
 
 | Configuration | À vérifier en premier |
 | --- | --- |
@@ -104,9 +102,7 @@ Neon Free inclut par projet 100 CU-heures de calcul par mois, 1 Go de stockage P
 - Mesurez les requêtes Workers et les lignes lues et écrites dans D1, ou le calcul et le transfert dans Neon. Affichez le succès uniquement après avoir confirmé l’enregistrement.
 - Avant d’atteindre une limite, exportez D1 avec `wrangler d1 export` ou PostgreSQL avec `pg_dump`. Restaurez la sauvegarde dans un autre environnement et vérifiez les tables ainsi que des requêtes représentatives. Appuyez-vous sur la consommation réelle et la durée d’interruption acceptable pour décider quand migrer ou passer à une offre payante. [Exporter et importer dans D1](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [Conditions d’exportation de Neon](https://neon.com/docs/introduction/plans)
 
-Commencez par un hébergement statique. Ajoutez une API et une base de données lorsque les visiteurs doivent enregistrer des données.
-
 ## À lire aussi
 
-- [Comparer les plateformes de déploiement gratuites](/fr/posts/2026-11-28-free-deployment-guide/)
-- [Créer une application de notes avec Cloudflare Workers et Neon](/fr/posts/2026-11-28-cloudflare-workers-neon-notes/)
+- [Comparer les options d’hébergement gratuit](/fr/posts/2026-11-28-free-deployment-guide/)
+- [Déployer l’application de notes avec Cloudflare Workers et Neon](/fr/posts/2026-11-28-cloudflare-workers-neon-notes/)

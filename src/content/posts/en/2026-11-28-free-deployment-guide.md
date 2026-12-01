@@ -38,9 +38,9 @@
 }
 ---
 
-You can publish a blog or portfolio on **GitHub Pages or Cloudflare Pages**. To let visitors save notes, you could run the API on **Cloudflare Workers or Render** and store the data in PostgreSQL on **Neon or Supabase**. For an assignment or demo with a fixed end date, Render Postgres is also an option for 30 days.
+Choose free hosting by what your project needs to run. A static blog needs a place for its build output. An API needs a runtime that fits how it handles requests. A PostgreSQL database needs enough storage and a retention policy that outlasts the project.
 
-Free plans handle limits and inactivity differently. A static host may block new builds. An idle API may take longer to answer the first request. Some databases wake on the next query, while others need someone to resume the project in a dashboard.
+Use the tables to compare build limits, how idle services resume, and when a database can pause or expire.
 
 **Based on official documentation and pricing as of November 28, 2026. The configurations are examples. We did not sign up for services, deploy them or measure response times.**
 
@@ -85,3 +85,8 @@ If you plan to run a separate API server and write SQL directly, start by lookin
 - **Personal project with login.** Host the interface on Cloudflare Pages and connect it to Supabase Auth and the Data API. Sign in with two accounts and check that neither can read or edit the other's notes.
 
 Once the home page loads, **save a new record, redeploy the API and read that same record again**. If you need the data beyond the demo, check the free plan’s expiry date and how to export it.
+
+## Related articles
+
+- [Plan for free-tier limits and backups](../2026-12-01-free-hosting-zero-cost/)
+- [Deploy the notes app with Cloudflare Workers and Neon](../2026-11-28-cloudflare-workers-neon-notes/)

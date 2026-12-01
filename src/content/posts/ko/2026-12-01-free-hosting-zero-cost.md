@@ -36,9 +36,7 @@
 }
 ---
 
-개인 블로그·문서·포트폴리오는 **GitHub Pages 또는 Cloudflare Pages** 하나로 시작할 수 있습니다. 메모나 즐겨찾기를 저장하려면 **Cloudflare Pages + Workers Free + D1 Free**, 이미 PostgreSQL을 쓰는 앱이라면 **Cloudflare Pages + Workers Free + Neon Free**를 검토하세요.
-
-서비스가 제공하는 주소를 쓰면 도메인 구입비를 아낄 수 있습니다. 무료 빌드 한도에 닿으면 다음 배포가 밀릴 수 있습니다. API나 DB의 한도에 닿으면 이미 배포한 앱에서도 사용자의 저장 요청이 실패할 수 있습니다.
+무료 한도가 먼저 소진되는 상황에 대비하세요. 빌드 한도가 차면 다음 배포가 늦어질 수 있고, API나 DB 한도에 닿으면 사용자는 저장이 끝났는지 알기 어렵습니다. 앱이 저장 실패를 어떻게 알릴지, 어떤 사용량을 추적할지, 언제 데이터를 내보내 별도 환경에 복원해 볼지 정해 둡니다. 예시는 서비스가 제공하는 주소를 쓰므로 별도 도메인 구입은 선택 사항입니다.
 
 | 구성 | 먼저 볼 지표 |
 | --- | --- |
@@ -104,9 +102,7 @@ Neon Free는 프로젝트당 월 100 CU-hours, PostgreSQL 저장 공간 1 GB, �
 - Workers 요청 수와 D1 읽기·쓰기 행 수 또는 Neon 컴퓨팅·전송량을 계측하세요. 저장을 확인한 경우에만 성공으로 표시합니다.
 - 한도에 닿기 전에 D1은 `wrangler d1 export`, PostgreSQL은 `pg_dump`로 내보내세요. 별도 환경에 복원해 테이블과 대표 조회를 확인합니다. 허용할 수 있는 중단 시간과 실제 사용량을 기준으로 이전하거나 유료로 전환할 시점을 정하세요. [D1 내보내기·가져오기](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [Neon 내보내기 조건](https://neon.com/docs/introduction/plans)
 
-정적 호스팅으로 시작하고, 방문자가 데이터를 저장해야 할 때 API와 DB를 추가하세요.
-
 ## 관련 글
 
-- [무료 배포 환경 비교](/ko/posts/2026-11-28-free-deployment-guide/)
-- [Cloudflare Workers와 Neon으로 메모 앱 만들기](/ko/posts/2026-11-28-cloudflare-workers-neon-notes/)
+- [프로젝트에 맞는 무료 배포 환경 비교](/ko/posts/2026-11-28-free-deployment-guide/)
+- [Cloudflare Workers와 Neon으로 메모 앱 배포하기](/ko/posts/2026-11-28-cloudflare-workers-neon-notes/)

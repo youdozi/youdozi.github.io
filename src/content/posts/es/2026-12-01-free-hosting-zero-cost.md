@@ -36,9 +36,7 @@
 }
 ---
 
-Para un blog personal, un sitio de documentación o un portafolio basta con **GitHub Pages o Cloudflare Pages**. Si quieres guardar notas o marcadores, puedes usar **Cloudflare Pages + Workers Free + D1 Free**. Si tu aplicación ya utiliza PostgreSQL, considera **Cloudflare Pages + Workers Free + Neon Free**.
-
-Con la dirección que ofrece el proveedor te ahorras la compra de un dominio. Al agotar el cupo gratuito de compilaciones, el próximo despliegue puede retrasarse. Al alcanzar un límite de la API o de la base de datos, pueden fallar las operaciones de guardado de una aplicación que ya está en línea.
+Prepárate para agotar el cupo gratuito. El límite de compilaciones puede retrasar una publicación. Si la API o la base de datos alcanza su límite, el usuario puede quedarse sin saber si se guardaron sus datos. Decide cómo avisará la aplicación de un fallo de guardado, qué métricas revisarás y cuándo exportarás y probarás una copia de seguridad. Los ejemplos usan la dirección incluida por el proveedor, así que comprar un dominio es opcional.
 
 | Combinación | Qué revisar primero |
 | --- | --- |
@@ -104,9 +102,7 @@ Neon Free incluye por proyecto 100 horas de CU de cómputo al mes, 1 GB de almac
 - Mide las solicitudes a Workers y las filas leídas y escritas en D1, o el cómputo y la transferencia en Neon. Muestra el éxito solo cuando hayas confirmado el guardado.
 - Antes de llegar a un límite, exporta D1 con `wrangler d1 export` o PostgreSQL con `pg_dump`. Restaura en un entorno aparte y revisa las tablas y consultas representativas. Usa el consumo real y el tiempo de interrupción aceptable para decidir cuándo migrar o pasar a un plan de pago. [Exportar e importar D1](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [Condiciones de exportación de Neon](https://neon.com/docs/introduction/plans)
 
-Empieza con alojamiento estático y añade una API y una base de datos cuando los visitantes necesiten guardar información.
-
 ## Artículos relacionados
 
-- [Comparativa de plataformas de despliegue gratuitas](/es/posts/2026-11-28-free-deployment-guide/)
-- [Crea una aplicación de notas con Cloudflare Workers y Neon](/es/posts/2026-11-28-cloudflare-workers-neon-notes/)
+- [Comparar opciones de alojamiento gratuito](/es/posts/2026-11-28-free-deployment-guide/)
+- [Desplegar la aplicación de notas con Cloudflare Workers y Neon](/es/posts/2026-11-28-cloudflare-workers-neon-notes/)

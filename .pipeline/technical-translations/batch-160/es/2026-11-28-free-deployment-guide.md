@@ -6,13 +6,13 @@
   "title": "Alojamiento gratuito: dónde desplegar un sitio estático, una API y PostgreSQL",
   "description": "Compara los límites de compilación, el primer acceso tras un periodo de inactividad y la conservación de datos según el proyecto.",
   "sourcePath": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-  "sourceSha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b"
+  "sourceSha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87"
 }
 ---
 
-Puedes publicar un blog o un portafolio en **GitHub Pages o Cloudflare Pages**. Si la aplicación también debe guardar notas, puedes ejecutar la API en **Cloudflare Workers o Render** y almacenar los datos en PostgreSQL con **Neon o Supabase**. Para una tarea o una demostración con fecha de cierre, Render Postgres también es una opción durante 30 días.
+Elige el alojamiento gratuito según lo que necesite ejecutar tu proyecto. Un blog estático necesita un sitio para los archivos generados y una API, un entorno adecuado para atender solicitudes. Con PostgreSQL, comprueba que el espacio y el plazo de conservación cubran las necesidades del proyecto.
 
-Los planes gratuitos se comportan de forma distinta cuando se alcanza un límite o cuando cae la actividad. Un alojamiento estático puede bloquear nuevas compilaciones. Una API puede tardar más en responder a la primera solicitud tras un periodo de inactividad. Algunas bases de datos se reactivan con la siguiente consulta, mientras que otras requieren una intervención en el panel de control.
+Consulta las tablas para comparar los límites de compilación, cómo se reanudan los servicios inactivos y cuándo puede pausarse o caducar una base de datos.
 
 **Comparación basada en la documentación y los precios oficiales del 28 de noviembre de 2026. Las configuraciones son ejemplos. No creamos cuentas, desplegamos ejemplos ni medimos tiempos de respuesta.**
 
@@ -57,3 +57,8 @@ Si vas a crear un servidor de API independiente y escribir SQL directamente, pue
 - **Proyecto personal con inicio de sesión.** Despliega la interfaz en Cloudflare Pages y conéctala a Supabase Auth y la Data API. Inicia sesión con dos cuentas y verifica que ninguna pueda leer ni editar las notas de la otra.
 
 Una vez que cargue la página de inicio, **guarda un registro nuevo, vuelve a desplegar la API y lee ese mismo registro**. Si necesitas los datos después de la demo, comprueba también cuándo caduca el plan gratuito y cómo exportarlos.
+
+## Artículos relacionados
+
+- [Prepararse para los límites gratuitos y las copias de seguridad](../2026-12-01-free-hosting-zero-cost/)
+- [Desplegar la aplicación de notas con Cloudflare Workers y Neon](../2026-11-28-cloudflare-workers-neon-notes/)

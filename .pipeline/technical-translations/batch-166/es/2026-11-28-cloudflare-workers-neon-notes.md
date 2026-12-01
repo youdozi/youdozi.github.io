@@ -6,13 +6,13 @@
   "title": "Desplegar una aplicación de notas con Cloudflare Workers y Neon",
   "description": "Sirve la página y su API desde el mismo origen en Cloudflare Pages y comprueba si la API puede leer una nota de Neon después de otro despliegue.",
   "sourcePath": "src/content/posts/en/2026-11-28-cloudflare-workers-neon-notes.md",
-  "sourceSha256": "71e5ccc2d896aa47ab412ccae04a8ee5e45ca38371038625108fb6befd488a52"
+  "sourceSha256": "d4ce28c1a40d10c7b23196fe7b1f3784c4878af756dc8001347d9e01a85f4c94"
 }
 ---
 
-Cloudflare Pages sirve la interfaz estática. Una función de Pages que se ejecuta en Workers atiende las solicitudes a `/api/notes`. Como la página y la API comparten origen, el navegador puede leer la lista sin configurar CORS. Las notas se guardan en Neon PostgreSQL. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+Despliega una aplicación de notas de práctica. Cloudflare Pages sirve la página estática, una Pages Function en Workers atiende `/api/notes` y Neon PostgreSQL guarda los datos. Como la página y la API comparten origen, el navegador puede leer la lista sin configuración adicional de CORS. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-Cualquiera puede leer la lista, pero para escribir hace falta un token. Guarda solo notas de prueba. Las respuestas que se indican a continuación son las esperadas después del despliegue.
+Guarda una nota, vuelve a desplegar la API con la misma base de datos e intenta leerla de nuevo. Cualquiera puede leer la lista, pero para escribir hace falta un token. Usa datos de práctica. Las respuestas indicadas son las esperadas en el entorno desplegado según la documentación.
 
 ## Crear la tabla de notas y la API
 
@@ -137,4 +137,8 @@ curl -i "$BASE_URL/api/notes"
 
 Comprueba que la escritura devuelve el estado 201 y el identificador de la nota. Vuelve a desplegar el mismo proyecto en la rama de producción con la misma base de datos y repite la lectura. Si recibes un 200 con el mismo identificador y texto, la nueva API puede leer la nota guardada. Comprueba que aparece en el navegador y que escribir sin token devuelve 401.
 
-[Comparativa de alojamientos gratuitos](../2026-11-28-free-deployment-guide/) · [Alojar una aplicación de notas en tu servidor](../2026-11-28-self-hosting-ai-notes/)
+## Artículos relacionados
+
+- [Comparar opciones de alojamiento gratuito](../2026-11-28-free-deployment-guide/)
+- [Prepararse para los límites gratuitos y las copias de seguridad](../2026-12-01-free-hosting-zero-cost/)
+- [Alojar una aplicación de notas en tu servidor](../2026-11-28-self-hosting-ai-notes/)

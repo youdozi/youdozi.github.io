@@ -17,10 +17,10 @@
     "postgresql"
   ],
   "sourcePath": "src/content/posts/en/2026-11-28-free-deployment-guide.md",
-  "sourceSha256": "c19ba75706c6500893316b7904e0e4b2369d070fe7aaa154f2f7c7cfd8e5f28b",
-  "draftSha256": "48e7051f270b63077e2bf46288cfe6c9fe340758a6e9ad7f4e6c638ce79d1c50",
+  "sourceSha256": "8b6f302b3bd4d67cfdab89aa5df44a86110c0736e0b41d0ef84481ef2117ef87",
+  "draftSha256": "f74b90c38d9217e750d1f0445833ac21cfd4da13b029640638e96fd702448690",
   "manifestPath": ".pipeline/technical-translations/batch-160/manifest.json",
-  "manifestSha256": "05a4a0eff6fab5c8cb6c0fe2ec174031ba7678910e0a3dd7391fb048e9a96935",
+  "manifestSha256": "0cbc43dd7bf2dd3032e888a7dc64a435e3e08fe3aceb38f344fcb0cd1202dd16",
   "publishedAt": "2026-11-28T07:59:07.913Z",
   "updatedAt": "2026-11-28T07:59:07.913Z",
   "approval": {
@@ -28,14 +28,14 @@
     "reviewedBy": "youdozi",
     "pullRequest": 230,
     "approvedAt": "2026-11-28T07:59:07.913Z",
-    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages."
+    "basis": "Explicit item 160 approval to publish the free deployment comparison in all nine site languages. Original publication approval is recorded in PR #230. The owner-requested editorial revision and updated hashes are submitted for review in PR #250."
   }
 }
 ---
 
-ブログやポートフォリオは **GitHub Pages または Cloudflare Pages** で公開できます。メモを保存したい場合は、**Cloudflare Workers または Render** で API を動かし、**Neon または Supabase** の PostgreSQL にデータを保存する構成が考えられます。課題やデモなど終了日が決まっていれば、30 日間使える Render Postgres も候補です。
+無料のホスティングは、プロジェクトで何を動かすかに合わせて選びます。静的ブログにはビルド済みファイルの置き場所が、API にはリクエストの処理に合う実行環境が必要です。PostgreSQL では必要な容量と、データを使い続けられる期間を確認します。
 
-無料プランでも、上限に達した場合やしばらく利用しなかった場合の挙動は異なります。静的サイトでは新しいビルドが止まり、API では休止後の初回応答が遅くなることがあります。データベースには次のクエリで自動復帰するものも、ダッシュボードから再開するものもあります。
+表ではビルド上限、休止したサービスが再開する仕組み、DB が一時停止したり期限切れになったりする条件を比較します。
 
 **2026年11月28日時点の公式ドキュメントと料金表に基づきます。以下は構成例です。サービスへの登録、実際のデプロイ、応答時間の計測は行っていません。**
 
@@ -80,3 +80,8 @@ API サーバーを別に用意して SQL を直接書くなら、まず Neon �
 - **ログイン機能のある個人プロジェクト**では、画面を Cloudflare Pages に置き、Supabase Auth と Data API に接続できます。二つのアカウントでログインして、互いのメモを読んだり編集したりできないことを確かめます。
 
 デプロイ後はトップページを開き、**新しいデータを一件保存して、API の再デプロイ後に同じデータを読み出してみましょう**。デモが終わってからも必要なデータなら、無料プランの有効期限とエクスポート方法も確認しておきましょう。
+
+## 関連記事
+
+- [無料枠の上限とバックアップに備える](../2026-12-01-free-hosting-zero-cost/)
+- [Cloudflare Workers と Neon でメモアプリをデプロイする](../2026-11-28-cloudflare-workers-neon-notes/)

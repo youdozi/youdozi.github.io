@@ -36,9 +36,7 @@
 }
 ---
 
-个人博客、文档站或作品集，用 **GitHub Pages 或 Cloudflare Pages** 就能起步。需要保存笔记或收藏时，可以考虑 **Cloudflare Pages + Workers Free + D1 Free**。应用已经使用 PostgreSQL，则可以考虑 **Cloudflare Pages + Workers Free + Neon Free**。
-
-使用托管服务提供的地址，可以省去购买域名的费用。用完免费构建额度，下一次部署可能要等。触及 API 或数据库限额，已上线应用的用户也可能无法保存数据。
+提前为免费额度用完做好准备。构建额度用完可能推迟发布，API 或数据库触及上限时，用户可能无法确认数据是否已保存。先确定如何提示保存失败、监测哪些用量，以及何时导出备份并验证恢复。示例使用托管商提供的地址，可以自行决定是否购买域名。
 
 | 方案 | 优先关注 |
 | --- | --- |
@@ -104,9 +102,7 @@ Neon Free 每个项目每月有 100 CU-hours 的计算额度、1 GB PostgreSQL �
 - 记录 Workers 请求数，以及 D1 的读取与写入行数，或 Neon 的计算用量与传输量。确认保存后再显示成功。
 - 在用完额度前，通过 `wrangler d1 export` 导出 D1，或用 `pg_dump` 导出 PostgreSQL。在独立环境恢复，检查表和代表性查询。根据实际用量和可接受的停机时间决定何时迁移或升级付费套餐。 [D1 导出和导入](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [Neon 导出条件](https://neon.com/docs/introduction/plans)
 
-先用静态托管，等到访客需要保存数据时，再添加 API 和数据库。
-
 ## 相关阅读
 
-- [免费部署平台对比](/zh-CN/posts/2026-11-28-free-deployment-guide/)
-- [用 Cloudflare Workers 和 Neon 搭建笔记应用](/zh-CN/posts/2026-11-28-cloudflare-workers-neon-notes/)
+- [比较适合项目的免费托管方案](/zh-CN/posts/2026-11-28-free-deployment-guide/)
+- [用 Cloudflare Workers 和 Neon 部署笔记应用](/zh-CN/posts/2026-11-28-cloudflare-workers-neon-notes/)

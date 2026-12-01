@@ -28,9 +28,9 @@
 }
 ---
 
-정적 화면은 Cloudflare Pages에 올리고, `/api/notes`는 Workers 런타임에서 실행되는 Pages Functions로 처리한다. 화면과 API의 출처가 같아 브라우저에서 별도 CORS 설정 없이 메모 목록을 읽을 수 있다. 메모는 Neon PostgreSQL에 저장한다. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
+Cloudflare Pages에 화면을 올리고 Workers에서 실행되는 Pages Functions로 `/api/notes`를 처리합니다. 메모는 Neon PostgreSQL에 저장합니다. 화면과 API가 같은 출처에서 동작하므로 브라우저는 별도 CORS 설정 없이 목록을 읽을 수 있습니다. [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/)
 
-누구나 목록을 읽을 수 있고, 쓰려면 토큰이 필요하다. 연습용 메모만 저장한다. 아래 응답은 배포 후 확인할 예상 결과다.
+메모를 저장하고 같은 DB에 연결한 채 API를 재배포한 뒤 그 메모를 다시 읽어 봅니다. 목록은 누구나 읽을 수 있고 쓰려면 토큰이 필요하므로 연습용 데이터만 사용하세요. 아래 응답은 문서에 따라 배포했을 때의 예상 결과입니다.
 
 ## 메모 테이블과 API 만들기
 
@@ -155,4 +155,8 @@ curl -i "$BASE_URL/api/notes"
 
 저장 응답에서 201과 메모 id를 확인한다. 같은 데이터베이스를 연결한 채 같은 프로젝트와 운영 브랜치에 다시 배포하고 조회 명령을 반복한다. 200과 같은 id·본문이 돌아오면 새 API가 기존 메모를 읽은 것이다. 브라우저에서도 메모가 보이는지, 토큰 없는 쓰기 요청은 401을 반환하는지 확인한다.
 
-[무료 배포 환경 비교](../2026-11-28-free-deployment-guide/) · [메모 앱 셀프호스팅](../2026-11-28-self-hosting-ai-notes/)
+## 관련 글
+
+- [프로젝트에 맞는 무료 배포 환경 비교](../2026-11-28-free-deployment-guide/)
+- [무료 한도 초과와 백업에 대비하기](../2026-12-01-free-hosting-zero-cost/)
+- [메모 앱 셀프호스팅](../2026-11-28-self-hosting-ai-notes/)

@@ -354,7 +354,8 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.ok(sitemap.includes(`<loc>https://youdozi.github.io${hubPath}</loc>`));
     }
     const coreRegistry=JSON.parse(await readFile('content/seo/core-articles.json','utf8'));
-    for(const lang of ['en','ko','zh-CN','ja','de','fr','ru','hi','es']) {
+    const siteLanguages=['en','ko','zh-CN','ja','de','fr','ru','hi','es'];
+    for(const lang of siteLanguages) {
       const home=await readFile(`dist/${lang}/index.html`,'utf8');
       const featured=home.match(/<section[^>]*data-guide-articles="core-articles"[^>]*>[\s\S]*?<\/section>/)?.[0];
       assert.ok(featured,'Each home exposes practical guides available in that language');
@@ -366,6 +367,22 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       ];
       assert.deepEqual([...featured.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),keys.map(key=>`/${lang}/posts/${key}/`));
       assert.equal([...featured.matchAll(/<p(?:\s[^>]*)?>/g)].length,native?2:1);
+    }
+    for(const day of ['2026-10-24','2026-10-25','2026-10-26']){
+      const {editorNote,articles}=JSON.parse(await readFile(`src/content/digests/${day}.json`,'utf8'));
+      for(const lang of ['ko','en']){
+        const article=await readFile(`dist/${lang}/digest/${day}/index.html`,'utf8');
+        assert.ok(article.includes(`<h1>${editorNote[lang].title}</h1>`));
+        assert.ok(article.includes(editorNote[lang].body));
+        for(const {url} of [...editorNote.sources,...articles])assert.ok(article.includes(`href="${url.replaceAll('&','&amp;')}"`));
+        for(const counterpart of ['ko','en'])assert.ok(article.includes(`hreflang="${counterpart}" href="https://youdozi.github.io/${counterpart}/digest/${day}/"`));
+      }
+    }
+    const hostingGuides=['2026-11-28-free-deployment-guide','2026-12-01-free-hosting-zero-cost','2026-11-28-cloudflare-workers-neon-notes'];
+    for(const lang of siteLanguages)for(const guide of hostingGuides){
+      const article=await readFile(`dist/${lang}/posts/${guide}/index.html`,'utf8');
+      for(const counterpart of siteLanguages)assert.ok(article.includes(`hreflang="${counterpart}" href="https://youdozi.github.io/${counterpart}/posts/${guide}/"`));
+      for(const related of hostingGuides.filter(key=>key!==guide))assert.ok(article.includes(`href="../${related}/"`)||article.includes(`href="/${lang}/posts/${related}/"`));
     }
     const runtimeRegistry=JSON.parse(await readFile('content/seo/runtime-articles.json','utf8'));
     assert.equal(runtimeRegistry.articles.length,6);

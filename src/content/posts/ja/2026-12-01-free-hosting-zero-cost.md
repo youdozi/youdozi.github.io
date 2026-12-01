@@ -36,9 +36,7 @@
 }
 ---
 
-個人ブログやドキュメント、ポートフォリオは **GitHub Pages または Cloudflare Pages** だけで始められます。メモやブックマークを保存するなら **Cloudflare Pages + Workers Free + D1 Free**、すでに PostgreSQL を使っているアプリなら **Cloudflare Pages + Workers Free + Neon Free** が候補です。
-
-サービスが用意するアドレスを使えば、ドメインの購入費を抑えられます。無料枠のビルド回数を使い切ると、次のデプロイが遅れる場合があります。API や DB の上限に達すると、公開済みのアプリでも利用者がデータを保存できなくなる場合があります。
+無料枠を使い切ったときに備えましょう。ビルド上限に達すると公開が遅れることがあります。API や DB の上限に達すると、利用者はデータが保存されたか判断できない場合があります。保存エラーの伝え方、監視する使用量、バックアップを取得して復元を試す時期を決めておきます。例ではサービスが提供するアドレスを使うため、独自ドメインの購入は任意です。
 
 | 構成 | 最初に見る指標 |
 | --- | --- |
@@ -104,9 +102,7 @@ Neon Free の上限はプロジェクトごとに月 100 CU-hours、PostgreSQL �
 - Workers のリクエスト数と、D1 の読み書き行数または Neon のコンピュート使用量・転送量を計測します。保存を確認できた場合だけ成功と表示します。
 - 上限に達する前に、D1 は `wrangler d1 export`、PostgreSQL は `pg_dump` でエクスポートします。別環境に復元してテーブルと代表的なクエリを確認します。実際の使用量と許容できる停止時間を基に、移行や有料プランへの切り替え時期を決めます。 [D1 のエクスポートとインポート](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [Neon のエクスポート条件](https://neon.com/docs/introduction/plans)
 
-まず静的ホスティングで始め、利用者がデータを保存する必要が生じた時点で API と DB を追加します。
-
 ## 関連記事
 
-- [無料で使えるデプロイ先の比較](/ja/posts/2026-11-28-free-deployment-guide/)
-- [Cloudflare Workers と Neon でメモアプリを作る](/ja/posts/2026-11-28-cloudflare-workers-neon-notes/)
+- [プロジェクトに合う無料ホスティングを比較する](/ja/posts/2026-11-28-free-deployment-guide/)
+- [Cloudflare Workers と Neon でメモアプリをデプロイする](/ja/posts/2026-11-28-cloudflare-workers-neon-notes/)

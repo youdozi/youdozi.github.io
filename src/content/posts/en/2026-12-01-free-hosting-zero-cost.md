@@ -36,9 +36,7 @@
 }
 ---
 
-A personal blog, documentation site or portfolio can start with **GitHub Pages or Cloudflare Pages** alone. To save notes or bookmarks, consider **Cloudflare Pages + Workers Free + D1 Free**. For an app that already uses PostgreSQL, consider **Cloudflare Pages + Workers Free + Neon Free**.
-
-Using the address provided by the host saves the cost of buying a domain. Reaching the free build limit can delay your next deployment. Reaching an API or database limit can cause saves to fail on an app that is already live.
+Plan for the day your free allowance runs out. A build limit can delay a release, while an API or database limit can leave users unsure whether their data was saved. Decide how the app will report a failed save, which usage meters to watch, and when to export a backup you can restore. The examples use the host’s included address, so buying a domain is optional.
 
 | Setup | What to check first |
 | --- | --- |
@@ -104,9 +102,7 @@ Neon Free includes 100 CU-hours of compute per month, 1 GB of PostgreSQL storage
 - Track Workers requests and either D1 rows read and written or Neon compute and transfer. Show success only when the save is confirmed.
 - Before you hit a limit, export D1 with `wrangler d1 export` or PostgreSQL with `pg_dump`. Restore in a separate environment and check the tables and representative queries. Use actual usage and acceptable downtime to decide when to migrate or upgrade. [Exporting and importing D1](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [Neon export conditions](https://neon.com/docs/introduction/plans)
 
-Start with static hosting. Add an API and a database when visitors need to save data.
-
 ## Related articles
 
-- [Compare free deployment platforms](/en/posts/2026-11-28-free-deployment-guide/)
-- [Build a notes app with Cloudflare Workers and Neon](/en/posts/2026-11-28-cloudflare-workers-neon-notes/)
+- [Compare free hosting options](/en/posts/2026-11-28-free-deployment-guide/)
+- [Deploy the notes app with Cloudflare Workers and Neon](/en/posts/2026-11-28-cloudflare-workers-neon-notes/)
