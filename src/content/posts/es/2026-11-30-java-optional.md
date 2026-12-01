@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional: métodos, usos y antipatrones",
-  "description": "Una búsqueda de compradores muestra la creación de Optional, sus transformaciones, los valores alternativos, las excepciones, los flujos y las versiones de Java 8 a 11.",
+  "title": "Java Optional: cuándo usar orElseGet si falta un resultado",
+  "description": "Usa Java Optional para indicar que una búsqueda válida no tuvo resultados, conserva los errores y compara orElse y orElseGet con una búsqueda de compradores.",
   "language": "es",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Contratos y versiones contrastados con las API de Oracle Java 8 y 25. Ejemplo ejecutado en Zulu OpenJDK 21.0.1."
+  "reviewScope": "Contratos y versiones contrastados con las API de Oracle Java 8 y 25. Ejemplo ejecutado en Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-Si es normal que un ID no corresponda a ningún comprador, la búsqueda puede devolver `Optional<Buyer>`. Quien llama al método puede tratar de forma explícita tanto la presencia como la ausencia del resultado. La referencia `Optional` siempre debe apuntar a una instancia. Convertir fallos de consulta o de validación en `empty()` impide distinguir una ausencia normal de un error. Conserva el motivo en una excepción o en un tipo de resultado que distinga el éxito del fallo.
+Devuelve un `Optional` cuando una búsqueda puede realizarse correctamente y no encontrar coincidencias. El ejemplo usa `Optional<String>` para el nombre del comprador. Usa `orElse` si ya tienes el valor predeterminado y `orElseGet` si solo quieres calcularlo cuando el resultado esté vacío. Propaga los fallos de búsqueda o validación como excepciones o resultados de error explícitos y devuelve siempre una instancia de `Optional`. [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## Crear con `empty`, `of` y `ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+Para el ID 7, se imprime `fallback: eager` aunque existe `Mina`. Con ese mismo ID, `orElseGet` imprime `lazy: Mina` sin llamar a `guest`. Solo para el ID 8, `orElseGet` imprime `fallback: missing` y devuelve `Guest`.
 
 ## Referencia de métodos
 

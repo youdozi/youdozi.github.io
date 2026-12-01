@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java CompletableFuture на практике — одни и те же задачи на платформенных и виртуальных потоках",
-  "description": "Запустите обработку заказа с двумя исполнителями Java 21 и разберите объединение результатов, обработку ошибок и тайм-ауты.",
+  "title": "Java CompletableFuture: выбор исполнителя и обработка тайм-аутов",
+  "description": "Запустите один сценарий Java 21 в платформенных и виртуальных потоках и проверьте, завершится ли задача после тайм-аута CompletableFuture.",
   "language": "ru",
   "translationKey": "2026-11-30-java-completablefuture",
   "routeSlug": "2026-11-30-java-completablefuture",
@@ -21,13 +21,14 @@
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html",
     "https://openjdk.org/jeps/444"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1."
+  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-`CompletableFuture` связывает результаты асинхронных задач с последующими этапами. `ExecutorService` определяет, где выполняются переданные ему задачи. В Java 21 один и тот же код обработки заказа можно передать пулу платформенных потоков и исполнителю с виртуальными потоками. В обоих запусках к цене товара 20000 KRW для заказа 42 добавляется доставка за 3000 KRW. Сумма в квитанции составляет 23000 KRW. [API CompletableFuture в Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [API ExecutorService в Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+Задайте `ExecutorService`, чтобы выбрать, где выполняются асинхронные задачи, и свяжите их результаты с помощью `CompletableFuture`. В примере на Java 21 один и тот же заказ обрабатывается в платформенных и виртуальных потоках. В обоих случаях сумма в квитанции составляет 23000 KRW. Отдельный пример показывает, что отправленная задача может завершиться, даже когда `join()` уже выбросил исключение с причиной `TimeoutException`. [API CompletableFuture в Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [API ExecutorService в Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## Как выбрать метод
 
@@ -134,17 +135,19 @@ public class FutureExample {
 
 `whenComplete` записывает ошибку и передаёт исходный результат дальше, если обратный вызов возвращается нормально. Здесь ошибка доходит до `exceptionally`, который возвращает 3000. `handle` подключается к исходному этапу с ошибкой и преобразует его в `unavailable`. При реальных расчётах запасную стоимость доставки можно применять только при наличии явного договорного условия.
 
-В первом примере у Future нет задачи, которая его завершит. `completeOnTimeout` задаёт срок 30 мс и завершает его штатно со значением `fallback`. Во втором примере `orTimeout` в тех же условиях завершает Future с `TimeoutException`. Тайм-аут Future не отменяет автоматически реальный HTTP-запрос или вызов базы данных. Сроки и отмену настраивают отдельно в HTTP-клиенте или драйвере базы данных. [API CompletableFuture в Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+В первом примере `completeOnTimeout` штатно завершает ожидающий Future значением `fallback` через 30 мс. Во втором отправленная задача ожидает на `CountDownLatch`, пока `orTimeout` не завершит Future с `TimeoutException`. Когда защёлка открывается, задача завершается. Вызов `complete` возвращает `false`, поскольку срок Future уже истёк. Настройте сроки и отмену операций HTTP или базы данных в клиенте или драйвере, который выполняет операцию. В этом примере отсчёт начинается после запуска задачи. [API CompletableFuture в Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 `FutureFailureExample.java`
 
 ```java
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class FutureFailureExample {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         var failed = CompletableFuture.<Integer>failedFuture(
                 new IllegalStateException("shipping unavailable"));
 
@@ -159,12 +162,24 @@ public class FutureFailureExample {
                 error == null ? "ok: " + value : "unavailable").join();
         System.out.println(status);
 
-        try {
-            new CompletableFuture<Integer>()
-                    .orTimeout(30, TimeUnit.MILLISECONDS)
-                    .join();
-        } catch (CompletionException e) {
-            System.out.println(e.getCause().getClass().getSimpleName());
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var result = new CompletableFuture<String>();
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var task = executor.submit(() -> {
+                started.countDown();
+                release.await();
+                return result.complete("finished");
+            });
+            try {
+                started.await();
+                result.orTimeout(30, TimeUnit.MILLISECONDS).join();
+            } catch (CompletionException e) {
+                System.out.println(e.getCause().getClass().getSimpleName());
+            } finally {
+                release.countDown();
+            }
+            System.out.println("task finished, late value accepted: " + task.get());
         }
     }
 }
@@ -203,6 +218,7 @@ failed: true
 recovered: 3000
 unavailable
 TimeoutException
+task finished, late value accepted: false
 ```
 
 Для `order`, `shipping` и `receipt` ожидается `virtual=false` на платформенных потоках и `virtual=true` на виртуальных. Оба запуска выводят квитанцию на 23000 KRW. Порядок вывода независимых задач и записи аудита может меняться. `submit` возвращает `Future` одной задачи, а `get` ждёт её значение. Проверка выводит результат `isVirtual()` для этой задачи.

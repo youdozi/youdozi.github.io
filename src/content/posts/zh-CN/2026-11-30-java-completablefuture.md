@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java CompletableFuture 实战：用平台线程和虚拟线程执行同一组任务",
-  "description": "用 Java 21 的两种执行器运行同一个订单流程，了解如何组合结果、从失败中恢复以及设置超时。",
+  "title": "Java CompletableFuture：选择执行器与处理超时",
+  "description": "在 Java 21 的平台线程和虚拟线程上运行同一流程，再验证 CompletableFuture 超时后，已提交的任务能否完成。",
   "language": "zh-CN",
   "translationKey": "2026-11-30-java-completablefuture",
   "routeSlug": "2026-11-30-java-completablefuture",
@@ -21,13 +21,14 @@
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html",
     "https://openjdk.org/jeps/444"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1."
+  "reviewScope": "Checked the Java 21 API and JEP 444. Compiled and ran both examples on Zulu OpenJDK 21.0.1.",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-`CompletableFuture` 把异步任务的结果接到后续步骤上。`ExecutorService` 决定提交的任务在哪里执行。把同一套订单处理代码分别交给 Java 21 的平台线程池和虚拟线程执行器，就能看到两者的分工。两次运行都将订单 42 的商品价格 20000 KRW 与运费 3000 KRW 相加，生成金额为 23000 KRW 的收据。[Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+显式传入 `ExecutorService` 来指定异步任务在哪里运行，再用 `CompletableFuture` 串联结果。Java 21 示例分别用平台线程和虚拟线程处理同一订单，两次都输出 23000 KRW 的收据。另一个示例验证了超时的影响：即使 `join()` 抛出的异常以 `TimeoutException` 为原因，已提交的任务仍然可以完成。 [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Java 21 ExecutorService API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## 如何选择方法
 
@@ -134,17 +135,19 @@ public class FutureExample {
 
 `whenComplete` 记录失败。回调正常返回时，原有结果继续传递。本例中 `exceptionally` 收到失败并返回 3000。`handle` 接到原本失败的阶段，将其转换为 `unavailable`。实际计费只有在合同明确允许时才使用备用运费。
 
-第一个例子中，没有任务会完成这个 Future，`completeOnTimeout` 设置 30 ms 期限，到期后以 `fallback` 正常完成。第二个例子中，`orTimeout` 在同样条件下以 `TimeoutException` 异常完成。Future 超时不会自动取消实际的 HTTP 请求或数据库调用。请在 HTTP 客户端或数据库驱动中单独配置期限与取消。[Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+第一个示例中，`completeOnTimeout` 在 30 ms 后用 `fallback` 正常完成仍在等待的 Future。第二个示例中，已提交的任务在门闩处等待，直到 `orTimeout` 以 `TimeoutException` 完成 Future。门闩放行后任务完成，但 Future 已经超时，因此 `complete` 返回 `false`。HTTP 或数据库操作的期限和取消机制应在负责该操作的客户端或驱动程序中配置。 超时示例先等待任务启动，再设置期限。 [Java 21 CompletableFuture API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 `FutureFailureExample.java`
 
 ```java
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class FutureFailureExample {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         var failed = CompletableFuture.<Integer>failedFuture(
                 new IllegalStateException("shipping unavailable"));
 
@@ -159,12 +162,24 @@ public class FutureFailureExample {
                 error == null ? "ok: " + value : "unavailable").join();
         System.out.println(status);
 
-        try {
-            new CompletableFuture<Integer>()
-                    .orTimeout(30, TimeUnit.MILLISECONDS)
-                    .join();
-        } catch (CompletionException e) {
-            System.out.println(e.getCause().getClass().getSimpleName());
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var result = new CompletableFuture<String>();
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var task = executor.submit(() -> {
+                started.countDown();
+                release.await();
+                return result.complete("finished");
+            });
+            try {
+                started.await();
+                result.orTimeout(30, TimeUnit.MILLISECONDS).join();
+            } catch (CompletionException e) {
+                System.out.println(e.getCause().getClass().getSimpleName());
+            } finally {
+                release.countDown();
+            }
+            System.out.println("task finished, late value accepted: " + task.get());
         }
     }
 }
@@ -203,6 +218,7 @@ failed: true
 recovered: 3000
 unavailable
 TimeoutException
+task finished, late value accepted: false
 ```
 
 预期结果是 `order`、`shipping` 和 `receipt` 在平台线程上均显示 `virtual=false`，在虚拟线程上均显示 `virtual=true`。两次都输出 23000 KRW 的收据。独立任务和审计日志的输出顺序可能变化。`submit` 返回单项任务的 `Future`，`get` 等待并取得结果。探测任务会报告自己的 `isVirtual()` 返回值。

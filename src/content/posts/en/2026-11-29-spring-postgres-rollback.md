@@ -4,11 +4,11 @@ publishedAt: "2026-11-29T01:15:54Z"
 language: "en"
 translationKey: "2026-11-29-spring-postgres-rollback"
 routeSlug: "2026-11-29-spring-postgres-rollback"
-title: "Can You Roll Back Spring Boot After a PostgreSQL Schema Change?"
-description: "Rehearse a Spring Boot rollback against the migrated PostgreSQL database by reading and updating a row written by the new app."
+title: "How to verify Spring Boot rollback after a PostgreSQL schema change"
+description: "Test the exact rollback build against the migrated PostgreSQL database. Check that the old app can read and update a row from the new app, and verify its derived value."
 categories: ["springboot"]
 tags: ["postgresql", "database-migrations", "rollback"]
-reviewedAt: "2026-11-29"
+reviewedAt: "2026-12-01"
 reviewStatus: "source-audited"
 reviewScope: "Checked PostgreSQL DDL and Spring Boot database initialization against official documentation. HTTP results come from a synthetic local lab."
 reviewSources:
@@ -18,7 +18,7 @@ reviewSources:
   - "https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html"
 ---
 
-Once PostgreSQL commits the schema change, reverting the Spring Boot app leaves the migrated schema in place. Before release, rehearse reads and writes against the migrated database using the exact artifact you would roll back to. Have the new app write a row and verify that the older app can read and update it. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Treat rollback as a compatibility test against the migrated database. PostgreSQL keeps the committed schema when you switch back to the old Spring Boot build. Before release, write a row with the new app, then use the exact rollback build to read and update that same row. Verify the stored value and any derived value after the update. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## Two migrations, two outcomes
 
@@ -35,7 +35,7 @@ ALTER TABLE items
 
 The rename preserved stored values. The old app still used `name` in its SQL, so GET and PUT both returned HTTP 500. [PostgreSQL 17 ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
 
-With the generated column, old reads and writes returned HTTP 200. Both versions wrote to `name`, and PostgreSQL computed and stored `display_name`. After the new app wrote a row, the restarted old app could read and update it. [PostgreSQL 17 generated columns](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
+With the generated column, old reads and writes returned HTTP 200. Both versions wrote to `name`, and PostgreSQL computed and stored `display_name`. After the new app wrote a row, the restarted old app could read and update it. During the rollback window, both app versions must keep writing to `name` in the generated-column example. PostgreSQL computes `display_name` and rejects an explicit value for it. If the new app needs to write `display_name` directly, this migration cannot support that requirement. [PostgreSQL 17 generated columns](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
 
 ![A direct rename caused old GET and PUT requests to return HTTP 500. Keeping name and adding a generated column let the old app read and update a row written by the new app.](/assets/img/architecture/spring-postgres-rollback-en.svg)
 
@@ -45,7 +45,20 @@ Both branches start from the original schema. The generated-column branch follow
 
 1. Apply and commit the planned migration in a test database. Check which schema initialization settings or migration tools will run when the rollback artifact starts. [Spring Boot 3.5 database initialization](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html)
 2. Have the new app write a row. Start the exact rollback artifact against the same migrated database.
-3. Read and update that row through the old API. Verify the expected HTTP responses and read the value back to confirm the update persisted.
+3. Read and update that row through the old API. Check the HTTP responses, then read the row back to verify both the stored value and its derived value.
+
+For the generated-column branch, run the SQL below in an empty test database. The expected row after the update is `42 | after | after`. The SQL checks PostgreSQL’s behavior in isolation. The earlier HTTP results came from the Spring Boot lab. The SQL check returned that row on PostgreSQL 17.5 in PGlite.
+
+```sql
+BEGIN;
+CREATE TEMP TABLE items (id integer PRIMARY KEY, name text NOT NULL);
+ALTER TABLE items
+  ADD COLUMN display_name text GENERATED ALWAYS AS (name) STORED;
+INSERT INTO items (id, name) VALUES (42, 'before');
+UPDATE items SET name = 'after' WHERE id = 42;
+SELECT id, name, display_name FROM items WHERE id = 42;
+ROLLBACK;
+```
 
 The lab establishes local compatibility for these operations. Production lock and rewrite impact, large tables, backup restores, and zero downtime were outside the test scope.
 

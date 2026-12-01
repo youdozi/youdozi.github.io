@@ -1,7 +1,7 @@
 ---
 {
-  "title": "Java Optional の使い方とアンチパターン：メソッドごとの契約",
-  "description": "購入者の検索を例に、Java Optional の生成、変換、代替値の評価、例外、ストリーム、Java 8〜11 の導入バージョンを整理する。",
+  "title": "Java Optional で値がないときに orElse と orElseGet を使い分ける",
+  "description": "正常な検索で値が見つからなければ Optional を使い、検索の失敗は呼び出し側に伝える。購入者の例で orElse と orElseGet を比較する。",
   "language": "ja",
   "translationKey": "2026-11-30-java-optional",
   "routeSlug": "2026-11-30-java-optional",
@@ -16,15 +16,17 @@
   ],
   "reviewSources": [
     "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
-    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+    "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html",
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier)"
   ],
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-01",
   "reviewStatus": "source-audited",
-  "reviewScope": "Oracle Java 8・25 の API 文書で契約と導入バージョンを照合し、例を Zulu OpenJDK 21.0.1 で実行した。"
+  "reviewScope": "Oracle Java 8・25 の API 文書で契約と導入バージョンを照合し、例を Zulu OpenJDK 21.0.1 で実行した。",
+  "updatedAt": "2026-12-01T01:10:36.493Z"
 }
 ---
 
-購入者 ID に該当する人がいないことが正常なら、検索の戻り値を `Optional<Buyer>` にできる。呼び出し側は、結果がある場合とない場合をコードで明示的に扱える。`Optional` の参照自体は必ずインスタンスを指す。検索障害や検証エラーまで `empty()` に変えると、正常な不在とエラーを区別できなくなる。失敗の理由は例外か、成功と失敗を区別できる結果型に残す。
+検索が成功しても一致する値が見つからないことがあるなら、`Optional` を返す。この例では購入者名を `Optional<String>` で返す。すでにある既定値には `orElse`、結果が空のときだけ計算する既定値には `orElseGet` を使う。検索や検証の失敗は例外か明示的なエラーとして伝え、`Optional` 自体は必ずインスタンスを返す。 [Java SE 21 Optional.orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html#orElseGet(java.util.function.Supplier))
 
 ## 生成：`empty`、`of`、`ofNullable`
 
@@ -125,6 +127,8 @@ public class OptionalDemo {
 ```
 
 ```sh
+javac -version
+java -version
 javac --release 11 OptionalDemo.java
 java OptionalDemo
 ```
@@ -144,6 +148,8 @@ orElseThrow: NoSuchElementException
 custom: buyer 8
 stream: Mina
 ```
+
+ID 7 は名前が `Mina` でも `fallback: eager` と表示される。同じ ID の `orElseGet` は `guest` を呼ばずに `lazy: Mina` と表示する。`orElseGet` が `fallback: missing` を表示して `Guest` を返すのは ID 8 のときだけだ。
 
 ## メソッド一覧
 
