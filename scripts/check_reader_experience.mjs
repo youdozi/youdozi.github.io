@@ -72,8 +72,10 @@ try{
     const articlePath=await article.getAttribute('href');
     await article.tap();
     await page.waitForURL(base+articlePath);
-    await page.locator('.article-heading .eyebrow').tap();
-    assert.equal(page.url(),base+digestList,'digest article returns to the list page it was opened from');
+    const backLink=page.locator('.article-heading .eyebrow');
+    assert.equal(await backLink.getAttribute('href'),digestList,'digest article returns to the list page it was opened from');
+    await backLink.tap();
+    await page.waitForURL(base+digestList);
     checks.push({path:digestList,width,isolation:summary()});
   }finally{await context.close();}
   console.log(JSON.stringify({scope:'Local mobile reading regression and synthetic resource budget; no field Core Web Vitals or complete WCAG conformance claim',checks},null,2));
