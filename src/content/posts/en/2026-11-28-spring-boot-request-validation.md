@@ -2,6 +2,7 @@
 kind: "post"
 publishedAt: "2026-11-30T13:53:53Z"
 language: en
+updatedAt: "2026-12-01T02:19:44+00:00"
 translationKey: 2026-11-28-spring-boot-request-validation
 routeSlug: 2026-11-28-spring-boot-request-validation
 title: "Why a missing note title returned 500 in Spring Boot"
@@ -13,11 +14,11 @@ reviewSources:
   - "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1"
   - "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1"
   - "https://jakarta.ee/specifications/bean-validation/3.0/jakarta-bean-validation-spec-3.0.html#builtinconstraints-notblank"
-  - "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html"
-  - "https://docs.spring.io/spring-framework/reference/6.2/testing/mockmvc/overview.html"
+  - "https://github.com/spring-projects/spring-framework/blob/v6.2.15/framework-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestbody.adoc"
+  - "https://github.com/spring-projects/spring-framework/blob/v6.2.15/framework-docs/modules/ROOT/pages/testing/mockmvc/overview.adoc"
 ---
 
-Sending `{}` to a note creation endpoint returned HTTP 500. The JSON was valid, but the service needed a title to save the note. In this synthetic case study, adding `@NotBlank` to the request record and `@Valid` to the controller parameter made the endpoint return 400 before it called the service. A local server run also checked what the API wrote for a valid request and what it returned when storage failed.
+A missing title in a valid JSON body can make a Spring Boot endpoint return HTTP 500 when the service rejects it. In the notes API, sending `{}` to `POST /notes` returns 400 before storage is called once you add `@NotBlank` to the request record and `@Valid` to the controller parameter. A title of `Plan` should still produce 201 and one file. With the storage directory missing, the same valid input should produce 500.
 
 ## Two causes behind the same 500
 
@@ -58,7 +59,7 @@ The service keeps its title check. The fix takes effect earlier, when MVC resolv
 +    void create(@Valid @RequestBody CreateNote note) throws IOException {
 ```
 
-`@NotBlank` requires the title to contain at least one non-whitespace character. Adding `@Valid` to the `@RequestBody` parameter tells MVC to apply that rule. After the change, the server logged a `MethodArgumentNotValidException` with a field error for `title`, and MVC’s default exception resolver returned 400. File writes happen after validation, so a storage failure still produces a 500. [Jakarta Bean Validation on @NotBlank](https://jakarta.ee/specifications/bean-validation/3.0/jakarta-bean-validation-spec-3.0.html#builtinconstraints-notblank) · [Spring MVC on @RequestBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html)
+`@NotBlank` requires the title to contain at least one non-whitespace character. Adding `@Valid` to the `@RequestBody` parameter tells MVC to apply that rule. After the change, the server logged a `MethodArgumentNotValidException` with a field error for `title`, and MVC’s default exception resolver returned 400. File writes happen after validation, so a storage failure still produces a 500. [Jakarta Bean Validation on @NotBlank](https://jakarta.ee/specifications/bean-validation/3.0/jakarta-bean-validation-spec-3.0.html#builtinconstraints-notblank) · [Spring MVC on @RequestBody](https://github.com/spring-projects/spring-framework/blob/v6.2.15/framework-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestbody.adoc)
 
 ## Compare both versions on the embedded server
 
@@ -167,18 +168,22 @@ Once the server starts, run the following commands from the same project root in
 
 ```sh
 post() {
-  curl -sS -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' \
+  curl -sS --max-time 5 -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' \
     --data "$1" http://127.0.0.1:18081/notes
 }
 for body in '{}' '{"title":null}' '{"title":""}' '{"title":"   "}' '{"title":"Plan"}'; do
   post "$body"
 done
+find notes -type f -name 'note-*.txt' -print -exec cat {} \;
+printf '\n'
 mv notes notes.off
 post '{"title":"Plan"}'
 mv notes.off notes
 ```
 
 Stop the server with Ctrl+C in the first terminal. Apply the dependency and annotation changes shown above, then repeat the build, launch, and requests to compare the two columns in the table.
+
+Before each run, start with an empty `notes` directory and make sure nothing else is listening on port 18081. The file listing should show one note containing `Plan`. If curl reports a connection error or timeout, check the startup log and listening address first. If `{}` still returns 500 after the change, check the packaged dependencies for the validation starter, the controller argument for `@Valid`, and the server exception for the failing stage. A title validation failure shows `MethodArgumentNotValidException` for `title`, while a missing storage directory produces `NoSuchFileException`.
 
 ## Use MockMvc to check whether the service was called
 
@@ -222,4 +227,6 @@ class NotesControllerTest {
 }
 ```
 
-Before the fix, four of the five tests failed with `expected:<400> but was:<201>`. The mocked service returned normally, allowing the controller to finish. The Tomcat requests above measured the HTTP status a client actually received when the real service threw an exception. After the fix, all five tests passed unchanged. [How Spring’s MockMvc works](https://docs.spring.io/spring-framework/reference/6.2/testing/mockmvc/overview.html)
+Before the fix, four of the five tests failed with `expected:<400> but was:<201>`. The mocked service returned normally, allowing the controller to finish. The Tomcat requests above measured the HTTP status a client actually received when the real service threw an exception. After the fix, all five tests passed unchanged. [How Spring’s MockMvc works](https://github.com/spring-projects/spring-framework/blob/v6.2.15/framework-docs/modules/ROOT/pages/testing/mockmvc/overview.adoc)
+
+When the same API uses a database, rehearse the old application build against the migrated schema before you rely on rollback. [Verify a Spring Boot rollback with PostgreSQL](/en/posts/2026-11-29-spring-postgres-rollback/)

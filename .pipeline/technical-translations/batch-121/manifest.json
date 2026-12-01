@@ -44,11 +44,11 @@
       "translationKey": "2026-11-26-postgres-skip-locked-queue",
       "source": {
         "path": "src/content/posts/en/2026-11-26-postgres-skip-locked-queue.md",
-        "sha256": "47e798b84fdcc29b4f58d8c6e35bed1ea56c2145f4c9767e14b18888eee939d8"
+        "sha256": "38257c7e72b0467c999df9b9ad48d912649c820bd3c3fcec071c5b344dc045a2"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-121/hi/2026-11-26-postgres-skip-locked-queue.md",
-        "sha256": "af332cae156cb31af62889eb863dfe3dd9cc6de808cc0b87a18fb82cbc420bef"
+        "sha256": "ab0edff6ecc65ee0b70d1a1ddc10e742f572a4c5d97a3ecc996c2eca1b0334cb"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-121/hi/2026-11-26-postgres-skip-locked-queue.svg",

@@ -29,11 +29,11 @@
       "translationKey": "2026-11-27-postgres-queue-partial-index",
       "source": {
         "path": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+        "sha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-2122/zh-CN/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "7161bfcae77604afc407239140307d9038b488c76c4a85c796f3cdd46d0d7c76"
+        "sha256": "a52328066962723416172c988a041b9fd643782ea3551bdb04025b48a621576f"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-2122/zh-CN/2026-11-27-postgres-queue-partial-index.svg",
@@ -50,11 +50,11 @@
       "translationKey": "2026-11-27-postgres-queue-partial-index",
       "source": {
         "path": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+        "sha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-2122/ja/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "06848500e9b4bddd8e20d94a461438e6a08ce0d42803dff4642627c4c58462b1"
+        "sha256": "1a688b1ddc5e3ac2ed0e60a4485f3fdc6b5bdc8361cbc9d42974560692cd14e0"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-2122/ja/2026-11-27-postgres-queue-partial-index.svg",
@@ -71,11 +71,11 @@
       "translationKey": "2026-11-27-postgres-queue-partial-index",
       "source": {
         "path": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+        "sha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-2122/de/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "4d6f8903eac2e4dba4aaba8e9fd51d50dc6c05f11c85e77de1f8f66e8d09bcab"
+        "sha256": "a73b2e8795709ee562598fdb31b847571c840bee767f2e3897929e8ed750948a"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-2122/de/2026-11-27-postgres-queue-partial-index.svg",
@@ -92,11 +92,11 @@
       "translationKey": "2026-11-27-postgres-queue-partial-index",
       "source": {
         "path": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+        "sha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-2122/fr/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "f41c351a2bd048a14eeb048b7f914dcd2ae35cd19bb910e1ce8f7a5c75fcc458"
+        "sha256": "395464796aa2f79d969263c8d0fcc10323907c2011e31bf5cd3b69946793ee04"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-2122/fr/2026-11-27-postgres-queue-partial-index.svg",
@@ -113,11 +113,11 @@
       "translationKey": "2026-11-27-postgres-queue-partial-index",
       "source": {
         "path": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+        "sha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-2122/ru/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "1717670555a84500e94fe6f860bde4f4d39bf1e70ce1f76ea9cb35a1510c49b5"
+        "sha256": "e80e8753c7f8f201281e0377a379c028ef2d24b8874c4b4185985106ce872097"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-2122/ru/2026-11-27-postgres-queue-partial-index.svg",
@@ -134,11 +134,11 @@
       "translationKey": "2026-11-27-postgres-queue-partial-index",
       "source": {
         "path": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+        "sha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-2122/es/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "b547b7a5461a71a5506c8d17eb9da731ab571a75f266f88b732a6a025eee50eb"
+        "sha256": "458732b487dd13cb8b92bf2c0af553a3b4c3a9457bc99951af19aa643a1db411"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-2122/es/2026-11-27-postgres-queue-partial-index.svg",
@@ -155,11 +155,11 @@
       "translationKey": "2026-11-27-postgres-queue-partial-index",
       "source": {
         "path": "src/content/posts/en/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "c12611eba6e452bb96b402836ce6045313c18b44afdbb87a83463f72acf52e81"
+        "sha256": "c8489007dd05ff04874b37e7a39254f6119877f88ba627917171f8f3822a8496"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-2122/hi/2026-11-27-postgres-queue-partial-index.md",
-        "sha256": "97f95d0258988978c10306242c46fe55063e4f94b8ba6d5dc7d33581e5179181"
+        "sha256": "7980f33b149b9f47b5d8f69546ca2a387099dc143db271abe30f416044253060"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-2122/hi/2026-11-27-postgres-queue-partial-index.svg",
