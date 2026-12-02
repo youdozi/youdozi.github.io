@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" viewBox="0 0 392 292" width="392" height="292" role="img" aria-labelledby="title desc">
+  <title id="title">Расчёт стоимости доставки</title>
+  <desc id="desc">Схема выбирает базовую плату 0 или 3 000 вон по сумме заказа и участию в программе, надбавку 4 000 или 0 вон по адресу и складывает результаты</desc>
+  <rect width="392" height="292" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g fill="none" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M196 53v21"/>
+    <path d="M196 132v21"/>
+    <path d="M196 211v21"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+    <rect x="12" y="12" width="368" height="40" rx="7" fill="#234b64"/>
+    <text x="196" y="38" fill="#fff">Сумма заказа · участие · адрес</text>
+    <rect x="12" y="76" width="368" height="55" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="196" y="98" font-weight="700" fill="#183a50">Участник и сумма от 50 000 вон?</text>
+    <text x="196" y="119" fill="#183a50">Базовая плата 0, иначе 3 000 вон</text>
+    <rect x="12" y="155" width="368" height="55" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="196" y="177" font-weight="700" fill="#183a50">Адрес в отдалённом районе?</text>
+    <text x="196" y="198" fill="#183a50">Надбавка 4 000, иначе 0 вон</text>
+    <rect x="12" y="234" width="368" height="46" rx="7" fill="#234b64"/>
+    <text x="196" y="263" fill="#fff">Вернуть сумму платы и надбавки</text>
+  </g>
+</svg>
