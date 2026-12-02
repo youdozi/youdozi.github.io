@@ -17,12 +17,12 @@
     "rollback"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801",
-  "draftSha256": "ade9bc0ce2868998b0caa09fa69ee48198414b391ec7b6a132c8b456a0baba0a",
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9",
+  "draftSha256": "5cef19764bcf0857b9711190370d0e7f307a50dad56726d9d9e5b61a8ba8ed7e",
   "manifestPath": ".pipeline/technical-translations/batch-171/manifest.json",
-  "manifestSha256": "2cf1ff1827caecf1db111635b7a9571743442fd6b86c437f096d11bcc2e625a3",
+  "manifestSha256": "59de271265a6f906f1c2b562083f0526491b57b3cd98aa49567791adc3f48a01",
   "publishedAt": "2026-11-29T13:12:20.818Z",
-  "updatedAt": "2026-12-01T01:10:36.493Z",
+  "updatedAt": "2026-12-02T00:51:50Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -33,7 +33,7 @@
 }
 ---
 
-Trata la reversión como una prueba de compatibilidad con la base de datos migrada. PostgreSQL conserva el esquema confirmado cuando vuelves a la compilación anterior de Spring Boot. Antes de publicar, escribe una fila con la aplicación nueva, y lee y actualiza esa misma fila con la compilación exacta prevista para la reversión. Comprueba el valor guardado y el derivado después de actualizar. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Revertir la imagen de Spring Boot conserva el esquema y los datos confirmados en PostgreSQL. Aprueba la reversión solo si la compilación anterior exacta puede leer y actualizar, en la base migrada, una fila escrita por la app nueva y la actualización produce los valores almacenado y derivado esperados. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## Dos migraciones, dos resultados
 
@@ -75,4 +75,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-El laboratorio demuestra la compatibilidad local de estas operaciones. Las pruebas no cubrieron el impacto de los bloqueos y las reescrituras de tablas en producción, las tablas grandes, la restauración de copias de seguridad ni la ausencia de tiempo de inactividad.
+El laboratorio demuestra la compatibilidad local de estas operaciones. Las pruebas no cubrieron el impacto de los bloqueos y las reescrituras de tablas en producción, las tablas grandes, la restauración de copias de seguridad ni la ausencia de tiempo de inactividad. [Ensayar el cambio de imagen de la aplicación por digest](../2026-12-02-spring-docker-rehearsal/)

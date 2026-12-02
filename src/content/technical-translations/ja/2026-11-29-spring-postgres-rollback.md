@@ -17,12 +17,12 @@
     "rollback"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801",
-  "draftSha256": "562aa963478f80a21f1baa9d1c6150999cf9d84f853afb8e77a600b550a3c418",
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9",
+  "draftSha256": "b28423ae10c18244b362ffdeefafd856ecf06f00262cfa3446b2e9c827bc9d9f",
   "manifestPath": ".pipeline/technical-translations/batch-171/manifest.json",
-  "manifestSha256": "2cf1ff1827caecf1db111635b7a9571743442fd6b86c437f096d11bcc2e625a3",
+  "manifestSha256": "59de271265a6f906f1c2b562083f0526491b57b3cd98aa49567791adc3f48a01",
   "publishedAt": "2026-11-29T13:12:20.818Z",
-  "updatedAt": "2026-12-01T01:10:36.493Z",
+  "updatedAt": "2026-12-02T00:51:50Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -33,7 +33,7 @@
 }
 ---
 
-移行済みのデータベースに旧版アプリをつなぎ、ロールバック時の互換性を確認します。Spring Boot アプリを旧ビルドに戻しても、PostgreSQL にはコミット済みのスキーマが残ります。リリース前に新版で行を書き込み、実際にロールバックで使うビルドで同じ行を読み取って更新します。更新後は保存値と派生値を確認します。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Spring Bootのイメージを戻しても、PostgreSQLでコミット済みのスキーマとデータは残ります。移行済みのデータベース上で、新しいアプリが書いた行を実際にロールバックで使うビルドで読み取り、更新してください。更新後の保存値と派生値がどちらも期待どおりの場合にロールバックを承認します。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## 二つのマイグレーションとその結果
 
@@ -75,4 +75,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-この実験で確認したのは、これらの操作がローカル環境で互換性を保つことです。本番環境でのロックやテーブル書き換えの影響、大規模テーブル、バックアップからの復元、無停止はテスト対象外でした。
+この実験で確認したのは、これらの操作がローカル環境で互換性を保つことです。本番環境でのロックやテーブル書き換えの影響、大規模テーブル、バックアップからの復元、無停止はテスト対象外でした。 [ダイジェストでアプリのイメージを切り替える練習](../2026-12-02-spring-docker-rehearsal/)

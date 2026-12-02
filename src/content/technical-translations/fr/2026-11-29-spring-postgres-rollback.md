@@ -17,12 +17,12 @@
     "rollback"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801",
-  "draftSha256": "eb7937e8766616bce0b44f9816648b95f79548398d3fcbd87108343085e2466d",
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9",
+  "draftSha256": "72460d2023fe960eba0b9f4f39588214421f36d1fb1735ed455ad87c19f70b11",
   "manifestPath": ".pipeline/technical-translations/batch-171/manifest.json",
-  "manifestSha256": "2cf1ff1827caecf1db111635b7a9571743442fd6b86c437f096d11bcc2e625a3",
+  "manifestSha256": "59de271265a6f906f1c2b562083f0526491b57b3cd98aa49567791adc3f48a01",
   "publishedAt": "2026-11-29T13:12:20.818Z",
-  "updatedAt": "2026-12-01T01:10:36.493Z",
+  "updatedAt": "2026-12-02T00:51:50Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -33,7 +33,7 @@
 }
 ---
 
-Vérifiez la compatibilité de l’ancienne version avec la base de données migrée. PostgreSQL conserve le schéma validé lorsque vous revenez à l’ancienne version de Spring Boot. Avant le déploiement, écrivez une ligne avec la nouvelle application, puis lisez et modifiez cette même ligne avec l’artefact exact prévu pour le retour arrière. Vérifiez ensuite la valeur enregistrée et la valeur dérivée. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Revenir à l’ancienne image Spring Boot laisse en place le schéma et les données validés dans PostgreSQL. Autorisez le retour arrière seulement si la version exacte prévue pour celui-ci lit et modifie, dans la base migrée, une ligne écrite par la nouvelle application et si les valeurs stockée et dérivée obtenues sont celles attendues. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## Deux migrations, deux résultats
 
@@ -75,4 +75,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-L’essai établit la compatibilité locale de ces opérations. Les effets des verrous et de la réécriture de tables en production, les tables volumineuses, les restaurations de sauvegardes et l’absence d’interruption de service étaient hors du périmètre des tests.
+L’essai établit la compatibilité locale de ces opérations. Les effets des verrous et de la réécriture de tables en production, les tables volumineuses, les restaurations de sauvegardes et l’absence d’interruption de service étaient hors du périmètre des tests. [Répéter le changement d’image de l’application par digest](../2026-12-02-spring-docker-rehearsal/)

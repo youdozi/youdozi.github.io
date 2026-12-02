@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-Use Docker Desktop’s Linux VM to rehearse replacing and rolling back a Spring Boot image. Record the digests of two images pushed to a local registry, then start `0.9.0 → 1.0.0 → 0.9.0` in a single Compose project. Check Actuator health and the exact version returned by the app at every step. Start with Java 21, Maven, Actuator and the multistage Dockerfile from the [previous Spring Boot deployment example](/en/posts/2026-12-01-spring-boot-docker-deploy/).
+In Docker Desktop’s Linux VM, rehearse replacing and rolling back a Spring Boot image in one Compose project using the digests of two images pushed to a local registry. The rehearsal passes when Actuator reports `UP` and the app returns the exact release at each step of `0.9.0 → 1.0.0 → 0.9.0`. The recorded run checked Compose configuration on macOS ARM64. A separate Linux VM is needed to verify startup after reboot, and staging is where you verify real TLS and external services. Start with Java 21, Maven, Actuator, and the multistage Dockerfile from the [previous Spring Boot deployment example](/en/posts/2026-12-01-spring-boot-docker-deploy/).
 
 ![Build two release images and push them to a local registry. Record the push digests, run Compose pull and up, then check health and version. Repeat with the previous digest after the replacement.](/assets/img/architecture/spring-docker-rehearsal-en.svg)
 

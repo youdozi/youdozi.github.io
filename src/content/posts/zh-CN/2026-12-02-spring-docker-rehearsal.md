@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-可以在 Docker Desktop 的 Linux 虚拟机中演练 Spring Boot 镜像的替换和回滚。记录推送到本地镜像仓库的两个镜像摘要，在同一个 Compose 项目中按 `0.9.0 → 1.0.0 → 0.9.0` 的顺序启动。每一步都检查 Actuator 健康状态和应用返回的确切版本。沿用[上一篇 Spring Boot 部署示例](/zh-CN/posts/2026-12-01-spring-boot-docker-deploy/)中的 Java 21、Maven、Actuator 和多阶段 Dockerfile。
+在 Docker Desktop 的 Linux 虚拟机中，用推送到本地镜像仓库的两个 Spring Boot 镜像摘要，在同一个 Compose 项目中演练替换和回滚。`0.9.0 → 1.0.0 → 0.9.0` 的每一步都要求 Actuator 报告 `UP`，且应用返回准确的版本号。已完成的检查限于 macOS ARM64 上的 Compose 配置。重启后能否启动应在独立 Linux 虚拟机上验证，实际 TLS 和外部服务连接则应在预发布环境中验证。请按[上一篇 Spring Boot 部署示例](/zh-CN/posts/2026-12-01-spring-boot-docker-deploy/)准备 Java 21、Maven、Actuator 和多阶段 Dockerfile。
 
 ![构建两个版本的镜像并推送到本地镜像仓库。保存推送返回的摘要，执行 Compose pull 和 up，再检查健康状态与版本。替换后用上一个摘要重复操作。](/assets/img/architecture/spring-docker-rehearsal-zh-CN.svg)
 

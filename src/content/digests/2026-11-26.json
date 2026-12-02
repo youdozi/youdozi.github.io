@@ -40,10 +40,10 @@
       "editions": {
         "en": {
           "title": "Spring AI Tool Call Approval and Restart Recovery with Session Extensions",
-          "summary": "Spring AI 2.1.0 GA shipped on 2026-11-20 with tool call confirmation and the core Session API. The 2026-11-24 walkthrough shows how a marked call pauses the reply before any of its tools run. With the separately released, experimental community Session Extensions 0.11.0, an app can keep the pending question and turn state in a durable session log. After a restart or on another instance, it can read the question by session ID and submit an approval or denial to continue. Apps that require human approval must verify who may approve and close expired unanswered requests by explicitly denying them. Without a lease, a turn whose worker dies while running stays running until interrupted.",
+          "summary": "Spring AI 2.1.0 GA shipped on 2026-11-20 with tool call confirmation and the core Session API. The 2026-11-24 walkthrough shows how a marked call pauses the reply before any tools run. The experimental community Session Extensions 0.11.0 also shipped on 2026-11-20 and requires Spring AI 2.1.0 and Java 17 or later. With a durable session store, an app can resume a pending request after restarting or on another instance by looking it up by session ID and submitting an approval or denial. The app must check approval permissions and explicitly deny expired unanswered requests. Without a lease, a turn whose worker dies while running stays running until interrupted.",
           "claims": [
             {
-              "text": "Spring AI 2.1.0 GA shipped on 2026-11-20 with tool call confirmation and the core Session API. The 2026-11-24 walkthrough shows how a marked call pauses the reply before any of its tools run.",
+              "text": "Spring AI 2.1.0 GA shipped on 2026-11-20 with tool call confirmation and the core Session API. The 2026-11-24 walkthrough shows how a marked call pauses the reply before any tools run.",
               "evidence": [
                 {
                   "document_id": 1,
@@ -56,7 +56,7 @@
               ]
             },
             {
-              "text": "With the separately released, experimental community Session Extensions 0.11.0, an app can keep the pending question and turn state in a durable session log. After a restart or on another instance, it can read the question by session ID and submit an approval or denial to continue.",
+              "text": "The experimental community Session Extensions 0.11.0 also shipped on 2026-11-20 and requires Spring AI 2.1.0 and Java 17 or later. With a durable session store, an app can resume a pending request after restarting or on another instance by looking it up by session ID and submitting an approval or denial.",
               "evidence": [
                 {
                   "document_id": 0,
@@ -69,11 +69,15 @@
                 {
                   "document_id": 2,
                   "quote": "also after a restart and on another instance"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "Requirements: Java 17, Spring AI 2.1.0."
                 }
               ]
             },
             {
-              "text": "Apps that require human approval must verify who may approve and close expired unanswered requests by explicitly denying them. Without a lease, a turn whose worker dies while running stays running until interrupted.",
+              "text": "The app must check approval permissions and explicitly deny expired unanswered requests. Without a lease, a turn whose worker dies while running stays running until interrupted.",
               "evidence": [
                 {
                   "document_id": 0,
@@ -106,10 +110,10 @@
         },
         "ko": {
           "title": "Spring AI 도구 호출 승인과 Session Extensions로 재시작 후 이어가기",
-          "summary": "2026-11-20에 정식 출시된 Spring AI 2.1.0에는 도구 호출 승인 기능과 코어 Session API가 들어 있습니다. 2026-11-24 해설에서는 승인 대상으로 지정한 호출이 나오면 그 응답의 도구를 실행하기 전에 멈추는 과정을 보여 줍니다. 별도로 출시된 실험적 커뮤니티 확장 Session Extensions 0.11.0을 쓰면 승인 요청과 턴 상태를 영속 세션 로그에 남길 수 있습니다. 앱을 재시작하거나 다른 인스턴스에서 처리할 때도 세션 ID로 요청을 읽고 승인 또는 거절 결정을 넘겨 이어갈 수 있습니다. 사람의 승인을 받는 앱은 승인 권한을 확인하고, 기한이 지난 미응답 요청은 명시적으로 거절해 닫아야 합니다. 리스가 없어 실행 중 프로세스가 죽으면 중단을 요청할 때까지 턴은 실행 중 상태로 남습니다.",
+          "summary": "2026-11-20에 출시된 Spring AI 2.1.0에는 도구 호출 승인과 코어 Session API가 들어 있습니다. 2026-11-24 해설은 승인 대상으로 지정한 호출이 나오면 도구 실행 전에 멈추는 과정을 보여 줍니다. 2026-11-20에 별도로 출시된 실험적 커뮤니티 확장 Session Extensions 0.11.0은 Spring AI 2.1.0과 Java 17 이상이 필요합니다. 영속 세션 저장소를 쓰면 재시작 후나 다른 인스턴스에서도 세션 ID로 승인 요청을 찾아 승인 또는 거절을 넘길 수 있습니다. 앱은 승인 권한을 확인하고 기한이 지난 미응답 요청을 명시적으로 거절해야 합니다. 리스가 없으므로 실행 중 프로세스가 죽으면 중단 요청 전까지 실행 중 상태가 남습니다.",
           "claims": [
             {
-              "text": "2026-11-20에 정식 출시된 Spring AI 2.1.0에는 도구 호출 승인 기능과 코어 Session API가 들어 있습니다. 2026-11-24 해설에서는 승인 대상으로 지정한 호출이 나오면 그 응답의 도구를 실행하기 전에 멈추는 과정을 보여 줍니다.",
+              "text": "2026-11-20에 출시된 Spring AI 2.1.0에는 도구 호출 승인과 코어 Session API가 들어 있습니다. 2026-11-24 해설은 승인 대상으로 지정한 호출이 나오면 도구 실행 전에 멈추는 과정을 보여 줍니다.",
               "evidence": [
                 {
                   "document_id": 1,
@@ -122,7 +126,7 @@
               ]
             },
             {
-              "text": "별도로 출시된 실험적 커뮤니티 확장 Session Extensions 0.11.0을 쓰면 승인 요청과 턴 상태를 영속 세션 로그에 남길 수 있습니다. 앱을 재시작하거나 다른 인스턴스에서 처리할 때도 세션 ID로 요청을 읽고 승인 또는 거절 결정을 넘겨 이어갈 수 있습니다.",
+              "text": "2026-11-20에 별도로 출시된 실험적 커뮤니티 확장 Session Extensions 0.11.0은 Spring AI 2.1.0과 Java 17 이상이 필요합니다. 영속 세션 저장소를 쓰면 재시작 후나 다른 인스턴스에서도 세션 ID로 승인 요청을 찾아 승인 또는 거절을 넘길 수 있습니다.",
               "evidence": [
                 {
                   "document_id": 0,
@@ -135,11 +139,15 @@
                 {
                   "document_id": 2,
                   "quote": "also after a restart and on another instance"
+                },
+                {
+                  "document_id": 2,
+                  "quote": "Requirements: Java 17, Spring AI 2.1.0."
                 }
               ]
             },
             {
-              "text": "사람의 승인을 받는 앱은 승인 권한을 확인하고, 기한이 지난 미응답 요청은 명시적으로 거절해 닫아야 합니다. 리스가 없어 실행 중 프로세스가 죽으면 중단을 요청할 때까지 턴은 실행 중 상태로 남습니다.",
+              "text": "앱은 승인 권한을 확인하고 기한이 지난 미응답 요청을 명시적으로 거절해야 합니다. 리스가 없으므로 실행 중 프로세스가 죽으면 중단 요청 전까지 실행 중 상태가 남습니다.",
               "evidence": [
                 {
                   "document_id": 0,

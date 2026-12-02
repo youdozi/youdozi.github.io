@@ -8,7 +8,7 @@ title: "PostgreSQL 스키마 변경 후 Spring Boot 롤백을 검증하는 방�
 description: "마이그레이션한 PostgreSQL에 실제 롤백 빌드를 연결합니다. 이전 앱이 새 앱이 쓴 행을 읽고 수정하는지, 파생 값까지 갱신됐는지 확인합니다."
 categories: ["springboot"]
 tags: ["postgresql", "database-migrations", "rollback"]
-updatedAt: "2026-12-01T01:10:36.493Z"
+updatedAt: "2026-12-02T00:51:50Z"
 reviewedAt: "2026-12-01"
 reviewStatus: "source-audited"
 reviewScope: "PostgreSQL DDL과 Spring Boot 데이터베이스 초기화 동작을 공식 문서와 대조했습니다. HTTP 결과는 합성 예제를 사용한 로컬 실습에서 얻었습니다."
@@ -19,7 +19,7 @@ reviewSources:
   - "https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html"
 ---
 
-롤백은 마이그레이션한 데이터베이스에 이전 앱을 연결해 호환성을 확인하는 일입니다. Spring Boot 앱을 이전 빌드로 바꿔도 PostgreSQL에는 커밋한 스키마가 남습니다. 배포 전에 새 앱으로 행을 하나 쓰고, 실제로 롤백에 사용할 빌드로 같은 행을 읽고 수정하세요. 수정 뒤에는 저장된 값과 파생 값을 모두 확인합니다. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Spring Boot 이미지를 이전 버전으로 되돌려도 PostgreSQL에는 커밋된 스키마와 데이터가 남습니다. 마이그레이션한 데이터베이스에서 새 앱이 쓴 행을 실제 롤백 빌드가 읽고 수정할 수 있고, 수정 뒤 저장 값과 파생 값이 모두 예상과 일치해야 롤백을 승인할 수 있습니다. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## 두 가지 스키마 변경의 결과
 
@@ -61,6 +61,6 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-이 실습에서 확인한 범위는 로컬 환경에서의 읽기와 쓰기 호환성입니다. 운영 환경에서의 잠금과 테이블 재작성 영향, 대용량 테이블, 백업 복원, 무중단 배포는 테스트 범위에서 제외했습니다.
+이 실습에서 확인한 범위는 로컬 환경에서의 읽기와 쓰기 호환성입니다. 운영 환경에서의 잠금과 테이블 재작성 영향, 대용량 테이블, 백업 복원, 무중단 배포는 테스트 범위에서 제외했습니다. [다이제스트로 앱 이미지 교체와 롤백 연습하기](../2026-12-02-spring-docker-rehearsal/)
 
 제가 판매하는 롤백 키트는 미화 15달러입니다. 전체 로컬 실습과 HTTP 통합 테스트 두 건, 수정할 수 있는 릴리스 체크리스트가 들어 있습니다. [롤백 키트 보기](https://dozi3.gumroad.com/l/cldhfl?utm_source=youdozi-blog&utm_medium=article&utm_campaign=rollback-readiness-kit&utm_content=spring-postgres-rollback-ko)

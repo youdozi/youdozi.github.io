@@ -19,11 +19,12 @@
   "reviewScope": "Se verificó la instrucción return en la especificación de Java y se compararon ambos métodos con cinco resultados esperados en Zulu OpenJDK 21.0.1.",
   "reviewSources": [
     "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-Si el método devuelve al principio el motivo por el que no se puede cancelar un pedido, las comprobaciones se pueden leer de arriba abajo. Un **retorno temprano** (*early return*) usa `return` para salir de un método antes de llegar al final. Una **cláusula de guarda** (*guard clause*) trata una condición que impide pasar al paso siguiente. En este ejemplo, cada cláusula devuelve de inmediato el motivo por el que se rechaza la cancelación. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+Usa cláusulas de guarda para reducir la anidación del método Java de cancelación y conserva el orden del primer rechazo: pedido inexistente, impago y, por último, enviado. Un pedido `PENDING` que ya figure como enviado debe seguir devolviendo `NOT_PAID`. Un **retorno temprano** sale del método antes del final. Una **cláusula de guarda** lo usa cuando una condición impide continuar. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## Sustituir los `if` anidados por cláusulas de guarda
 

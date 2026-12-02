@@ -19,11 +19,12 @@
   "reviewScope": "Vérification de l’instruction return dans la spécification Java et comparaison des deux méthodes à cinq résultats attendus sur Zulu OpenJDK 21.0.1.",
   "reviewSources": [
     "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-En renvoyant la raison pour laquelle une commande ne peut pas être annulée dès le début de la méthode, on peut lire les vérifications de haut en bas. Un **retour anticipé** (*early return*) utilise `return` pour quitter une méthode avant d’en atteindre la fin. Une **clause de garde** (*guard clause*) traite une condition qui empêche de passer à l’étape suivante. Ici, chaque clause de garde renvoie immédiatement un motif de refus. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+Utilisez des clauses de garde pour réduire l’imbrication dans cette méthode Java d’annulation. Conservez l’ordre du premier refus : commande introuvable, impayée, puis expédiée. Une commande `PENDING` déjà marquée comme expédiée doit toujours renvoyer `NOT_PAID`. Un **retour anticipé** quitte la méthode avant la fin. Une **clause de garde** l’utilise si une condition empêche de poursuivre. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## Remplacer les `if` imbriqués par des clauses de garde
 

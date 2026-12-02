@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-В Linux-ВМ Docker Desktop можно отрепетировать замену образа Spring Boot и откат. Запишите дайджесты двух образов, отправленных в локальный реестр, и запустите версии в порядке `0.9.0 → 1.0.0 → 0.9.0` в одном проекте Compose. На каждом шаге проверяйте состояние через Actuator и точную версию, которую возвращает приложение. Используйте Java 21, Maven, Actuator и многоэтапный Dockerfile из [предыдущего примера деплоя Spring Boot](/ru/posts/2026-12-01-spring-boot-docker-deploy/).
+В Linux-VM Docker Desktop отрепетируйте замену и откат образа Spring Boot в одном проекте Compose, используя дайджесты двух образов из локального реестра. На каждом шаге `0.9.0 → 1.0.0 → 0.9.0` Actuator должен сообщить `UP`, а приложение — вернуть точную версию. На macOS ARM64 проверили конфигурацию Compose. Запуск после перезагрузки проверьте на отдельной Linux-VM, а реальный TLS и внешние сервисы — в среде staging. Подготовьте Java 21, Maven, Actuator и многоэтапный Dockerfile по [предыдущего примера деплоя Spring Boot](/ru/posts/2026-12-01-spring-boot-docker-deploy/).
 
 ![Собрать образы двух версий и отправить их в локальный реестр. Записать дайджесты, выполнить Compose pull и up, проверить состояние и версию. После замены повторить с прежним дайджестом.](/assets/img/architecture/spring-docker-rehearsal-ru.svg)
 

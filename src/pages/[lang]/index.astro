@@ -5,8 +5,18 @@ import { entries, publishedLanguages, text, type Language } from '../../lib/cont
 export async function getStaticPaths() { return (await publishedLanguages()).map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Language;
 const all = (await entries()).filter(e => e.language === lang);
-const description=lang==='en'?'Java, Spring Boot and shell guides with runnable code, flow diagrams and documented reproduction environments. Explore migration, HTTP tests and input validation.':lang==='ko'?'실행 가능한 코드와 흐름도로 Java·Spring Boot·셸을 설명합니다. 마이그레이션·HTTP 테스트·입력 검증의 재현 환경과 적용 범위를 확인하세요.':undefined;
+const descriptions: Record<Language, string> = {
+  en: 'Java, Spring Boot and shell guides with runnable code, flow diagrams and documented reproduction environments. Explore migration, HTTP tests and input validation.',
+  ko: '실행 가능한 코드와 흐름도로 Java·Spring Boot·셸을 설명합니다. 마이그레이션·HTTP 테스트·입력 검증의 재현 환경과 적용 범위를 확인하세요.',
+  de: 'Praxisanleitungen für Java, Spring Boot und Shell mit ausführbarem Code, Prüfergebnissen und Einsatzbedingungen für Migration, HTTP-Tests und Deployment.',
+  es: 'Guías prácticas de Java, Spring Boot y shell con código ejecutable, resultados de pruebas y condiciones de aplicación para migraciones y despliegues.',
+  fr: 'Exercices Java, Spring Boot et shell avec du code exécutable. Retrouvez les résultats des tests et les conditions à vérifier avant une migration ou un déploiement.',
+  hi: 'Java, Spring Boot और शेल के अभ्यास चलाकर देखें। माइग्रेशन, HTTP परीक्षण और डिप्लॉयमेंट के लिए जाँचे गए नतीजे और लागू होने की शर्तें जानें।',
+  ja: 'Java・Spring Boot・シェルの実践ガイド。動かせるコードで移行、HTTPテスト、デプロイを学び、検証環境と適用条件を確認できます。',
+  ru: 'Практические руководства по Java, Spring Boot и shell. Запускайте примеры миграций, HTTP-тестов и развёртывания, сверяясь с результатами и условиями проверок.',
+  'zh-CN': '用可运行的示例练习 Java、Spring Boot 和 Shell，了解数据库迁移、HTTP 测试与部署的验证结果和适用条件。',
+};
 ---
-<Listing items={all} lang={lang} title={lang === 'en' ? 'Java, Spring & Software Notes' : text[lang].recent} description={description} root={`/${lang}/`} alternates={(await publishedLanguages()).map(language => ({ language, url: `/${language}/` }))}>
+<Listing items={all} lang={lang} title={lang === 'en' ? 'Java, Spring & Software Notes' : text[lang].recent} description={descriptions[lang]} root={`/${lang}/`} alternates={(await publishedLanguages()).map(language => ({ language, url: `/${language}/` }))}>
   <CoreArticles slot="featured" lang={lang} all={all} />
 </Listing>

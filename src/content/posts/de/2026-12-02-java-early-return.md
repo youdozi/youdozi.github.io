@@ -19,11 +19,12 @@
   "reviewScope": "Die return-Anweisung in der Java-Sprachspezifikation geprüft und beide Methoden unter Zulu OpenJDK 21.0.1 mit fünf Erwartungswerten verglichen.",
   "reviewSources": [
     "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-Wenn eine Methode den Grund für eine abgelehnte Stornierung früh zurückgibt, lassen sich ihre Prüfungen von oben nach unten lesen. Bei einem **Early Return** verlässt die Ausführung die Methode per `return`, bevor sie das Ende erreicht. Eine **Guard Clause** behandelt eine Bedingung, bei der der nächste Schritt nicht ausgeführt werden kann. In diesem Beispiel gibt jede Guard Clause den jeweiligen Ablehnungsgrund sofort zurück. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+Mit Guard-Klauseln lässt sich die Java-Methode zur Stornierung vereinfachen. Die erste Ablehnung muss dieselbe bleiben: Bestellung fehlt, Zahlung fehlt, dann Versand erfolgt. Eine als versandt markierte Bestellung mit Status `PENDING` muss deshalb weiterhin `NOT_PAID` liefern. Ein **Early Return** beendet die Methode vorzeitig. Eine **Guard-Klausel** nutzt ihn, wenn eine Bedingung den nächsten Schritt verhindert. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## Verschachtelte `if`-Abfragen durch Guard Clauses ersetzen
 
