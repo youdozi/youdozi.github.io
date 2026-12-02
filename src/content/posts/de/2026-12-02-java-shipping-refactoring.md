@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Beide Methoden wurden unter Zulu OpenJDK 21.0.1 mit 16 Erwartungswerten verglichen. Eine Kopie der überarbeiteten Methode mit > statt >= scheiterte an der Grenze."
+  "reviewStatus": "source-audited",
+  "reviewScope": "Die Definition von Refactoring und die Java-Spezifikation für numerische Vergleiche wurden geprüft. Beide Methoden wurden unter Zulu OpenJDK 21.0.1 mit 16 Erwartungswerten verglichen. Eine Kopie der überarbeiteten Methode mit > statt >= scheiterte an der Grenze.",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ Beim Übertragen auf bestehenden Code bleibt die von Aufrufern verwendete API-Si
 ## Weiterführender Artikel
 
 - [Early Return in Java — Fehlerbedingungen bei verschachtelten if-Abfragen zuerst behandeln](/de/posts/2026-12-02-java-early-return/)
+
+## Quellen
+
+- [Martin Fowlers Definition von Refactoring](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Numerische Vergleichsoperatoren in der Java-Sprachspezifikation](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

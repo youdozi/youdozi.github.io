@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Zulu OpenJDK 21.0.1 で両メソッドの戻り値を16通りの期待値と照合し、>= を > に変えたコピーで境界値のチェックが失敗することを確認しました。"
+  "reviewStatus": "source-audited",
+  "reviewScope": "リファクタリングの定義と Java の数値比較演算子の仕様を確認しました。Zulu OpenJDK 21.0.1 で両メソッドの戻り値を16通りの期待値と照合し、>= を > に変えたコピーで境界値のチェックが失敗することを確認しました。",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ Zulu OpenJDK 21.0.1 で実行すると、両メソッドの戻り値は表の16�
 ## 関連記事
 
 - [Java の早期リターンパターン — ネストした if の失敗条件を先に処理する](/ja/posts/2026-12-02-java-early-return/)
+
+## 参考資料
+
+- [Martin Fowler によるリファクタリングの定義](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Java 言語仕様の数値比較演算子](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

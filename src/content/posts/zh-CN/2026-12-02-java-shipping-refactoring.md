@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "在 Zulu OpenJDK 21.0.1 上将两个方法的返回值分别与 16 个预期值比较，并确认将 >= 改为 > 后边界检查失败。"
+  "reviewStatus": "source-audited",
+  "reviewScope": "核对了重构的定义和 Java 数值比较运算符的规范。在 Zulu OpenJDK 21.0.1 上将两个方法的返回值分别与 16 个预期值比较，并确认将 >= 改为 > 后边界检查失败。",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ java ShippingFeeDemo
 ## 相关文章
 
 - [Java 提前返回模式——用守卫子句优先处理失败条件](/zh-CN/posts/2026-12-02-java-early-return/)
+
+## 参考资料
+
+- [Martin Fowler 对重构的定义](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [《Java 语言规范》中的数值比较运算符](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Compared both methods against 16 expected results on Zulu OpenJDK 21.0.1 and confirmed that replacing the inclusive comparison with a strict one fails at the threshold."
+  "reviewStatus": "source-audited",
+  "reviewScope": "Checked the definition of refactoring and the Java specification for numeric comparisons. Compared both methods against 16 expected results on Zulu OpenJDK 21.0.1 and confirmed that replacing the inclusive comparison with a strict one fails at the threshold.",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ When applying the refactoring to existing code, keep the API signature that call
 ## Related article
 
 - [Java Early Return Pattern — Handle Failure Conditions Before Nested Logic](/en/posts/2026-12-02-java-early-return/)
+
+## Sources
+
+- [Martin Fowler’s definition of refactoring](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Numeric comparison operators in the Java Language Specification](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

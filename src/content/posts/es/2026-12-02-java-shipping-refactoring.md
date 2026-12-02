@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Se compararon ambos métodos con 16 valores esperados en Zulu OpenJDK 21.0.1 y se comprobó que la prueba del umbral falla al sustituir >= por > en una copia."
+  "reviewStatus": "source-audited",
+  "reviewScope": "Se consultaron la definición de refactorización y la especificación de las comparaciones numéricas de Java. Se compararon ambos métodos con 16 valores esperados en Zulu OpenJDK 21.0.1 y se comprobó que la prueba del umbral falla al sustituir >= por > en una copia.",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ Al aplicar la refactorización a código existente, conserva la firma de la API 
 ## Artículo relacionado
 
 - [Retorno temprano en Java — Procesar primero los fallos de los if anidados](/es/posts/2026-12-02-java-early-return/)
+
+## Fuentes
+
+- [Definición de refactorización de Martin Fowler](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Operadores de comparación numérica en la especificación del lenguaje Java](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

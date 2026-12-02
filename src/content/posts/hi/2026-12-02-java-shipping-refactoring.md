@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Zulu OpenJDK 21.0.1 पर दोनों मेथड के नतीजे 16 अपेक्षित मानों से मिलाए और पुष्टि की कि कॉपी में >= को > करने पर सीमा की जाँच विफल होती है।"
+  "reviewStatus": "source-audited",
+  "reviewScope": "रीफ़ैक्टरिंग की परिभाषा और संख्यात्मक तुलना के लिए Java विनिर्देश जाँचा। Zulu OpenJDK 21.0.1 पर दोनों मेथड के नतीजे 16 अपेक्षित मानों से मिलाए और पुष्टि की कि कॉपी में >= को > करने पर सीमा की जाँच विफल होती है।",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ Zulu OpenJDK 21.0.1 पर दोनों मेथड के नतीजे �
 ## संबंधित लेख
 
 - [Java में Early Return — नेस्टेड if में पहले विफलता की शर्तें सँभालें](/hi/posts/2026-12-02-java-early-return/)
+
+## स्रोत
+
+- [Martin Fowler की रीफ़ैक्टरिंग की परिभाषा](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Java भाषा विनिर्देश में संख्यात्मक तुलना के ऑपरेटर](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

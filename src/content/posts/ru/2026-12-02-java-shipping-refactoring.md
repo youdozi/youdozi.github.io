@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Результаты обоих методов сверили с 16 ожидаемыми значениями на Zulu OpenJDK 21.0.1. Замена >= на > в копии нового метода привела к ошибке на пороге."
+  "reviewStatus": "source-audited",
+  "reviewScope": "Проверили определение рефакторинга и описание числовых сравнений в спецификации Java. Результаты обоих методов сверили с 16 ожидаемыми значениями на Zulu OpenJDK 21.0.1. Замена >= на > в копии нового метода привела к ошибке на пороге.",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ java ShippingFeeDemo
 ## По теме
 
 - [Ранний возврат в Java — сначала обработка ошибок во вложенных if](/ru/posts/2026-12-02-java-early-return/)
+
+## Источники
+
+- [Определение рефакторинга Мартина Фаулера](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Операторы числового сравнения в спецификации Java](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

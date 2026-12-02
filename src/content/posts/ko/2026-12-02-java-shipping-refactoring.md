@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Zulu OpenJDK 21.0.1에서 전후 메서드를 각각 16개 기대값과 대조하고, 면제 조건을 >로 바꾼 사본에서 경계값 검사가 실패하는지 확인했습니다."
+  "reviewStatus": "source-audited",
+  "reviewScope": "리팩터링의 정의와 Java 수치 비교 연산자 명세를 확인했습니다. Zulu OpenJDK 21.0.1에서 전후 메서드를 각각 16개 기대값과 대조하고, 면제 조건을 >로 바꾼 사본에서 경계값 검사가 실패하는지 확인했습니다.",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ Zulu OpenJDK 21.0.1에서 두 메서드 모두 표의 16개 기대값과 일치�
 ## 관련 글
 
 - [Java Early Return 패턴 — 중첩 if에서 실패 조건 먼저 처리하기](/ko/posts/2026-12-02-java-early-return/)
+
+## 참고 자료
+
+- [Martin Fowler의 리팩터링 정의](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Java 언어 명세의 수치 비교 연산자](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)

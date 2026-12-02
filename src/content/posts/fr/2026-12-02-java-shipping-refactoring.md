@@ -15,8 +15,12 @@
     "refactoring"
   ],
   "reviewedAt": "2026-12-02",
-  "reviewStatus": "revised",
-  "reviewScope": "Les résultats des deux méthodes ont été comparés aux 16 valeurs attendues sous Zulu OpenJDK 21.0.1. Une copie de la méthode modifiée avec > a échoué au seuil."
+  "reviewStatus": "source-audited",
+  "reviewScope": "La définition du refactoring et la spécification Java des comparaisons numériques ont été vérifiées. Les résultats des deux méthodes ont été comparés aux 16 valeurs attendues sous Zulu OpenJDK 21.0.1. Une copie de la méthode modifiée avec > a échoué au seuil.",
+  "reviewSources": [
+    "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1"
+  ]
 }
 ---
 
@@ -119,3 +123,8 @@ Dans le code existant, conservez la signature d’API utilisée par les appelant
 ## À lire aussi
 
 - [Retour anticipé en Java — Traiter les échecs avant les if imbriqués](/fr/posts/2026-12-02-java-early-return/)
+
+## Sources
+
+- [Définition du refactoring selon Martin Fowler](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Opérateurs de comparaison numérique dans la spécification du langage Java](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.20.1)
