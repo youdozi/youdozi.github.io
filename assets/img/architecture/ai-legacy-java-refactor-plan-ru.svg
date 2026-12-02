@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" viewBox="0 0 392 250" width="392" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">Заказ отменён, срок истёк</title>
+  <desc id="desc">Если заказ уже отменён и срок истёк, проверка статуса первой даёт ALREADY_CANCELLED. Если сначала проверить срок, в этом примере получится DEADLINE_EXCEEDED.</desc>
+  <rect width="392" height="250" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g fill="none" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M196 58v26H4v58h7"/>
+    <path d="M196 58v26H388v131h-7"/>
+  </g>
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <rect x="12" y="12" width="368" height="46" rx="7" fill="#234b64"/>
+    <text x="196" y="41" fill="#fff" font-size="16" font-weight="700">Заказ отменён, срок истёк</text>
+    <rect x="12" y="115" width="368" height="54" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="196" y="137" fill="#183a50" font-size="15">Текущий порядок проверок</text>
+    <text x="196" y="157" fill="#183a50" font-size="14" font-family="monospace">ALREADY_CANCELLED</text>
+    <rect x="12" y="193" width="368" height="45" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="196" y="211" fill="#183a50" font-size="15">Сначала проверка срока</text>
+    <text x="196" y="229" fill="#183a50" font-size="14" font-family="monospace">DEADLINE_EXCEEDED</text>
+  </g>
+</svg>
