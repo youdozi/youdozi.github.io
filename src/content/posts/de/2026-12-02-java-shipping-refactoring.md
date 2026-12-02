@@ -44,12 +44,16 @@ Zuerst wird die Grundgebühr bestimmt, anschließend der Zuschlag anhand des Lie
 
 Jede Tabellenzelle enthält die erwarteten Versandkosten für die entsprechenden Eingaben. Alle Beträge sind in koreanischen Won angegeben.
 
+<div style="overflow-wrap: normal">
+
 | Bestellwert | Ohne Mitgliedschaft · Standard | Ohne Mitgliedschaft · abgelegen | Mitglied · Standard | Mitglied · abgelegen |
 | --- | ---: | ---: | ---: | ---: |
 | 0 | 3.000 | 7.000 | 3.000 | 7.000 |
 | 49.999 | 3.000 | 7.000 | 3.000 | 7.000 |
 | 50.000 | 3.000 | 7.000 | 0 | 4.000 |
 | 50.001 | 3.000 | 7.000 | 0 | 4.000 |
+
+</div>
 
 Den folgenden Code als `ShippingFeeDemo.java` speichern und mit JDK 21 ausführen. `main` vergleicht für alle 16 Eingaben aus der Tabelle beide Rückgabewerte mit dem jeweiligen Erwartungswert.
 

@@ -44,12 +44,16 @@ Primero se determina la tarifa base, después el recargo según el destino y, po
 
 Cada celda contiene el coste de envío esperado para sus entradas. Todos los importes se expresan en wones surcoreanos.
 
+<div style="overflow-wrap: normal">
+
 | Importe del pedido | No miembro · zona estándar | No miembro · zona remota | Miembro · zona estándar | Miembro · zona remota |
 | --- | ---: | ---: | ---: | ---: |
 | 0 | 3000 | 7000 | 3000 | 7000 |
 | 49 999 | 3000 | 7000 | 3000 | 7000 |
 | 50 000 | 3000 | 7000 | 0 | 4000 |
 | 50 001 | 3000 | 7000 | 0 | 4000 |
+
+</div>
 
 Guarda el código siguiente como `ShippingFeeDemo.java` y ejecútalo con JDK 21. Para cada uno de los 16 casos de la tabla, `main` compara lo que devuelve cada método con el importe esperado.
 

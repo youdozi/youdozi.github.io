@@ -44,12 +44,16 @@ On détermine d’abord les frais de base, puis le supplément selon la destinat
 
 Chaque cellule donne les frais de livraison attendus pour les entrées correspondantes. Tous les montants sont en wons sud-coréens.
 
+<div style="overflow-wrap: normal">
+
 | Montant de la commande | Non-membre · zone standard | Non-membre · zone éloignée | Membre · zone standard | Membre · zone éloignée |
 | --- | ---: | ---: | ---: | ---: |
 | 0 | 3 000 | 7 000 | 3 000 | 7 000 |
 | 49 999 | 3 000 | 7 000 | 3 000 | 7 000 |
 | 50 000 | 3 000 | 7 000 | 0 | 4 000 |
 | 50 001 | 3 000 | 7 000 | 0 | 4 000 |
+
+</div>
 
 Enregistrez le code suivant sous `ShippingFeeDemo.java` et exécutez-le avec le JDK 21. Pour chacune des 16 entrées du tableau, `main` compare la valeur renvoyée par chaque méthode aux frais attendus.
 

@@ -44,12 +44,16 @@ First determine the base fee, then determine the surcharge from the destination 
 
 Each cell gives the expected shipping fee for its inputs. All amounts are in Korean won.
 
+<div style="overflow-wrap: normal">
+
 | Subtotal | Non-member · standard | Non-member · remote | Member · standard | Member · remote |
 | --- | ---: | ---: | ---: | ---: |
 | 0 | 3,000 | 7,000 | 3,000 | 7,000 |
 | 49,999 | 3,000 | 7,000 | 3,000 | 7,000 |
 | 50,000 | 3,000 | 7,000 | 0 | 4,000 |
 | 50,001 | 3,000 | 7,000 | 0 | 4,000 |
+
+</div>
 
 Save the code below as `ShippingFeeDemo.java` and run it with JDK 21. For each of the 16 inputs in the table, `main` compares the result of each method against the expected fee.
 
