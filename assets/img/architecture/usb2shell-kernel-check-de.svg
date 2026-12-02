@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="de" viewBox="0 0 392 228" width="392" height="228" role="img" aria-labelledby="title">
+  <title id="title">Prüfablauf. Angaben zur Distribution und zum laufenden Kernel auslesen und mit dem Sicherheitshinweis abgleichen. Bei Bedarf patchen und neu starten, dann Kernel und wesentliche Gerätefunktionen prüfen.</title>
+  <rect width="392" height="228" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">
+    <rect x="12" y="12" width="368" height="36" rx="7" fill="#234b64"/>
+    <text x="196" y="35" fill="#fff">Distribution und Kernel ermitteln</text>
+    <path d="M196 49v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="68" width="368" height="36" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="196" y="91" fill="#183a50">Sicherheitshinweis zum Paket prüfen</text>
+    <path d="M196 105v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="124" width="368" height="36" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="196" y="147" fill="#183a50">Bei Bedarf patchen und neu starten</text>
+    <path d="M196 161v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="180" width="368" height="36" rx="7" fill="#234b64"/>
+    <text x="196" y="203" fill="#fff">Kernel und Gerätefunktionen prüfen</text>
+  </g>
+</svg>
