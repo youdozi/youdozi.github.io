@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 360 318" width="360" height="318" role="img" aria-labelledby="title">
+  <title id="title">Docker 엔진 확인부터 전용 프로필 시작, NGINX 배포와 HTTP 확인, 이미지 교체 및 롤백까지의 흐름. 세 배포 단계에서 Pod가 준비되면 이미지 태그를 확인합니다.</title>
+  <rect width="360" height="318" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">
+    <rect x="12" y="12" width="336" height="34" rx="7" fill="#234b64" stroke="#829dae"/>
+    <text x="180" y="34" fill="#fff">Docker 확인 → 프로필 시작</text>
+    <path d="M180 47v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="64" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="86" fill="#183a50">YAML 적용 → 두 Pod 준비</text>
+    <path d="M180 99v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="116" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="138" fill="#183a50">포트 포워딩 → GET /</text>
+    <path d="M180 151v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="168" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="190" fill="#183a50">초기 이미지 확인 → 1.30.0</text>
+    <path d="M180 203v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="220" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="242" fill="#183a50">1.30.1로 교체 → 이미지 확인</text>
+    <path d="M180 255v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="272" width="336" height="34" rx="7" fill="#234b64" stroke="#829dae"/>
+    <text x="180" y="294" fill="#fff">1.30.0으로 롤백 → 이미지 확인</text>
+  </g>
+</svg>

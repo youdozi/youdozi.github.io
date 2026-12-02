@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="hi" viewBox="0 0 360 318" width="360" height="318" role="img" aria-labelledby="title">
+  <title id="title">Docker की जाँच, अलग प्रोफ़ाइल शुरू करना, NGINX डिप्लॉय करना, HTTP रिस्पॉन्स देखना, इमेज अपडेट करना और फिर वापस लौटना। हर डिप्लॉयमेंट चरण में Pod तैयार होने पर इमेज टैग जाँचें।</title>
+  <rect width="360" height="318" rx="12" fill="#eef4f7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4b697b"/></marker>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">
+    <rect x="12" y="12" width="336" height="34" rx="7" fill="#234b64" stroke="#829dae"/>
+    <text x="180" y="34" fill="#fff">Docker जाँचें → प्रोफ़ाइल शुरू करें</text>
+    <path d="M180 47v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="64" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="86" fill="#183a50">YAML लागू करें → दो Pod तैयार</text>
+    <path d="M180 99v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="116" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="138" fill="#183a50">पोर्ट फ़ॉरवर्ड करें → GET /</text>
+    <path d="M180 151v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="168" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="190" fill="#183a50">शुरुआती इमेज जाँचें → 1.30.0</text>
+    <path d="M180 203v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="220" width="336" height="34" rx="7" fill="#fff" stroke="#829dae"/>
+    <text x="180" y="242" fill="#183a50">1.30.1 पर अपडेट → इमेज जाँचें</text>
+    <path d="M180 255v16" stroke="#4b697b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="12" y="272" width="336" height="34" rx="7" fill="#234b64" stroke="#829dae"/>
+    <text x="180" y="294" fill="#fff">1.30.0 पर लौटें → इमेज जाँचें</text>
+  </g>
+</svg>
