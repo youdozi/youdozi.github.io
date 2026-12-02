@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-La VM Linux de Docker Desktop permet de répéter le remplacement d’une image Spring Boot et le retour à la version précédente. Enregistrez les digests des deux images poussées vers un registre local, puis lancez `0.9.0 → 1.0.0 → 0.9.0` dans un même projet Compose. À chaque étape, vérifiez l’état de santé donné par Actuator et la version exacte renvoyée par l’application. Reprenez Java 21, Maven, Actuator et le Dockerfile multiétape de [l’exemple de déploiement Spring Boot précédent](/fr/posts/2026-12-01-spring-boot-docker-deploy/).
+Dans la VM Linux de Docker Desktop, répétez le remplacement et le retour arrière d’une image Spring Boot dans le même projet Compose, à partir des digests de deux images envoyées à un registre local. La répétition réussit si Actuator indique `UP` et si l’application renvoie la version exacte à chaque étape de `0.9.0 → 1.0.0 → 0.9.0`. La vérification effectuée portait sur la configuration Compose sous macOS ARM64. Vérifiez le démarrage après redémarrage sur une VM Linux distincte, puis le TLS réel et les services externes en préproduction. Préparez Java 21, Maven, Actuator et le Dockerfile multi-étapes à partir de [l’exemple de déploiement Spring Boot précédent](/fr/posts/2026-12-01-spring-boot-docker-deploy/).
 
 ![Construire deux images de version et les pousser vers le registre local. Enregistrer les digests du push, lancer Compose pull puis up et vérifier l’état de santé et la version. Après le remplacement, répéter avec le digest précédent.](/assets/img/architecture/spring-docker-rehearsal-fr.svg)
 

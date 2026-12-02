@@ -18,7 +18,7 @@ reviewSources:
   - "https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html"
 ---
 
-Treat rollback as a compatibility test against the migrated database. PostgreSQL keeps the committed schema when you switch back to the old Spring Boot build. Before release, write a row with the new app, then use the exact rollback build to read and update that same row. Verify the stored value and any derived value after the update. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Rolling back the Spring Boot image leaves PostgreSQL’s committed schema and data in place. Approve the rollback only after the exact old build can read and update a row written by the new app against that migrated database, and the update produces the expected stored and derived values. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## Two migrations, two outcomes
 
@@ -60,6 +60,6 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-The lab establishes local compatibility for these operations. Production lock and rewrite impact, large tables, backup restores, and zero downtime were outside the test scope.
+The lab establishes local compatibility for these operations. Production lock and rewrite impact, large tables, backup restores, and zero downtime were outside the test scope. [Rehearse switching the app image by digest](../2026-12-02-spring-docker-rehearsal/)
 
 I sell the rollback kit for US$15. It includes the full local lab, two HTTP integration tests, and an editable release checklist. [View the rollback kit](https://dozi3.gumroad.com/l/cldhfl?utm_source=youdozi-blog&utm_medium=article&utm_campaign=rollback-readiness-kit&utm_content=spring-postgres-rollback-en)

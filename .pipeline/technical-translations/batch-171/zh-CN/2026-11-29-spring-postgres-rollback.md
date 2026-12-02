@@ -6,11 +6,11 @@
   "title": "如何验证 PostgreSQL 架构变更后的 Spring Boot 回滚",
   "description": "将实际的回滚构建连接到迁移后的 PostgreSQL，确认旧版应用能读取和更新新版写入的记录，并检查派生值。",
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
 }
 ---
 
-把回滚当作针对迁移后数据库的兼容性测试。即使切回旧的 Spring Boot 构建，PostgreSQL 仍会保留已提交的架构。发布前先用新版写入一行，再用实际的回滚构建读取并更新同一行。更新后检查存储值和派生值。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+回滚 Spring Boot 镜像后，PostgreSQL 中已提交的模式和数据仍然保留。用实际要回滚到的旧版构建连接迁移后的数据库，读取并更新新版应用写入的一行。只有读写成功，且更新后的存储值与派生值都符合预期，才应批准回滚。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## 两种迁移，两种结果
 
@@ -52,4 +52,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-这次实验只验证了这些操作在本地环境中的兼容性。生产环境中的锁和表重写影响、大表、备份恢复以及零停机均不在测试范围内。
+这次实验只验证了这些操作在本地环境中的兼容性。生产环境中的锁和表重写影响、大表、备份恢复以及零停机均不在测试范围内。 [演练按摘要切换应用镜像](../2026-12-02-spring-docker-rehearsal/)

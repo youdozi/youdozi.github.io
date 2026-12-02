@@ -19,11 +19,12 @@
   "reviewScope": "Java 언어 명세의 return 구문을 확인했고, Zulu OpenJDK 21.0.1에서 두 메서드를 다섯 기대값과 대조했습니다.",
   "reviewSources": [
     "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-주문을 취소할 수 없는 이유를 메서드 앞부분에서 반환하면, 중첩된 `if` 안을 따라가지 않고 위에서 아래로 취소 조건을 읽을 수 있습니다. Early return(조기 반환)은 메서드 끝에 이르기 전에 `return`으로 빠져나오는 방식입니다. 가드 절(guard clause)은 다음 단계로 진행할 수 없는 조건을 처리하는 절입니다. 이 예제에서는 각 가드 절이 취소를 거절하는 이유를 바로 반환합니다. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+Java 주문 취소 메서드의 중첩을 가드 절로 줄이려면 실패를 기존 순서대로 확인하세요. 주문 없음, 결제 전, 배송 완료 순이고, `PENDING`인데 이미 배송된 주문도 `NOT_PAID`를 반환해야 합니다. **조기 반환**은 메서드 끝에 도달하기 전에 빠져나가는 방식입니다. **가드 절**은 다음 단계로 진행할 수 없는 조건을 만나면 이렇게 반환합니다. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## 중첩 `if`를 가드 절로 바꾸기
 

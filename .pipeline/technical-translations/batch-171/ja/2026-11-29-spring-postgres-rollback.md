@@ -6,11 +6,11 @@
   "title": "PostgreSQL のスキーマ変更後に Spring Boot のロールバックを検証する方法",
   "description": "移行済みの PostgreSQL に実際のロールバック用ビルドをつなぎ、新版が書いた行を旧版で読み取って更新し、派生値も確認します。",
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
 }
 ---
 
-移行済みのデータベースに旧版アプリをつなぎ、ロールバック時の互換性を確認します。Spring Boot アプリを旧ビルドに戻しても、PostgreSQL にはコミット済みのスキーマが残ります。リリース前に新版で行を書き込み、実際にロールバックで使うビルドで同じ行を読み取って更新します。更新後は保存値と派生値を確認します。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Spring Bootのイメージを戻しても、PostgreSQLでコミット済みのスキーマとデータは残ります。移行済みのデータベース上で、新しいアプリが書いた行を実際にロールバックで使うビルドで読み取り、更新してください。更新後の保存値と派生値がどちらも期待どおりの場合にロールバックを承認します。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## 二つのマイグレーションとその結果
 
@@ -52,4 +52,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-この実験で確認したのは、これらの操作がローカル環境で互換性を保つことです。本番環境でのロックやテーブル書き換えの影響、大規模テーブル、バックアップからの復元、無停止はテスト対象外でした。
+この実験で確認したのは、これらの操作がローカル環境で互換性を保つことです。本番環境でのロックやテーブル書き換えの影響、大規模テーブル、バックアップからの復元、無停止はテスト対象外でした。 [ダイジェストでアプリのイメージを切り替える練習](../2026-12-02-spring-docker-rehearsal/)

@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-Docker Desktop의 Linux VM에서 Spring Boot 이미지 교체와 복구를 연습할 수 있습니다. 로컬 레지스트리에 푸시한 두 이미지의 다이제스트를 저장하고, 한 Compose 프로젝트에서 `0.9.0 → 1.0.0 → 0.9.0` 순서로 실행합니다. 각 단계에서 Actuator 헬스와 앱이 돌려주는 정확한 버전을 함께 확인합니다. [앞 글의 Spring Boot 배포 예제](/ko/posts/2026-12-01-spring-boot-docker-deploy/)에서 Java 21, Maven, Actuator와 멀티스테이지 Dockerfile을 가져옵니다.
+Docker Desktop의 Linux VM에서 로컬 레지스트리에 올린 Spring Boot 이미지 두 개의 다이제스트로 같은 Compose 프로젝트의 교체와 롤백을 연습합니다. `0.9.0 → 1.0.0 → 0.9.0` 각 단계에서 Actuator가 `UP`을 보고하고 앱이 정확한 버전을 반환해야 통과입니다. 실제로 확인한 범위는 macOS ARM64의 Compose 설정입니다. 재부팅 후 시작은 별도 Linux VM에서, 실제 TLS와 외부 서비스 연결은 스테이징에서 확인합니다. Java 21, Maven, Actuator와 멀티스테이지 Dockerfile은 [앞 글의 Spring Boot 배포 예제](/ko/posts/2026-12-01-spring-boot-docker-deploy/)에서 준비합니다.
 
 ![두 릴리스 이미지를 빌드하고 로컬 레지스트리에 푸시합니다. 푸시 다이제스트를 저장하고 Compose pull과 up을 실행한 뒤 헬스와 버전을 확인합니다. 교체 뒤에는 직전 다이제스트로 같은 절차를 반복합니다.](/assets/img/architecture/spring-docker-rehearsal-ko.svg)
 

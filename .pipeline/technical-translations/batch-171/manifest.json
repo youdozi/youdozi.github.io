@@ -29,11 +29,11 @@
       "translationKey": "2026-11-29-spring-postgres-rollback",
       "source": {
         "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+        "sha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-171/zh-CN/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "084b135c433d157fa16cce13bf8753d1ad0554e4770f3fb945a24e39755abfca"
+        "sha256": "d423be097003e89e079698ad0c5e02f06654c9e324c021c9e710f3c7e3973fa8"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-171/zh-CN/2026-11-29-spring-postgres-rollback.svg",
@@ -50,11 +50,11 @@
       "translationKey": "2026-11-29-spring-postgres-rollback",
       "source": {
         "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+        "sha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-171/ja/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "562aa963478f80a21f1baa9d1c6150999cf9d84f853afb8e77a600b550a3c418"
+        "sha256": "b28423ae10c18244b362ffdeefafd856ecf06f00262cfa3446b2e9c827bc9d9f"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-171/ja/2026-11-29-spring-postgres-rollback.svg",
@@ -71,11 +71,11 @@
       "translationKey": "2026-11-29-spring-postgres-rollback",
       "source": {
         "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+        "sha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-171/de/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "91437dc7d6a66bb76dfe5e9fe208a09b2cde8ac39d2d5e3e2e0853d6155dbf08"
+        "sha256": "53b44a094a64c781da5f7520039445c217f6045a585ffb86acc6107278ad0b55"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-171/de/2026-11-29-spring-postgres-rollback.svg",
@@ -92,11 +92,11 @@
       "translationKey": "2026-11-29-spring-postgres-rollback",
       "source": {
         "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+        "sha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-171/fr/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "eb7937e8766616bce0b44f9816648b95f79548398d3fcbd87108343085e2466d"
+        "sha256": "72460d2023fe960eba0b9f4f39588214421f36d1fb1735ed455ad87c19f70b11"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-171/fr/2026-11-29-spring-postgres-rollback.svg",
@@ -113,11 +113,11 @@
       "translationKey": "2026-11-29-spring-postgres-rollback",
       "source": {
         "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+        "sha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-171/ru/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "0505e01bfdcebf48e2f84e52e6d2f67a8e3a9e65a870b7b5d22a550064e3e62d"
+        "sha256": "537aab2599e105912f4699b2a60b21d1e9b65e7f1ec0af997715e837b73826cd"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-171/ru/2026-11-29-spring-postgres-rollback.svg",
@@ -134,11 +134,11 @@
       "translationKey": "2026-11-29-spring-postgres-rollback",
       "source": {
         "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+        "sha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-171/es/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "ade9bc0ce2868998b0caa09fa69ee48198414b391ec7b6a132c8b456a0baba0a"
+        "sha256": "5cef19764bcf0857b9711190370d0e7f307a50dad56726d9d9e5b61a8ba8ed7e"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-171/es/2026-11-29-spring-postgres-rollback.svg",
@@ -155,11 +155,11 @@
       "translationKey": "2026-11-29-spring-postgres-rollback",
       "source": {
         "path": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+        "sha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-171/hi/2026-11-29-spring-postgres-rollback.md",
-        "sha256": "ce3090b742caf0c627c25867f2e266182a1d94d06a0ff0df137441165d8cb3ff"
+        "sha256": "e196c910c6a9d968bb977dd2350c366f13780f5cd308c6e152eef9539f6ce375"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-171/hi/2026-11-29-spring-postgres-rollback.svg",

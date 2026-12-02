@@ -19,11 +19,12 @@
   "reviewScope": "Java 言語仕様の return 文を確認し、Zulu OpenJDK 21.0.1 で両メソッドの結果を5つの期待値と照合しました。",
   "reviewSources": [
     "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-注文をキャンセルできない理由をメソッドの前半で返すと、判定を上から順に読めます。早期リターン（early return）は、メソッドの末尾に達する前に `return` で抜ける書き方です。ガード節（guard clause）は、次の処理に進めない条件を扱う節です。この例では、各ガード節がキャンセルを拒否する理由をその場で返します。 [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+Javaの注文キャンセル処理をガード節で平坦にする場合は、注文なし、未払い、発送済みの順で確認し、最初に該当した理由を返します。発送済みと記録されていても、`PENDING`の注文は引き続き`NOT_PAID`を返します。**早期リターン**はメソッドの末尾まで進む前に処理を終える方法です。**ガード節**は次の処理に進めない条件で早期リターンします。 [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## ネストした `if` をガード節に変える
 

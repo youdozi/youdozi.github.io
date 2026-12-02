@@ -19,11 +19,12 @@
   "reviewScope": "Checked the Java Language Specification for return and ran both methods against five expected results on Zulu OpenJDK 21.0.1.",
   "reviewSources": [
     "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-Returning the reason an order cannot be canceled near the start of the method lets you read the checks from top to bottom. An **early return** uses `return` to exit a method before reaching its end. A **guard clause** handles a condition that prevents execution from proceeding to the next step. Here, each guard clause immediately returns a reason to reject the cancellation. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+Use guard clauses to flatten this Java cancellation method while keeping the first failure in the same order: missing order, unpaid order, then shipped order. In particular, a `PENDING` order already marked as shipped must still return `NOT_PAID`. An **early return** exits the method before its end. A **guard clause** uses that exit to handle a condition that prevents the next step. [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## Replace nested `if` statements with guard clauses
 

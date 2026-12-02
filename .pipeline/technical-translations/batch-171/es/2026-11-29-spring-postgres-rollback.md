@@ -6,11 +6,11 @@
   "title": "Cómo verificar la reversión de Spring Boot tras cambiar el esquema de PostgreSQL",
   "description": "Prueba la compilación exacta que usarás para revertir contra PostgreSQL ya migrado. Comprueba que la versión anterior lee y actualiza una fila de la nueva y verifica su valor derivado.",
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801"
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9"
 }
 ---
 
-Trata la reversión como una prueba de compatibilidad con la base de datos migrada. PostgreSQL conserva el esquema confirmado cuando vuelves a la compilación anterior de Spring Boot. Antes de publicar, escribe una fila con la aplicación nueva, y lee y actualiza esa misma fila con la compilación exacta prevista para la reversión. Comprueba el valor guardado y el derivado después de actualizar. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Revertir la imagen de Spring Boot conserva el esquema y los datos confirmados en PostgreSQL. Aprueba la reversión solo si la compilación anterior exacta puede leer y actualizar, en la base migrada, una fila escrita por la app nueva y la actualización produce los valores almacenado y derivado esperados. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## Dos migraciones, dos resultados
 
@@ -52,4 +52,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-El laboratorio demuestra la compatibilidad local de estas operaciones. Las pruebas no cubrieron el impacto de los bloqueos y las reescrituras de tablas en producción, las tablas grandes, la restauración de copias de seguridad ni la ausencia de tiempo de inactividad.
+El laboratorio demuestra la compatibilidad local de estas operaciones. Las pruebas no cubrieron el impacto de los bloqueos y las reescrituras de tablas en producción, las tablas grandes, la restauración de copias de seguridad ni la ausencia de tiempo de inactividad. [Ensayar el cambio de imagen de la aplicación por digest](../2026-12-02-spring-docker-rehearsal/)

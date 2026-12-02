@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-In der Linux-VM von Docker Desktop lässt sich der Austausch eines Spring-Boot-Images samt Rollback proben. Zwei Images in eine lokale Registry pushen, ihre Digests speichern und im selben Compose-Projekt nacheinander `0.9.0 → 1.0.0 → 0.9.0` starten. Bei jedem Start den Actuator-Health-Endpunkt und die genaue Versionsantwort der Anwendung prüfen. Java 21, Maven, Actuator und das mehrstufige Dockerfile stammen aus dem [vorigen Spring-Boot-Deployment-Beispiel](/de/posts/2026-12-01-spring-boot-docker-deploy/).
+Proben Sie in der Linux-VM von Docker Desktop den Austausch und Rollback eines Spring-Boot-Images im selben Compose-Projekt. Verwenden Sie die Digests zweier Images aus einer lokalen Registry. Die Probe gelingt, wenn Actuator in jedem Schritt von `0.9.0 → 1.0.0 → 0.9.0` den Status `UP` meldet und die App exakt die jeweilige Version zurückgibt. Auf macOS ARM64 wurde die Compose-Konfiguration geprüft. Der Start nach einem Neustart ist auf einer separaten Linux-VM zu prüfen, echtes TLS und externe Dienste in der Staging-Umgebung. Java 21, Maven, Actuator und das mehrstufige Dockerfile stammen aus diesem Beispiel: [vorigen Spring-Boot-Deployment-Beispiel](/de/posts/2026-12-01-spring-boot-docker-deploy/).
 
 ![Zwei Release-Images bauen und in die lokale Registry pushen. Die ausgegebenen Digests speichern, Compose pull und up ausführen und Health und Version prüfen. Nach dem Austausch mit dem vorherigen Digest wiederholen.](/assets/img/architecture/spring-docker-rehearsal-de.svg)
 

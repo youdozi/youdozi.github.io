@@ -17,12 +17,12 @@
     "rollback"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801",
-  "draftSha256": "084b135c433d157fa16cce13bf8753d1ad0554e4770f3fb945a24e39755abfca",
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9",
+  "draftSha256": "d423be097003e89e079698ad0c5e02f06654c9e324c021c9e710f3c7e3973fa8",
   "manifestPath": ".pipeline/technical-translations/batch-171/manifest.json",
-  "manifestSha256": "2cf1ff1827caecf1db111635b7a9571743442fd6b86c437f096d11bcc2e625a3",
+  "manifestSha256": "59de271265a6f906f1c2b562083f0526491b57b3cd98aa49567791adc3f48a01",
   "publishedAt": "2026-11-29T13:12:20.818Z",
-  "updatedAt": "2026-12-01T01:10:36.493Z",
+  "updatedAt": "2026-12-02T00:51:50Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -33,7 +33,7 @@
 }
 ---
 
-把回滚当作针对迁移后数据库的兼容性测试。即使切回旧的 Spring Boot 构建，PostgreSQL 仍会保留已提交的架构。发布前先用新版写入一行，再用实际的回滚构建读取并更新同一行。更新后检查存储值和派生值。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+回滚 Spring Boot 镜像后，PostgreSQL 中已提交的模式和数据仍然保留。用实际要回滚到的旧版构建连接迁移后的数据库，读取并更新新版应用写入的一行。只有读写成功，且更新后的存储值与派生值都符合预期，才应批准回滚。 [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## 两种迁移，两种结果
 
@@ -75,4 +75,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-这次实验只验证了这些操作在本地环境中的兼容性。生产环境中的锁和表重写影响、大表、备份恢复以及零停机均不在测试范围内。
+这次实验只验证了这些操作在本地环境中的兼容性。生产环境中的锁和表重写影响、大表、备份恢复以及零停机均不在测试范围内。 [演练按摘要切换应用镜像](../2026-12-02-spring-docker-rehearsal/)

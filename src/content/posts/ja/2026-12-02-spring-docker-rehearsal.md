@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-Docker Desktop の Linux VM で、Spring Boot イメージの差し替えとロールバックを練習できます。ローカルレジストリにプッシュした 2 つのイメージのダイジェストを記録し、同じ Compose プロジェクトで `0.9.0 → 1.0.0 → 0.9.0` の順に起動します。毎回、Actuator のヘルスとアプリが返すバージョンが期待どおりかを確認します。[前回の Spring Boot デプロイ例](/ja/posts/2026-12-01-spring-boot-docker-deploy/)の Java 21、Maven、Actuator、マルチステージ Dockerfile を使います。
+Docker DesktopのLinux VMで、ローカルレジストリにプッシュした2つのSpring Bootイメージのダイジェストを使い、同じComposeプロジェクト内で入れ替えとロールバックを練習します。`0.9.0 → 1.0.0 → 0.9.0`の各段階でActuatorが`UP`を示し、アプリが正確なバージョンを返せば成功です。実際に確認したのはmacOS ARM64でのCompose設定です。再起動後の起動は別のLinux VMで、実際のTLSと外部サービスへの接続はステージングで確認します。Java 21、Maven、Actuator、マルチステージDockerfileは[前回の Spring Boot デプロイ例](/ja/posts/2026-12-01-spring-boot-docker-deploy/)で準備します。
 
 ![2 つのリリースイメージをビルドしてローカルレジストリにプッシュします。ダイジェストを保存し、Compose の pull と up を実行した後、ヘルスとバージョンを確認します。差し替え後は直前のダイジェストで繰り返します。](/assets/img/architecture/spring-docker-rehearsal-ja.svg)
 

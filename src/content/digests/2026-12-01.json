@@ -13,10 +13,10 @@
       "editions": {
         "en": {
           "title": "Spring AI 2.1.0 DecisionModel and BootUI 2.6.0",
-          "summary": "The 12/1 This Week in Spring roundup highlighted DecisionModel after Spring AI 2.1.0 reached GA on 11/20 and the Spring AI team published its API walkthrough on 11/26. DecisionModel evaluates several questions about the same input in a single call using predefined yes/no, choice, or score answers, for example to classify and route support tickets, with per-option and per-level probabilities available when the provider returns them. BootUI 2.6.0, released on 11/27, updates a separate project's local developer console for Spring Boot so recorded-request investigations retain saved filters, and removes offline CLI archive commands in favor of the running app's browser UI or REST endpoints.",
+          "summary": "The 12/1 Spring roundup highlighted DecisionModel, which shipped with Spring AI 2.1.0 GA on 11/20 and got an API walkthrough on 11/26. The API answers multiple yes/no, choice, or score questions about the same input in a single call, for example to classify and route support tickets. Check which inputs your provider accepts. Option and score-level probabilities depend on what the provider returns. BootUI 2.6.0, a separate local developer console for Spring Boot released on 11/27, keeps saved filters for recorded requests and replaces offline CLI archive commands with the running app’s browser UI or REST endpoints. This release updates its Spring Boot baseline to 4.2.0.",
           "claims": [
             {
-              "text": "The 12/1 This Week in Spring roundup highlighted DecisionModel after Spring AI 2.1.0 reached GA on 11/20 and the Spring AI team published its API walkthrough on 11/26.",
+              "text": "The 12/1 Spring roundup highlighted DecisionModel, which shipped with Spring AI 2.1.0 GA on 11/20 and got an API walkthrough on 11/26.",
               "evidence": [
                 {
                   "document_id": 0,
@@ -33,7 +33,7 @@
               ]
             },
             {
-              "text": "DecisionModel evaluates several questions about the same input in a single call using predefined yes/no, choice, or score answers, for example to classify and route support tickets, with per-option and per-level probabilities available when the provider returns them.",
+              "text": "The API answers multiple yes/no, choice, or score questions about the same input in a single call, for example to classify and route support tickets. Check which inputs your provider accepts. Option and score-level probabilities depend on what the provider returns.",
               "evidence": [
                 {
                   "document_id": 2,
@@ -46,11 +46,15 @@
                 {
                   "document_id": 3,
                   "quote": "When the provider reports them, getProbabilities() also has the probability of each level."
+                },
+                {
+                  "document_id": 3,
+                  "quote": "Not every provider supports every kind of input or content part"
                 }
               ]
             },
             {
-              "text": "BootUI 2.6.0, released on 11/27, updates a separate project's local developer console for Spring Boot so recorded-request investigations retain saved filters, and removes offline CLI archive commands in favor of the running app's browser UI or REST endpoints.",
+              "text": "BootUI 2.6.0, a separate local developer console for Spring Boot released on 11/27, keeps saved filters for recorded requests and replaces offline CLI archive commands with the running app’s browser UI or REST endpoints. This release updates its Spring Boot baseline to 4.2.0.",
               "evidence": [
                 {
                   "document_id": 0,
@@ -63,6 +67,10 @@
                 {
                   "document_id": 4,
                   "quote": "Offline CLI archive commands are removed; use the running application's browser or REST endpoints"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "advances to Spring Boot 4.2.0"
                 }
               ]
             }
@@ -83,10 +91,10 @@
         },
         "ko": {
           "title": "Spring AI 2.1.0 DecisionModel과 BootUI 2.6.0",
-          "summary": "Spring AI 2.1.0은 11/20에 정식 출시됐고 Spring AI 팀은 11/26에 DecisionModel API 해설을 공개했으며, 12/1 Spring 주간 글에서 이 API를 소개했습니다. DecisionModel은 같은 입력에 대해 예/아니오·선택형·점수형으로 답이 정해진 여러 질문을 한 번에 평가해, 예를 들어 고객 문의를 분류하고 담당 팀에 배정하는 데 쓸 수 있으며, 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다. 독립 프로젝트인 BootUI는 Spring Boot용 로컬 개발자 콘솔로, 11/27 출시된 2.6.0에서는 기록된 요청을 조사할 때 저장한 필터가 유지되며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트에서 기록을 조회합니다.",
+          "summary": "12/1 Spring 주간 글은 Spring AI 2.1.0과 함께 11/20에 출시됐고 11/26에 API 해설이 공개된 DecisionModel을 소개했습니다. 한 번의 호출로 같은 입력에 대한 예/아니오·선택형·점수형 질문을 평가해 고객 문의 분류와 배정에 쓸 수 있습니다. 제공자가 필요한 입력 형식을 지원하는지 확인하세요. 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다. 별도 Spring Boot 로컬 개발자 콘솔인 BootUI 2.6.0은 11/27에 출시됐습니다. 기록된 요청을 조사할 때 저장한 필터를 유지하며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트를 사용합니다. 이 릴리스에서 프로젝트의 Spring Boot 기준 버전은 4.2.0으로 올라갔습니다.",
           "claims": [
             {
-              "text": "Spring AI 2.1.0은 11/20에 정식 출시됐고 Spring AI 팀은 11/26에 DecisionModel API 해설을 공개했으며, 12/1 Spring 주간 글에서 이 API를 소개했습니다.",
+              "text": "12/1 Spring 주간 글은 Spring AI 2.1.0과 함께 11/20에 출시됐고 11/26에 API 해설이 공개된 DecisionModel을 소개했습니다.",
               "evidence": [
                 {
                   "document_id": 0,
@@ -103,7 +111,7 @@
               ]
             },
             {
-              "text": "DecisionModel은 같은 입력에 대해 예/아니오·선택형·점수형으로 답이 정해진 여러 질문을 한 번에 평가해, 예를 들어 고객 문의를 분류하고 담당 팀에 배정하는 데 쓸 수 있으며, 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다.",
+              "text": "한 번의 호출로 같은 입력에 대한 예/아니오·선택형·점수형 질문을 평가해 고객 문의 분류와 배정에 쓸 수 있습니다. 제공자가 필요한 입력 형식을 지원하는지 확인하세요. 선택지별·점수 단계별 확률은 제공자가 반환할 때 확인할 수 있습니다.",
               "evidence": [
                 {
                   "document_id": 2,
@@ -116,11 +124,15 @@
                 {
                   "document_id": 3,
                   "quote": "When the provider reports them, getProbabilities() also has the probability of each level."
+                },
+                {
+                  "document_id": 3,
+                  "quote": "Not every provider supports every kind of input or content part"
                 }
               ]
             },
             {
-              "text": "독립 프로젝트인 BootUI는 Spring Boot용 로컬 개발자 콘솔로, 11/27 출시된 2.6.0에서는 기록된 요청을 조사할 때 저장한 필터가 유지되며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트에서 기록을 조회합니다.",
+              "text": "별도 Spring Boot 로컬 개발자 콘솔인 BootUI 2.6.0은 11/27에 출시됐습니다. 기록된 요청을 조사할 때 저장한 필터를 유지하며, 오프라인 CLI 아카이브 명령이 제거되어 실행 중인 앱의 브라우저 UI나 REST 엔드포인트를 사용합니다. 이 릴리스에서 프로젝트의 Spring Boot 기준 버전은 4.2.0으로 올라갔습니다.",
               "evidence": [
                 {
                   "document_id": 0,
@@ -133,6 +145,10 @@
                 {
                   "document_id": 4,
                   "quote": "Offline CLI archive commands are removed; use the running application's browser or REST endpoints"
+                },
+                {
+                  "document_id": 4,
+                  "quote": "advances to Spring Boot 4.2.0"
                 }
               ]
             }
@@ -172,8 +188,8 @@
           "sha256": "656138f0d129b86f48b511e55934a9ce9f4ae662c2a31440a1e34d62798d55ea"
         },
         {
-          "url": "https://github.com/jdubois/boot-ui/blob/main/CHANGELOG.md#260---2026-11-27",
-          "sha256": "abe2cd40251b4440480a6a68d61ea69761a7978f77100ecde42c8b34a39a5d4f"
+          "url": "https://raw.githubusercontent.com/jdubois/boot-ui/6efc78d31c08baae0fca7d33b00d464e9970bed6/CHANGELOG.md",
+          "sha256": "31efb3a05b319bc8daadf82068cafde8d235a5895b937a0562f9b8f8fedca7d3"
         }
       ],
       "selection": {

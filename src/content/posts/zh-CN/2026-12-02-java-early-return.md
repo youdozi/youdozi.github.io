@@ -19,11 +19,12 @@
   "reviewScope": "核对了《Java 语言规范》中的 return 语句，并在 Zulu OpenJDK 21.0.1 上用五个预期结果验证了两个方法。",
   "reviewSources": [
     "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-把订单无法取消的原因放在方法开头返回，检查逻辑就能从上往下读。提前返回（early return）是指在执行到方法末尾前，通过 `return` 退出。守卫子句（guard clause）处理无法继续执行下一步的条件。在这个例子中，每个守卫子句都会直接返回拒绝取消的原因。 [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
+用守卫语句减少 Java 订单取消方法的嵌套时，按原顺序返回首个失败原因：订单不存在、未付款、已发货。即使状态为 `PENDING` 的订单已被标记为发货，也应返回 `NOT_PAID`。**提前返回**指在方法末尾之前退出。**守卫语句**在某个条件阻止后续处理时提前返回。 [Java Language Specification §14.17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17)
 
 ## 把嵌套 `if` 改成守卫子句
 

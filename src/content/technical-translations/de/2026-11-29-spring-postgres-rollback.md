@@ -17,12 +17,12 @@
     "rollback"
   ],
   "sourcePath": "src/content/posts/en/2026-11-29-spring-postgres-rollback.md",
-  "sourceSha256": "5e16592d3c6056486db8a4d9e5ff551d8c42926db1f5371bd2653de10f085801",
-  "draftSha256": "91437dc7d6a66bb76dfe5e9fe208a09b2cde8ac39d2d5e3e2e0853d6155dbf08",
+  "sourceSha256": "851077bd4a15521cf7e7916d139df0164e2f71f416b952f3f349d8f779d989d9",
+  "draftSha256": "53b44a094a64c781da5f7520039445c217f6045a585ffb86acc6107278ad0b55",
   "manifestPath": ".pipeline/technical-translations/batch-171/manifest.json",
-  "manifestSha256": "2cf1ff1827caecf1db111635b7a9571743442fd6b86c437f096d11bcc2e625a3",
+  "manifestSha256": "59de271265a6f906f1c2b562083f0526491b57b3cd98aa49567791adc3f48a01",
   "publishedAt": "2026-11-29T13:12:20.818Z",
-  "updatedAt": "2026-12-01T01:10:36.493Z",
+  "updatedAt": "2026-12-02T00:51:50Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -33,7 +33,7 @@
 }
 ---
 
-Prüfen Sie die Kompatibilität des alten Builds mit der migrierten Datenbank. PostgreSQL behält das festgeschriebene Schema bei, wenn Sie zum alten Spring-Boot-Build zurückkehren. Schreiben Sie vor der Bereitstellung mit der neuen App eine Zeile. Lesen und aktualisieren Sie dieselbe Zeile mit genau dem Build, der für das Rollback vorgesehen ist. Prüfen Sie danach den gespeicherten und den abgeleiteten Wert. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
+Beim Rollback des Spring-Boot-Images bleiben das festgeschriebene PostgreSQL-Schema und die vorhandenen Daten erhalten. Geben Sie den Rollback erst frei, wenn genau der vorgesehene alte Build in der migrierten Datenbank eine von der neuen App geschriebene Zeile lesen und ändern kann und sowohl der gespeicherte als auch der abgeleitete Wert danach stimmen. [PostgreSQL 17 COMMIT](https://www.postgresql.org/docs/17/sql-commit.html)
 
 ## Zwei Migrationen, zwei Ergebnisse
 
@@ -75,4 +75,4 @@ SELECT id, name, display_name FROM items WHERE id = 42;
 ROLLBACK;
 ```
 
-Der Versuch zeigt die lokale Kompatibilität bei diesen Zugriffen. Die Auswirkungen von Sperren und Tabellenneuschreibungen in der Produktion, große Tabellen, die Wiederherstellung aus Sicherungen und der Betrieb ohne Ausfallzeit lagen außerhalb des Testumfangs.
+Der Versuch zeigt die lokale Kompatibilität bei diesen Zugriffen. Die Auswirkungen von Sperren und Tabellenneuschreibungen in der Produktion, große Tabellen, die Wiederherstellung aus Sicherungen und der Betrieb ohne Ausfallzeit lagen außerhalb des Testumfangs. [Den Wechsel des App-Images per Digest proben](../2026-12-02-spring-docker-rehearsal/)

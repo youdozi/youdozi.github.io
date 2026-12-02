@@ -29,11 +29,12 @@
     "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
     "https://docs.docker.com/reference/cli/docker/compose/up/",
     "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
-  ]
+  ],
+  "updatedAt": "2026-12-02T00:51:50Z"
 }
 ---
 
-Docker Desktop की Linux VM में Spring Boot इमेज बदलने और रोलबैक का अभ्यास किया जा सकता है। लोकल रजिस्ट्री में पुश की गई दो इमेज के डाइजेस्ट सहेजें और एक ही Compose प्रोजेक्ट में `0.9.0 → 1.0.0 → 0.9.0` क्रम से ऐप चलाएँ। हर चरण में Actuator का हेल्थ स्टेटस और ऐप से लौटने वाला सटीक वर्ज़न जाँचें। [Spring Boot डिप्लॉयमेंट के पिछले उदाहरण](/hi/posts/2026-12-01-spring-boot-docker-deploy/) से Java 21, Maven, Actuator और मल्टीस्टेज Dockerfile लें।
+Docker Desktop की Linux VM में एक ही Compose प्रोजेक्ट में Spring Boot इमेज बदलने और वापस लाने का अभ्यास करें। लोकल रजिस्ट्री में पुश की गई दो इमेज के डाइजेस्ट इस्तेमाल करें। `0.9.0 → 1.0.0 → 0.9.0` के हर चरण में Actuator को `UP` और ऐप को ठीक वही रिलीज़ लौटानी चाहिए। दर्ज जाँच macOS ARM64 पर Compose कॉन्फ़िगरेशन तक सीमित थी। रीबूट के बाद स्टार्टअप अलग Linux VM में और वास्तविक TLS व बाहरी सेवाएँ स्टेजिंग में जाँचें। Java 21, Maven, Actuator और मल्टी-स्टेज Dockerfile के लिए देखें [Spring Boot डिप्लॉयमेंट के पिछले उदाहरण](/hi/posts/2026-12-01-spring-boot-docker-deploy/)
 
 ![दो रिलीज़ की इमेज बनाकर लोकल रजिस्ट्री में पुश करें। पुश से मिले डाइजेस्ट सहेजें, Compose pull और up चलाएँ, फिर हेल्थ और वर्ज़न जाँचें। इमेज बदलने के बाद पिछले डाइजेस्ट से यही क्रम दोहराएँ।](/assets/img/architecture/spring-docker-rehearsal-hi.svg)
 
