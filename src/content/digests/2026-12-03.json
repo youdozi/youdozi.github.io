@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-03",
+  "publishedAt": "2026-12-03T02:11:05.985138+09:00",
+  "articles": [
+    {
+      "id": "bdbb5002d14e08ef",
+      "source": "JetBrains Blog",
+      "url": "https://blog.jetbrains.com/mps/2026/12/mps-2026-2-1-and-other-bug-fix/",
+      "publishedAt": "2026-12-02T12:16:12+00:00",
+      "tags": [
+        "ai",
+        "security"
+      ],
+      "editions": {
+        "en": {
+          "title": "New Bug-Fix Releases for MPS Versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6",
+          "summary": "JetBrains released bug-fix updates for MPS versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6 to mitigate a critical security vulnerability known as CVE-2026-114938 or Java4Shell. Versions 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library while adding various bug fixes and improvements to the Projectional Agent Toolkit.",
+          "claims": [
+            {
+              "text": "JetBrains released bug-fix updates for MPS versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6 to mitigate a critical security vulnerability known as CVE-2026-114938 or Java4Shell.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "New Bug-Fix Releases for MPS Versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "We’ve released updates for all supported MPS versions that mitigate a critical security vulnerability (CVE-2026-114938, also known as Java4Shell)."
+                }
+              ]
+            },
+            {
+              "text": "Versions 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library while adding various bug fixes and improvements to the Projectional Agent Toolkit.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "MPS 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library and bring several important bug fixes and improvements to the Projectional Agent Toolkit."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              0,
+              1
+            ],
+            "conditions": [
+              0
+            ]
+          }
+        },
+        "ko": {
+          "title": "MPS 버전 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, 2025.1.6을 위한 신규 버그 수정 릴리스",
+          "summary": "젯브레인은 CVE-2026-114938 또는 Java4Shell로 알려진 치명적인 보안 취약점을 완화하기 위해 MPS 버전 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, 2025.1.6에 대한 버그 수정 업데이트를 출시했습니다. 버전 2026.2.1 및 2026.1.3은 마켓플레이스 짚 서이너 라이브러리의 보안 문제도 해결하며 프로젝셔널 에이전트 툴킷에 대한 다양한 버그 수정과 개선 사항을 제공합니다.",
+          "claims": [
+            {
+              "text": "젯브레인은 CVE-2026-114938 또는 Java4Shell로 알려진 치명적인 보안 취약점을 완화하기 위해 MPS 버전 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, 2025.1.6에 대한 버그 수정 업데이트를 출시했습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "New Bug-Fix Releases for MPS Versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "We’ve released updates for all supported MPS versions that mitigate a critical security vulnerability (CVE-2026-114938, also known as Java4Shell)."
+                }
+              ]
+            },
+            {
+              "text": "버전 2026.2.1 및 2026.1.3은 마켓플레이스 짚 서이너 라이브러리의 보안 문제도 해결하며 프로젝셔널 에이전트 툴킷에 대한 다양한 버그 수정과 개선 사항을 제공합니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "MPS 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library and bring several important bug fixes and improvements to the Projectional Agent Toolkit."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              0,
+              1
+            ],
+            "conditions": [
+              0
+            ]
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://blog.jetbrains.com/mps/2026/12/mps-2026-2-1-and-other-bug-fix/",
+          "sha256": "b17d4b55780d53ef1e8e4e7a0aad4dc51f96416d7a308e4de0ec55e0deb1a58e"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "adjacent",
+        "priority": "review-soon",
+        "reasons": [
+          "backend-security"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "e8f9fe6932b5870b",
+      "source": "JetBrains Blog",
+      "url": "https://blog.jetbrains.com/kotlin/2026/12/value-classes-in-kotlin-2-5-0-and-beyond/",
+      "publishedAt": "2026-12-02T11:35:32+00:00",
+      "tags": [
+        "java",
+        "data"
+      ],
+      "editions": {
+        "en": {
+          "title": "Value classes in Kotlin 2.5.0 and beyond",
+          "summary": "Kotlin 2.5.0 introduces full value classes in the Alpha stage, providing immutable classes with an unrestricted amount of primary properties. Starting with JDK 28, Kotlin value classes can compile to JVM value classes, reaping all the performance benefits from Project Valhalla. Full value classes and related features are currently in Alpha and are not production-ready, meaning breaking changes are expected.",
+          "claims": [
+            {
+              "text": "Kotlin 2.5.0 introduces full value classes in the Alpha stage, providing immutable classes with an unrestricted amount of primary properties.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Kotlin 2.5.0 brings a long-awaited feature: full value classes ! They are available in the Alpha stage"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "Full value classes are immutable classes with an unrestricted amount of primary properties."
+                }
+              ]
+            },
+            {
+              "text": "Starting with JDK 28, Kotlin value classes can compile to JVM value classes, reaping all the performance benefits from Project Valhalla.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Starting with JDK 28, Kotlin value classes can compile to JVM value classes, reaping all the performance benefits from Project Valhalla."
+                }
+              ]
+            },
+            {
+              "text": "Full value classes and related features are currently in Alpha and are not production-ready, meaning breaking changes are expected.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Warning: Full value classes and related features are still in Alpha . That means they are not production-ready and breaking changes are expected."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0
+            ],
+            "affectedAudience": [
+              0,
+              1
+            ],
+            "conditions": [
+              2
+            ]
+          }
+        },
+        "ko": {
+          "title": "코틀린 2.5.0 및 그 이후의 값 클래스",
+          "summary": "코틀린 2.5.0은 알파 단계로 완전한 값 클래스를 도입하며, 제한 없는 기본 프로퍼티를 가진 불변 클래스를 제공합니다. JDK 28부터 코틀린 값 클래스는 JVM 값 클래스로 컴파일될 수 있어 프로젝트 발할라의 모든 성능 이점을 얻을 수 있습니다. 완전한 값 클래스와 관련 기능은 아직 알파 단계이며 프로덕션 준비가 되지 않았으므로 주요 변경 사항이 예상됩니다.",
+          "claims": [
+            {
+              "text": "코틀린 2.5.0은 알파 단계로 완전한 값 클래스를 도입하며, 제한 없는 기본 프로퍼티를 가진 불변 클래스를 제공합니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Kotlin 2.5.0 brings a long-awaited feature: full value classes ! They are available in the Alpha stage"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "Full value classes are immutable classes with an unrestricted amount of primary properties."
+                }
+              ]
+            },
+            {
+              "text": "JDK 28부터 코틀린 값 클래스는 JVM 값 클래스로 컴파일될 수 있어 프로젝트 발할라의 모든 성능 이점을 얻을 수 있습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Starting with JDK 28, Kotlin value classes can compile to JVM value classes, reaping all the performance benefits from Project Valhalla."
+                }
+              ]
+            },
+            {
+              "text": "완전한 값 클래스와 관련 기능은 아직 알파 단계이며 프로덕션 준비가 되지 않았으므로 주요 변경 사항이 예상됩니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Warning: Full value classes and related features are still in Alpha . That means they are not production-ready and breaking changes are expected."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0
+            ],
+            "affectedAudience": [
+              0,
+              1
+            ],
+            "conditions": [
+              2
+            ]
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://blog.jetbrains.com/kotlin/2026/12/value-classes-in-kotlin-2-5-0-and-beyond/",
+          "sha256": "703f4f64695d5a053ed91fde935212da21bb3d86273b5a4121538ddcf6e5092b"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "direct",
+        "priority": "normal",
+        "reasons": [
+          "jvm-spring"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "baa864350d473af1",
+      "source": "JetBrains Blog",
+      "url": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/",
+      "publishedAt": "2026-12-02T12:15:24+00:00",
+      "tags": [
+        "security"
+      ],
+      "editions": {
+        "en": {
+          "title": "Kotlin 2.5.0 Released",
+          "summary": "JetBrains has officially released Kotlin 2.5.0, bringing stable status to Kotlin/Wasm along with numerous language and standard library updates. The new version adds Java 28 support for Kotlin/JVM and introduces Swift export in Beta with a new DSL for Kotlin/Native.",
+          "claims": [
+            {
+              "text": "JetBrains has officially released Kotlin 2.5.0, bringing stable status to Kotlin/Wasm along with numerous language and standard library updates.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "The Kotlin 2.5.0 release is out and Kotlin/Wasm is Stable! Here are the main highlights: Language: Stable name-based destructuring in only-syntax mode"
+                }
+              ]
+            },
+            {
+              "text": "The new version adds Java 28 support for Kotlin/JVM and introduces Swift export in Beta with a new DSL for Kotlin/Native.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Kotlin/JVM: Support for Java 28. Kotlin/Native : Swift export in Beta with a new DSL."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [],
+            "conditions": []
+          }
+        },
+        "ko": {
+          "title": "코틀린 2.5.0 출시",
+          "summary": "제트브레인즈는 코틀린 2.5.0을 공식 출시하며 코틀린/Wasm을 안정 버전으로 승격하고 다양한 언어 및 표준 라이브러리 업데이트를 포함시켰습니다. 이번 새 버전은 코틀린/JVM을 위한 자바 28 지원을 추가하고 새로운 DSL을 갖춘 베타 버전의 스위프트 내보내기를 코틀린/네이티브에 도입합니다.",
+          "claims": [
+            {
+              "text": "제트브레인즈는 코틀린 2.5.0을 공식 출시하며 코틀린/Wasm을 안정 버전으로 승격하고 다양한 언어 및 표준 라이브러리 업데이트를 포함시켰습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "The Kotlin 2.5.0 release is out and Kotlin/Wasm is Stable! Here are the main highlights: Language: Stable name-based destructuring in only-syntax mode"
+                }
+              ]
+            },
+            {
+              "text": "이번 새 버전은 코틀린/JVM을 위한 자바 28 지원을 추가하고 새로운 DSL을 갖춘 베타 버전의 스위프트 내보내기를 코틀린/네이티브에 도입합니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Kotlin/JVM: Support for Java 28. Kotlin/Native : Swift export in Beta with a new DSL."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [],
+            "conditions": []
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/",
+          "sha256": "c9de73c4473a963cde7813b384386126e2bdad8f1a7730081c32d853364903d9"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "direct",
+        "priority": "normal",
+        "reasons": [
+          "jvm-spring"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    }
+  ]
+}
