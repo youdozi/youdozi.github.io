@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">GraphQL basics — Fetch only the fields an order screen needs</title>
+  <desc id="desc">The detail screen sends OrderDetail with order ID 9001. The server resolves Query.order from the schema and returns the selected fields, including PAID status and a null shipment.</desc>
+  <rect width="420" height="280" rx="16" fill="#f1f5f9"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif">
+    <rect x="12" y="12" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="40" font-size="20" font-weight="700">Request selected fields</text>
+    <text x="210" y="66" font-size="17" font-family="monospace">OrderDetail · {&quot;id&quot;:&quot;9001&quot;}</text>
+    <rect x="12" y="104" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="132" font-size="20" font-weight="700">Resolve the order</text>
+    <text x="210" y="158" font-size="17" font-family="monospace">Query.order(id: ID!)</text>
+    <rect x="12" y="196" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="224" font-size="20" font-weight="700">Return the selected fields</text>
+    <text x="210" y="250" font-size="17" font-family="monospace">data.order · PAID · shipment: null</text>
+  </g>
+  <path d="M210 88v12m-5-5 5 5 5-5M210 180v12m-5-5 5 5 5-5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

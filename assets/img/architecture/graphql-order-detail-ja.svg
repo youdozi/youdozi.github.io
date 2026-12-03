@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">GraphQL入門 — 注文詳細APIで画面に必要なフィールドだけを取得する</title>
+  <desc id="desc">詳細画面が注文ID 9001を指定してOrderDetailを送信します。サーバーはスキーマのQuery.orderを解決し、ステータスPAIDとnullのshipmentを含む選択済みフィールドを返します。</desc>
+  <rect width="420" height="280" rx="16" fill="#f1f5f9"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif">
+    <rect x="12" y="12" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="40" font-size="20" font-weight="700">必要なフィールドを指定して送信</text>
+    <text x="210" y="66" font-size="17" font-family="monospace">OrderDetail · {&quot;id&quot;:&quot;9001&quot;}</text>
+    <rect x="12" y="104" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="132" font-size="20" font-weight="700">スキーマに従って注文を取得</text>
+    <text x="210" y="158" font-size="17" font-family="monospace">Query.order(id: ID!)</text>
+    <rect x="12" y="196" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="224" font-size="20" font-weight="700">選択されたフィールドを返却</text>
+    <text x="210" y="250" font-size="17" font-family="monospace">data.order · PAID · shipment: null</text>
+  </g>
+  <path d="M210 88v12m-5-5 5 5 5-5M210 180v12m-5-5 5 5 5-5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
