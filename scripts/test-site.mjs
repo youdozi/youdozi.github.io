@@ -321,7 +321,7 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
 
 
     // Check emitted paths rather than assuming the registry is rendered correctly.
-    const guideCounts=[['coding-test',10],['jdk',13],['springboot',24],['postgresql',3],['linux',5],['util',9],['automation',2],['jenkins',2],['jekyll',2],['security',13],['tips',18]];
+    const guideCounts=[['coding-test',10],['jdk',13],['springboot',25],['postgresql',3],['linux',5],['util',9],['automation',2],['jenkins',2],['jekyll',2],['security',13],['tips',18]];
     for(const lang of ['en','ko']){
       const hubPath=`/${lang}/guides/`;
       const hub=await readFile(`dist${hubPath}index.html`,'utf8');
