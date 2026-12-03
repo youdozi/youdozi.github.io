@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 438" role="img" aria-labelledby="title desc" xml:lang="hi">
+  <title id="title">रिस्पॉन्स कंप्रेशन / अनुरोध कंप्रेशन</title>
+  <desc id="desc">रिस्पॉन्स के लिए क्लाइंट Accept-Encoding से gzip स्वीकार करता है और सर्वर कंप्रेस किया हुआ JSON लौटाता है। अनुरोध के लिए क्लाइंट पहले से कंप्रेस किया हुआ JSON भेजता है और प्राप्तकर्ता उसे डीकंप्रेस करता है।</desc>
+  <rect width="520" height="438" rx="18" fill="#f1f5f9"/>
+  <rect x="12" y="12" width="496" height="218" rx="12" fill="#fff"/>
+  <rect x="12" y="240" width="496" height="186" rx="12" fill="#fff"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif">
+    <text x="260" y="43" font-size="24" font-weight="700">रिस्पॉन्स कंप्रेशन</text>
+    <text x="81" y="79" font-size="20" font-weight="700">क्लाइंट</text>
+    <text x="439" y="79" font-size="20" font-weight="700">सर्वर</text>
+    <text x="260" y="108" font-size="21">Accept-Encoding: gzip</text>
+    <text x="419" y="148" font-size="16">शर्तें जाँचें</text>
+    <text x="260" y="176" font-size="21">Content-Encoding: gzip</text>
+    <text x="260" y="218" font-size="17">gzip वाला JSON रिस्पॉन्स</text>
+    <text x="260" y="270" font-size="24" font-weight="700">अनुरोध कंप्रेशन</text>
+    <text x="81" y="305" font-size="20" font-weight="700">क्लाइंट</text>
+    <text x="439" y="305" font-size="20" font-weight="700">सर्वर</text>
+    <text x="260" y="365" font-size="21">Content-Encoding: gzip</text>
+    <text x="127" y="332" font-size="17">JSON कंप्रेस करें</text>
+    <text x="393" y="411" font-size="17">पार्स करने से पहले खोलें</text>
+  </g>
+  <g fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M81 119H439m-7-6 7 6-7 6M439 188H81m7-6-7 6 7 6M81 378H439m-7-6 7 6-7 6"/>
+  </g>
+</svg>
