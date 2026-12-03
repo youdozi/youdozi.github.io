@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">GraphQL 入门 — 订单详情 API 只获取页面需要的字段</title>
+  <desc id="desc">详情页发送 OrderDetail，请求订单 ID 9001。服务器按模式解析 Query.order，并返回选中的字段，其中状态为 PAID，shipment 为 null。</desc>
+  <rect width="420" height="280" rx="16" fill="#f1f5f9"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif">
+    <rect x="12" y="12" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="40" font-size="20" font-weight="700">请求所选字段</text>
+    <text x="210" y="66" font-size="17" font-family="monospace">OrderDetail · {&quot;id&quot;:&quot;9001&quot;}</text>
+    <rect x="12" y="104" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="132" font-size="20" font-weight="700">按模式查询订单</text>
+    <text x="210" y="158" font-size="17" font-family="monospace">Query.order(id: ID!)</text>
+    <rect x="12" y="196" width="396" height="72" rx="10" fill="#fff"/>
+    <text x="210" y="224" font-size="20" font-weight="700">返回所选字段</text>
+    <text x="210" y="250" font-size="17" font-family="monospace">data.order · PAID · shipment: null</text>
+  </g>
+  <path d="M210 88v12m-5-5 5 5 5-5M210 180v12m-5-5 5 5 5-5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
