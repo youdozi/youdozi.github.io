@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 336" role="img" aria-labelledby="title desc" xml:lang="es">
+  <title id="title">Flujo del mapper de cancelación</title>
+  <desc id="desc">Solo se actualiza el pedido con el ID indicado si está en PENDING. Una fila indica que se canceló. Cero indica que no existe o tiene otro estado.</desc>
+  <rect width="520" height="336" rx="20" fill="#f1f5f9"/>
+  <g stroke="#64748b">
+    <rect x="54" y="14" width="450" height="48" rx="10" fill="#e0f2fe"/>
+    <rect x="54" y="84" width="450" height="76" rx="10" fill="#fff"/>
+    <rect x="54" y="182" width="450" height="56" rx="10" fill="#dcfce7"/>
+    <rect x="54" y="260" width="450" height="56" rx="10" fill="#fff"/>
+  </g>
+  <path d="M279 63v15m-6-6 6 6 6-6M279 161v15m-6-6 6 6 6-6M53 122H26v166h21m-6-6 6 6-6 6" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#0f172a">
+    <text x="279" y="46" font-weight="700">ID del pedido</text>
+    <text x="279" y="115" font-weight="700">UPDATE condicional</text>
+    <text x="279" y="143">El ID coincide y el estado es PENDING</text>
+    <text x="279" y="218">1 fila · cancelado</text>
+    <text x="279" y="296">0 filas · no existe o tiene otro estado</text>
+  </g>
+</svg>
