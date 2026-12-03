@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 336" role="img" aria-labelledby="title desc" xml:lang="hi">
+  <title id="title">रद्द करने वाले मैपर का प्रवाह</title>
+  <desc id="desc">ऑर्डर ID वाली पंक्ति सिर्फ़ PENDING होने पर अपडेट होती है। एक पंक्ति का मतलब है कि ऑर्डर रद्द हुआ। शून्य का मतलब है कि ऑर्डर नहीं है या स्थिति अलग है।</desc>
+  <rect width="520" height="336" rx="20" fill="#f1f5f9"/>
+  <g stroke="#64748b">
+    <rect x="54" y="14" width="450" height="48" rx="10" fill="#e0f2fe"/>
+    <rect x="54" y="84" width="450" height="76" rx="10" fill="#fff"/>
+    <rect x="54" y="182" width="450" height="56" rx="10" fill="#dcfce7"/>
+    <rect x="54" y="260" width="450" height="56" rx="10" fill="#fff"/>
+  </g>
+  <path d="M279 63v15m-6-6 6 6 6-6M279 161v15m-6-6 6 6 6-6M53 122H26v166h21m-6-6 6 6-6 6" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#0f172a">
+    <text x="279" y="46" font-weight="700">ऑर्डर ID</text>
+    <text x="279" y="115" font-weight="700">शर्त वाला UPDATE</text>
+    <text x="279" y="143">ID समान और स्थिति PENDING</text>
+    <text x="279" y="218">1 पंक्ति · रद्द हुआ</text>
+    <text x="279" y="296">0 पंक्ति · ऑर्डर नहीं या स्थिति अलग</text>
+  </g>
+</svg>

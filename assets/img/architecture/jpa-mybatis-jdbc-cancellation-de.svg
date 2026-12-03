@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 336" role="img" aria-labelledby="title desc" xml:lang="de">
+  <title id="title">Ablauf der Stornierung im Mapper</title>
+  <desc id="desc">Die Zeile mit passender Bestell-ID wird nur im Status PENDING aktualisiert. Eine Zeile bedeutet storniert. Bei null Zeilen fehlt die Bestellung oder hat einen anderen Status.</desc>
+  <rect width="520" height="336" rx="20" fill="#f1f5f9"/>
+  <g stroke="#64748b">
+    <rect x="54" y="14" width="450" height="48" rx="10" fill="#e0f2fe"/>
+    <rect x="54" y="84" width="450" height="76" rx="10" fill="#fff"/>
+    <rect x="54" y="182" width="450" height="56" rx="10" fill="#dcfce7"/>
+    <rect x="54" y="260" width="450" height="56" rx="10" fill="#fff"/>
+  </g>
+  <path d="M279 63v15m-6-6 6 6 6-6M279 161v15m-6-6 6 6 6-6M53 122H26v166h21m-6-6 6 6-6 6" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#0f172a">
+    <text x="279" y="46" font-weight="700">Bestell-ID eingeben</text>
+    <text x="279" y="115" font-weight="700">Bedingtes UPDATE</text>
+    <text x="279" y="143">ID stimmt, Status ist PENDING</text>
+    <text x="279" y="218">1 Zeile · storniert</text>
+    <text x="279" y="296">0 Zeilen · fehlt oder anderer Status</text>
+  </g>
+</svg>

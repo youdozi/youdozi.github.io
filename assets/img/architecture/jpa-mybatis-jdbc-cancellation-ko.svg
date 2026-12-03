@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 336" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">주문 취소 매퍼의 흐름</title>
+  <desc id="desc">주문 ID로 PENDING인 행만 갱신한다. 결과가 1행이면 취소가 반영됐고, 0행이면 주문이 없거나 상태가 다르다.</desc>
+  <rect width="520" height="336" rx="20" fill="#f1f5f9"/>
+  <g stroke="#64748b">
+    <rect x="54" y="14" width="450" height="48" rx="10" fill="#e0f2fe"/>
+    <rect x="54" y="84" width="450" height="76" rx="10" fill="#fff"/>
+    <rect x="54" y="182" width="450" height="56" rx="10" fill="#dcfce7"/>
+    <rect x="54" y="260" width="450" height="56" rx="10" fill="#fff"/>
+  </g>
+  <path d="M279 63v15m-6-6 6 6 6-6M279 161v15m-6-6 6 6 6-6M53 122H26v166h21m-6-6 6 6-6 6" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#0f172a">
+    <text x="279" y="46" font-weight="700">주문 ID 입력</text>
+    <text x="279" y="115" font-weight="700">조건부 UPDATE</text>
+    <text x="279" y="143">ID 일치 및 PENDING</text>
+    <text x="279" y="218">1행 · 취소 반영</text>
+    <text x="279" y="296">0행 · 주문 없음 또는 상태 불일치</text>
+  </g>
+</svg>
