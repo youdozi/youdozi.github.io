@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-labelledby="title desc" xml:lang="fr">
+  <title id="title">Que se passe-t-il à l’écran quand on clique sur le bouton ?</title>
+  <desc id="desc">Le clic déclenche onClick, qui ajoute un à count. Le moteur d’exécution recalcule Text.text et affiche le nouveau total.</desc>
+  <rect width="360" height="280" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="12" width="312" height="46" rx="8"/>
+    <rect x="24" y="82" width="312" height="46" rx="8"/>
+    <rect x="24" y="152" width="312" height="46" rx="8"/>
+    <rect x="24" y="222" width="312" height="46" rx="8"/>
+  </g>
+  <path d="M180 58v21m-5-5 5 5 5-5M180 128v21m-5-5 5 5 5-5M180 198v21m-5-5 5 5 5-5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17">
+    <text x="180" y="41">Cliquer sur le bouton</text>
+    <text x="180" y="111">onClick incrémente count</text>
+    <text x="180" y="181">Text.text est recalculé</text>
+    <text x="180" y="251">Le nouveau total s’affiche</text>
+  </g>
+</svg>

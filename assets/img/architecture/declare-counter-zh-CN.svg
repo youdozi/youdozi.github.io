@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">点击按钮后，哪些内容会更新？</title>
+  <desc id="desc">点击按钮会触发 onClick，让 count 加一。运行时重新计算 Text.text，界面随即显示新的点击次数。</desc>
+  <rect width="360" height="280" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="12" width="312" height="46" rx="8"/>
+    <rect x="24" y="82" width="312" height="46" rx="8"/>
+    <rect x="24" y="152" width="312" height="46" rx="8"/>
+    <rect x="24" y="222" width="312" height="46" rx="8"/>
+  </g>
+  <path d="M180 58v21m-5-5 5 5 5-5M180 128v21m-5-5 5 5 5-5M180 198v21m-5-5 5 5 5-5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17">
+    <text x="180" y="41">点击按钮</text>
+    <text x="180" y="111">onClick 将 count 加一</text>
+    <text x="180" y="181">运行时重新计算 Text.text</text>
+    <text x="180" y="251">界面显示新的点击次数</text>
+  </g>
+</svg>
