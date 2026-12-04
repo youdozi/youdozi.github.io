@@ -1,6 +1,6 @@
 ---
 {
-  "title": "AI가 작성한 Java 코드의 품질 높이기 — Checkstyle·Qodana·SonarQube를 개발 흐름에 연결하는 법",
+  "title": "AI가 작성한 Java 코드의 품질 높이기 — Checkstyle, Qodana, SonarQube를 개발 흐름에 연결하는 법",
   "description": "무료 배송 경계값을 테스트로 고정하고, PR의 Checkstyle·PMD·Qodana와 기본 브랜치의 SonarQube 분석을 개발 흐름에 연결합니다.",
   "language": "ko",
   "translationKey": "2026-12-04-ai-java-code-quality",

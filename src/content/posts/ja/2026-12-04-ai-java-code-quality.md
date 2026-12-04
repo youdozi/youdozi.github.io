@@ -1,6 +1,6 @@
 ---
 {
-  "title": "AIが書いたJavaコードの品質を上げる — Checkstyle・Qodana・SonarQubeを開発フローに組み込む",
+  "title": "AIが書いたJavaコードの品質を上げる — Checkstyle、Qodana、SonarQubeを開発フローに組み込む",
   "description": "送料無料の境界をテストで守り、PRではCheckstyle・PMD・Qodana、メインブランチではSonarQubeを使って品質を確認します。",
   "language": "ja",
   "translationKey": "2026-12-04-ai-java-code-quality",
