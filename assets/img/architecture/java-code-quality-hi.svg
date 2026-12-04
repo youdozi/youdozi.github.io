@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 228" role="img" aria-labelledby="title desc" xml:lang="hi">
+  <title id="title">AI के लिखे Java कोड की गुणवत्ता कैसे सुधारें</title>
+  <desc id="desc">50,000 वॉन या उससे अधिक के ऑर्डर पर डिलीवरी शुल्क 0 वॉन है और उससे कम पर 3,000 वॉन है</desc>
+  <rect width="400" height="228" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="68" y="12" width="264" height="44" rx="8"/>
+    <rect x="68" y="77" width="264" height="44" rx="8"/>
+    <rect x="8" y="155" width="184" height="60" rx="8"/>
+    <rect x="208" y="155" width="184" height="60" rx="8"/>
+  </g>
+  <path d="M200 56v19m-4-5 4 5 4-5M200 121v13H100v19m-4-5 4 5 4-5M200 134h100v19m-4-5 4 5 4-5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16">
+    <text x="200" y="40" font-weight="700">ऑर्डर की राशि (वॉन)</text>
+    <text x="200" y="105" font-family="monospace">orderWon &gt;= 50_000L</text>
+    <text x="100" y="179">शर्त पूरी है</text>
+    <text x="300" y="179">शर्त पूरी नहीं है</text>
+    <text x="100" y="202" font-family="monospace">return 0</text>
+    <text x="300" y="202" font-family="monospace">return 3_000</text>
+  </g>
+</svg>
