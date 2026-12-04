@@ -39,7 +39,7 @@ AI 可以很快生成按钮和页面，但状态变化时哪些元素会一起�
 
 下面的计数器改自 Declare 语言指南的示例。`App` 是界面的根元素，`count: number = 0` 声明了一个初始值为 0 的数值状态。方括号 `[...]` 把属性、事件处理函数和子元素组织在一起。`View` 将按钮和文本纵向排列。`onClick() { ... }` 的花括号内是点击时执行的 TypeScript 代码。`text = { ... }` 的花括号内是一个表达式，它读取 `app.count` 来生成显示文案。 [语言指南中的计数器示例](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/docs/declare.md)
 
-```declare
+```text
 App [
     width = 400, height = 140,
     fill = darkslategray, textColor = whitesmoke,

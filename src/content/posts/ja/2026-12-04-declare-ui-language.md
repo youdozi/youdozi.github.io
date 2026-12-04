@@ -39,7 +39,7 @@ AIでボタンや画面をすばやく作れても、状態が変わるとどの
 
 このカウンターはDeclareの言語ガイドにある例をもとにしている。`App` は画面のルート要素で、`count: number = 0` は0で始まる数値の状態を宣言する。角括弧 `[...]` はプロパティ、ハンドラー、子要素をまとめる。`View` はボタンとテキストを縦に並べる。`onClick() { ... }` の波括弧にはクリック時に実行するTypeScriptを書く。`text = { ... }` の波括弧には `app.count` を読み取って表示文を作る式を書く。 [言語ガイドのカウンター例](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/docs/declare.md)
 
-```declare
+```text
 App [
     width = 400, height = 140,
     fill = darkslategray, textColor = whitesmoke,

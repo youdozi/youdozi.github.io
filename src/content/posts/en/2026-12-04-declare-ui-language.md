@@ -39,7 +39,7 @@ AI can build buttons and screens quickly, but you still need to know which eleme
 
 This counter is based on the example in the Declare language guide. `App` is the root of the UI, and `count: number = 0` declares numeric state starting at zero. Square brackets `[...]` group an element’s properties, handlers, and children. The `View` lays out the button and text vertically. In `onClick() { ... }`, the braces contain TypeScript that runs on a click. In `text = { ... }`, they contain an expression that reads `app.count` to build the displayed message. [Counter in the language guide](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/docs/declare.md)
 
-```declare
+```text
 App [
     width = 400, height = 140,
     fill = darkslategray, textColor = whitesmoke,

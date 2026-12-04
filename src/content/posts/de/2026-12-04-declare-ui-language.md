@@ -39,7 +39,7 @@ KI kann Schaltflächen und Bildschirmansichten schnell erstellen. Welche Element
 
 Dieser Klickzähler basiert auf dem Beispiel aus der Sprachdokumentation. `App` ist das Wurzelelement. `count: number = 0` legt einen numerischen Zustand mit dem Startwert null an. Eckige Klammern `[...]` fassen Eigenschaften, Ereignishandler und untergeordnete Elemente zusammen. `View` ordnet Schaltfläche und Text untereinander an. Bei `onClick() { ... }` steht in den geschweiften Klammern TypeScript, das beim Klick ausgeführt wird. Bei `text = { ... }` steht dort ein Ausdruck, der `app.count` liest und daraus den Anzeigetext bildet. [Zählerbeispiel in der Sprachdokumentation](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/docs/declare.md)
 
-```declare
+```text
 App [
     width = 400, height = 140,
     fill = darkslategray, textColor = whitesmoke,

@@ -39,7 +39,7 @@ Une IA peut produire rapidement des boutons et des écrans. Il reste à vérifie
 
 Ce compteur reprend l’exemple du guide du langage. `App` est l’élément racine et `count: number = 0` déclare un état numérique initialisé à zéro. Les crochets `[...]` regroupent les propriétés, les gestionnaires et les éléments enfants. `View` dispose le bouton et le texte à la verticale. Dans `onClick() { ... }`, les accolades contiennent le code TypeScript exécuté lors d’un clic. Dans `text = { ... }`, elles contiennent une expression qui lit `app.count` pour former le message affiché. [Compteur du guide du langage](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/docs/declare.md)
 
-```declare
+```text
 App [
     width = 400, height = 140,
     fill = darkslategray, textColor = whitesmoke,

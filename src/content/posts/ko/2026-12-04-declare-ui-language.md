@@ -39,7 +39,7 @@ AI가 버튼과 화면을 빠르게 만들어도, 상태가 바뀔 때 어떤 �
 
 아래 코드는 Declare 언어 문서의 카운터를 바탕으로 했다. `App`은 화면의 최상위 요소이고 `count: number = 0`은 0에서 시작하는 숫자 상태다. 대괄호 `[...]`는 요소의 속성, 핸들러, 하위 요소를 묶는다. `View`의 세로 레이아웃은 버튼과 텍스트를 쌓는다. `onClick() { ... }`의 중괄호 안에는 클릭할 때 실행할 TypeScript가 들어간다. `text = { ... }`의 중괄호 안에는 `app.count`를 읽어 표시 문구를 만드는 식이 들어간다. [언어 문서의 카운터 예제](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/docs/declare.md)
 
-```declare
+```text
 App [
     width = 400, height = 140,
     fill = darkslategray, textColor = whitesmoke,
@@ -60,7 +60,7 @@ App [
 
 ![버튼 클릭으로 onClick이 실행되고 count가 1 늘어나면 런타임이 Text.text를 다시 계산해 새 횟수를 표시한다.](/assets/img/architecture/declare-counter-ko.svg)
 
-첫 클릭에서 `onClick`은 `count`를 0에서 1로 바꾼다. 런타임은 이 값에 의존하는 `Text.text`를 다시 계산하므로 예상 표시 문구는 «클릭 1회»다. `text = { ... }`는 런타임이 유지하는 제약식(constraint)이다. 같은 상태를 읽는 버튼의 활성 여부나 안내 문구도 상태가 바뀌면 다시 계산된다. 컴파일러가 미리 연결한 의존성을 사용하는 경로와 실행 중 실제로 읽은 값을 추적하는 경로가 있다. [컴파일러 소스](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/compiler/src/compile.ts), [반응형 런타임 소스](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/runtime/src/reactive.ts)
+첫 클릭에서 `onClick`은 `count`를 0에서 1로 바꾼다. 런타임은 이 값에 의존하는 `Text.text`를 다시 계산하므로 예상 표시 문구는 “클릭 1회”다. `text = { ... }`는 런타임이 유지하는 제약식(constraint)이다. 같은 상태를 읽는 버튼의 활성 여부나 안내 문구도 상태가 바뀌면 다시 계산된다. 컴파일러가 미리 연결한 의존성을 사용하는 경로와 실행 중 실제로 읽은 값을 추적하는 경로가 있다. [컴파일러 소스](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/compiler/src/compile.ts), [반응형 런타임 소스](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/runtime/src/reactive.ts)
 
 공식 캘린더도 같은 모델을 쓴다. 하나의 달력 화면에서 일·주·월·년 보기를 오가며 보이는 범위를 연속적으로 이동하고 확대할 수 있다. 카운터에서는 상태가 문구를 바꾸고, 캘린더에서는 드래그 상태와 확대 값이 뷰의 위치와 표시 범위를 바꾼다. [캘린더 데모](https://davidtemkin.github.io/declarelang/apps/calendar/), [캘린더 소스](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/apps/calendar/calendar.declare)
 

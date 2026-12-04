@@ -39,7 +39,7 @@ La IA puede crear botones y pantallas rápidamente, pero todavía hay que compro
 
 Este contador parte del ejemplo de la guía del lenguaje. `App` es el elemento raíz y `count: number = 0` declara un estado numérico que empieza en cero. Los corchetes `[...]` agrupan las propiedades, los manejadores y los elementos hijos. `View` coloca el botón y el texto en vertical. En `onClick() { ... }`, las llaves contienen el código TypeScript que se ejecuta al pulsar el botón. En `text = { ... }`, contienen una expresión que lee `app.count` para formar el mensaje. [Contador de la guía del lenguaje](https://github.com/davidtemkin/declarelang/blob/91a0be6cc2793a9b0cd67be9be9da9e4fce46c21/docs/declare.md)
 
-```declare
+```text
 App [
     width = 400, height = 140,
     fill = darkslategray, textColor = whitesmoke,
