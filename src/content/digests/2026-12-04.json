@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-04",
+  "publishedAt": "2026-12-04T19:53:09.249562+09:00",
+  "articles": [
+    {
+      "id": "bdbb5002d14e08ef",
+      "source": "JetBrains Blog",
+      "url": "https://blog.jetbrains.com/mps/2026/12/mps-2026-2-1-and-other-bug-fix/",
+      "publishedAt": "2026-12-02T12:16:12+00:00",
+      "tags": [
+        "ai",
+        "security"
+      ],
+      "editions": {
+        "en": {
+          "title": "New Bug-Fix Releases for MPS Versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6",
+          "summary": "JetBrains released bug-fix updates for MPS versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6 to mitigate the critical CVE-2026-114938 security vulnerability. MPS 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library while bringing important bug fixes and Projectional Agent Toolkit improvements.",
+          "claims": [
+            {
+              "text": "JetBrains released bug-fix updates for MPS versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6 to mitigate the critical CVE-2026-114938 security vulnerability.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "New Bug-Fix Releases for MPS Versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "We’ve released updates for all supported MPS versions that mitigate a critical security vulnerability (CVE-2026-114938, also known as Java4Shell)."
+                }
+              ]
+            },
+            {
+              "text": "MPS 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library while bringing important bug fixes and Projectional Agent Toolkit improvements.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "MPS 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library and bring several important bug fixes and improvements to the Projectional Agent Toolkit."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              0,
+              1
+            ],
+            "conditions": [
+              0,
+              1
+            ]
+          }
+        },
+        "ko": {
+          "title": "MPS 버전 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6 및 2025.1.6 신규 버그 수정 릴리스",
+          "summary": "젯브레인은 심각한 CVE-2026-114938 보안 취약점을 완화하기 위해 MPS 버전 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, 2025.1.6용 버그 수정 업데이트를 출시했습니다. MPS 2026.2.1 및 2026.1.3은 마켓플레이스 Zip Signer 라이브러리의 보안 문제도 해결하며 중요한 버그 수정 및 프로젝셔널 에이전트 툴킷 개선 사항을 제공합니다.",
+          "claims": [
+            {
+              "text": "젯브레인은 심각한 CVE-2026-114938 보안 취약점을 완화하기 위해 MPS 버전 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, 2025.1.6용 버그 수정 업데이트를 출시했습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "New Bug-Fix Releases for MPS Versions 2026.2.1, 2026.1.3, 2025.3.4, 2025.2.6, and 2025.1.6"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "We’ve released updates for all supported MPS versions that mitigate a critical security vulnerability (CVE-2026-114938, also known as Java4Shell)."
+                }
+              ]
+            },
+            {
+              "text": "MPS 2026.2.1 및 2026.1.3은 마켓플레이스 Zip Signer 라이브러리의 보안 문제도 해결하며 중요한 버그 수정 및 프로젝셔널 에이전트 툴킷 개선 사항을 제공합니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "MPS 2026.2.1 and 2026.1.3 also address a security issue in the Marketplace Zip Signer library and bring several important bug fixes and improvements to the Projectional Agent Toolkit."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              0,
+              1
+            ],
+            "conditions": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://blog.jetbrains.com/mps/2026/12/mps-2026-2-1-and-other-bug-fix/",
+          "sha256": "b17d4b55780d53ef1e8e4e7a0aad4dc51f96416d7a308e4de0ec55e0deb1a58e"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "adjacent",
+        "priority": "review-soon",
+        "reasons": [
+          "backend-security"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    }
+  ]
+}
