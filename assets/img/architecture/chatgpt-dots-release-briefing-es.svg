@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" role="img" aria-labelledby="title desc" xml:lang="es">
+  <title id="title">Días laborables a las 9:00 · Asia/Seoul</title>
+  <desc id="desc">A las 9:00 los días laborables (Asia/Seoul), consulta las publicaciones oficiales de GitHub. Si la consulta falla, informa del fallo. En la primera consulta exitosa, guarda una referencia e indica la versión estable actual. Después, informa de las nuevas versiones estables con sus fuentes o indica que no hay novedades.</desc>
+  <rect width="360" height="348" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="54" y="94" width="282" height="60" rx="8"/>
+    <rect x="54" y="177" width="282" height="60" rx="8"/>
+    <rect x="54" y="260" width="282" height="74" rx="8"/>
+  </g>
+  <path d="M38 72v225h12m-5-5 5 5-5 5M38 124h12m-5-5 5 5-5 5M38 207h12m-5-5 5 5-5 5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5">
+    <text x="180" y="38">Días laborables a las 9:00 · Asia/Seoul</text>
+    <text x="180" y="58">Consultar publicaciones de Spring Boot</text>
+    <text x="195" y="118">No se puede consultar la fuente</text>
+    <text x="195" y="139">Informar del fallo de consulta</text>
+    <text x="195" y="201">Primera consulta exitosa</text>
+    <text x="195" y="222">Guardar la referencia e indicar la versión</text>
+    <text x="195" y="282">Consultas exitosas posteriores</text>
+    <text x="195" y="302">Nuevas versiones con sus fuentes</text>
+    <text x="195" y="322">o indicar que no hay novedades</text>
+  </g>
+</svg>

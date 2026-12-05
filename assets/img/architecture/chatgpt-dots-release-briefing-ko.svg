@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">평일 오전 9시 · Asia/Seoul</title>
+  <desc id="desc">평일 오전 9시(Asia/Seoul)에 공식 GitHub Releases를 확인한다. 출처 확인 실패는 별도로 보고한다. 첫 성공 때는 기준과 현재 정식 버전을 기록하고, 이후에는 새 정식 릴리스와 근거를 보고하거나 새 릴리스가 없다고 알린다.</desc>
+  <rect width="360" height="348" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="54" y="94" width="282" height="60" rx="8"/>
+    <rect x="54" y="177" width="282" height="60" rx="8"/>
+    <rect x="54" y="260" width="282" height="74" rx="8"/>
+  </g>
+  <path d="M38 72v225h12m-5-5 5 5-5 5M38 124h12m-5-5 5 5-5 5M38 207h12m-5-5 5 5-5 5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5">
+    <text x="180" y="38">평일 오전 9시 · Asia/Seoul</text>
+    <text x="180" y="58">Spring Boot 공식 릴리스 확인</text>
+    <text x="195" y="118">출처 확인 실패</text>
+    <text x="195" y="139">실패로 보고</text>
+    <text x="195" y="201">첫 성공</text>
+    <text x="195" y="222">기준 기록 · 현재 정식 버전 보고</text>
+    <text x="195" y="282">이후 성공</text>
+    <text x="195" y="302">새 정식 릴리스와 근거 보고</text>
+    <text x="195" y="322">또는 새 릴리스 없음</text>
+  </g>
+</svg>

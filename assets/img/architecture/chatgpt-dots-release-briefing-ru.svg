@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">По будням в 9:00 · Asia/Seoul</title>
+  <desc id="desc">По будням в 9:00 (Asia/Seoul) проверить официальные релизы на GitHub. О сбое проверки сообщить отдельно. При первой успешной проверке сохранить точку отсчёта и сообщить текущую стабильную версию. Далее сообщать о новых стабильных релизах со ссылками на источники или об их отсутствии.</desc>
+  <rect width="360" height="348" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="54" y="94" width="282" height="60" rx="8"/>
+    <rect x="54" y="177" width="282" height="60" rx="8"/>
+    <rect x="54" y="260" width="282" height="74" rx="8"/>
+  </g>
+  <path d="M38 72v225h12m-5-5 5 5-5 5M38 124h12m-5-5 5 5-5 5M38 207h12m-5-5 5 5-5 5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5">
+    <text x="180" y="38">По будням в 9:00 · Asia/Seoul</text>
+    <text x="180" y="58">Проверить релизы Spring Boot</text>
+    <text x="195" y="118">Источник недоступен</text>
+    <text x="195" y="139">Сообщить о сбое проверки</text>
+    <text x="195" y="201">Первая успешная проверка</text>
+    <text x="195" y="222">Сохранить базу и назвать версию</text>
+    <text x="195" y="282">Последующие успешные проверки</text>
+    <text x="195" y="302">Назвать новые релизы и дать ссылки</text>
+    <text x="195" y="322">или сообщить, что новых релизов нет</text>
+  </g>
+</svg>
