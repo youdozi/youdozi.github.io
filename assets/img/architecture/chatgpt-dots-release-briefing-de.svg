@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" role="img" aria-labelledby="title desc" xml:lang="de">
+  <title id="title">Mo–Fr um 9 Uhr · Asia/Seoul</title>
+  <desc id="desc">An Wochentagen um 9 Uhr (Asia/Seoul) die offiziellen GitHub-Releases prüfen. Bei einem Fehler den fehlgeschlagenen Zugriff melden. Bei der ersten erfolgreichen Prüfung den Vergleichsstand speichern und die aktuelle stabile Version nennen. Später neue stabile Releases mit Belegen oder keine neuen Releases melden.</desc>
+  <rect width="360" height="348" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="54" y="94" width="282" height="60" rx="8"/>
+    <rect x="54" y="177" width="282" height="60" rx="8"/>
+    <rect x="54" y="260" width="282" height="74" rx="8"/>
+  </g>
+  <path d="M38 72v225h12m-5-5 5 5-5 5M38 124h12m-5-5 5 5-5 5M38 207h12m-5-5 5 5-5 5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5">
+    <text x="180" y="38">Mo–Fr um 9 Uhr · Asia/Seoul</text>
+    <text x="180" y="58">Offizielle Spring-Boot-Releases prüfen</text>
+    <text x="195" y="118">Quelle nicht abrufbar</text>
+    <text x="195" y="139">Fehlgeschlagene Prüfung melden</text>
+    <text x="195" y="201">Erste erfolgreiche Prüfung</text>
+    <text x="195" y="222">Basis speichern · stabile Version melden</text>
+    <text x="195" y="282">Weitere erfolgreiche Prüfungen</text>
+    <text x="195" y="302">Neue stabile Releases mit Belegen</text>
+    <text x="195" y="322">oder keine neuen Releases melden</text>
+  </g>
+</svg>

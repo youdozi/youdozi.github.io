@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Weekdays at 9 a.m. · Asia/Seoul</title>
+  <desc id="desc">At 9 a.m. on weekdays in Asia/Seoul, check the official GitHub Releases page. Report source failures separately. On the first success, record a baseline and report the current stable release. On later successes, report new stable releases with evidence or say there are none.</desc>
+  <rect width="360" height="348" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="54" y="94" width="282" height="60" rx="8"/>
+    <rect x="54" y="177" width="282" height="60" rx="8"/>
+    <rect x="54" y="260" width="282" height="74" rx="8"/>
+  </g>
+  <path d="M38 72v225h12m-5-5 5 5-5 5M38 124h12m-5-5 5 5-5 5M38 207h12m-5-5 5 5-5 5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5">
+    <text x="180" y="38">Weekdays at 9 a.m. · Asia/Seoul</text>
+    <text x="180" y="58">Check official Spring Boot releases</text>
+    <text x="195" y="118">Source check failed</text>
+    <text x="195" y="139">Report the source failure</text>
+    <text x="195" y="201">First successful check</text>
+    <text x="195" y="222">Save baseline · report stable version</text>
+    <text x="195" y="282">Later successful checks</text>
+    <text x="195" y="302">New stable releases with evidence</text>
+    <text x="195" y="322">or report no new releases</text>
+  </g>
+</svg>

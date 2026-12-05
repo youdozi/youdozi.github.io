@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">工作日上午 9 点 · Asia/Seoul</title>
+  <desc id="desc">每个工作日上午 9 点（Asia/Seoul）查看 GitHub 官方发布列表。无法查看时单独报告。首次成功时记录基准并报告当前正式版，后续报告新正式版及依据，或说明没有新版本。</desc>
+  <rect width="360" height="348" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="54" y="94" width="282" height="60" rx="8"/>
+    <rect x="54" y="177" width="282" height="60" rx="8"/>
+    <rect x="54" y="260" width="282" height="74" rx="8"/>
+  </g>
+  <path d="M38 72v225h12m-5-5 5 5-5 5M38 124h12m-5-5 5 5-5 5M38 207h12m-5-5 5 5-5 5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5">
+    <text x="180" y="38">工作日上午 9 点 · Asia/Seoul</text>
+    <text x="180" y="58">检查 Spring Boot 官方发布列表</text>
+    <text x="195" y="118">无法核查来源</text>
+    <text x="195" y="139">报告来源核查失败</text>
+    <text x="195" y="201">首次核查成功</text>
+    <text x="195" y="222">记录基准并报告当前正式版</text>
+    <text x="195" y="282">后续核查成功</text>
+    <text x="195" y="302">报告新正式版及依据</text>
+    <text x="195" y="322">或报告没有新版本</text>
+  </g>
+</svg>

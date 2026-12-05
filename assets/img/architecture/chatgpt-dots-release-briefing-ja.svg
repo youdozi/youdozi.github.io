@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">平日午前9時 · Asia/Seoul</title>
+  <desc id="desc">平日午前9時（Asia/Seoul）にGitHubの公式リリース一覧を確認します。確認に失敗した場合はその旨を報告します。初回の成功時は比較基準を記録して現行の正式版を報告し、以降は新しい正式版を根拠とともに報告するか、新規リリースがないことを伝えます。</desc>
+  <rect width="360" height="348" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="54" y="94" width="282" height="60" rx="8"/>
+    <rect x="54" y="177" width="282" height="60" rx="8"/>
+    <rect x="54" y="260" width="282" height="74" rx="8"/>
+  </g>
+  <path d="M38 72v225h12m-5-5 5 5-5 5M38 124h12m-5-5 5 5-5 5M38 207h12m-5-5 5 5-5 5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5">
+    <text x="180" y="38">平日午前9時 · Asia/Seoul</text>
+    <text x="180" y="58">Spring Bootの公式リリースを確認</text>
+    <text x="195" y="118">情報源を確認できない</text>
+    <text x="195" y="139">確認失敗を報告</text>
+    <text x="195" y="201">初回の確認成功</text>
+    <text x="195" y="222">比較基準を記録し現行の正式版を報告</text>
+    <text x="195" y="282">2回目以降の確認成功</text>
+    <text x="195" y="302">新しい正式版と根拠を報告</text>
+    <text x="195" y="322">または新規リリースなしと報告</text>
+  </g>
+</svg>
