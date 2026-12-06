@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 328" width="480" height="328">
+<rect width="480" height="328" rx="16" fill="#f4f7fb"/>
+  <rect x="16" y="12" width="448" height="60" rx="10" fill="#fff" stroke="#bac9db"/>
+  <text x="240" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#162b42">앱 시작</text>
+  <text x="240" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" fill="#394c63">CommandLineRunner</text>
+  <path d="M240 71v18m-5-6 5 6 5-6" fill="none" stroke="#45617c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="92" width="448" height="60" rx="10" fill="#fff" stroke="#bac9db"/>
+  <text x="240" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#162b42">메시지 구성</text>
+  <text x="240" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" fill="#394c63">system() + user()</text>
+  <path d="M240 151v18m-5-6 5 6 5-6" fill="none" stroke="#45617c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="172" width="448" height="60" rx="10" fill="#fff" stroke="#bac9db"/>
+  <text x="240" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#162b42">모델에 요청</text>
+  <text x="240" y="218" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" fill="#394c63">POST /v1/chat/completions</text>
+  <path d="M240 231v18m-5-6 5 6 5-6" fill="none" stroke="#45617c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="252" width="448" height="60" rx="10" fill="#fff" stroke="#bac9db"/>
+  <text x="240" y="276" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#162b42">응답 텍스트 출력</text>
+  <text x="240" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" fill="#394c63">content() → System.out.println()</text>
+</svg>
