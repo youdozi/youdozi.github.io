@@ -36,6 +36,8 @@ CREATE INDEX jobs_pending_created_idx ON jobs (created_at, id) WHERE status = 'p
 EXPLAIN (ANALYZE, BUFFERS) SELECT id FROM jobs WHERE status = 'pending' ORDER BY created_at, id LIMIT 20;
 ```
 
+[재현 SQL과 실행 계획 JSON](https://github.com/youdozi/postgres-partial-index-explain-example/tree/981d3403aa41e0a57e1a0048dd030145c56abf1f)은 별도 PostgreSQL 17.9 서버에서 첫 실행 계획을 수집하기 전에 `VACUUM (ANALYZE)`를 한 번 실행한 예제입니다.
+
 인메모리 실험을 재현하려면 빈 디렉터리에 SQL을 `demo.sql`로 저장하세요. 같은 디렉터리에서 Node.js 24 환경으로 지정된 버전의 PGlite를 설치합니다. JavaScript를 `demo.mjs`로 저장하고 그 자리에서 실행합니다.
 
 ```sh
