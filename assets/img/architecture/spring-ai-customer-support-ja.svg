@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 496" width="520" height="496">
+  <rect width="520" height="496" rx="16" fill="#f4f7fb"/>
+  <g font-family="system-ui, sans-serif" fill="#162b42">
+    <rect x="12" y="12" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="36" font-size="20" font-weight="700">RAGでポリシー検索</text>
+    <path d="M34 56v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="60" font-size="18">返品ポリシーについての質問</text>
+    <text x="50" y="85" font-size="18">関連文書を検索してプロンプトに追加</text>
+    <text x="50" y="110" font-size="18">モデルがポリシーを参照して回答</text>
+    <rect x="12" y="132" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="156" font-size="20" font-weight="700">ツール呼び出しで注文照会</text>
+    <path d="M34 176v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="180" font-size="18">注文番号を含む質問</text>
+    <text x="50" y="205" font-size="18">モデルが要求したら顧客IDと注文番号で照会</text>
+    <text x="50" y="230" font-size="18">モデルが照会結果に基づいて回答</text>
+    <rect x="12" y="252" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="276" font-size="20" font-weight="700">セッションで会話を継続</text>
+    <path d="M34 296v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="300" font-size="18">同じセッションIDと追加の質問</text>
+    <text x="50" y="325" font-size="18">同じセッションの会話履歴をモデルに渡す</text>
+    <text x="50" y="350" font-size="18">回答を返して新しいやり取りを保存</text>
+    <rect x="12" y="372" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="396" font-size="20" font-weight="700">ストリーミング</text>
+    <path d="M34 416v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="420" font-size="18">返品手順についての質問</text>
+    <text x="50" y="445" font-size="18">モデルのテキストを断片ごとに受信</text>
+    <text x="50" y="470" font-size="18">SSEで送りブラウザーで順次表示</text>
+  </g>
+</svg>

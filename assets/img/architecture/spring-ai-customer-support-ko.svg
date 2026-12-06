@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 496" width="520" height="496">
+  <rect width="520" height="496" rx="16" fill="#f4f7fb"/>
+  <g font-family="system-ui, sans-serif" fill="#162b42">
+    <rect x="12" y="12" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="36" font-size="20" font-weight="700">RAG로 정책 검색</text>
+    <path d="M34 56v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="60" font-size="18">반품 정책 질문</text>
+    <text x="50" y="85" font-size="18">관련 문서를 검색해 프롬프트에 추가</text>
+    <text x="50" y="110" font-size="18">정책을 참고한 모델 답변</text>
+    <rect x="12" y="132" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="156" font-size="20" font-weight="700">도구 호출로 주문 조회</text>
+    <path d="M34 176v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="180" font-size="18">주문 번호가 포함된 질문</text>
+    <text x="50" y="205" font-size="18">모델이 요청하면 고객 ID와 주문 번호로 조회</text>
+    <text x="50" y="230" font-size="18">조회 결과를 바탕으로 모델이 답변</text>
+    <rect x="12" y="252" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="276" font-size="20" font-weight="700">세션으로 대화 이어가기</text>
+    <path d="M34 296v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="300" font-size="18">같은 세션 ID와 후속 질문</text>
+    <text x="50" y="325" font-size="18">같은 세션의 대화 이력을 모델에 제공</text>
+    <text x="50" y="350" font-size="18">답변 반환 및 새 대화 내용 저장</text>
+    <rect x="12" y="372" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="396" font-size="20" font-weight="700">스트리밍</text>
+    <path d="M34 416v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="420" font-size="18">반품 절차 질문</text>
+    <text x="50" y="445" font-size="18">모델이 생성한 텍스트를 조각으로 수신</text>
+    <text x="50" y="470" font-size="18">SSE로 전달해 브라우저에서 순차 표시</text>
+  </g>
+</svg>

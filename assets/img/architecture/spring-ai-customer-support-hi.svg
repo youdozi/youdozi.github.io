@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 496" width="520" height="496">
+  <rect width="520" height="496" rx="16" fill="#f4f7fb"/>
+  <g font-family="system-ui, sans-serif" fill="#162b42">
+    <rect x="12" y="12" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="36" font-size="20" font-weight="700">RAG</text>
+    <path d="M34 56v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="60" font-size="18">वापसी की नीति पर सवाल</text>
+    <text x="50" y="85" font-size="18">संबंधित दस्तावेज़ खोजकर प्रॉम्प्ट में जोड़ें</text>
+    <text x="50" y="110" font-size="18">मॉडल नीति के आधार पर जवाब देता है</text>
+    <rect x="12" y="132" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="156" font-size="20" font-weight="700">टूल कॉलिंग</text>
+    <path d="M34 176v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="180" font-size="18">ऑर्डर नंबर वाला सवाल</text>
+    <text x="50" y="205" font-size="18">मॉडल कहे तो ग्राहक ID और ऑर्डर नंबर से खोजें</text>
+    <text x="50" y="230" font-size="18">मॉडल खोज के नतीजे से जवाब देता है</text>
+    <rect x="12" y="252" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="276" font-size="20" font-weight="700">सेशन</text>
+    <path d="M34 296v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="300" font-size="18">वही सेशन ID और अगला सवाल</text>
+    <text x="50" y="325" font-size="18">उस सेशन का इतिहास मॉडल को दें</text>
+    <text x="50" y="350" font-size="18">जवाब लौटाएँ और नई बातचीत सहेजें</text>
+    <rect x="12" y="372" width="496" height="112" rx="10" fill="#fff" stroke="#bac9db"/>
+    <text x="32" y="396" font-size="20" font-weight="700">स्ट्रीमिंग</text>
+    <path d="M34 416v54m-4-5 4 5 4-5" fill="none" stroke="#45617c" stroke-width="2"/>
+    <text x="50" y="420" font-size="18">सामान लौटाने के तरीके पर सवाल</text>
+    <text x="50" y="445" font-size="18">मॉडल का टेक्स्ट हिस्सों में पाएँ</text>
+    <text x="50" y="470" font-size="18">SSE से हिस्से भेजकर ब्राउज़र में दिखाएँ</text>
+  </g>
+</svg>
