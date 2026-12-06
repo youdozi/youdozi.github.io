@@ -12,6 +12,15 @@ function addRollbackKitNotice(content, fileURL) {
   return content.replace(rollbackBoundary, paragraph => `${paragraph}${rollbackKitNotice}\n\n`);
 }
 
+// The seven translation drafts compare against the pinned English Markdown.
+function addPartialIndexExampleLink(content, fileURL) {
+  if (!fileURL?.pathname.endsWith('/src/content/posts/en/2026-11-27-postgres-queue-partial-index.md')) return content;
+
+  const example = 'The [Reproduction SQL and EXPLAIN JSON](https://github.com/youdozi/postgres-partial-index-explain-example/tree/981d3403aa41e0a57e1a0048dd030145c56abf1f) come from a separate run on a standalone PostgreSQL 17.9 server, with one `VACUUM (ANALYZE)` before the first plan capture.';
+  const sqlBlock = /^## Run the same query twice\n\n[^\n]+\n\n```sql\n[\s\S]*?^```\n\n/m;
+  return content.replace(sqlBlock, block => `${block}${example}\n\n`);
+}
+
 // Keep the translation source hash stable during the link placement experiment.
 function moveRollbackKitOffer(content, fileURL) {
   if (!fileURL?.pathname.endsWith('/src/content/posts/en/2026-11-29-spring-postgres-rollback.md')) return content;
@@ -35,8 +44,9 @@ export function readerMarkdownProcessor() {
     async createRenderer(shared) {
       const renderer = await processor.createRenderer(shared);
       return {render: (content, options) => {
-        const markdown = addRollbackKitNotice(readerMarkdown(content), options?.fileURL);
-        return renderer.render(moveRollbackKitOffer(markdown, options?.fileURL), options);
+        const fileURL = options?.fileURL;
+        const markdown = addRollbackKitNotice(readerMarkdown(content), fileURL);
+        return renderer.render(addPartialIndexExampleLink(moveRollbackKitOffer(markdown, fileURL), fileURL), options);
       }};
     },
   };
