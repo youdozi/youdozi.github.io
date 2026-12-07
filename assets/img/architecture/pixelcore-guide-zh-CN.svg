@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228" width="440" height="228" xml:lang="zh-CN">
+  <rect width="440" height="228" rx="16" fill="#142139"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#fff7ea">
+    <rect x="12" y="12" width="416" height="36" rx="7" fill="#223450" stroke="#8096b4"/>
+    <text x="220" y="36">图层、表面、光源和运动</text>
+    <path d="M220 51v14m-4-4 4 4 4-4" fill="none" stroke="#ffb574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="12" y="68" width="416" height="36" rx="7" fill="#223450" stroke="#8096b4"/>
+    <text x="220" y="92">颜色、表面朝向、深度和自发光</text>
+    <path d="M220 107v14m-4-4 4 4 4-4" fill="none" stroke="#ffb574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="12" y="124" width="416" height="36" rx="7" fill="#223450" stroke="#8096b4"/>
+    <text x="220" y="148">合成光照和阴影</text>
+    <path d="M220 163v14m-4-4 4 4 4-4" fill="none" stroke="#ffb574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="12" y="180" width="416" height="36" rx="7" fill="#653e29" stroke="#ffb574"/>
+    <text x="220" y="204">使用指定调色板的最终帧</text>
+  </g>
+</svg>
