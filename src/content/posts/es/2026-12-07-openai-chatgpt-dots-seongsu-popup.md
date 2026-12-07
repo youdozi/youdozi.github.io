@@ -10,7 +10,18 @@
   "categories": [
     "ai"
   ],
-  "tags": []
+  "tags": [],
+  "reviewedAt": "2026-12-07",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Se contrastó la información pública del evento con la cobertura periodística disponible al 7 de diciembre de 2026. La experiencia en el local y la disponibilidad de reservas no se comprobaron de primera mano.",
+  "reviewSources": [
+    "https://kr.linkedin.com/posts/soohyunlee_%EC%A7%80%EB%82%9C%EB%B2%88%EC%97%90-openai-%EC%9E%85%EC%82%AC-%EC%86%8C%EC%8B%9D-%EC%A0%84%ED%96%88%EC%9D%84-%EB%95%8C-%EC%83%88-%EA%B8%B0%EB%8A%A5%EC%9D%B4-%EB%82%98%EC%98%A4%EB%A9%B4-%EC%A0%9C%EA%B0%80-%EC%A7%81%EC%A0%91-activity-7533931114520870912-dj0B",
+    "https://www.yna.co.kr/view/AKR20261207025900017",
+    "https://www.newsis.com/view/NISX20261207_0003898373",
+    "https://www.techsuda.com/openai-dots-popup-seongsu-2026/",
+    "https://korean.visitseoul.net/restaurants/Scene/KOPut7t7t",
+    "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+  ]
 }
 ---
 
