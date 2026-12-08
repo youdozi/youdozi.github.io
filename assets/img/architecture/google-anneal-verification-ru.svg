@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 246" width="420" height="246" xml:lang="ru" role="img" aria-labelledby="title">
+  <title id="title">Из исходного кода zero() на Rust извлекается MIR. Lean 4 проверяет прежние спецификацию и доказательство. При возврате 0 проверка проходит, при возврате 1 завершается неудачей.</title>
+  <rect width="420" height="246" rx="12" fill="#f2f6fa"/>
+  <g fill="#fff" stroke="#65819b">
+    <rect x="14" y="12" width="392" height="38" rx="8"/>
+    <rect x="14" y="70" width="392" height="38" rx="8"/>
+    <rect x="14" y="128" width="392" height="38" rx="8"/>
+    <rect x="14" y="196" width="186" height="38" rx="8" fill="#e7f6ed"/>
+    <rect x="220" y="196" width="186" height="38" rx="8" fill="#fcecec"/>
+  </g>
+  <path d="M210 51v17m-4-5 4 5 4-5M210 109v17m-4-5 4 5 4-5M210 167v13H107v14m-4-5 4 5 4-5M210 180h103v14m-4-5 4 5 4-5"
+        fill="none" stroke="#345775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#152c42" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+    <text x="210" y="37">Код на Rust · zero()</text>
+    <text x="210" y="95">Получение MIR</text>
+    <text x="210" y="153">Lean 4 · Та же спецификация и доказательство</text>
+    <text x="107" y="221">0 → Успех</text>
+    <text x="313" y="221">1 → Ошибка</text>
+  </g>
+</svg>

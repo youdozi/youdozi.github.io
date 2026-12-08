@@ -1,0 +1,25 @@
+{
+  "reviewedAt": "2026-12-09",
+  "translationKey": "2026-12-09-google-anneal-formal-verification",
+  "languages": [
+    "ko",
+    "en",
+    "ja",
+    "zh-CN",
+    "de",
+    "es",
+    "fr",
+    "ru",
+    "hi"
+  ],
+  "sourceReview": [
+    "https://github.com/google/anneal/tree/874f2bbef8c60b04f6475f862fef9338689ced97",
+    "https://github.com/google/anneal/blob/874f2bbef8c60b04f6475f862fef9338689ced97/docs/alpha.md#try-a-proof",
+    "https://github.com/google/anneal/blob/874f2bbef8c60b04f6475f862fef9338689ced97/docs/how-anneal-earns-trust.md",
+    "https://github.com/google/anneal/blob/874f2bbef8c60b04f6475f862fef9338689ced97/THREAT_MODEL.md",
+    "https://github.com/google/anneal/blob/874f2bbef8c60b04f6475f862fef9338689ced97/PRINCIPLES.md",
+    "https://github.com/google/anneal/blob/874f2bbef8c60b04f6475f862fef9338689ced97/docs/alpha.md",
+    "https://github.com/google/anneal/blob/874f2bbef8c60b04f6475f862fef9338689ced97/docs/alpha.md#stage-0--mir-profile-v1-supported-vs-refused"
+  ],
+  "scope": "The official documentation and scalar fixture at commit 874f2bb support the zero() example, modeled Rust behavior, trust assumptions, and alpha limits. The maximum example is illustrative. The nine editions were self-reviewed against the Korean manuscript. The Anneal fixture was not installed or executed."
+}
