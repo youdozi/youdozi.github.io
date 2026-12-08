@@ -1,0 +1,31 @@
+{
+  "reviewedAt": "2026-12-08",
+  "translationKey": "2026-12-08-aws-amplify-gen3-guide",
+  "languages": [
+    "ko",
+    "en",
+    "ja",
+    "zh-CN",
+    "de",
+    "es",
+    "fr",
+    "ru",
+    "hi"
+  ],
+  "sourceReview": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/",
+    "https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-app.html",
+    "https://docs.aws.amazon.com/amplify/latest/userguide/amplify-gen3-vs-amplify-hosting.html",
+    "https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html#config-ref-deploy",
+    "https://docs.aws.amazon.com/amplify/latest/userguide/redirects.html#redirects-example-spa",
+    "https://aws.amazon.com/amplify/pricing/",
+    "https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html"
+  ],
+  "localExample": {
+    "template": "create-vite 9.4.0 React",
+    "node": "24.13.0",
+    "vite": "8.4.1",
+    "verified": "npm ci, npm run build, and test -f dist/index.html"
+  },
+  "scope": "AWS console deployment and push-triggered redeployment were not run. Source and localization checks were self-reviewed."
+}
