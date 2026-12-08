@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 306" width="420" height="306" lang="zh-CN" role="img" aria-labelledby="title">
+  <title id="title">订单响应变更. 新增送达日期 → 严格模式：异常 / 宽松模式：成功. RETURN_REQUESTED → 默认枚举解析：异常. null / 省略键 → DTO：均为 null. JSON 树的 has → true / false</title>
+  <rect width="420" height="306" rx="12" fill="#f2f6fa"/>
+  <g fill="#fff" stroke="#65819b">
+    <rect x="14" y="12" width="392" height="38" rx="8"/>
+    <rect x="42" y="66" width="364" height="62" rx="8"/>
+    <rect x="42" y="142" width="364" height="62" rx="8"/>
+    <rect x="42" y="218" width="364" height="76" rx="8"/>
+  </g>
+  <path d="M24 50v206h17m-5-5 5 5-5 5M24 97h17m-5-5 5 5-5 5M24 173h17m-5-5 5 5-5 5"
+        fill="none" stroke="#345775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#152c42" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+    <text x="210" y="37" font-weight="650">订单响应变更</text>
+    <text x="224" y="92" font-weight="600">新增送达日期</text>
+    <text x="224" y="114">严格模式：异常 / 宽松模式：成功</text>
+    <text x="224" y="168" font-weight="600">RETURN_REQUESTED</text>
+    <text x="224" y="190">默认枚举解析：异常</text>
+    <text x="224" y="244" font-weight="600">null / 省略键</text>
+    <text x="224" y="266">DTO：均为 null</text>
+    <text x="224" y="280">JSON 树的 has → true / false</text>
+  </g>
+</svg>

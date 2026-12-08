@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 306" width="420" height="306" lang="hi" role="img" aria-labelledby="title">
+  <title id="title">ऑर्डर के रिस्पॉन्स में बदलाव. नई तारीख → सख्त: त्रुटि / लचीला: सफल. RETURN_REQUESTED → डिफ़ॉल्ट enum: त्रुटि. null / कुंजी नहीं → DTO: दोनों में null. JSON ट्री में has → true / false</title>
+  <rect width="420" height="306" rx="12" fill="#f2f6fa"/>
+  <g fill="#fff" stroke="#65819b">
+    <rect x="14" y="12" width="392" height="38" rx="8"/>
+    <rect x="42" y="66" width="364" height="62" rx="8"/>
+    <rect x="42" y="142" width="364" height="62" rx="8"/>
+    <rect x="42" y="218" width="364" height="76" rx="8"/>
+  </g>
+  <path d="M24 50v206h17m-5-5 5 5-5 5M24 97h17m-5-5 5 5-5 5M24 173h17m-5-5 5 5-5 5"
+        fill="none" stroke="#345775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#152c42" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+    <text x="210" y="37" font-weight="650">ऑर्डर के रिस्पॉन्स में बदलाव</text>
+    <text x="224" y="92" font-weight="600">नई तारीख</text>
+    <text x="224" y="114">सख्त: त्रुटि / लचीला: सफल</text>
+    <text x="224" y="168" font-weight="600">RETURN_REQUESTED</text>
+    <text x="224" y="190">डिफ़ॉल्ट enum: त्रुटि</text>
+    <text x="224" y="244" font-weight="600">null / कुंजी नहीं</text>
+    <text x="224" y="266">DTO: दोनों में null</text>
+    <text x="224" y="280">JSON ट्री में has → true / false</text>
+  </g>
+</svg>

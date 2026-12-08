@@ -1,0 +1,33 @@
+{
+  "reviewedAt": "2026-12-09",
+  "translationKey": "2026-12-09-api-response-compatibility",
+  "languages": [
+    "ko",
+    "en",
+    "ja",
+    "zh-CN",
+    "de",
+    "es",
+    "fr",
+    "ru",
+    "hi"
+  ],
+  "sourceReview": [
+    "https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.20.0/com/fasterxml/jackson/databind/DeserializationFeature.html#FAIL_ON_UNKNOWN_PROPERTIES",
+    "https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.20.0/com/fasterxml/jackson/databind/DeserializationFeature.html#READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE",
+    "https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.20.0/com/fasterxml/jackson/databind/JsonNode.html#has-java.lang.String-",
+    "https://google.aip.dev/180"
+  ],
+  "localExample": {
+    "jdk": "21.0.1",
+    "jacksonDatabind": "2.20.0",
+    "verified": [
+      "UnrecognizedPropertyException",
+      "Order[orderId=O-42, status=PAID, trackingNumber=null]",
+      "InvalidFormatException",
+      "DTO trackingNumber=null, tree has=true",
+      "DTO trackingNumber=null, tree has=false"
+    ]
+  },
+  "scope": "The order API, screen, and cache are fictional. The Jackson example was run locally and source and localization checks were self-reviewed."
+}
