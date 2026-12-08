@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 272" width="360" height="272" lang="hi" role="img" aria-labelledby="title">
+  <title id="title">React और Vite का स्रोत कोड → लोकल और Amplify बिल्ड → dist/index.html आउटपुट → सार्वजनिक URL पर डिप्लॉय</title>
+  <rect width="360" height="272" rx="12" fill="#f2f6fa"/>
+  <g fill="#fff" stroke="#65819b">
+    <rect x="16" y="12" width="328" height="34" rx="8"/>
+    <rect x="16" y="66" width="328" height="56" rx="8"/>
+    <rect x="16" y="142" width="328" height="56" rx="8"/>
+    <rect x="16" y="218" width="328" height="42" rx="8"/>
+  </g>
+  <g fill="none" stroke="#345775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 46v16m-5-5 5 5 5-5M180 122v16m-5-5 5 5 5-5M180 198v16m-5-5 5 5 5-5"/>
+  </g>
+  <g fill="#152c42" font-family="system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+    <text x="180" y="34">React और Vite का स्रोत कोड</text>
+    <text x="180" y="88">लोकल और Amplify बिल्ड</text>
+    <text x="180" y="164">dist/index.html आउटपुट</text>
+    <text x="180" y="244">सार्वजनिक URL पर डिप्लॉय</text>
+  </g>
+  <g fill="#345775" font-family="monospace" font-size="13" text-anchor="middle">
+    <text x="180" y="108">npm ci → npm run build</text>
+    <text x="180" y="184">test -f dist/index.html</text>
+  </g>
+</svg>
