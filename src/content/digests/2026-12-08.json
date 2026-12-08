@@ -1,0 +1,398 @@
+{
+  "date": "2026-12-08",
+  "publishedAt": "2026-12-08T16:22:18.514311+09:00",
+  "articles": [
+    {
+      "id": "7930f1adf00b8d02",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/",
+      "publishedAt": "2026-12-07T15:30:00+00:00",
+      "tags": [
+        "java"
+      ],
+      "editions": {
+        "en": {
+          "title": "JDK 28 Build 27 and JDK 29 Early-Access Builds Released",
+          "summary": "JDK 28 Build 27 was released as an early-access build containing updates and bug fixes from Build 26. JDK 29 Build 0 and Build 1 early-access builds were made available featuring updates to resolve initial issues.",
+          "claims": [
+            {
+              "text": "JDK 28 Build 27 was released as an early-access build containing updates and bug fixes from Build 26.",
+              "evidence": [
+                {
+                  "document_id": 1,
+                  "quote": "Added tag jdk-28+27 for changeset 2119197f"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "JDK 28 Build 27 of the JDK 28 early-access builds was made available this past week featuring updates from Build 26 that include fixes for various issues ."
+                }
+              ]
+            },
+            {
+              "text": "JDK 29 Build 0 and Build 1 early-access builds were made available featuring updates to resolve initial issues.",
+              "evidence": [
+                {
+                  "document_id": 2,
+                  "quote": "Added tag jdk-29+0 for changeset 2119197f"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "Build 0 and Build 1 of the JDK 29 early-access builds were also made available this past week featuring updates to resolve these initial issues ."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [],
+            "conditions": []
+          }
+        },
+        "ko": {
+          "title": "JDK 28 빌드 27 및 JDK 29 얼리 액세스 빌드 공개",
+          "summary": "JDK 28 빌드 27은 빌드 26의 수정 사항을 포함한 얼리 액세스 빌드로 공개되었습니다. JDK 29 빌드 0과 빌드 1 얼리 액세스 빌드 역시 초기 문제 해결을 위한 업데이트와 함께 제공되었습니다.",
+          "claims": [
+            {
+              "text": "JDK 28 빌드 27은 빌드 26의 수정 사항을 포함한 얼리 액세스 빌드로 공개되었습니다.",
+              "evidence": [
+                {
+                  "document_id": 1,
+                  "quote": "Added tag jdk-28+27 for changeset 2119197f"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "JDK 28 Build 27 of the JDK 28 early-access builds was made available this past week featuring updates from Build 26 that include fixes for various issues ."
+                }
+              ]
+            },
+            {
+              "text": "JDK 29 빌드 0과 빌드 1 얼리 액세스 빌드 역시 초기 문제 해결을 위한 업데이트와 함께 제공되었습니다.",
+              "evidence": [
+                {
+                  "document_id": 2,
+                  "quote": "Added tag jdk-29+0 for changeset 2119197f"
+                },
+                {
+                  "document_id": 0,
+                  "quote": "Build 0 and Build 1 of the JDK 29 early-access builds were also made available this past week featuring updates to resolve these initial issues ."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [],
+            "conditions": []
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/",
+          "sha256": "d3b07b1cb9899d88dab83980e1c7f9f8c6c70a8fd2c2f14fa476e49b2404b730"
+        },
+        {
+          "url": "https://github.com/openjdk/jdk/releases/tag/jdk-28%2B27",
+          "sha256": "90f377ea47d6412d8437c71c50989f519d0b8f633b8a7f9c06a99c8ef113dc00"
+        },
+        {
+          "url": "https://github.com/openjdk/jdk/releases/tag/jdk-29%2B0",
+          "sha256": "4d453de2f85365890ec6bf21cb1fd35eb526e9827c1a7245511bf7e4ff71907f"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "direct",
+        "priority": "normal",
+        "reasons": [
+          "jvm-spring"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "8bf7df348cb0bab7",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/07/spring-office-hours-podcast-S5E32",
+      "publishedAt": "2026-12-07T00:00:00+00:00",
+      "tags": [
+        "ai",
+        "java"
+      ],
+      "editions": {
+        "en": {
+          "title": "Spring Office Hours Podcast Features Spring AI Agent with Sébastien Deleuze",
+          "summary": "Sébastien Deleuze joined the Spring Office Hours Podcast to introduce Spring AI Agent, a new project from the Spring team for Java and Kotlin developers. Spring AI Agent provides type-safe agents, graph-based orchestration, durable execution, and A2A support, while using streaming APIs designed for Virtual Threads with stream-source.",
+          "claims": [
+            {
+              "text": "Sébastien Deleuze joined the Spring Office Hours Podcast to introduce Spring AI Agent, a new project from the Spring team for Java and Kotlin developers.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "This week, Dan and DaShaun are joined by Sébastien Deleuze to discover Spring AI Agent, a new project from the Spring team. It brings type-safe agents, graph-based orchestration, durable execution and A2A support to Java and Kotlin."
+                }
+              ]
+            },
+            {
+              "text": "Spring AI Agent provides type-safe agents, graph-based orchestration, durable execution, and A2A support, while using streaming APIs designed for Virtual Threads with stream-source.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "It brings type-safe agents, graph-based orchestration, durable execution and A2A support to Java and Kotlin. Its streaming APIs are designed for Virtual Threads with stream-source."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [],
+            "conditions": []
+          }
+        },
+        "ko": {
+          "title": "Spring Office Hours Podcast에서 Sébastien Deleuze와 함께 Spring AI Agent 소개",
+          "summary": "Sébastien Deleuze가 Spring Office Hours Podcast에 출연하여 자바 및 코틀린 개발자를 위한 새로운 Spring 팀 프로젝트인 Spring AI Agent를 소개했습니다. Spring AI Agent는 타입 안전 에이전트, 그래프 기반 오케스트레이션, 지속성 실행 및 A2A 지원을 제공하며 stream-source를 통해 가상 스레드용으로 설계된 스트리밍 API를 사용합니다.",
+          "claims": [
+            {
+              "text": "Sébastien Deleuze가 Spring Office Hours Podcast에 출연하여 자바 및 코틀린 개발자를 위한 새로운 Spring 팀 프로젝트인 Spring AI Agent를 소개했습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "This week, Dan and DaShaun are joined by Sébastien Deleuze to discover Spring AI Agent, a new project from the Spring team. It brings type-safe agents, graph-based orchestration, durable execution and A2A support to Java and Kotlin."
+                }
+              ]
+            },
+            {
+              "text": "Spring AI Agent는 타입 안전 에이전트, 그래프 기반 오케스트레이션, 지속성 실행 및 A2A 지원을 제공하며 stream-source를 통해 가상 스레드용으로 설계된 스트리밍 API를 사용합니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "It brings type-safe agents, graph-based orchestration, durable execution and A2A support to Java and Kotlin. Its streaming APIs are designed for Virtual Threads with stream-source."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [],
+            "conditions": []
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://spring.io/blog/2026/12/07/spring-office-hours-podcast-S5E32/",
+          "sha256": "a30f1d6e193ada359821d54583eab9fbfe8f9f7889a223c17fca34515c59e0d2"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "direct",
+        "priority": "normal",
+        "reasons": [
+          "jvm-spring"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "18adf66efece322a",
+      "source": "JetBrains Blog",
+      "url": "https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/",
+      "publishedAt": "2026-12-03T09:15:39+00:00",
+      "tags": [
+        "ai",
+        "java"
+      ],
+      "editions": {
+        "en": {
+          "title": "What Spring AI Agent Means for Koog Users",
+          "summary": "JetBrains and the Spring team developed Spring AI Agent as a new framework for building AI agents in Java and Kotlin within Spring Boot applications. Koog will not receive new features going forward because Spring AI Agent covers the same core use cases inside the Spring ecosystem. Koog v1 remains open-source under the Apache 2.0 license on Maven Central, and existing applications will continue to work without forced migration.",
+          "claims": [
+            {
+              "text": "JetBrains and the Spring team developed Spring AI Agent as a new framework for building AI agents in Java and Kotlin within Spring Boot applications.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Spring AI Agent – a new framework for building AI agents in Java and Kotlin inside Spring Boot applications, developed by the Spring team in strategic collaboration with JetBrains."
+                }
+              ]
+            },
+            {
+              "text": "Koog will not receive new features going forward because Spring AI Agent covers the same core use cases inside the Spring ecosystem.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Since Spring AI Agent covers the same core use cases directly inside the Spring ecosystem, Koog won’t receive new features going forward."
+                }
+              ]
+            },
+            {
+              "text": "Koog v1 remains open-source under the Apache 2.0 license on Maven Central, and existing applications will continue to work without forced migration.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Koog v1 remains open-source under the Apache 2.0 license and available on Maven Central. Our commitment from May 2026 that there will be no breaking changes in stable modules for at least one year still holds."
+                },
+                {
+                  "document_id": 0,
+                  "quote": "Your existing Koog applications will continue to work, and you are not forced to migrate."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              0,
+              2
+            ],
+            "conditions": [
+              2
+            ]
+          }
+        },
+        "ko": {
+          "title": "Koog 사용자를 위한 Spring AI Agent의 의미",
+          "summary": "JetBrains와 Spring 팀은 Spring Boot 애플리케이션 내에서 Java와 Kotlin으로 AI 에이전트를 구축하기 위한 새로운 프레임워크인 Spring AI Agent를 개발했습니다. Spring AI Agent가 Spring 생태계 내에서 동일한 핵심 사용 사례를 다루기 때문에 Koog에는 앞으로 새로운 기능이 추가되지 않습니다. Koog v1은 Apache 2.0 라이선스로 Maven Central에서 오픈소스로 유지되며 기존 애플리케이션은 강제 마이그레이션 없이 계속 작동합니다.",
+          "claims": [
+            {
+              "text": "JetBrains와 Spring 팀은 Spring Boot 애플리케이션 내에서 Java와 Kotlin으로 AI 에이전트를 구축하기 위한 새로운 프레임워크인 Spring AI Agent를 개발했습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Spring AI Agent – a new framework for building AI agents in Java and Kotlin inside Spring Boot applications, developed by the Spring team in strategic collaboration with JetBrains."
+                }
+              ]
+            },
+            {
+              "text": "Spring AI Agent가 Spring 생태계 내에서 동일한 핵심 사용 사례를 다루기 때문에 Koog에는 앞으로 새로운 기능이 추가되지 않습니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Since Spring AI Agent covers the same core use cases directly inside the Spring ecosystem, Koog won’t receive new features going forward."
+                }
+              ]
+            },
+            {
+              "text": "Koog v1은 Apache 2.0 라이선스로 Maven Central에서 오픈소스로 유지되며 기존 애플리케이션은 강제 마이그레이션 없이 계속 작동합니다.",
+              "evidence": [
+                {
+                  "document_id": 0,
+                  "quote": "Koog v1 remains open-source under the Apache 2.0 license and available on Maven Central. Our commitment from May 2026 that there will be no breaking changes in stable modules for at least one year still holds."
+                },
+                {
+                  "document_id": 0,
+                  "quote": "Your existing Koog applications will continue to work, and you are not forced to migrate."
+                }
+              ]
+            }
+          ],
+          "review": {
+            "keyChange": [
+              0,
+              1
+            ],
+            "affectedAudience": [
+              0,
+              2
+            ],
+            "conditions": [
+              2
+            ]
+          }
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "verification": "source_consistency_checked",
+      "documents": [
+        {
+          "url": "https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/",
+          "sha256": "d515b41868996efe5e752e5518be5038f70940e315686382e7dbf9812435a377"
+        }
+      ],
+      "selection": {
+        "audience": "java-spring-backend",
+        "method": "keyword-rules-v1",
+        "relevance": "direct",
+        "priority": "normal",
+        "reasons": [
+          "jvm-spring"
+        ]
+      },
+      "editorial": {
+        "opinion": {
+          "en": "",
+          "ko": ""
+        },
+        "experiment": {
+          "status": "not_tested",
+          "reportUrl": null,
+          "environment": {
+            "en": "",
+            "ko": ""
+          },
+          "result": {
+            "en": "",
+            "ko": ""
+          }
+        }
+      }
+    }
+  ]
+}
