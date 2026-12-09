@@ -12,7 +12,7 @@ export function coreArticles(lang:Language,all:Entry[]) {
 }
 
 export function practiceArticles(lang:Language,all:Entry[]) {
-  return selectArticles(lang,all,['2026-11-28-spring-boot-request-validation','2026-11-29-spring-postgres-rollback']);
+  return selectArticles(lang,all,['2026-11-29-spring-postgres-rollback','2026-10-30-webclient-timeout-retry','2026-11-28-spring-boot-request-validation']);
 }
 
 export function runtimeArticles(lang:Language,all:Entry[]) {

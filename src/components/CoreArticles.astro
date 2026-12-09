@@ -15,10 +15,22 @@ const practiceCopy = {
   hi:{heading:'कोड के साथ व्यावहारिक मार्गदर्शिकाएँ',rollback:'जाँचें कि PostgreSQL स्कीमा माइग्रेशन के बाद Spring Boot ऐप का पिछला संस्करण काम करता है या नहीं।'},
   es:{heading:'Guías prácticas con código',rollback:'Comprueba si la versión anterior de la aplicación Spring Boot sigue funcionando tras migrar el esquema de PostgreSQL.'},
 };
+const retryCopy: Record<Language, string> = {
+  en: 'Run local HTTP and Reactor virtual-time tests for a GET request that retries only HTTP 503.',
+  ko: '로컬 HTTP와 Reactor 가상 시간으로 503 응답에만 재시도하는 GET 요청을 테스트합니다.',
+  'zh-CN': '用本地 HTTP 和 Reactor 虚拟时间测试仅在收到 503 响应时重试的 GET 请求。',
+  ja: 'ローカル HTTP と Reactor の仮想時間を使い、503 応答のときだけ再試行する GET リクエストをテストします。',
+  de: 'Testen Sie mit lokalem HTTP und virtueller Reactor-Zeit einen GET-Aufruf, der nur bei HTTP 503 wiederholt wird.',
+  fr: 'Testez avec un serveur HTTP local et le temps virtuel de Reactor une requête GET relancée uniquement en cas de réponse 503.',
+  ru: 'Проверьте с локальным HTTP-сервером и виртуальным временем Reactor, что GET-запрос повторяется только при ответе 503.',
+  hi: 'स्थानीय HTTP और Reactor के वर्चुअल टाइम से जाँचें कि GET अनुरोध सिर्फ़ 503 जवाब मिलने पर दोबारा भेजा जाता है।',
+  es: 'Prueba con un servidor HTTP local y el tiempo virtual de Reactor una petición GET que solo se reintenta si recibe un 503.',
+};
 const practice = practiceArticles(lang,all);
 const practiceDescriptions = new Map([
   ['2026-11-28-spring-boot-request-validation',lang==='ko'?'필수 JSON 필드가 빠졌을 때 나는 500 오류를 400으로 바꾸고 저장이 호출되지 않는지 검증합니다.':'Return HTTP 400 for missing JSON fields that used to cause 500, and verify that invalid requests never reach storage.'],
   ['2026-11-29-spring-postgres-rollback',practiceCopy[lang].rollback],
+  ['2026-10-30-webclient-timeout-retry',retryCopy[lang]],
 ]);
 const groups=[
   {id:'core-articles',heading:practiceCopy[lang].heading,items:[...practice,...coreArticles(lang,all)]},

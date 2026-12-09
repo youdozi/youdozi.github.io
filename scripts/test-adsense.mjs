@@ -13,7 +13,24 @@ for (const [lang, copy] of Object.entries(privacy)) {
   assert.ok(article.includes(`>${copy.analytics}</p>`) && article.includes(`>${copy.ads}</p>`), `${lang}: disclosure`);
   assert.ok(article.includes('href="https://policies.google.com/technologies/partner-sites"'), `${lang}: Google link`);
 }
-for (const path of ["dist/index.html", "dist/en/index.html", "dist/ko/index.html", "dist/en/posts/2026-11-02-ai-assisted-attack-defense/index.html"]) {
+const withoutAds = [
+  "dist/index.html", "dist/404.html", "dist/review/index.html",
+  "dist/en/search/index.html", "dist/en/about/index.html", "dist/en/archive/index.html",
+  "dist/en/guides/index.html", "dist/en/posts/index.html", "dist/ko/digest/index.html",
+  "dist/ko/digest/page/2/index.html", "dist/ko/categories/index.html",
+  "dist/ko/digest/2026-03-16/index.html",
+  ...Object.keys(privacy).flatMap(lang => [`dist/${lang}/index.html`, `dist/${lang}/privacy/index.html`]),
+];
+for (const path of withoutAds) {
+  const html = readFileSync(path, "utf8");
+  assert.equal((html.match(/google-adsense-account/g) || []).length, 1, path);
+  assert.ok(!html.includes("pagead/js/adsbygoogle.js"), path);
+}
+for (const path of [
+  "dist/en/posts/2026-10-30-webclient-timeout-retry/index.html",
+  "dist/ko/digest/2026-04-07/index.html",
+  "dist/en/digest/2026-04-08-dynatrace-github-runtime-alert-context/index.html",
+]) {
   const html = readFileSync(path, "utf8");
   assert.equal((html.match(/google-adsense-account/g) || []).length, 1, path);
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).filter(script => script.includes("pagead/js/adsbygoogle.js"));
