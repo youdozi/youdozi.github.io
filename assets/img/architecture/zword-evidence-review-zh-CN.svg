@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 246" width="440" height="246" xml:lang="zh-CN" role="img" aria-labelledby="title">
+  <title id="title">如果原始字节支持该说法，支持范围限于已核对的字节。如果无法支持，partial 响应暂不下结论，其他情况标为尚未验证。</title>
+  <rect width="440" height="246" rx="12" fill="#f2f6fa"/>
+  <g fill="#fff" stroke="#65819b">
+    <rect x="12" y="12" width="416" height="38" rx="8"/>
+    <rect x="12" y="70" width="416" height="38" rx="8"/>
+    <rect x="10" y="129" width="200" height="38" rx="8" fill="#e7f6ed"/>
+    <rect x="230" y="129" width="200" height="38" rx="8"/>
+    <rect x="10" y="199" width="200" height="38" rx="8" fill="#fff2d8"/>
+    <rect x="230" y="199" width="200" height="38" rx="8" fill="#fff2d8"/>
+  </g>
+  <path d="M220 51v17m-4-5 4 5 4-5M220 109v10H110v8m-4-5 4 5 4-5M220 119h110v8m-4-5 4 5 4-5M330 168v17H110v12m-4-5 4 5 4-5M330 185v12m-4-5 4 5 4-5" fill="none" stroke="#345775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="220" y="35">Zword 响应与待核查的说法</text>
+    <text x="220" y="93">原始字节能否支持这个说法？</text>
+    <text x="110" y="152" font-size="12">能 · 在已核对的字节范围内有依据</text>
+    <text x="330" y="152">不能 · 查看响应状态</text>
+    <text x="110" y="222">partial · 暂不判断</text>
+    <text x="330" y="222">其他 · 尚未验证</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "reviewedAt": "2026-12-09",
+  "translationKey": "2026-12-09-zword-binary-analysis-evidence",
+  "languages": [
+    "ko",
+    "en",
+    "ja",
+    "zh-CN",
+    "de",
+    "es",
+    "fr",
+    "ru",
+    "hi"
+  ],
+  "sourceReview": [
+    "https://github.com/sai2fast/zword/tree/13399e63690f8a15fdede1657a841b2aa420dcf6",
+    "https://github.com/sai2fast/zword/blob/13399e63690f8a15fdede1657a841b2aa420dcf6/docs/architecture.md",
+    "https://github.com/sai2fast/zword/blob/13399e63690f8a15fdede1657a841b2aa420dcf6/docs/pseudocode-semantics.md",
+    "https://github.com/sai2fast/zword/blob/13399e63690f8a15fdede1657a841b2aa420dcf6/src/bin/zword-mcp.rs",
+    "https://github.com/sai2fast/zword/blob/13399e63690f8a15fdede1657a841b2aa420dcf6/docs/benchmark-results.md",
+    "https://github.com/sai2fast/zword/blob/13399e63690f8a15fdede1657a841b2aa420dcf6/benchmarks/scorecard/README.md"
+  ],
+  "scope": "Checked the pinned Zword documentation, MCP server source and tests, and benchmark methodology. The five-binary set selects 105 functions and includes one Ghidra timeout that was not scored. The nine editions were self-reviewed against the Korean manuscript. The diagram and pseudocode illustrate a review judgment. Zword was not installed, run, or benchmarked."
+}

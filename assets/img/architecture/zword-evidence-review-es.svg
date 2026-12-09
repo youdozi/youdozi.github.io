@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 246" width="440" height="246" xml:lang="es" role="img" aria-labelledby="title">
+  <title id="title">Si los bytes originales respaldan la afirmación, ese respaldo se limita a los bytes revisados. Si no, la decisión queda pendiente cuando la respuesta es partial. En los demás casos, la afirmación queda sin verificar.</title>
+  <rect width="440" height="246" rx="12" fill="#f2f6fa"/>
+  <g fill="#fff" stroke="#65819b">
+    <rect x="12" y="12" width="416" height="38" rx="8"/>
+    <rect x="12" y="70" width="416" height="38" rx="8"/>
+    <rect x="10" y="129" width="200" height="38" rx="8" fill="#e7f6ed"/>
+    <rect x="230" y="129" width="200" height="38" rx="8"/>
+    <rect x="10" y="199" width="200" height="38" rx="8" fill="#fff2d8"/>
+    <rect x="230" y="199" width="200" height="38" rx="8" fill="#fff2d8"/>
+  </g>
+  <path d="M220 51v17m-4-5 4 5 4-5M220 109v10H110v8m-4-5 4 5 4-5M220 119h110v8m-4-5 4 5 4-5M330 168v17H110v12m-4-5 4 5 4-5M330 185v12m-4-5 4 5 4-5" fill="none" stroke="#345775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="220" y="35">Respuesta de Zword y afirmación</text>
+    <text x="220" y="93">¿Los bytes respaldan la afirmación?</text>
+    <text x="110" y="152" font-size="12">Sí · Respaldada en los bytes revisados</text>
+    <text x="330" y="152">No · Consultar el estado</text>
+    <text x="110" y="222">partial · Juicio pendiente</text>
+    <text x="330" y="222">Resto · Sin verificar</text>
+  </g>
+</svg>
