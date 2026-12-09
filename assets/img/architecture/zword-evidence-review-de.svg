@@ -13,7 +13,7 @@
   <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
     <text x="220" y="35">Zword-Antwort und Aussage</text>
     <text x="220" y="93">Stützen die Originalbytes die Aussage?</text>
-    <text x="110" y="152" font-size="12">Ja · Für geprüfte Bytes belegt</text>
+    <text x="110" y="145" font-size="12"><tspan x="110">Ja</tspan><tspan x="110" y="160">Für geprüfte Bytes belegt</tspan></text>
     <text x="330" y="152">Nein · Antwortstatus prüfen</text>
     <text x="110" y="222">partial · Urteil offen</text>
     <text x="330" y="222">Sonst · Ungeprüft</text>

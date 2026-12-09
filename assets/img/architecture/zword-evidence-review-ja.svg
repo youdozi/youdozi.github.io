@@ -13,7 +13,7 @@
   <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
     <text x="220" y="35">Zwordの応答と確認したい主張</text>
     <text x="220" y="93">元のバイト列は主張を裏づけるか？</text>
-    <text x="110" y="152" font-size="12">はい · 確認したバイトの範囲で裏づけあり</text>
+    <text x="110" y="145" font-size="12"><tspan x="110">はい</tspan><tspan x="110" y="160">確認したバイトの範囲で裏づけあり</tspan></text>
     <text x="330" y="152">いいえ · 応答の状態を確認</text>
     <text x="110" y="222">partial · 判断を保留</text>
     <text x="330" y="222">その他 · 未確認</text>

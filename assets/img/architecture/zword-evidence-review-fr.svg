@@ -13,7 +13,7 @@
   <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
     <text x="220" y="35">Réponse Zword et affirmation</text>
     <text x="220" y="93">Les octets étayent-ils l’affirmation ?</text>
-    <text x="110" y="152" font-size="12">Oui · Étayée sur les octets vérifiés</text>
+    <text x="110" y="145" font-size="12"><tspan x="110">Oui</tspan><tspan x="110" y="160">Étayée sur les octets vérifiés</tspan></text>
     <text x="330" y="152">Non · Vérifier le statut</text>
     <text x="110" y="222">partial · Verdict en suspens</text>
     <text x="330" y="222">Sinon · Non vérifiée</text>

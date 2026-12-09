@@ -13,7 +13,7 @@
   <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
     <text x="220" y="35">Zword 응답과 검토할 주장</text>
     <text x="220" y="93">원본 바이트가 주장을 뒷받침하는가?</text>
-    <text x="110" y="152" font-size="12">예 · 확인한 바이트 범위에서 근거 있음</text>
+    <text x="110" y="145" font-size="12"><tspan x="110">예</tspan><tspan x="110" y="160">확인한 바이트 범위에서 근거 있음</tspan></text>
     <text x="330" y="152">아니요 · 응답 상태 확인</text>
     <text x="110" y="222">partial · 판단 유보</text>
     <text x="330" y="222">그 외 · 확인되지 않음</text>

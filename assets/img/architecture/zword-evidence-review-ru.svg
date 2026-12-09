@@ -13,7 +13,7 @@
   <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
     <text x="220" y="35">Ответ Zword и утверждение</text>
     <text x="220" y="93">Подтверждают ли байты утверждение?</text>
-    <text x="110" y="152" font-size="12">Да · Для проверенных байтов</text>
+    <text x="110" y="145" font-size="12"><tspan x="110">Да</tspan><tspan x="110" y="160">Для проверенных байтов</tspan></text>
     <text x="330" y="152">Нет · Проверить статус</text>
     <text x="110" y="222">partial · Вывод открыт</text>
     <text x="330" y="222">Иначе · Не проверено</text>

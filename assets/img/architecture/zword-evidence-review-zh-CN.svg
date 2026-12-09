@@ -13,7 +13,7 @@
   <g fill="#152c42" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
     <text x="220" y="35">Zword 响应与待核查的说法</text>
     <text x="220" y="93">原始字节能否支持这个说法？</text>
-    <text x="110" y="152" font-size="12">能 · 在已核对的字节范围内有依据</text>
+    <text x="110" y="145" font-size="12"><tspan x="110">能</tspan><tspan x="110" y="160">在已核对的字节范围内有依据</tspan></text>
     <text x="330" y="152">不能 · 查看响应状态</text>
     <text x="110" y="222">partial · 暂不判断</text>
     <text x="330" y="222">其他 · 尚未验证</text>
