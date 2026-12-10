@@ -10,7 +10,7 @@ import {authorData,authorPath,profileCopy,profileLanguage} from '../lib/author';
 import {serializeJsonLd,alternateLocales,type ArticleMetadata} from '../lib/page-metadata';
 import {hasSection,archiveAlternates} from '../lib/discovery';
 import discoveryUi from '../lib/discovery-ui.json';
-interface Props { title: string; description?: string; lang: Language; alternates?: { language: Language; url: string }[]; canonical?: string; noindex?: boolean; structuredData?: Record<string, unknown>[]; articleMetadata?: ArticleMetadata; socialImage?: {src:string;alt:string;width:1200;height:630}; }
+interface Props { title: string; description?: string; lang: Language; alternates?: { language: Language; url: string }[]; canonical?: string; noindex?: boolean; showAds?: boolean; structuredData?: Record<string, unknown>[]; articleMetadata?: ArticleMetadata; socialImage?: {src:string;alt:string;width:1200;height:630}; }
 const { title, description = text[Astro.props.lang].about, lang, alternates = [], canonical = Astro.url.pathname, noindex = false } = Astro.props;
 const availableLanguages = await publishedLanguages();
 const siteData = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, url: new URL('/', Astro.site).href, name: SITE, inLanguage: availableLanguages,publisher:authorData(lang) };
@@ -46,7 +46,7 @@ const languageTarget=(other:Language)=>alternates.find(a=>a.language===other)?.u
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
     <meta name="google-adsense-account" content="ca-pub-2488826942326109" />
-    <AdSense />
+    {Astro.props.showAds && <AdSense />}
     <title>{title === SITE ? SITE : `${title} · ${SITE}`}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(canonical, Astro.site)} />

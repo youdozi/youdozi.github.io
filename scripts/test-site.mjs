@@ -366,12 +366,13 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
         assert.ok(!sitemap.includes(`<loc>https://youdozi.github.io/${lang}/categories/postgresql/</loc>`));
       }
       const keys=[
-        ...(native?['2026-11-28-spring-boot-request-validation']:[]),
         '2026-11-29-spring-postgres-rollback',
+        '2026-10-30-webclient-timeout-retry',
+        ...(native?['2026-11-28-spring-boot-request-validation']:[]),
         ...(native?coreRegistry.articles.map(a=>a.key):[]),
       ];
       assert.deepEqual([...featured.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),keys.map(key=>`/${lang}/posts/${key}/`));
-      assert.equal([...featured.matchAll(/<p(?:\s[^>]*)?>/g)].length,native?2:1);
+      assert.equal([...featured.matchAll(/<p(?:\s[^>]*)?>/g)].length,native?3:2);
     }
     for(const day of ['2026-10-24','2026-10-25','2026-10-26']){
       const {editorNote,articles}=JSON.parse(await readFile(`src/content/digests/${day}.json`,'utf8'));
