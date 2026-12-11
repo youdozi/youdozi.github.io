@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 332" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">Claude Duet 배포 회의 브리핑 흐름</title>
+  <desc id="desc">연결된 메일과 캘린더에서 최근 24시간의 배포 대화를 찾아 분류한다. 원문 링크와 후속 메시지 초안을 받은 사람이 근거를 확인한다.</desc>
+  <rect width="360" height="332" rx="16" fill="#f1f5f9"/>
+  <g fill="#fff" stroke="#cbd5e1">
+    <rect x="24" y="14" width="312" height="58" rx="8"/>
+    <rect x="24" y="92" width="312" height="58" rx="8"/>
+    <rect x="24" y="170" width="312" height="70" rx="8"/>
+    <rect x="24" y="260" width="312" height="58" rx="8"/>
+  </g>
+  <path d="M180 74v14m-5-5 5 5 5-5M180 152v14m-5-5 5 5 5-5M180 242v14m-5-5 5 5 5-5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15">
+    <text x="180" y="37">연결된 메일과 캘린더</text>
+    <text x="180" y="58">최근 24시간의 배포 대화 찾기</text>
+    <text x="180" y="115">확정 일정과 미답변 질문 분류</text>
+    <text x="180" y="136">담당자 불명확 항목 표시</text>
+    <text x="180" y="193">항목별 원문 링크와 후속 메시지 초안</text>
+    <text x="180" y="222">발송과 일정 변경은 하지 않음</text>
+    <text x="180" y="283">사람이 원문과 브리핑을 대조</text>
+    <text x="180" y="304">일정과 담당자 확인</text>
+  </g>
+</svg>
