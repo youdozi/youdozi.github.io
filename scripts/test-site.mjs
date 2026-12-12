@@ -409,6 +409,12 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       '568305543e6754fa': {file:'spring-boot-42-ko.md',languages:['en','ko']},
       '9d263cda22c982a1': {file:'spring-boot-and-ai-platform-baselines-ko.md',languages:['ko']},
       '6ad4fb7dea8c6f87': {file:'cost-center-user-budgets-and-membership-ko.md',languages:['ko']},
+      '097c455a9b953f24': {file:'codeql-sanitizer-and-validator-models-ko.md',languages:['ko']},
+      '0915f64eb6629c85': {file:'copilot-grok-code-fast-retirement-ko.md',languages:['ko']},
+      '52ee7abbb037f678': {file:'azure-devops-autofix-preview-and-billing-ko.md',languages:['ko']},
+      '27d181b6a4903b28': {file:'ai-code-scanning-preview-and-general-availability-ko.md',languages:['ko']},
+      '50b97c32c1d2c027': {file:'buildkite-scoped-secrets-and-validation-ko.md',languages:['ko'],sources:["https://buildkite.com/resources/changelog/414-manage-secrets-from-pipeline-settings/","https://github.com/buildkite/buildkite-mcp-server/releases/tag/v1.23.0"]},
+      '59c87ea544e0e5db': {file:'cloudflare-waf-response-rule-limits-ko.md',languages:['ko']},
     };
     for(const file of renewals){
       const article=JSON.parse(await readFile(`src/content/renewals/${file}`,'utf8'));
@@ -425,8 +431,11 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
         assert.ok(html.includes(`hreflang="x-default" href="https://youdozi.github.io/en/digest/${article.slug}/"`));
         assert.ok(html.includes(`data-archive-date="${article.archiveDate}"`));
         assert.ok(!html.includes('noindex,follow'));
-        for(const document of article.documents)assert.ok(html.includes(document.url.replaceAll('&','&amp;')),'Reader source links must remain available');
+        const sources=release?.sources ?? article.documents.map(document=>document.url);
+        for(const source of sources)assert.ok(html.includes(`href="${source.replaceAll('&','&amp;')}"`),'Reader source links must remain available');
         const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).find(item=>item['@type']==='BlogPosting');
+        assert.deepEqual(data.citation,sources);
+        if(release?.sources)for(const document of article.documents)assert.ok(!html.includes(document.url),'A superseded source must not be emitted');
         assert.equal(data.datePublished,new Date(article.editionPublishedAt[lang]).toISOString());
         assert.equal(data.dateModified,updatedAt.toISOString());
         assert.equal(data.inLanguage,lang);assert.equal(data.temporalCoverage,article.archiveDate);
