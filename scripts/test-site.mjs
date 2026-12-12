@@ -261,12 +261,16 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.equal(data.mainEntity['@id'],'https://youdozi.github.io/#author');
       assert.ok(profile.includes('rel="me"'));assert.ok(sitemap.includes(`<loc>https://youdozi.github.io${path}</loc><lastmod>${data.dateModified}</lastmod>`));
       assert.ok(!schema.some(x=>x['@type']==='BlogPosting'));
+      const corrections=profile.match(/<section id="corrections">([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(corrections?.includes('href="https://github.com/youdozi/youdozi.github.io/issues"'));
+      assert.match(corrections,lang==='ko'?/글 URL과 고칠 부분.*공개.*개인정보나 API 키/:/article URL and what should be corrected.*Issues are public.*personal information and secrets/s);
       const sample=await readFile(`dist/${lang}/posts/2023-09-19-springboot-test-webclient/index.html`,'utf8');
       assert.ok(sample.includes(`href="${path}" rel="author"`));
       const articleSchema=JSON.parse(sample.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       const author=articleSchema.find(x=>x['@type']==='BlogPosting').author;
       assert.deepEqual(author,data.mainEntity);
     }
+    assert.ok(!(await readFile('dist/hi/about/index.html','utf8')).includes('id="corrections"'));
     for(const lang of ['ja','zh-CN','de','fr','ru','es']){
       const home=await readFile(`dist/${lang}/index.html`,'utf8');
       assert.ok(home.includes('href="/en/about/" lang="en"'));

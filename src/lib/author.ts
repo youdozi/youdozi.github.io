@@ -1,7 +1,7 @@
 import type {Language} from './content';
 
 export const authorId='https://youdozi.github.io/#author';
-export function profileUpdatedAt(lang:typeof profileLanguages[number]){return lang==='hi'?'2026-11-27T02:40:54.030Z':'2026-11-06T04:20:30.442907+00:00';}
+export function profileUpdatedAt(lang:typeof profileLanguages[number]){return lang==='hi'?'2026-11-27T02:40:54.030Z':'2026-12-12T16:32:00.000Z';}
 export const profileLanguages=['en','ko','hi'] as const;
 export function profileLanguage(lang:Language){return lang==='ko'||lang==='hi'?lang:'en';}
 export function authorPath(lang:Language){return `/${profileLanguage(lang)}/about/`;}
@@ -15,11 +15,13 @@ export const profileCopy={
   en:{label:'About',title:'About youdozi',description:'Meet the maintainer of youdozi’s memory and explore Java, Spring and shell guides, development news and multilingual articles.',
     intro:'youdozi maintains this blog and its public GitHub repository. The site brings together Java, Spring and shell guides, development news and multilingual editions.',
     workTitle:'What you can read here',work:'Technical guides focus on a concrete problem, with code, flow diagrams and the environment used for a reproduction. News articles link to their sources and distinguish the original announcement from later developments. The learning guides connect related articles in a reading order.',
-    github:'GitHub profile',repository:'Blog repository',guides:'Browse the learning guides',home:'Home'},
+    github:'GitHub profile',repository:'Blog repository',guides:'Browse the learning guides',home:'Home',
+    corrections:{title:'Report a correction',instructions:'Open GitHub Issues, select New issue, and include the article URL and what should be corrected. Issues are public. Leave out personal information and secrets such as API keys.',link:'View the repository’s GitHub Issues'}},
   ko:{label:'소개',title:'youdozi 소개',description:'youdozi’s memory 운영자와 Java·Spring·셸 기술 가이드, 개발 뉴스, 다국어 글을 소개합니다.',
     intro:'youdozi는 이 블로그와 공개 GitHub 저장소를 관리합니다. Java·Spring·셸 기술 가이드, 개발 뉴스와 다국어 글을 모아 제공합니다.',
     workTitle:'이곳에서 읽을 수 있는 글',work:'기술 가이드는 구체적인 문제를 중심으로 코드·흐름도·재현 환경을 설명합니다. 뉴스는 출처를 연결하고 최초 발표와 이후 상황을 구분합니다. 학습 안내에서는 관련 글을 읽는 순서로 연결합니다.',
-    github:'GitHub 프로필',repository:'블로그 저장소',guides:'학습 안내 읽기',home:'홈'},
+    github:'GitHub 프로필',repository:'블로그 저장소',guides:'학습 안내 읽기',home:'홈',
+    corrections:{title:'글 정정 제보',instructions:'GitHub Issues에서 New issue를 선택하고 글 URL과 고칠 부분을 적어 주세요. 이슈는 공개되므로 개인정보나 API 키 같은 비밀값은 적지 마세요.',link:'저장소의 GitHub 이슈 목록 보기'}},
 };
 export function profileStructuredData(lang:typeof profileLanguages[number]){
   const url='https://youdozi.github.io'+authorPath(lang);const copy=profileCopy[lang];
