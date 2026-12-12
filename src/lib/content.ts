@@ -6,16 +6,30 @@ import {nativeLanguages,translationLanguages,localeInfo,type Language,type Nativ
 import {translatedEdition,validateTranslationSource} from './translation-schema';
 import * as springBoot42Ko from '../content/renewal-updates/spring-boot-42-ko.md';
 import * as springBoot42En from '../content/renewal-updates/spring-boot-42-en.md';
+import * as springBootAiKo from '../content/renewal-updates/spring-boot-and-ai-platform-baselines-ko.md';
+import * as costCenterBudgetsKo from '../content/renewal-updates/cost-center-user-budgets-and-membership-ko.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
 export const languages = nativeLanguages;
 export const SITE = "youdozi's memory";
 // The original renewal is pinned by translation review records.
-export const springBoot42Release = {
-  renewalId: '568305543e6754fa',
-  updatedAt: new Date(springBoot42Ko.frontmatter.updatedAt),
-  editions: {ko: springBoot42Ko, en: springBoot42En},
+export const renewalUpdates: Record<string, {
+  updatedAt: string;
+  editions: Partial<Record<NativeLanguage, typeof springBoot42Ko>>;
+}> = {
+  '568305543e6754fa': {
+    updatedAt: springBoot42Ko.frontmatter.updatedAt,
+    editions: {ko: springBoot42Ko, en: springBoot42En},
+  },
+  '9d263cda22c982a1': {
+    updatedAt: springBootAiKo.frontmatter.updatedAt,
+    editions: {ko: springBootAiKo},
+  },
+  '6ad4fb7dea8c6f87': {
+    updatedAt: costCenterBudgetsKo.frontmatter.updatedAt,
+    editions: {ko: costCenterBudgetsKo},
+  },
 };
 export type Entry = {
   title: string; language: Language; translationKey: string; slug: string; kind: 'post' | 'digest';
@@ -56,10 +70,11 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
       const d=renewal.data;
       for (const language of languages) {
         const edition=d.editions[language];
-        const release=d.id===springBoot42Release.renewalId ? springBoot42Release : undefined;
+        const release=renewalUpdates[d.id];
+        const update=release?.editions[language]?.frontmatter;
         result.push({title:edition.title,language,translationKey:`renewal-${d.id}`,slug:d.slug,kind:'digest',
-          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:release?.updatedAt ?? new Date(d.updatedAt),
-          categories:['dev','digest'],tags:d.tags,description:release?.editions[language].frontmatter.description ?? edition.claims[0].text,
+          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:new Date(update ? release.updatedAt : d.updatedAt),
+          categories:['dev','digest'],tags:d.tags,description:update?.description ?? edition.claims[0].text,
           url:`/${language}/digest/${d.slug}/`,renewal,renewalEdition:edition,renewalFocus:d.reviewFocus[language]});
       }
     }

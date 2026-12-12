@@ -1,13 +1,13 @@
 ---
 import type {RenewalData} from '../lib/renewal-schema';
 import labels from '../lib/archive-ui.json';
-import {springBoot42Release,type Language} from '../lib/content';
+import {renewalUpdates,type Language} from '../lib/content';
 interface Props {article:RenewalData;lang:Language;edition:RenewalData['editions']['en'];}
 const {article,lang,edition}=Astro.props;
 const t=labels[lang];
 const additionalSources=[...new Set(article.documents.map(document=>document.url))].filter(url=>url!==article.url);
-const ReleaseUpdate=article.id===springBoot42Release.renewalId && (lang==='ko' || lang==='en')
-  ? springBoot42Release.editions[lang].Content
+const ReleaseUpdate=lang==='ko' || lang==='en'
+  ? renewalUpdates[article.id]?.editions[lang]?.Content
   : undefined;
 ---
 <p class="entry-meta" data-archive-date={article.archiveDate}>{t.newsDate}: <time datetime={article.archiveDate}>{article.archiveDate}</time></p>

@@ -405,13 +405,19 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     const renewals=await readdir('src/content/renewals');
     const manifest=JSON.parse(await readFile('.pipeline/archive-renewal/manifest.json','utf8'));
     assert.deepEqual(renewals.map(f=>f.replace(/\.json$/,'')).sort(),manifest.items.filter(r=>r.status==='published').map(r=>r.id).sort());
+    const renewalUpdates={
+      '568305543e6754fa': {file:'spring-boot-42-ko.md',languages:['en','ko']},
+      '9d263cda22c982a1': {file:'spring-boot-and-ai-platform-baselines-ko.md',languages:['ko']},
+      '6ad4fb7dea8c6f87': {file:'cost-center-user-budgets-and-membership-ko.md',languages:['ko']},
+    };
     for(const file of renewals){
       const article=JSON.parse(await readFile(`src/content/renewals/${file}`,'utf8'));
-      const releaseUpdate=article.id==='568305543e6754fa'
-        ? YAML.parse((await readFile('src/content/renewal-updates/spring-boot-42-ko.md','utf8')).split('---\n')[1])
+      const release=renewalUpdates[article.id];
+      const releaseUpdate=release
+        ? YAML.parse((await readFile(`src/content/renewal-updates/${release.file}`,'utf8')).split('---\n')[1])
         : undefined;
-      const updatedAt=new Date(releaseUpdate?.updatedAt ?? article.updatedAt);
       for(const lang of ['en','ko']){
+        const updatedAt=new Date(release?.languages.includes(lang) ? releaseUpdate.updatedAt : article.updatedAt);
         const url=`https://youdozi.github.io/${lang}/digest/${article.slug}/`;
         const html=await readFile(`dist/${lang}/digest/${article.slug}/index.html`,'utf8');
         assert.ok(html.includes(`rel="canonical" href="${url}"`));
