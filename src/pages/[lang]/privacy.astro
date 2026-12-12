@@ -12,6 +12,11 @@ const alternates=(await publishedLanguages()).map(language=>({language,url:`/${l
     <h1>{copy.title}</h1>
     <p>{copy.analytics}</p>
     <p>{copy.ads}</p>
+    <p>{copy.adCookies}</p>
+    <ul>
+      <li><a href="https://www.google.com/settings/ads">{copy.googleAdSettings}</a></li>
+      <li><a href="https://optout.aboutads.info/">{copy.thirdPartyAdChoices}</a></li>
+    </ul>
     <p><a href="https://policies.google.com/technologies/partner-sites">{copy.google}</a></p>
   </article>
 </Base>
