@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 416" role="img" aria-labelledby="title" xml:lang="en">
+  <title id="title">Review flow for a hypothetical order cancellation PR</title>
+  <rect width="360" height="416" rx="16" fill="#f1f5f9"/>
+  <g stroke="#64748b" stroke-width="2" fill="none">
+    <path d="M180 64v28m-5-5 5 5 5-5M180 148v28m-5-5 5 5 5-5M180 232v28m-5-5 5 5 5-5M180 316v28m-5-5 5 5 5-5"/>
+  </g>
+  <g stroke="#94a3b8" fill="#fff">
+    <rect x="16" y="16" width="328" height="48" rx="8"/>
+    <rect x="16" y="92" width="328" height="56" rx="8"/>
+    <rect x="16" y="176" width="328" height="56" rx="8" fill="#fef3c7" stroke="#b45309"/>
+    <rect x="16" y="260" width="328" height="56" rx="8"/>
+    <rect x="16" y="344" width="328" height="56" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  </g>
+  <g fill="#172554" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+    <text x="180" y="46">Select the PR’s commit range</text>
+    <text x="180" y="116">Open the order status change, external</text>
+    <text x="180" y="137">payment cancellation, and retry code</text>
+    <text x="180" y="200">Assume payment cancellation succeeds</text>
+    <text x="180" y="221">and saving the order status fails</text>
+    <text x="180" y="284">Read the diff and the tests</text>
+    <text x="180" y="305">for that failure path</text>
+    <text x="180" y="368">Check how a retry handles</text>
+    <text x="180" y="389">the already-canceled payment</text>
+  </g>
+</svg>
