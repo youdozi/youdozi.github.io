@@ -25,6 +25,17 @@ const { entry } = Astro.props;
 const lang = entry.language;
 const editorNote = entry.digest?.data.editorNote;
 const digestNote = editorNote?.[lang as NativeLanguage];
+const archiveArticles = entry.kind === 'digest' && lang === 'ko' && entry.reviewStatus === 'source-audited' && entry.legacySource
+  ? entry.post?.body?.match(/^## 핵심 아티클\s*\n([\s\S]*?)^## 활용 가이드$/m)?.[1]
+  : undefined;
+const [archiveIntro, ...archiveItems] = archiveArticles?.split(/^### \d+\. .+$/m) ?? [];
+const sourceSummaryOnly = !archiveIntro?.trim() && archiveItems.length > 0 && archiveItems.every(item =>
+  /^- (?:출처 제공 설명|한국어 AI 요약): /m.test(item) &&
+  item.trim().split('\n').every(line =>
+    !line.trim() || /^- (?:출처|발행일|링크|출처 제공 설명|한국어 AI 요약|검증 범위|확인할 점(?:\(자동 분류\))?): /.test(line)
+  )
+);
+const showAds = entry.reviewStatus !== 'example' && !sourceSummaryOnly;
 const download = exampleDownload(entry);
 const all = await entries();
 const digestPages = entry.kind === 'digest'
@@ -62,7 +73,7 @@ const additionalGuides=additionalArticleGuides(entry,all);
 const learningPath=articleLearningPath(entry,all);
 const hasTopics = all.some(candidate => candidate.language === lang && candidate.tags.some(tag => tag !== 'archive-renewal'));
 ---
-<Base title={entry.title} description={entry.description} lang={lang} structuredData={articleData} socialImage={socialImage} articleMetadata={entry.reviewStatus === 'example' ? undefined : metadata} noindex={entry.reviewStatus === 'example'} showAds={entry.reviewStatus !== 'example'} alternates={alternateLinks(entry, all)}>
+<Base title={entry.title} description={entry.description} lang={lang} structuredData={articleData} socialImage={socialImage} articleMetadata={entry.reviewStatus === 'example' ? undefined : metadata} noindex={entry.reviewStatus === 'example'} showAds={showAds} alternates={alternateLinks(entry, all)}>
   <article class="article">
     <header class="article-heading"><a class="eyebrow" data-digest-pages={digestPages} href={`/${lang}/${entry.kind === 'digest' ? 'digest' : 'posts'}/`}>← {text[lang][entry.kind === 'digest' ? 'digest' : 'posts']}</a><h1>{entry.title}</h1><div class="entry-meta"><span class="publication-date">{text[lang].published}: <time datetime={entry.publishedAt.toISOString()}>{formatDate(entry.publishedAt, lang)}</time></span>{modified && <span class="modification-date">{articleUi[lang].updated}: <time datetime={modified.toISOString()}>{formatDate(modified,lang)}</time></span>}<a class="author-link" href={authorPath(lang)} rel="author" lang={profileLanguage(lang)}>youdozi</a>{download && <a class="example-download" href={download} download>{lang==='ko'?'예제 파일 다운로드 (.zip)':'Download example files (.zip)'}</a>}</div></header>
     {entry.reviewStatus === 'example' && <aside class="notice">예제 데이터 — 실제 뉴스로 취급하지 마세요.</aside>}
