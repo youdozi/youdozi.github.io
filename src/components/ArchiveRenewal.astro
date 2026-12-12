@@ -7,7 +7,7 @@ const {article,lang,edition}=Astro.props;
 const t=labels[lang];
 const additionalSources=[...new Set(article.documents.map(document=>document.url))].filter(url=>url!==article.url);
 const ReleaseUpdate=lang==='ko' || lang==='en'
-  ? renewalUpdates[article.id]?.[lang]?.Content
+  ? renewalUpdates[article.id]?.editions[lang]?.Content
   : undefined;
 ---
 <p class="entry-meta" data-archive-date={article.archiveDate}>{t.newsDate}: <time datetime={article.archiveDate}>{article.archiveDate}</time></p>

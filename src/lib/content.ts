@@ -14,10 +14,22 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export const languages = nativeLanguages;
 export const SITE = "youdozi's memory";
 // The original renewal is pinned by translation review records.
-export const renewalUpdates: Record<string, Partial<Record<NativeLanguage, typeof springBoot42Ko>>> = {
-  '568305543e6754fa': {ko: springBoot42Ko, en: springBoot42En},
-  '9d263cda22c982a1': {ko: springBootAiKo},
-  '6ad4fb7dea8c6f87': {ko: costCenterBudgetsKo},
+export const renewalUpdates: Record<string, {
+  updatedAt: string;
+  editions: Partial<Record<NativeLanguage, typeof springBoot42Ko>>;
+}> = {
+  '568305543e6754fa': {
+    updatedAt: springBoot42Ko.frontmatter.updatedAt,
+    editions: {ko: springBoot42Ko, en: springBoot42En},
+  },
+  '9d263cda22c982a1': {
+    updatedAt: springBootAiKo.frontmatter.updatedAt,
+    editions: {ko: springBootAiKo},
+  },
+  '6ad4fb7dea8c6f87': {
+    updatedAt: costCenterBudgetsKo.frontmatter.updatedAt,
+    editions: {ko: costCenterBudgetsKo},
+  },
 };
 export type Entry = {
   title: string; language: Language; translationKey: string; slug: string; kind: 'post' | 'digest';
@@ -58,9 +70,10 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
       const d=renewal.data;
       for (const language of languages) {
         const edition=d.editions[language];
-        const update=renewalUpdates[d.id]?.[language]?.frontmatter;
+        const release=renewalUpdates[d.id];
+        const update=release?.editions[language]?.frontmatter;
         result.push({title:edition.title,language,translationKey:`renewal-${d.id}`,slug:d.slug,kind:'digest',
-          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:new Date(update?.updatedAt ?? d.updatedAt),
+          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:new Date(update ? release.updatedAt : d.updatedAt),
           categories:['dev','digest'],tags:d.tags,description:update?.description ?? edition.claims[0].text,
           url:`/${language}/digest/${d.slug}/`,renewal,renewalEdition:edition,renewalFocus:d.reviewFocus[language]});
       }
