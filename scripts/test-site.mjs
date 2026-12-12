@@ -310,9 +310,13 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     assert.ok(!/<script[^>]*src="https:\/\/utteranc\.es\/client\.js"/.test(englishArticle));
     assert.ok(englishArticle.includes('https://github.com/youdozi/youdozi.github.io/issues?'));
     const contents=englishArticle.match(/<details class="article-toc"[\s\S]*?<\/details>/)?.[0];
-    assert.ok(contents,'A technical article with four rendered sections exposes contents');
+    assert.ok(contents,'The technical article exposes its contents');
     assert.ok(englishArticle.includes('id="why-status-and-decoding-are-checked-separately"'),'Existing external fragment links remain valid');
-    assert.deepEqual([...contents.matchAll(/href="#([^"]+)"/g)].map(m=>decodeURIComponent(m[1])),['processing-flow','set-up-a-standalone-test-project','test-eight-response-contracts','why-can-http-200-still-fail-response-validation']);
+    assert.ok(englishArticle.includes('id="webtestclient"'),'The reader can jump directly to the endpoint exercise');
+    assert.deepEqual([...contents.matchAll(/href="#([^"]+)"/g)].map(m=>decodeURIComponent(m[1])),[
+      'processing-flow','set-up-a-standalone-test-project','test-eight-response-contracts',
+      'test-your-own-endpoint-with-webtestclient','why-can-http-200-still-fail-response-validation',
+    ]);
     for(const slug of [...contents.matchAll(/href="#([^"]+)"/g)].map(m=>decodeURIComponent(m[1])))assert.ok(englishArticle.includes(`id="${slug}"`));
     assert.ok(englishArticle.includes(`class="publication-date">Published: <time datetime="${posting.datePublished}"`));
     assert.ok(englishArticle.includes(`class="modification-date">Updated: <time datetime="${posting.dateModified}"`));
