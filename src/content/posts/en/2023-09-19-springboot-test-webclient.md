@@ -11,16 +11,19 @@ tags:
   - "springboot"
   - "test"
   - "webclient"
-updatedAt: "2026-10-30T13:01:05.739661+00:00"
-reviewedAt: "2026-10-30"
+updatedAt: "2026-12-12T16:15:00.000Z"
+reviewedAt: "2026-12-13"
 reviewStatus: "revised"
-reviewScope: "Official documentation checked; runnable examples and version boundaries clarified."
+reviewScope: "Verified MockWebServer response contracts and standalone WebTestClient endpoint assertions."
 reviewSources:
-  - "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-testing.html"
-  - "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-exchange.html"
-description: "Test WebClient with MockWebServer for HTTP status, Content-Type, JSON decoding and completion signals. Check why HTTP 200 with HTML can violate the response contract."
+  - "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-testing.html"
+  - "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-exchange.html"
+  - "https://docs.spring.io/spring-framework/reference/testing/webtestclient.html"
+description: "Test an outbound WebClient call with MockWebServer, then use WebTestClient to assert the status and response body of your own endpoint."
 ---
-Test WebClient with a local MockWebServer and check HTTP status, response Content-Type, body decoding and completion or error together. A `200 OK` response containing HTML can fail the client’s response contract even though the status indicates success; sending `Accept: application/json` does not require a JSON response. Spring documents [mock web server testing](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-testing.html) with the real HTTP client.
+Use **WebClient with MockWebServer** to test code that calls an external API. Use **WebTestClient** to test an endpoint your server exposes. MockWebServer supplies the upstream response so you can check what your client sends and how it handles that response. WebTestClient sends a request to your server code and asserts the resulting status and body. You can run both examples in the same Gradle project. [Spring's WebClient testing guide](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-testing.html) · [WebTestClient setup](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html) [Jump to the WebTestClient example](#webtestclient)
+
+The MockWebServer example checks HTTP status, response Content-Type, body decoding, and completion or error. A `200 OK` response containing HTML can fail the client’s response contract. Sending `Accept: application/json` does not guarantee a JSON response.
 
 The tests use a real WebClient over local HTTP rather than a mock of its fluent method chain. They cover the response contracts shown below; production timeout and retry policies require separate tests.
 
@@ -54,7 +57,9 @@ The BOM is explicit so that the Spring and Reactor dependencies have versions ev
 
 ## Test eight response contracts
 
-Save this complete class as `src/test/java/ExternalApiTest.java`:
+Save the class in the test source directory.
+
+### `src/test/java/ExternalApiTest.java`
 
 ```java
 import java.io.IOException;
@@ -200,7 +205,7 @@ Run with JDK 17 selected and Gradle 8.4 installed:
 ```sh
 java -version
 gradle --version
-gradle --no-daemon test
+gradle --no-daemon test --tests ExternalApiTest
 ```
 
 All eight tests should pass. Open `build/reports/tests/test/index.html` for the per-test result; the Gradle task output need not list each passing test.
@@ -218,6 +223,51 @@ All eight tests should pass. Open `build/reports/tests/test/index.html` for the 
 
 The empty-body behavior is a deliberate contract in this sample. If your endpoint requires a payload, add `switchIfEmpty(Mono.error(...))` and change that test to expect the application error.
 
+<span id="webtestclient"></span>
+
+## Test your own endpoint with WebTestClient
+
+Add this class to the same project. WebFlux's `bindToController` binds only the given controller, so the test needs no separate server process or listening port. It checks that `GET /greeting` returns HTTP 200 and the body `hello`.
+
+### `src/test/java/GreetingEndpointTest.java`
+
+```java
+import org.junit.jupiter.api.Test;
+import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+class GreetingEndpointTest {
+    @RestController
+    static class GreetingController {
+        @GetMapping("/greeting")
+        String greeting() {
+            return "hello";
+        }
+    }
+
+    @Test
+    void servesGreeting() {
+        WebTestClient.bindToController(new GreetingController()).build()
+            .get().uri("/greeting")
+            .exchange()
+            .expectStatus().isOk()
+            .expectBody(String.class).isEqualTo("hello");
+    }
+}
+```
+
+Run either test class on its own.
+
+```sh
+gradle --no-daemon test --tests ExternalApiTest
+gradle --no-daemon test --tests GreetingEndpointTest
+```
+
+The eight upstream response tests and the endpoint test passed on JDK 17 and Gradle 8.4. Changing the endpoint test's request path to `/missing` fails the status assertion with HTTP 404. For a 404, check the request method, path, and controller binding. If the status is 200 and only the body assertion fails, check the controller's return value and encoding. For a MockWebServer failure, start with the recorded method, path, and `Accept` header and the stubbed response's status and Content-Type.
+
+To exercise the running application with its filters and security configuration, connect to it with `bindToServer()`. For a standalone Spring MVC controller, use `MockMvcWebTestClient.bindToController(...)`. [Spring's binding options](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html)
+
 <span id="why-status-and-decoding-are-checked-separately"></span>
 
 ## Why can HTTP 200 still fail response validation?
@@ -226,7 +276,7 @@ The empty-body behavior is a deliberate contract in this sample. If your endpoin
 
 For a non-error status, the code accepts `application/json` and `application/*+json` media types, then lets the decoder validate the body. An incorrect Content-Type and malformed JSON therefore produce different errors. This is a sample contract, not a complete policy for redirects or every successful status.
 
-When rejecting a successful response, it releases the body before reporting the application error. With `exchangeToMono`, consume or handle the body within the callback; [Spring's exchange documentation](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-exchange.html) explains that an unconsumed body is released after completion.
+When rejecting a successful response, it releases the body before reporting the application error. With `exchangeToMono`, consume or handle the body within the callback; [Spring's exchange documentation](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-exchange.html) explains that an unconsumed body is released after completion.
 
 `setBody(html)` sends HTML directly. Serializing that string as JSON first would change the response being tested. The recorded-request assertions also check the method, path and `Accept` header actually sent.
 
@@ -236,6 +286,6 @@ All eight tests passed in the reproduction environment above. In this repository
 
 These client tests use a local mock server; they do not check static files in a deployed application. If the application packages Vue apps, the [Gradle frontend packaging example](/en/posts/2021-07-23-multiple-gradle-build/) checks the executable JAR and its HTML/JavaScript responses. The two examples pin different environments and should not be combined without aligning their dependencies.
 
-MockWebServer API reference: [OkHttp 4.12.0 source and examples](https://github.com/square/okhttp/tree/parent-4.12.0/mockwebserver).
+See the [MockWebServer 4.12.0 artifact on Maven Central](https://central.sonatype.com/artifact/com.squareup.okhttp3/mockwebserver/4.12.0) for the dependency coordinates.
 
 For time limits and retry counts, continue with [WebClient timeout and bounded retry tests](/en/posts/2026-10-30-webclient-timeout-retry/). That example retries only GET responses with status 503 and separates per-attempt limits from the total retry budget.
