@@ -73,7 +73,7 @@ java -version
 ./gradlew test
 ```
 
-생성이 HTTP 400으로 끝나면 ZIP을 풀기 전에 요청의 Boot 버전과 의존성 ID를 확인하세요. 고정 예제를 재현하려면 위 `curl`에 `--data-urlencode 'bootVersion=4.1.2'`를 추가합니다. 서버가 해당 버전을 거절하면 기본 버전으로 다시 생성하고, 실습에는 새로 받은 파일을 사용하세요. [현재 서비스 메타데이터](https://start.spring.io/metadata/client) · [Initializr 문서](https://docs.spring.io/initializr/docs/current/reference/html/)
+생성이 HTTP 400으로 끝나면 ZIP을 풀기 전에 요청의 Boot 버전과 의존성 ID를 확인하세요. Boot 4.1.2를 요청하려면 위 `curl`에 `--data-urlencode 'bootVersion=4.1.2'`를 추가합니다. Boot 버전이 같아도 서비스가 생성하는 Wrapper 버전은 바뀔 수 있습니다. 서버가 4.1.2를 거절하면 기본 버전으로 다시 생성하고, 실습에는 새로 받은 파일을 사용하세요. [현재 서비스 메타데이터](https://start.spring.io/metadata/client) · [Initializr 문서](https://docs.spring.io/initializr/docs/current/reference/html/)
 
 ## 생성 결과에서 확인할 네 파일
 

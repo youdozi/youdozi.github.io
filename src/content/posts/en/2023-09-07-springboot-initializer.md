@@ -65,7 +65,7 @@ java -version
 ./gradlew test
 ```
 
-If generation returns HTTP 400, check the requested Boot version and dependency IDs before unzipping. To reproduce the pinned example, add `--data-urlencode 'bootVersion=4.1.2'` to the `curl` command. If the service rejects that version, generate again with the default and use the newly generated files for the exercise. [Current service metadata](https://start.spring.io/metadata/client) · [Initializr reference](https://docs.spring.io/initializr/docs/current/reference/html/)
+If generation returns HTTP 400, check the requested Boot version and dependency IDs before unzipping. To request Boot 4.1.2, add `--data-urlencode 'bootVersion=4.1.2'` to the `curl` command. The service can change the Wrapper version even when the Boot version stays the same. If the service rejects 4.1.2, generate again with the default and use the newly generated files for the exercise. [Current service metadata](https://start.spring.io/metadata/client) · [Initializr reference](https://docs.spring.io/initializr/docs/current/reference/html/)
 
 ## Inspect four core generated files
 
