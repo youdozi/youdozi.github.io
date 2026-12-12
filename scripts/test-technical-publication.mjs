@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,writeFile,copyFile,mkdir,mkdtemp,rm,symlink,readdir} from 'node:fs/promises';
+import {readFile,writeFile,copyFile,cp,mkdir,mkdtemp,rm,symlink,readdir} from 'node:fs/promises';
 import {join,dirname,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {technicalPublicationSchema} from '../src/lib/technical-publication-schema.ts';
@@ -16,6 +16,8 @@ async function project(work){
     const manifests=await Promise.all(registry.manifests.map(async path=>JSON.parse(await readFile(join(root,path),'utf8'))));
     const paths=new Set([registryPath,...registry.manifests,...manifests.flatMap(m=>m.editions.flatMap(r=>[r.source.path,r.draft.path,r.diagram.path,...(r.diagramSource?[r.diagramSource.path]:[]),...(r.sourceDiagram?[r.sourceDiagram.path]:[]),...(r.mainVisual?[r.mainVisual.path]:[]),...(r.additionalVisuals??[]).flatMap(v=>[v.source.path,v.draft.path])]))]);
     for(const path of paths){await mkdir(dirname(join(base,path)),{recursive:true});await copyFile(join(root,path),join(base,path));}
+    const revisions='.pipeline/technical-translations/source-revisions';
+    await cp(join(root,revisions),join(base,revisions),{recursive:true});
     await mkdir(join(base,'src/content/technical-translations'),{recursive:true});
     await work(base,folder);
   }finally{await rm(folder,{recursive:true,force:true});}
@@ -69,6 +71,21 @@ test('changed English source invalidates an existing approved publication',async
   await project(async base=>{
     const batch=await inspectTechnicalBatch(base);await prepareApprovedTechnicalBatch(base,approval,batch.manifestSha256);
     const source=join(base,batch.editions[0].data.sourcePath);await writeFile(source,(await readFile(source,'utf8'))+'Changed source.');
+    await assert.rejects(checkTechnicalPublications(base),/Pinned file changed/);
+  });
+});
+test('an existing translation retains its verified English revision after a source update',async()=>{
+  await project(async base=>{
+    const path='.pipeline/technical-translations/batch-125/manifest.json';
+    const key='2023-09-07-springboot-initializer';
+    const batch=await inspectTechnicalBatch(base,path);
+    const edition=batch.editions.find(e=>e.data.translationKey===key);
+    const published=await readFile(join(root,edition.path),'utf8');
+    await mkdir(dirname(join(base,edition.path)),{recursive:true});
+    await writeFile(join(base,edition.path),published);
+    assert.equal((await checkTechnicalPublications(base)).approvedEditions,1);
+    await assert.rejects(prepareApprovedTechnicalBatch(base,approval,batch.manifestSha256,path),/current English source/);
+    await writeFile(join(base,`.pipeline/technical-translations/source-revisions/${edition.data.sourceSha256}.md`),'changed snapshot');
     await assert.rejects(checkTechnicalPublications(base),/Pinned file changed/);
   });
 });
