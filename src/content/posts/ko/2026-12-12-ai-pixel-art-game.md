@@ -14,6 +14,16 @@
     "pixel-art",
     "game-development",
     "ai-agent"
+  ],
+  "reviewedAt": "2026-12-12",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Mopan 원문과 Godot 문서의 정수 배율 설명, Pixel Snapper와 PixelCore 자료를 대조했다. 지하 통로 예시의 배율은 설정값으로 계산했으며 게임 제작과 렌더링은 직접 실행하지 않았다.",
+  "reviewSources": [
+    "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+    "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html#stretch-scale-mode",
+    "https://github.com/Hugo-Dz/spritefusion-pixel-snapper",
+    "https://youdozi.github.io/ko/posts/2026-12-07-pixelcore-guide/",
+    "https://news.hada.io/topic?id=38818"
   ]
 }
 ---
