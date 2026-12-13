@@ -38,6 +38,24 @@ import * as dependabotRetentionKo from '../content/renewal-updates/dependabot-al
 import * as dependabotRetentionEn from '../content/renewal-updates/dependabot-alert-retention-and-archives-en.md';
 import * as geminiRetirementKo from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-ko.md';
 import * as geminiRetirementEn from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-en.md';
+import * as copyFailKo from '../content/renewal-updates/cloudflare-copy-fail-response-ko.md';
+import * as copyFailEn from '../content/renewal-updates/cloudflare-copy-fail-response-en.md';
+import * as metisKo from '../content/renewal-updates/arm-metis-repository-context-ko.md';
+import * as metisEn from '../content/renewal-updates/arm-metis-repository-context-en.md';
+import * as athenaKo from '../content/renewal-updates/athena-coalition-and-disclosure-conditions-ko.md';
+import * as athenaEn from '../content/renewal-updates/athena-coalition-and-disclosure-conditions-en.md';
+import * as gitlabKo from '../content/renewal-updates/gitlab-security-features-and-upgrade-prerequisites-ko.md';
+import * as gitlabEn from '../content/renewal-updates/gitlab-security-features-and-upgrade-prerequisites-en.md';
+import * as copilotCreditsKo from '../content/renewal-updates/copilot-credit-pools-and-additional-spending-ko.md';
+import * as copilotCreditsEn from '../content/renewal-updates/copilot-credit-pools-and-additional-spending-en.md';
+import * as npmPolicyKo from '../content/renewal-updates/npm-installation-defaults-and-token-restrictions-ko.md';
+import * as npmPolicyEn from '../content/renewal-updates/npm-installation-defaults-and-token-restrictions-en.md';
+import * as regionalFailoverKo from '../content/renewal-updates/multi-region-replication-and-failover-trade-offs-ko.md';
+import * as regionalFailoverEn from '../content/renewal-updates/multi-region-replication-and-failover-trade-offs-en.md';
+import * as inferenceCostKo from '../content/renewal-updates/cloudflare-inference-cost-optimization-ko.md';
+import * as inferenceCostEn from '../content/renewal-updates/cloudflare-inference-cost-optimization-en.md';
+import * as phpWafKo from '../content/renewal-updates/php-patching-and-waf-protection-ko.md';
+import * as phpWafEn from '../content/renewal-updates/php-patching-and-waf-protection-en.md';
 import * as springBootNetworkKo from '../content/renewal-updates/spring-boot-client-network-and-telemetry-ko.md';
 import * as springBootNetworkEn from '../content/renewal-updates/spring-boot-client-network-and-telemetry-en.md';
 import * as timeSeriesIdentityKo from '../content/renewal-updates/time-series-identity-and-cardinality-ko.md';
@@ -146,6 +164,42 @@ export const renewalUpdates: Record<string, {
   'd92a8a6927fa76ff': {
     updatedAt: geminiRetirementKo.frontmatter.updatedAt,
     editions: {ko: geminiRetirementKo, en: geminiRetirementEn},
+  },
+  '46983b9e8a1cf49c': {
+    updatedAt: copyFailKo.frontmatter.updatedAt,
+    editions: {ko: copyFailKo, en: copyFailEn},
+  },
+  'ecc191be72688d94': {
+    updatedAt: metisKo.frontmatter.updatedAt,
+    editions: {ko: metisKo, en: metisEn},
+  },
+  '92303a0e5010240e': {
+    updatedAt: athenaKo.frontmatter.updatedAt,
+    editions: {ko: athenaKo, en: athenaEn},
+  },
+  '4380abffaf1a31e0': {
+    updatedAt: gitlabKo.frontmatter.updatedAt,
+    editions: {ko: gitlabKo, en: gitlabEn},
+  },
+  '0a337adda878feca': {
+    updatedAt: copilotCreditsKo.frontmatter.updatedAt,
+    editions: {ko: copilotCreditsKo, en: copilotCreditsEn},
+  },
+  'd123262315e62321': {
+    updatedAt: npmPolicyKo.frontmatter.updatedAt,
+    editions: {ko: npmPolicyKo, en: npmPolicyEn},
+  },
+  '7c3a8ce4dcd53d2b': {
+    updatedAt: regionalFailoverKo.frontmatter.updatedAt,
+    editions: {ko: regionalFailoverKo, en: regionalFailoverEn},
+  },
+  '68e2ee5d21f7dc1b': {
+    updatedAt: inferenceCostKo.frontmatter.updatedAt,
+    editions: {ko: inferenceCostKo, en: inferenceCostEn},
+  },
+  '4a59615041b968ae': {
+    updatedAt: phpWafKo.frontmatter.updatedAt,
+    editions: {ko: phpWafKo, en: phpWafEn},
   },
   'f05ff63990b375e2': {
     updatedAt: springBootNetworkKo.frontmatter.updatedAt,
