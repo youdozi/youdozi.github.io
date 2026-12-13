@@ -19,7 +19,7 @@ import {articleMetadata} from '../lib/page-metadata';
 import {listingPage} from '../lib/listing-metadata';
 import macSocialImage from '../lib/mac-for-ai-agents-social.json';
 import {categoryGuide,additionalArticleGuides} from '../lib/technical-guides';
-import { entries, text, alternateLinks, formatDate, taxonomyUrl, type Entry } from '../lib/content';
+import { entries, text, alternateLinks, formatDate, taxonomyUrl, renewalUpdates, type Entry } from '../lib/content';
 interface Props { entry: Entry; }
 const { entry } = Astro.props;
 const lang = entry.language;
@@ -51,13 +51,16 @@ const socialImage = entry.translationKey === '2026-11-23-mac-for-ai-agents'
   : entry.socialImage;
 const metadata = articleMetadata(entry);
 const citations = answerCitations(entry);
+const renewalSources = entry.renewal
+  ? renewalUpdates[entry.renewal.data.id]?.sources ?? entry.renewal.data.documents.map(document => document.url)
+  : [];
 const articleData: Record<string, unknown>[] = entry.reviewStatus === 'example' ? [] : [
   { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${canonical}#article`, mainEntityOfPage: canonical, url: canonical,
     headline: entry.title, description: entry.description, inLanguage: lang, datePublished: metadata.publishedTime, dateModified: metadata.modifiedTime,
     author: authorData(lang),
     publisher: authorData(lang),
     ...(citations.length ? {citation: citations} : {}),
-    ...(entry.renewal ? {isBasedOn:entry.renewal.data.url,citation:entry.renewal.data.documents.map(d=>d.url),temporalCoverage:entry.renewal.data.archiveDate} : {}),
+    ...(entry.renewal ? {isBasedOn:entry.renewal.data.url,citation:renewalSources,temporalCoverage:entry.renewal.data.archiveDate} : {}),
     ...(socialImage ? {image:new URL(socialImage.src,Astro.site).href} : entry.post?.data.image ? { image: new URL(entry.post.data.image, Astro.site).href } : {}) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: text[lang].home, item: new URL(`/${lang}/`, Astro.site).href },
@@ -80,7 +83,7 @@ const hasTopics = all.some(candidate => candidate.language === lang && candidate
     <ArticleContents sections={sections} label={articleUi[lang].toc} />
     <div class="prose">
       {Content && <Content />}
-      {entry.renewal && <ArchiveRenewal article={entry.renewal.data} lang={lang} edition={entry.renewalEdition!} />}
+      {entry.renewal && <ArchiveRenewal article={entry.renewal.data} lang={lang} edition={entry.renewalEdition!} sources={renewalSources} />}
       {digestNote && editorNote && <section class="digest-article">
         <h2>{lang === 'ko' ? '편집 해설' : 'Editor’s note'}</h2>
         <p>{digestNote.body}</p>

@@ -2,10 +2,10 @@
 import type {RenewalData} from '../lib/renewal-schema';
 import labels from '../lib/archive-ui.json';
 import {renewalUpdates,type Language} from '../lib/content';
-interface Props {article:RenewalData;lang:Language;edition:RenewalData['editions']['en'];}
-const {article,lang,edition}=Astro.props;
+interface Props {article:RenewalData;lang:Language;edition:RenewalData['editions']['en'];sources:readonly string[];}
+const {article,lang,edition,sources}=Astro.props;
 const t=labels[lang];
-const additionalSources=[...new Set(article.documents.map(document=>document.url))].filter(url=>url!==article.url);
+const additionalSources=[...new Set(sources)].filter(url=>url!==article.url);
 const ReleaseUpdate=lang==='ko' || lang==='en'
   ? renewalUpdates[article.id]?.editions[lang]?.Content
   : undefined;

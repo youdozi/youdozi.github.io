@@ -8,6 +8,12 @@ import * as springBoot42Ko from '../content/renewal-updates/spring-boot-42-ko.md
 import * as springBoot42En from '../content/renewal-updates/spring-boot-42-en.md';
 import * as springBootAiKo from '../content/renewal-updates/spring-boot-and-ai-platform-baselines-ko.md';
 import * as costCenterBudgetsKo from '../content/renewal-updates/cost-center-user-budgets-and-membership-ko.md';
+import * as codeqlModelsKo from '../content/renewal-updates/codeql-sanitizer-and-validator-models-ko.md';
+import * as copilotRetirementKo from '../content/renewal-updates/copilot-grok-code-fast-retirement-ko.md';
+import * as azureAutofixKo from '../content/renewal-updates/azure-devops-autofix-preview-and-billing-ko.md';
+import * as aiScanKo from '../content/renewal-updates/ai-code-scanning-preview-and-general-availability-ko.md';
+import * as buildkiteSecretsKo from '../content/renewal-updates/buildkite-scoped-secrets-and-validation-ko.md';
+import * as cloudflareWafKo from '../content/renewal-updates/cloudflare-waf-response-rule-limits-ko.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -17,6 +23,7 @@ export const SITE = "youdozi's memory";
 export const renewalUpdates: Record<string, {
   updatedAt: string;
   editions: Partial<Record<NativeLanguage, typeof springBoot42Ko>>;
+  sources?: readonly string[];
 }> = {
   '568305543e6754fa': {
     updatedAt: springBoot42Ko.frontmatter.updatedAt,
@@ -29,6 +36,34 @@ export const renewalUpdates: Record<string, {
   '6ad4fb7dea8c6f87': {
     updatedAt: costCenterBudgetsKo.frontmatter.updatedAt,
     editions: {ko: costCenterBudgetsKo},
+  },
+  '097c455a9b953f24': {
+    updatedAt: codeqlModelsKo.frontmatter.updatedAt,
+    editions: {ko: codeqlModelsKo},
+  },
+  '0915f64eb6629c85': {
+    updatedAt: copilotRetirementKo.frontmatter.updatedAt,
+    editions: {ko: copilotRetirementKo},
+  },
+  '52ee7abbb037f678': {
+    updatedAt: azureAutofixKo.frontmatter.updatedAt,
+    editions: {ko: azureAutofixKo},
+  },
+  '27d181b6a4903b28': {
+    updatedAt: aiScanKo.frontmatter.updatedAt,
+    editions: {ko: aiScanKo},
+  },
+  '50b97c32c1d2c027': {
+    updatedAt: buildkiteSecretsKo.frontmatter.updatedAt,
+    editions: {ko: buildkiteSecretsKo},
+    sources: [
+      'https://buildkite.com/resources/changelog/414-manage-secrets-from-pipeline-settings/',
+      'https://github.com/buildkite/buildkite-mcp-server/releases/tag/v1.23.0',
+    ],
+  },
+  '59c87ea544e0e5db': {
+    updatedAt: cloudflareWafKo.frontmatter.updatedAt,
+    editions: {ko: cloudflareWafKo},
   },
 };
 export type Entry = {
