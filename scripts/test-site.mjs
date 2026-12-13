@@ -261,12 +261,16 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.equal(data.mainEntity['@id'],'https://youdozi.github.io/#author');
       assert.ok(profile.includes('rel="me"'));assert.ok(sitemap.includes(`<loc>https://youdozi.github.io${path}</loc><lastmod>${data.dateModified}</lastmod>`));
       assert.ok(!schema.some(x=>x['@type']==='BlogPosting'));
+      const corrections=profile.match(/<section\b[^>]*\bid="corrections"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(corrections?.includes('href="https://github.com/youdozi/youdozi.github.io/issues"'));
+      assert.match(corrections,lang==='ko'?/글 URL과 고칠 부분.*공개.*개인정보나 API 키/:/article URL and what should be corrected.*Issues are public.*personal information and secrets/s);
       const sample=await readFile(`dist/${lang}/posts/2023-09-19-springboot-test-webclient/index.html`,'utf8');
       assert.ok(sample.includes(`href="${path}" rel="author"`));
       const articleSchema=JSON.parse(sample.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       const author=articleSchema.find(x=>x['@type']==='BlogPosting').author;
       assert.deepEqual(author,data.mainEntity);
     }
+    assert.ok(!(await readFile('dist/hi/about/index.html','utf8')).includes('id="corrections"'));
     for(const lang of ['ja','zh-CN','de','fr','ru','es']){
       const home=await readFile(`dist/${lang}/index.html`,'utf8');
       assert.ok(home.includes('href="/en/about/" lang="en"'));
@@ -310,9 +314,13 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     assert.ok(!/<script[^>]*src="https:\/\/utteranc\.es\/client\.js"/.test(englishArticle));
     assert.ok(englishArticle.includes('https://github.com/youdozi/youdozi.github.io/issues?'));
     const contents=englishArticle.match(/<details class="article-toc"[\s\S]*?<\/details>/)?.[0];
-    assert.ok(contents,'A technical article with four rendered sections exposes contents');
+    assert.ok(contents,'The technical article exposes its contents');
     assert.ok(englishArticle.includes('id="why-status-and-decoding-are-checked-separately"'),'Existing external fragment links remain valid');
-    assert.deepEqual([...contents.matchAll(/href="#([^"]+)"/g)].map(m=>decodeURIComponent(m[1])),['processing-flow','set-up-a-standalone-test-project','test-eight-response-contracts','why-can-http-200-still-fail-response-validation']);
+    assert.ok(englishArticle.includes('id="webtestclient"'),'The reader can jump directly to the endpoint exercise');
+    assert.deepEqual([...contents.matchAll(/href="#([^"]+)"/g)].map(m=>decodeURIComponent(m[1])),[
+      'processing-flow','set-up-a-standalone-test-project','test-eight-response-contracts',
+      'test-your-own-endpoint-with-webtestclient','why-can-http-200-still-fail-response-validation',
+    ]);
     for(const slug of [...contents.matchAll(/href="#([^"]+)"/g)].map(m=>decodeURIComponent(m[1])))assert.ok(englishArticle.includes(`id="${slug}"`));
     assert.ok(englishArticle.includes(`class="publication-date">Published: <time datetime="${posting.datePublished}"`));
     assert.ok(englishArticle.includes(`class="modification-date">Updated: <time datetime="${posting.dateModified}"`));

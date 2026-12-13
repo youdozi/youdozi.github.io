@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {parse} from 'yaml';
-import {inspectTechnicalTranslations,inspectAllTechnicalTranslations,registeredManifests} from './check-technical-translations.mjs';
+import {inspectTechnicalTranslations,inspectAllTechnicalTranslations,registeredManifests,readPinnedEnglishSource} from './check-technical-translations.mjs';
 import {translationLanguages} from '../src/lib/locales.ts';
 import {technicalPublicationSchema} from '../src/lib/technical-publication-schema.ts';
 // Astro bundles this server-only module into dist; the build working directory remains the project root.
@@ -29,7 +29,7 @@ export async function inspectTechnicalBatch(base=root,selectedManifest=manifestP
   const editions=[];
   for(const row of manifest.editions){
     const draft=readArticle(await readFile(resolve(base,row.draft.path),'utf8'));
-    const source=readArticle(await readFile(resolve(base,row.source.path),'utf8'));
+    const source=readArticle(await readPinnedEnglishSource(base,row.source));
     const {language,translationKey:key}=row;
     let body=draft.body.replace(`](${key}.svg)`,`](${assetURL(language,key)})`);
     const additionalDiagrams=(row.additionalVisuals??[]).map(visual=>({path:visual.draft.path,sha256:visual.draft.sha256,url:assetURL(language,key+'-architecture')}));
@@ -63,7 +63,7 @@ export async function validatePublishedEdition(data,body,batch,base=root){
   if(!edition)throw new Error('Publication not present in pinned technical batch');
   for(const [field,value] of Object.entries(edition.data))if(!same(record[field],value))throw new Error(`Technical publication differs from reviewed ${field}`);
   if(body!==edition.body)throw new Error('Published technical body differs from reviewed draft');
-  const source=readArticle(await readFile(resolve(base,record.sourcePath),'utf8')).data;
+  const source=readArticle(await readPinnedEnglishSource(base,{path:record.sourcePath,sha256:record.sourceSha256})).data;
   if(new Date(record.approval.approvedAt)<new Date(source.updatedAt??source.publishedAt))throw new Error('Approval precedes source revision');
   if(record.approval.kind==='render-fixture'){
     const actual=await realpath(base);
@@ -124,7 +124,11 @@ export async function prepareApprovedTechnicalBatch(base,approval,expectedManife
   if(expectedManifestSha256!==batch.manifestSha256)throw new Error('Approval must name the exact reviewed manifest hash');
   const records=publicationPlan(batch,approval);
   // Validate the entire fixed set before the first write; wx prevents overwriting existing editions.
-  for(const record of records)await validatePublishedEdition(record.data,record.body,batch,base);
+  for(const record of records){
+    const {sourcePath,sourceSha256}=record.data;
+    if(sha(await readFile(resolve(base,sourcePath),'utf8'))!==sourceSha256)throw new Error(`Approval must use the current English source: ${sourcePath}`);
+    await validatePublishedEdition(record.data,record.body,batch,base);
+  }
   return writeRecords(base,records);
 }
 export async function stageTechnicalFixtures(sandbox,actualRoot,records){
