@@ -52,6 +52,18 @@ import * as awsFinOpsScopeKo from '../content/renewal-updates/aws-finops-agent-p
 import * as awsFinOpsScopeEn from '../content/renewal-updates/aws-finops-agent-preview-scope-en.md';
 import * as aiSecurityIdentityKo from '../content/renewal-updates/ai-security-panel-identity-and-testing-ko.md';
 import * as aiSecurityIdentityEn from '../content/renewal-updates/ai-security-panel-identity-and-testing-en.md';
+import * as copilotRiskAssessmentKo from '../content/renewal-updates/copilot-risk-assessment-context-ko.md';
+import * as copilotRiskAssessmentEn from '../content/renewal-updates/copilot-risk-assessment-context-en.md';
+import * as cloudflareSecurityOverviewKo from '../content/renewal-updates/cloudflare-security-overview-scope-ko.md';
+import * as cloudflareSecurityOverviewEn from '../content/renewal-updates/cloudflare-security-overview-scope-en.md';
+import * as githubAdvisorySearchKo from '../content/renewal-updates/github-security-advisory-search-ko.md';
+import * as githubAdvisorySearchEn from '../content/renewal-updates/github-security-advisory-search-en.md';
+import * as teamcityOnPremisesAdvisoryKo from '../content/renewal-updates/teamcity-on-premises-security-advisory-ko.md';
+import * as teamcityOnPremisesAdvisoryEn from '../content/renewal-updates/teamcity-on-premises-security-advisory-en.md';
+import * as copilotCliSecurityReviewKo from '../content/renewal-updates/copilot-cli-security-review-preview-ko.md';
+import * as copilotCliSecurityReviewEn from '../content/renewal-updates/copilot-cli-security-review-preview-en.md';
+import * as copilotAppSecurityReviewKo from '../content/renewal-updates/copilot-app-security-review-preview-ko.md';
+import * as copilotAppSecurityReviewEn from '../content/renewal-updates/copilot-app-security-review-preview-en.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -162,6 +174,30 @@ export const renewalUpdates: Record<string, {
   'eea31f00e6ce7be1': {
     updatedAt: aiSecurityIdentityKo.frontmatter.updatedAt,
     editions: {ko: aiSecurityIdentityKo, en: aiSecurityIdentityEn},
+  },
+  '1e8ba1d86d179142': {
+    updatedAt: copilotRiskAssessmentKo.frontmatter.updatedAt,
+    editions: {ko: copilotRiskAssessmentKo, en: copilotRiskAssessmentEn},
+  },
+  '7ec61f556fb8d2c3': {
+    updatedAt: cloudflareSecurityOverviewKo.frontmatter.updatedAt,
+    editions: {ko: cloudflareSecurityOverviewKo, en: cloudflareSecurityOverviewEn},
+  },
+  '1c1c9e6c82aad3a4': {
+    updatedAt: githubAdvisorySearchKo.frontmatter.updatedAt,
+    editions: {ko: githubAdvisorySearchKo, en: githubAdvisorySearchEn},
+  },
+  '6944923e55b6bbd0': {
+    updatedAt: teamcityOnPremisesAdvisoryKo.frontmatter.updatedAt,
+    editions: {ko: teamcityOnPremisesAdvisoryKo, en: teamcityOnPremisesAdvisoryEn},
+  },
+  'c4a7f428da738696': {
+    updatedAt: copilotCliSecurityReviewKo.frontmatter.updatedAt,
+    editions: {ko: copilotCliSecurityReviewKo, en: copilotCliSecurityReviewEn},
+  },
+  'fe469724f5828fb0': {
+    updatedAt: copilotAppSecurityReviewKo.frontmatter.updatedAt,
+    editions: {ko: copilotAppSecurityReviewKo, en: copilotAppSecurityReviewEn},
   },
 };
 export type Entry = {

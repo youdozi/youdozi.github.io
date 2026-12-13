@@ -438,6 +438,12 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       '28ede0247b95214f': {file:'copilot-model-retirement-and-code-review-exception-ko.md',languages:['en','ko']},
       'c12b394bcd713139': {file:'dependabot-alert-retention-and-archives-ko.md',languages:['en','ko']},
       'd92a8a6927fa76ff': {file:'copilot-gemini-retirement-and-alternatives-ko.md',languages:['en','ko']},
+      '1e8ba1d86d179142': {file:'copilot-risk-assessment-context-ko.md',languages:['en','ko']},
+      '7ec61f556fb8d2c3': {file:'cloudflare-security-overview-scope-ko.md',languages:['en','ko']},
+      '1c1c9e6c82aad3a4': {file:'github-security-advisory-search-ko.md',languages:['en','ko']},
+      '6944923e55b6bbd0': {file:'teamcity-on-premises-security-advisory-ko.md',languages:['en','ko']},
+      'c4a7f428da738696': {file:'copilot-cli-security-review-preview-ko.md',languages:['en','ko']},
+      'fe469724f5828fb0': {file:'copilot-app-security-review-preview-ko.md',languages:['en','ko']},
     };
     for(const file of renewals){
       const article=JSON.parse(await readFile(`src/content/renewals/${file}`,'utf8'));
