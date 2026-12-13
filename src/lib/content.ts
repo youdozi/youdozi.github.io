@@ -14,6 +14,14 @@ import * as azureAutofixKo from '../content/renewal-updates/azure-devops-autofix
 import * as aiScanKo from '../content/renewal-updates/ai-code-scanning-preview-and-general-availability-ko.md';
 import * as buildkiteSecretsKo from '../content/renewal-updates/buildkite-scoped-secrets-and-validation-ko.md';
 import * as cloudflareWafKo from '../content/renewal-updates/cloudflare-waf-response-rule-limits-ko.md';
+import * as claudeBenchmarkKo from '../content/renewal-updates/claude-code-language-benchmark-conditions-ko.md';
+import * as gptRetirementCorrectionsKo from '../content/renewal-updates/copilot-gpt-retirement-date-corrections-ko.md';
+import * as gpt41RetirementKo from '../content/renewal-updates/copilot-gpt-4-1-retirement-ko.md';
+import * as sonnet4RetirementKo from '../content/renewal-updates/copilot-claude-sonnet-4-retirement-ko.md';
+import * as grokRetirementConfirmationKo from '../content/renewal-updates/copilot-grok-code-fast-retirement-confirmation-ko.md';
+import * as codeReviewExceptionKo from '../content/renewal-updates/copilot-model-retirement-and-code-review-exception-ko.md';
+import * as dependabotRetentionKo from '../content/renewal-updates/dependabot-alert-retention-and-archives-ko.md';
+import * as geminiRetirementKo from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-ko.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -64,6 +72,38 @@ export const renewalUpdates: Record<string, {
   '59c87ea544e0e5db': {
     updatedAt: cloudflareWafKo.frontmatter.updatedAt,
     editions: {ko: cloudflareWafKo},
+  },
+  'd9492522fb4514ef': {
+    updatedAt: claudeBenchmarkKo.frontmatter.updatedAt,
+    editions: {ko: claudeBenchmarkKo},
+  },
+  '3e483be55bb45ecb': {
+    updatedAt: gptRetirementCorrectionsKo.frontmatter.updatedAt,
+    editions: {ko: gptRetirementCorrectionsKo},
+  },
+  'be1017688a0667ca': {
+    updatedAt: gpt41RetirementKo.frontmatter.updatedAt,
+    editions: {ko: gpt41RetirementKo},
+  },
+  '9efda109fcdd4210': {
+    updatedAt: sonnet4RetirementKo.frontmatter.updatedAt,
+    editions: {ko: sonnet4RetirementKo},
+  },
+  '09e0d0ec5ed64f8a': {
+    updatedAt: grokRetirementConfirmationKo.frontmatter.updatedAt,
+    editions: {ko: grokRetirementConfirmationKo},
+  },
+  '28ede0247b95214f': {
+    updatedAt: codeReviewExceptionKo.frontmatter.updatedAt,
+    editions: {ko: codeReviewExceptionKo},
+  },
+  'c12b394bcd713139': {
+    updatedAt: dependabotRetentionKo.frontmatter.updatedAt,
+    editions: {ko: dependabotRetentionKo},
+  },
+  'd92a8a6927fa76ff': {
+    updatedAt: geminiRetirementKo.frontmatter.updatedAt,
+    editions: {ko: geminiRetirementKo},
   },
 };
 export type Entry = {

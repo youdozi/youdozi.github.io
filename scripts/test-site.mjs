@@ -423,6 +423,14 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       '27d181b6a4903b28': {file:'ai-code-scanning-preview-and-general-availability-ko.md',languages:['ko']},
       '50b97c32c1d2c027': {file:'buildkite-scoped-secrets-and-validation-ko.md',languages:['ko'],sources:["https://buildkite.com/resources/changelog/414-manage-secrets-from-pipeline-settings/","https://github.com/buildkite/buildkite-mcp-server/releases/tag/v1.23.0"]},
       '59c87ea544e0e5db': {file:'cloudflare-waf-response-rule-limits-ko.md',languages:['ko']},
+      'd9492522fb4514ef': {file:'claude-code-language-benchmark-conditions-ko.md',languages:['ko']},
+      '3e483be55bb45ecb': {file:'copilot-gpt-retirement-date-corrections-ko.md',languages:['ko']},
+      'be1017688a0667ca': {file:'copilot-gpt-4-1-retirement-ko.md',languages:['ko']},
+      '9efda109fcdd4210': {file:'copilot-claude-sonnet-4-retirement-ko.md',languages:['ko']},
+      '09e0d0ec5ed64f8a': {file:'copilot-grok-code-fast-retirement-confirmation-ko.md',languages:['ko']},
+      '28ede0247b95214f': {file:'copilot-model-retirement-and-code-review-exception-ko.md',languages:['ko']},
+      'c12b394bcd713139': {file:'dependabot-alert-retention-and-archives-ko.md',languages:['ko']},
+      'd92a8a6927fa76ff': {file:'copilot-gemini-retirement-and-alternatives-ko.md',languages:['ko']},
     };
     for(const file of renewals){
       const article=JSON.parse(await readFile(`src/content/renewals/${file}`,'utf8'));
