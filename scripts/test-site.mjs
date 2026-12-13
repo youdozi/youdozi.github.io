@@ -414,6 +414,15 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     const manifest=JSON.parse(await readFile('.pipeline/archive-renewal/manifest.json','utf8'));
     assert.deepEqual(renewals.map(f=>f.replace(/\.json$/,'')).sort(),manifest.items.filter(r=>r.status==='published').map(r=>r.id).sort());
     const renewalUpdates={
+      '46983b9e8a1cf49c': {file:'cloudflare-copy-fail-response-ko.md',languages:['en','ko']},
+      'ecc191be72688d94': {file:'arm-metis-repository-context-ko.md',languages:['en','ko']},
+      '92303a0e5010240e': {file:'athena-coalition-and-disclosure-conditions-ko.md',languages:['en','ko']},
+      '4380abffaf1a31e0': {file:'gitlab-security-features-and-upgrade-prerequisites-ko.md',languages:['en','ko']},
+      '0a337adda878feca': {file:'copilot-credit-pools-and-additional-spending-ko.md',languages:['en','ko']},
+      'd123262315e62321': {file:'npm-installation-defaults-and-token-restrictions-ko.md',languages:['en','ko']},
+      '7c3a8ce4dcd53d2b': {file:'multi-region-replication-and-failover-trade-offs-ko.md',languages:['en','ko']},
+      '68e2ee5d21f7dc1b': {file:'cloudflare-inference-cost-optimization-ko.md',languages:['en','ko']},
+      '4a59615041b968ae': {file:'php-patching-and-waf-protection-ko.md',languages:['en','ko']},
       'f05ff63990b375e2': {file:'spring-boot-client-network-and-telemetry-ko.md',languages:['en','ko']},
       '942a88912e2e412f': {file:'time-series-identity-and-cardinality-ko.md',languages:['en','ko']},
       '38bfcb4310c98b8d': {file:'workers-on-demand-profiling-ko.md',languages:['en','ko']},
