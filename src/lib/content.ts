@@ -44,6 +44,14 @@ import * as timeSeriesIdentityKo from '../content/renewal-updates/time-series-id
 import * as timeSeriesIdentityEn from '../content/renewal-updates/time-series-identity-and-cardinality-en.md';
 import * as workersProfilingKo from '../content/renewal-updates/workers-on-demand-profiling-ko.md';
 import * as workersProfilingEn from '../content/renewal-updates/workers-on-demand-profiling-en.md';
+import * as springSecurityReleasesKo from '../content/renewal-updates/spring-security-releases-and-support-ko.md';
+import * as springSecurityReleasesEn from '../content/renewal-updates/spring-security-releases-and-support-en.md';
+import * as springSecurityTriageKo from '../content/renewal-updates/spring-security-report-triage-ko.md';
+import * as springSecurityTriageEn from '../content/renewal-updates/spring-security-report-triage-en.md';
+import * as awsFinOpsScopeKo from '../content/renewal-updates/aws-finops-agent-preview-scope-ko.md';
+import * as awsFinOpsScopeEn from '../content/renewal-updates/aws-finops-agent-preview-scope-en.md';
+import * as aiSecurityIdentityKo from '../content/renewal-updates/ai-security-panel-identity-and-testing-ko.md';
+import * as aiSecurityIdentityEn from '../content/renewal-updates/ai-security-panel-identity-and-testing-en.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -138,6 +146,22 @@ export const renewalUpdates: Record<string, {
   '38bfcb4310c98b8d': {
     updatedAt: workersProfilingKo.frontmatter.updatedAt,
     editions: {ko: workersProfilingKo, en: workersProfilingEn},
+  },
+  'ad44e1abd30ad1f2': {
+    updatedAt: springSecurityReleasesKo.frontmatter.updatedAt,
+    editions: {ko: springSecurityReleasesKo, en: springSecurityReleasesEn},
+  },
+  '2b6f4abe346a373d': {
+    updatedAt: springSecurityTriageKo.frontmatter.updatedAt,
+    editions: {ko: springSecurityTriageKo, en: springSecurityTriageEn},
+  },
+  '81aa0c8f7db4aee1': {
+    updatedAt: awsFinOpsScopeKo.frontmatter.updatedAt,
+    editions: {ko: awsFinOpsScopeKo, en: awsFinOpsScopeEn},
+  },
+  'eea31f00e6ce7be1': {
+    updatedAt: aiSecurityIdentityKo.frontmatter.updatedAt,
+    editions: {ko: aiSecurityIdentityKo, en: aiSecurityIdentityEn},
   },
 };
 export type Entry = {
