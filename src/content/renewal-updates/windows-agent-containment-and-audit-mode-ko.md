@@ -7,7 +7,7 @@ MXC 격리를 배포하기 전에 감사 기록과 강제 모드의 결과를 �
 
 Microsoft는 6월 2일 MXC SDK를 Windows와 WSL 에이전트용 정책 기반 실행 계층의 초기 미리보기로 소개했습니다. 당시 Linux 컨테이너 지원과 MXC 클라우드 연동은 향후 작업이었습니다. 현재 저장소 문서에는 정책 작성에 쓰는 감사 모드와, 차단을 유지하면서 근거를 기록하는 학습 모드가 별도로 나옵니다. 실제 적용 범위는 실험 대상 Windows 빌드와 백엔드에 맞춰 확인해야 합니다. [6월 2일 Microsoft 발표](https://blogs.windows.com/windowsdeveloper/2026/06/02/windows-platform-security-for-ai-agents/) · [MXC 저장소의 감사·학습 모드](https://github.com/microsoft/mxc) · [InfoQ 보도](https://www.infoq.com/news/2026/06/windows-security-agents/) · [6월 20일 날짜판의 해당 항목](/ko/digest/2026-06-20/#5-windows-platform-security-and-the-race-to-secure-ai-agents)
 
-검토 시점의 MXC 저장소는 --audit가 분석 대상 작업의 샌드박스 보안을 모두 끄므로 신뢰하지 않는 코드를 실행하는 데 절대 사용하지 말라고 경고한다. 정책 작성을 위한 감사 모드는 격리 보장을 의미하지 않는다.
+검토 시점의 MXC 저장소는 `--audit`가 분석 대상 작업의 샌드박스 보안을 모두 끄므로 신뢰하지 않는 코드를 실행하는 데 절대 사용하지 말라고 경고한다. 정책 작성을 위한 감사 모드는 격리 보장을 의미하지 않는다.
 
 ## 같은 정책에서 기대한 접근과 실제 관찰 대조
 

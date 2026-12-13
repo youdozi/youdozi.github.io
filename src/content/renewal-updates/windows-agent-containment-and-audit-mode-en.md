@@ -7,7 +7,7 @@ Before deploying MXC containment, keep audit records separate from enforcement r
 
 On June 2, Microsoft introduced the MXC SDK as an early preview of a policy-driven execution layer for agents on Windows and WSL. Linux containers and MXC cloud integration were future work at the time. The current repository documents audit mode for policy authoring and a separate learning mode that records denials while keeping enforcement. Confirm what applies to the Windows build and backend under evaluation. [June 2 Microsoft announcement](https://blogs.windows.com/windowsdeveloper/2026/06/02/windows-platform-security-for-ai-agents/) · [MXC repository audit and learning modes](https://github.com/microsoft/mxc) · [InfoQ coverage](https://www.infoq.com/news/2026/06/windows-security-agents/) · [June 20 digest entry in Korean](/ko/digest/2026-06-20/#5-windows-platform-security-and-the-race-to-secure-ai-agents)
 
-At review time, the MXC repository warns that --audit disables all sandbox security for the analyzed workload and must never be used to run untrusted code. Policy-authoring audit mode is not a containment guarantee.
+At review time, the MXC repository warns that `--audit` disables all sandbox security for the analyzed workload and must never be used to run untrusted code. Policy-authoring audit mode is not a containment guarantee.
 
 ## Match expected and observed access under one policy
 
