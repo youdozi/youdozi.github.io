@@ -415,22 +415,22 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     assert.deepEqual(renewals.map(f=>f.replace(/\.json$/,'')).sort(),manifest.items.filter(r=>r.status==='published').map(r=>r.id).sort());
     const renewalUpdates={
       '568305543e6754fa': {file:'spring-boot-42-ko.md',languages:['en','ko']},
-      '9d263cda22c982a1': {file:'spring-boot-and-ai-platform-baselines-ko.md',languages:['ko']},
-      '6ad4fb7dea8c6f87': {file:'cost-center-user-budgets-and-membership-ko.md',languages:['ko']},
-      '097c455a9b953f24': {file:'codeql-sanitizer-and-validator-models-ko.md',languages:['ko']},
-      '0915f64eb6629c85': {file:'copilot-grok-code-fast-retirement-ko.md',languages:['ko']},
-      '52ee7abbb037f678': {file:'azure-devops-autofix-preview-and-billing-ko.md',languages:['ko']},
-      '27d181b6a4903b28': {file:'ai-code-scanning-preview-and-general-availability-ko.md',languages:['ko']},
-      '50b97c32c1d2c027': {file:'buildkite-scoped-secrets-and-validation-ko.md',languages:['ko'],sources:["https://buildkite.com/resources/changelog/414-manage-secrets-from-pipeline-settings/","https://github.com/buildkite/buildkite-mcp-server/releases/tag/v1.23.0"]},
-      '59c87ea544e0e5db': {file:'cloudflare-waf-response-rule-limits-ko.md',languages:['ko']},
-      'd9492522fb4514ef': {file:'claude-code-language-benchmark-conditions-ko.md',languages:['ko']},
-      '3e483be55bb45ecb': {file:'copilot-gpt-retirement-date-corrections-ko.md',languages:['ko']},
-      'be1017688a0667ca': {file:'copilot-gpt-4-1-retirement-ko.md',languages:['ko']},
-      '9efda109fcdd4210': {file:'copilot-claude-sonnet-4-retirement-ko.md',languages:['ko']},
-      '09e0d0ec5ed64f8a': {file:'copilot-grok-code-fast-retirement-confirmation-ko.md',languages:['ko']},
-      '28ede0247b95214f': {file:'copilot-model-retirement-and-code-review-exception-ko.md',languages:['ko']},
-      'c12b394bcd713139': {file:'dependabot-alert-retention-and-archives-ko.md',languages:['ko']},
-      'd92a8a6927fa76ff': {file:'copilot-gemini-retirement-and-alternatives-ko.md',languages:['ko']},
+      '9d263cda22c982a1': {file:'spring-boot-and-ai-platform-baselines-ko.md',languages:['en','ko']},
+      '6ad4fb7dea8c6f87': {file:'cost-center-user-budgets-and-membership-ko.md',languages:['en','ko']},
+      '097c455a9b953f24': {file:'codeql-sanitizer-and-validator-models-ko.md',languages:['en','ko']},
+      '0915f64eb6629c85': {file:'copilot-grok-code-fast-retirement-ko.md',languages:['en','ko']},
+      '52ee7abbb037f678': {file:'azure-devops-autofix-preview-and-billing-ko.md',languages:['en','ko']},
+      '27d181b6a4903b28': {file:'ai-code-scanning-preview-and-general-availability-ko.md',languages:['en','ko']},
+      '50b97c32c1d2c027': {file:'buildkite-scoped-secrets-and-validation-ko.md',languages:['en','ko'],sources:["https://buildkite.com/resources/changelog/414-manage-secrets-from-pipeline-settings/","https://github.com/buildkite/buildkite-mcp-server/releases/tag/v1.23.0"]},
+      '59c87ea544e0e5db': {file:'cloudflare-waf-response-rule-limits-ko.md',languages:['en','ko']},
+      'd9492522fb4514ef': {file:'claude-code-language-benchmark-conditions-ko.md',languages:['en','ko']},
+      '3e483be55bb45ecb': {file:'copilot-gpt-retirement-date-corrections-ko.md',languages:['en','ko']},
+      'be1017688a0667ca': {file:'copilot-gpt-4-1-retirement-ko.md',languages:['en','ko']},
+      '9efda109fcdd4210': {file:'copilot-claude-sonnet-4-retirement-ko.md',languages:['en','ko']},
+      '09e0d0ec5ed64f8a': {file:'copilot-grok-code-fast-retirement-confirmation-ko.md',languages:['en','ko']},
+      '28ede0247b95214f': {file:'copilot-model-retirement-and-code-review-exception-ko.md',languages:['en','ko']},
+      'c12b394bcd713139': {file:'dependabot-alert-retention-and-archives-ko.md',languages:['en','ko']},
+      'd92a8a6927fa76ff': {file:'copilot-gemini-retirement-and-alternatives-ko.md',languages:['en','ko']},
     };
     for(const file of renewals){
       const article=JSON.parse(await readFile(`src/content/renewals/${file}`,'utf8'));
@@ -439,7 +439,10 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
         ? YAML.parse((await readFile(`src/content/renewal-updates/${release.file}`,'utf8')).split('---\n')[1])
         : undefined;
       for(const lang of ['en','ko']){
-        const updatedAt=new Date(release?.languages.includes(lang) ? releaseUpdate.updatedAt : article.updatedAt);
+        const editionUpdate=lang==='en' && release?.languages.includes(lang)
+          ? YAML.parse((await readFile(`src/content/renewal-updates/${release.file.replace(/-ko\.md$/,'-en.md')}`,'utf8')).split('---\n')[1])
+          : releaseUpdate;
+        const updatedAt=new Date(release?.languages.includes(lang) ? editionUpdate.updatedAt ?? releaseUpdate.updatedAt : article.updatedAt);
         const url=`https://youdozi.github.io/${lang}/digest/${article.slug}/`;
         const html=await readFile(`dist/${lang}/digest/${article.slug}/index.html`,'utf8');
         assert.ok(html.includes(`rel="canonical" href="${url}"`));

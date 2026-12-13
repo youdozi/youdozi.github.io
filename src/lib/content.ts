@@ -7,21 +7,37 @@ import {translatedEdition,validateTranslationSource} from './translation-schema'
 import * as springBoot42Ko from '../content/renewal-updates/spring-boot-42-ko.md';
 import * as springBoot42En from '../content/renewal-updates/spring-boot-42-en.md';
 import * as springBootAiKo from '../content/renewal-updates/spring-boot-and-ai-platform-baselines-ko.md';
+import * as springBootAiEn from '../content/renewal-updates/spring-boot-and-ai-platform-baselines-en.md';
 import * as costCenterBudgetsKo from '../content/renewal-updates/cost-center-user-budgets-and-membership-ko.md';
+import * as costCenterBudgetsEn from '../content/renewal-updates/cost-center-user-budgets-and-membership-en.md';
 import * as codeqlModelsKo from '../content/renewal-updates/codeql-sanitizer-and-validator-models-ko.md';
+import * as codeqlModelsEn from '../content/renewal-updates/codeql-sanitizer-and-validator-models-en.md';
 import * as copilotRetirementKo from '../content/renewal-updates/copilot-grok-code-fast-retirement-ko.md';
+import * as copilotRetirementEn from '../content/renewal-updates/copilot-grok-code-fast-retirement-en.md';
 import * as azureAutofixKo from '../content/renewal-updates/azure-devops-autofix-preview-and-billing-ko.md';
+import * as azureAutofixEn from '../content/renewal-updates/azure-devops-autofix-preview-and-billing-en.md';
 import * as aiScanKo from '../content/renewal-updates/ai-code-scanning-preview-and-general-availability-ko.md';
+import * as aiScanEn from '../content/renewal-updates/ai-code-scanning-preview-and-general-availability-en.md';
 import * as buildkiteSecretsKo from '../content/renewal-updates/buildkite-scoped-secrets-and-validation-ko.md';
+import * as buildkiteSecretsEn from '../content/renewal-updates/buildkite-scoped-secrets-and-validation-en.md';
 import * as cloudflareWafKo from '../content/renewal-updates/cloudflare-waf-response-rule-limits-ko.md';
+import * as cloudflareWafEn from '../content/renewal-updates/cloudflare-waf-response-rule-limits-en.md';
 import * as claudeBenchmarkKo from '../content/renewal-updates/claude-code-language-benchmark-conditions-ko.md';
+import * as claudeBenchmarkEn from '../content/renewal-updates/claude-code-language-benchmark-conditions-en.md';
 import * as gptRetirementCorrectionsKo from '../content/renewal-updates/copilot-gpt-retirement-date-corrections-ko.md';
+import * as gptRetirementCorrectionsEn from '../content/renewal-updates/copilot-gpt-retirement-date-corrections-en.md';
 import * as gpt41RetirementKo from '../content/renewal-updates/copilot-gpt-4-1-retirement-ko.md';
+import * as gpt41RetirementEn from '../content/renewal-updates/copilot-gpt-4-1-retirement-en.md';
 import * as sonnet4RetirementKo from '../content/renewal-updates/copilot-claude-sonnet-4-retirement-ko.md';
+import * as sonnet4RetirementEn from '../content/renewal-updates/copilot-claude-sonnet-4-retirement-en.md';
 import * as grokRetirementConfirmationKo from '../content/renewal-updates/copilot-grok-code-fast-retirement-confirmation-ko.md';
+import * as grokRetirementConfirmationEn from '../content/renewal-updates/copilot-grok-code-fast-retirement-confirmation-en.md';
 import * as codeReviewExceptionKo from '../content/renewal-updates/copilot-model-retirement-and-code-review-exception-ko.md';
+import * as codeReviewExceptionEn from '../content/renewal-updates/copilot-model-retirement-and-code-review-exception-en.md';
 import * as dependabotRetentionKo from '../content/renewal-updates/dependabot-alert-retention-and-archives-ko.md';
+import * as dependabotRetentionEn from '../content/renewal-updates/dependabot-alert-retention-and-archives-en.md';
 import * as geminiRetirementKo from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-ko.md';
+import * as geminiRetirementEn from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-en.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -39,31 +55,31 @@ export const renewalUpdates: Record<string, {
   },
   '9d263cda22c982a1': {
     updatedAt: springBootAiKo.frontmatter.updatedAt,
-    editions: {ko: springBootAiKo},
+    editions: {ko: springBootAiKo, en: springBootAiEn},
   },
   '6ad4fb7dea8c6f87': {
     updatedAt: costCenterBudgetsKo.frontmatter.updatedAt,
-    editions: {ko: costCenterBudgetsKo},
+    editions: {ko: costCenterBudgetsKo, en: costCenterBudgetsEn},
   },
   '097c455a9b953f24': {
     updatedAt: codeqlModelsKo.frontmatter.updatedAt,
-    editions: {ko: codeqlModelsKo},
+    editions: {ko: codeqlModelsKo, en: codeqlModelsEn},
   },
   '0915f64eb6629c85': {
     updatedAt: copilotRetirementKo.frontmatter.updatedAt,
-    editions: {ko: copilotRetirementKo},
+    editions: {ko: copilotRetirementKo, en: copilotRetirementEn},
   },
   '52ee7abbb037f678': {
     updatedAt: azureAutofixKo.frontmatter.updatedAt,
-    editions: {ko: azureAutofixKo},
+    editions: {ko: azureAutofixKo, en: azureAutofixEn},
   },
   '27d181b6a4903b28': {
     updatedAt: aiScanKo.frontmatter.updatedAt,
-    editions: {ko: aiScanKo},
+    editions: {ko: aiScanKo, en: aiScanEn},
   },
   '50b97c32c1d2c027': {
     updatedAt: buildkiteSecretsKo.frontmatter.updatedAt,
-    editions: {ko: buildkiteSecretsKo},
+    editions: {ko: buildkiteSecretsKo, en: buildkiteSecretsEn},
     sources: [
       'https://buildkite.com/resources/changelog/414-manage-secrets-from-pipeline-settings/',
       'https://github.com/buildkite/buildkite-mcp-server/releases/tag/v1.23.0',
@@ -71,39 +87,39 @@ export const renewalUpdates: Record<string, {
   },
   '59c87ea544e0e5db': {
     updatedAt: cloudflareWafKo.frontmatter.updatedAt,
-    editions: {ko: cloudflareWafKo},
+    editions: {ko: cloudflareWafKo, en: cloudflareWafEn},
   },
   'd9492522fb4514ef': {
     updatedAt: claudeBenchmarkKo.frontmatter.updatedAt,
-    editions: {ko: claudeBenchmarkKo},
+    editions: {ko: claudeBenchmarkKo, en: claudeBenchmarkEn},
   },
   '3e483be55bb45ecb': {
     updatedAt: gptRetirementCorrectionsKo.frontmatter.updatedAt,
-    editions: {ko: gptRetirementCorrectionsKo},
+    editions: {ko: gptRetirementCorrectionsKo, en: gptRetirementCorrectionsEn},
   },
   'be1017688a0667ca': {
     updatedAt: gpt41RetirementKo.frontmatter.updatedAt,
-    editions: {ko: gpt41RetirementKo},
+    editions: {ko: gpt41RetirementKo, en: gpt41RetirementEn},
   },
   '9efda109fcdd4210': {
     updatedAt: sonnet4RetirementKo.frontmatter.updatedAt,
-    editions: {ko: sonnet4RetirementKo},
+    editions: {ko: sonnet4RetirementKo, en: sonnet4RetirementEn},
   },
   '09e0d0ec5ed64f8a': {
     updatedAt: grokRetirementConfirmationKo.frontmatter.updatedAt,
-    editions: {ko: grokRetirementConfirmationKo},
+    editions: {ko: grokRetirementConfirmationKo, en: grokRetirementConfirmationEn},
   },
   '28ede0247b95214f': {
     updatedAt: codeReviewExceptionKo.frontmatter.updatedAt,
-    editions: {ko: codeReviewExceptionKo},
+    editions: {ko: codeReviewExceptionKo, en: codeReviewExceptionEn},
   },
   'c12b394bcd713139': {
     updatedAt: dependabotRetentionKo.frontmatter.updatedAt,
-    editions: {ko: dependabotRetentionKo},
+    editions: {ko: dependabotRetentionKo, en: dependabotRetentionEn},
   },
   'd92a8a6927fa76ff': {
     updatedAt: geminiRetirementKo.frontmatter.updatedAt,
-    editions: {ko: geminiRetirementKo},
+    editions: {ko: geminiRetirementKo, en: geminiRetirementEn},
   },
 };
 export type Entry = {
@@ -148,7 +164,7 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
         const release=renewalUpdates[d.id];
         const update=release?.editions[language]?.frontmatter;
         result.push({title:edition.title,language,translationKey:`renewal-${d.id}`,slug:d.slug,kind:'digest',
-          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:new Date(update ? release.updatedAt : d.updatedAt),
+          publishedAt:new Date(d.editionPublishedAt[language]),updatedAt:new Date(update?.updatedAt ?? (update ? release.updatedAt : d.updatedAt)),
           categories:['dev','digest'],tags:d.tags,description:update?.description ?? edition.claims[0].text,
           url:`/${language}/digest/${d.slug}/`,renewal,renewalEdition:edition,renewalFocus:d.reviewFocus[language]});
       }
