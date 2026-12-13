@@ -1,5 +1,5 @@
 ---
-updatedAt: "2026-12-13T09:42:46Z"
+updatedAt: "2026-12-13T09:47:43Z"
 description: "Kubernetes 1.36으로 올린 뒤에도 변형 웹훅을 걷어낼 조건과 파드에 사용자 네임스페이스를 쓸 조건은 따로 확인해야 합니다."
 ---
 
@@ -8,6 +8,11 @@ Kubernetes 1.36으로 올린 뒤에도 변형 웹훅을 걷어낼 조건과 파�
 [날짜판 해당 항목](/ko/digest/2026-05-15/#1-kubernetes-v136-security-defaults-tighten-as-ai-workload-support-matures)
 
 ## 두 기능의 전환 조건
+
+| 기능 | 1.36에서 확인된 상태 | 클러스터에서 확보할 근거 |
+| --- | --- | --- |
+| 변형 승인 정책 | Stable | 정책과 바인딩, 요청 일치 조건, 기존 웹훅과 패치 결과 비교 |
+| 파드 사용자 네임스페이스 | Stable | `spec.hostUsers: false`, 배치될 노드의 커널·런타임·파일시스템 지원 |
 
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 122" width="280" height="122" role="img" aria-label="가상 파드와 운영 기록 → 바인딩·요청 및 노드 조건 대조 → 전환 후보와 보류 사유" style="max-width:100%;height:auto;color:inherit"><title>가상 파드와 운영 기록 → 바인딩·요청 및 노드 조건 대조 → 전환 후보와 보류 사유</title><rect x="1" y="1" width="278" height="32" rx="5" fill="none" stroke="currentColor" /><text x="140" y="22" fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">가상 파드와 운영 기록</text><path d="M140 33v10m-3-3 3 3 3-3" fill="none" stroke="currentColor" /><rect x="1" y="45" width="278" height="32" rx="5" fill="none" stroke="currentColor" /><text x="140" y="66" fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">바인딩·요청 및 노드 조건 대조</text><path d="M140 77v10m-3-3 3 3 3-3" fill="none" stroke="currentColor" /><rect x="1" y="89" width="278" height="32" rx="5" fill="none" stroke="currentColor" /><text x="140" y="110" fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">전환 후보와 보류 사유</text></svg><figcaption>웹훅 전환 검토와 파드 실험에 필요한 기록을 각각 확인합니다.</figcaption></figure>
 

@@ -1,5 +1,5 @@
 ---
-updatedAt: "2026-12-13T09:42:46Z"
+updatedAt: "2026-12-13T09:47:43Z"
 description: "After upgrading to Kubernetes 1.36, check webhook replacement and pod user namespaces separately."
 ---
 
@@ -8,6 +8,11 @@ After upgrading to Kubernetes 1.36, check webhook replacement and pod user names
 [Original daily digest item (in Korean)](/ko/digest/2026-05-15/#1-kubernetes-v136-security-defaults-tighten-as-ai-workload-support-matures)
 
 ## Readiness for each change
+
+| Feature | Status in 1.36 | Evidence from the cluster |
+| --- | --- | --- |
+| Mutating admission policy | Stable | Policy, binding, request scope and patch comparison with the existing webhook |
+| Pod user namespaces | Stable | `spec.hostUsers: false` and kernel, runtime and filesystem support on the scheduled node |
 
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 122" width="280" height="122" role="img" aria-label="Sample pod and records → Check binding, request and node → Candidate and reasons to hold" style="max-width:100%;height:auto;color:inherit"><title>Sample pod and records → Check binding, request and node → Candidate and reasons to hold</title><rect x="1" y="1" width="278" height="32" rx="5" fill="none" stroke="currentColor" /><text x="140" y="22" fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">Sample pod and records</text><path d="M140 33v10m-3-3 3 3 3-3" fill="none" stroke="currentColor" /><rect x="1" y="45" width="278" height="32" rx="5" fill="none" stroke="currentColor" /><text x="140" y="66" fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">Check binding, request and node</text><path d="M140 77v10m-3-3 3 3 3-3" fill="none" stroke="currentColor" /><rect x="1" y="89" width="278" height="32" rx="5" fill="none" stroke="currentColor" /><text x="140" y="110" fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">Candidate and reasons to hold</text></svg><figcaption>Check the evidence for webhook migration and a pod trial independently.</figcaption></figure>
 

@@ -1,5 +1,5 @@
 ---
-updatedAt: "2026-12-13T09:42:46Z"
+updatedAt: "2026-12-13T09:47:43Z"
 description: "When applying the Starlette advisory to deployed assets, distinguish the lockfile from the version verified in the running image."
 ---
 
@@ -16,6 +16,7 @@ inventory = [
     ("orders", "1.0.1", "1.0.0", False),
     ("reports", "1.0.1", None, True),
     ("portal", "1.0.1", "1.0.1", True),
+    ("legacy", "0.8.2", "0.8.2", True),
 ]
 
 for app, locked, running, proxied in inventory:
@@ -23,8 +24,10 @@ for app, locked, running, proxied in inventory:
         action = "request runtime evidence"
     elif running == "1.0.0":
         action = "upgrade deployed image"
-    else:
+    elif running == "1.0.1":
         action = "record patched build for this advisory"
+    else:
+        action = "compare runtime version with maintainer guidance"
     print(f"{app}: lock={locked}, live={running}, proxy={proxied}: {action}")
 ~~~
 
@@ -34,6 +37,7 @@ Save the sample as `badhost-starlette-authorization-and-proxy-conditions.py` and
 orders: lock=1.0.1, live=1.0.0, proxy=False: upgrade deployed image
 reports: lock=1.0.1, live=None, proxy=True: request runtime evidence
 portal: lock=1.0.1, live=1.0.1, proxy=True: record patched build for this advisory
+legacy: lock=0.8.2, live=0.8.2, proxy=True: compare runtime version with maintainer guidance
 ~~~
 
 The first row still runs an older image even though its lockfile contains the patched version. The second row uses a proxy, but remains unresolved because the runtime version is missing. Platform owners reconcile inventory with startup records, and application owners review URL-path-based authorization. If a proxy is present, check the advisory’s rejection or normalization and trust conditions against configuration records separately. Only sample inventory was processed. No requests were constructed or sent to services.
