@@ -6,15 +6,15 @@ kind: "post"
 categories: ["springboot"]
 tags: ["springboot", "webclient", "test", "reactor"]
 publishedAt: "2026-10-30T13:00:04.233793+00:00"
-updatedAt: "2026-10-30T13:00:04.233793+00:00"
+updatedAt: "2026-12-13T04:41:28+00:00"
 title: "WebClient 타임아웃과 제한된 재시도를 Reactor로 테스트하기"
 description: "연결·응답·시도별·전체 타임아웃을 구분합니다. 503만 최대 두 번 재시도하는 GET 정책을 로컬 HTTP 서버와 Reactor 가상 시간으로 검증합니다."
 reviewedAt: "2026-10-30"
 reviewStatus: "revised"
 reviewScope: "Official API references; paired code, policy tests and flow. Local HTTP and virtual time only; no TCP connect timeout or production policy validation."
-reviewSources: ["https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html", "https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html", "https://projectreactor.io/docs/core/release/api/reactor/util/retry/Retry.html", "https://projectreactor.io/docs/netty/1.2.11/api/reactor/netty/http/client/HttpClient.html"]
+reviewSources: ["https://github.com/spring-projects/spring-framework/blob/v6.2.12/framework-docs/modules/ROOT/pages/web/webflux-webclient/client-builder.adoc", "https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html", "https://projectreactor.io/docs/core/release/api/reactor/util/retry/Retry.html", "https://projectreactor.io/docs/netty/1.2.11/api/reactor/netty/http/client/HttpClient.html"]
 ---
-`retryWhen` 앞에 시도별 `timeout`을, 뒤에 전체 `timeout`을 두면 재시도 대기까지 전체 제한에 포함할 수 있습니다. 재시도할 오류는 API 계약에 맞춰 고릅니다. 이 GET 예제는 HTTP 503만 최대 두 번 재시도하고, 타임아웃과 다른 오류는 즉시 전달합니다. Spring의 [전송 계층 타임아웃](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html)과 Reactor의 [Publisher 타임아웃](https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html)은 적용 범위가 다릅니다.
+`retryWhen` 앞에 시도별 `timeout`을, 뒤에 전체 `timeout`을 두면 재시도 대기까지 전체 제한에 포함할 수 있습니다. 재시도할 오류는 API 계약에 맞춰 고릅니다. 이 GET 예제는 HTTP 503만 최대 두 번 재시도하고, 타임아웃과 다른 오류는 즉시 전달합니다. Spring의 [전송 계층 타임아웃](https://github.com/spring-projects/spring-framework/blob/v6.2.12/framework-docs/modules/ROOT/pages/web/webflux-webclient/client-builder.adoc)과 Reactor의 [Publisher 타임아웃](https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html)은 적용 범위가 다릅니다.
 
 ## 각 시간 제한은 어디에 적용되나요?
 
@@ -291,3 +291,9 @@ gradle --no-daemon clean test
 | 시도 400 ms·대기 200 ms·시도 400 ms | 각 시도는 500 ms 이내. 가상 시간을 1초 진행한 뒤 성공·완료 확인 |
 
 TCP 연결 수립 타임아웃, DNS 오류, TLS 협상, 풀 고갈, 리디렉션, 분산된 부수 효과는 재현하지 않았습니다. 연결 제한은 설정했지만 여기서 실험으로 검증한 항목은 아닙니다. OS 스케줄링은 실제 경과 시간에 영향을 줄 수 있으므로 정확한 밀리초 대신 오류 타입과 요청 수를 단언합니다. 상태·미디어 타입·JSON 처리는 [WebClient 응답 계약 예제](/ko/posts/2023-09-19-springboot-test-webclient/)에서 이어서 확인할 수 있습니다.
+
+## 테스트가 실패하면
+
+XML 결과에서 `exhausted503PreservesLastStatusAfterThreeRequests`부터 확인하세요. 요청 한 번 만에 503이 반환됐다면 `retryWhen`이 있는지, 해당 연산자가 상태 503인 `WebClientResponseException`을 받는지 확인합니다. 요청이 세 번을 넘으면 제한 시간을 늘리기 전에 `RetryClient.get()` 바깥에 추가 재시도가 있는지 확인하세요. 무응답 테스트가 실패하면 예외와 그 원인부터 살펴봅니다. `TimeoutException`은 Publisher의 완료 기한을, `WebClientRequestException`에 감싸인 `ReadTimeoutException`은 읽기 제한을 가리킵니다. 설정 하나를 바꾸고 같은 테스트를 다시 실행해 오류 타입과 요청 수를 모두 확인하세요.
+
+잘못된 입력으로 400을 받았다면 요청 내용을 고쳐야 합니다. [Spring MVC에서 서비스 호출 전에 400을 반환하는 예제](/ko/posts/2026-11-28-spring-boot-request-validation/)를 이어서 확인할 수 있습니다.

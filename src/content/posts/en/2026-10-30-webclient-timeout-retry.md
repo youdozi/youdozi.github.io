@@ -6,15 +6,15 @@ kind: "post"
 categories: ["springboot"]
 tags: ["springboot", "webclient", "test", "reactor"]
 publishedAt: "2026-10-30T13:00:04.233793+00:00"
-updatedAt: "2026-10-30T13:00:04.233793+00:00"
+updatedAt: "2026-12-13T04:41:28+00:00"
 title: "Test WebClient Timeouts and Bounded Retries with Reactor"
 description: "Separate connection, response, per-attempt and total timeouts. Test a GET policy that retries only HTTP 503 twice, using local HTTP and Reactor virtual time."
 reviewedAt: "2026-10-30"
 reviewStatus: "revised"
 reviewScope: "Official API references; paired code, policy tests and flow. Local HTTP and virtual time only; no TCP connect timeout or production policy validation."
-reviewSources: ["https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html", "https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html", "https://projectreactor.io/docs/core/release/api/reactor/util/retry/Retry.html", "https://projectreactor.io/docs/netty/1.2.11/api/reactor/netty/http/client/HttpClient.html"]
+reviewSources: ["https://github.com/spring-projects/spring-framework/blob/v6.2.12/framework-docs/modules/ROOT/pages/web/webflux-webclient/client-builder.adoc", "https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html", "https://projectreactor.io/docs/core/release/api/reactor/util/retry/Retry.html", "https://projectreactor.io/docs/netty/1.2.11/api/reactor/netty/http/client/HttpClient.html"]
 ---
-Place a per-attempt `timeout` before `retryWhen`, and a total `timeout` after it to include retry delays in the overall budget. Retry only failures permitted by the API contract: this GET example retries HTTP 503 at most twice and stops on timeouts or other errors. Spring documents [transport timeouts](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-builder.html) separately from Reactor’s [publisher timeout](https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html).
+Place a per-attempt `timeout` before `retryWhen`, and a total `timeout` after it to include retry delays in the overall budget. Retry only failures permitted by the API contract: this GET example retries HTTP 503 at most twice and stops on timeouts or other errors. Spring documents [transport timeouts](https://github.com/spring-projects/spring-framework/blob/v6.2.12/framework-docs/modules/ROOT/pages/web/webflux-webclient/client-builder.adoc) separately from Reactor’s [publisher timeout](https://projectreactor.io/docs/core/3.7.12/api/reactor/core/publisher/Mono.html).
 
 ## Which limit does each setting control?
 
@@ -291,3 +291,9 @@ The local reproduction used JDK 17.0.8.1 and Gradle 8.4. All nine tests passed. 
 | 400 ms attempt, 200 ms delay, 400 ms attempt | Each attempt fits 500 ms; success and completion checked after advancing virtual time by 1 s |
 
 These checks do not reproduce TCP connection-establishment timeout, DNS failure, TLS negotiation, pool exhaustion, redirects or distributed side effects. The connection limit is configured, not experimentally validated here. OS scheduling can affect real elapsed time; the tests assert error types and request counts, not exact wall-clock milliseconds. For status, media type and JSON handling, continue with the [WebClient response-contract example](/en/posts/2023-09-19-springboot-test-webclient/).
+
+## If the test fails
+
+Start with `exhausted503PreservesLastStatusAfterThreeRequests` in the XML report. If it returns 503 after just one request, check that `retryWhen` is present and receives a `WebClientResponseException` whose status is 503. If it makes more than three requests, check for an extra retry outside `RetryClient.get()` before raising the deadline. If a no-response test fails, inspect the exception and its cause first. A bare `TimeoutException` points to a publisher deadline, whereas `ReadTimeoutException` wrapped by `WebClientRequestException` points to the read limit. Run the same suite again after changing one setting and check both the error type and request count.
+
+A 400 caused by invalid input needs a corrected request. See [how the Spring MVC example returns 400 before calling the service](/en/posts/2026-11-28-spring-boot-request-validation/).

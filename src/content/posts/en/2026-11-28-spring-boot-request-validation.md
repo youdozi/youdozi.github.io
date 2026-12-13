@@ -2,7 +2,7 @@
 kind: "post"
 publishedAt: "2026-11-30T13:53:53Z"
 language: en
-updatedAt: "2026-12-01T02:19:44+00:00"
+updatedAt: "2026-12-13T04:41:28+00:00"
 translationKey: 2026-11-28-spring-boot-request-validation
 routeSlug: 2026-11-28-spring-boot-request-validation
 title: "Why a missing note title returned 500 in Spring Boot"
@@ -164,7 +164,7 @@ mvn -DskipTests package
 java -jar target/notes-1.0.jar --server.address=127.0.0.1 --server.port=18081
 ```
 
-Once the server starts, run the following commands from the same project root in a second terminal. The last two requests send the same title. Moving the directory isolates the server-side failure. The successful request wrote `Plan` into a file matching `notes/note-*.txt`.
+Once the server starts, run the following commands from the same project root in a second terminal. The storage checks send the same title before and after restoring the directory. Moving the directory isolates the server-side failure. The successful request wrote `Plan` into a file matching `notes/note-*.txt`.
 
 ```sh
 post() {
@@ -176,12 +176,17 @@ for body in '{}' '{"title":null}' '{"title":""}' '{"title":"   "}' '{"title":"Pl
 done
 find notes -type f -name 'note-*.txt' -print -exec cat {} \;
 printf '\n'
-mv notes notes.off
-post '{"title":"Plan"}'
-mv notes.off notes
+(
+  test ! -e notes.off && test ! -L notes.off || exit 1
+  mv notes notes.off || exit 1
+  trap 'mv notes.off notes' EXIT
+  post '{"title":"Plan"}'
+) && test -d notes && post '{"title":"Plan"}'
 ```
 
 Stop the server with Ctrl+C in the first terminal. Apply the dependency and annotation changes shown above, then repeat the build, launch, and requests to compare the two columns in the table.
+
+The final request uses the same title after the directory is restored. Both versions returned 500 followed by 201 in the local recovery check. The subshell restores the directory on exit. If it exits before moving anything because `notes.off` already exists, or a previous run was forcibly stopped, inspect both paths. With the server stopped, move `notes.off` back to `notes` only if `notes` is absent. Keep the first file listing before this recovery check so it still shows the one note written by the initial loop.
 
 Before each run, start with an empty `notes` directory and make sure nothing else is listening on port 18081. The file listing should show one note containing `Plan`. If curl reports a connection error or timeout, check the startup log and listening address first. If `{}` still returns 500 after the change, check the packaged dependencies for the validation starter, the controller argument for `@Valid`, and the server exception for the failing stage. A title validation failure shows `MethodArgumentNotValidException` for `title`, while a missing storage directory produces `NoSuchFileException`.
 

@@ -1,6 +1,7 @@
 ---
 kind: "post"
 publishedAt: "2026-11-29T01:15:54Z"
+updatedAt: "2026-12-13T04:41:28+00:00"
 language: "en"
 translationKey: "2026-11-29-spring-postgres-rollback"
 routeSlug: "2026-11-29-spring-postgres-rollback"
@@ -47,6 +48,19 @@ Both branches start from the original schema. The generated-column branch follow
 2. Have the new app write a row. Start the exact rollback artifact against the same migrated database.
 3. Read and update that row through the old API. Check the HTTP responses, then read the row back to verify both the stored value and its derived value.
 
+To reproduce the failed read without Spring, send these statements in order from one `psql` session connected to a disposable PostgreSQL 17 database. Use the default interactive error behavior so you can enter `ROLLBACK` after the expected failure.
+
+```sql
+BEGIN;
+CREATE TEMP TABLE items (id integer PRIMARY KEY, name text NOT NULL);
+INSERT INTO items (id, name) VALUES (42, 'before');
+ALTER TABLE items RENAME COLUMN name TO display_name;
+SELECT name FROM items WHERE id = 42;
+ROLLBACK;
+```
+
+Expected result from the `SELECT` is PostgreSQL SQLSTATE `42703` (`undefined_column`). PGlite with PostgreSQL 17.5 returned this code. After the error, enter the final `ROLLBACK` to end the failed transaction and discard the temporary table. If the exact old artifact fails this way against a committed migration, stop the image rollback. Keep the current version serving if it is healthy, then rehearse a compatible forward migration on a copy and re-run the old API checks. These temporary-table exercises leave the real schema untouched.
+
 For the generated-column branch, run the SQL below in an empty test database. The expected row after the update is `42 | after | after`. The SQL checks PostgreSQL’s behavior in isolation. The earlier HTTP results came from the Spring Boot lab. The SQL check returned that row on PostgreSQL 17.5 in PGlite.
 
 ```sql
@@ -61,5 +75,7 @@ ROLLBACK;
 ```
 
 The lab establishes local compatibility for these operations. Production lock and rewrite impact, large tables, backup restores, and zero downtime were outside the test scope. [Rehearse switching the app image by digest](../2026-12-02-spring-docker-rehearsal/)
+
+For the request boundary, [check that invalid input returns 400 before the service runs](/en/posts/2026-11-28-spring-boot-request-validation/). A valid request that fails on the migrated schema still needs server-side diagnosis.
 
 I sell the rollback kit for US$15. It includes the full local lab, two HTTP integration tests, and an editable release checklist. [View the rollback kit](https://dozi3.gumroad.com/l/cldhfl?utm_source=youdozi-blog&utm_medium=article&utm_campaign=rollback-readiness-kit&utm_content=spring-postgres-rollback-en)
