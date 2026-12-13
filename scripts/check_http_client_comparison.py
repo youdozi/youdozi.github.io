@@ -24,6 +24,40 @@ rest-503=503
 web-503=503
 requests=7'''
 
+GRADLE_FAILURE_CLUES = (
+    ('Dependency resolution error', r'(?:> +)?Could not (?:resolve|find|download) '),
+    ('Repository request failed', r"(?:> +)?Could not (?:GET|HEAD) '"),
+    ('TLS certificate validation error', r'(?:> +)?(?:PKIX path building failed|unable to find valid certification path)\b'),
+    ('Java compilation failed', r'(?:> +)?Compilation failed\b'),
+    ('Java process exited unsuccessfully', r"(?:> +)?Process 'command '[^\n]*'' finished with non-zero exit value "),
+    ('Java main class could not be loaded', r'Error: Could not find or load main class\b'),
+)
+GRADLE_TASK = re.compile(
+    r"^(?:> Task (:(?:clean|compileJava|processResources|classes|run)) FAILED[ \t]*$"
+    r"|Execution failed for task '(:(?:clean|compileJava|processResources|classes|run))'\.)", re.M
+)
+JAVA_EXCEPTION = re.compile(
+    r'^[ \t]*(?:> +)?(?:Caused by: |Exception in thread "[^"\n]*" )?'
+    r'(java\.(?:net\.(?:BindException|ConnectException|UnknownHostException|SocketTimeoutException)'
+    r'|lang\.(?:AssertionError|IllegalStateException|NoClassDefFoundError|UnsupportedClassVersionError))'
+    r'|javax\.net\.ssl\.SSLHandshakeException)(?=[: \t]|$)', re.M
+)
+
+
+def gradle_failure(error):
+    output = (error.stdout or '') + '\n' + (error.stderr or '')
+    # Only fixed labels and allowlisted names can appear in the CI message.
+    tasks = dict.fromkeys(match.group(1) or match.group(2) for match in GRADLE_TASK.finditer(output))
+    exceptions = dict.fromkeys(match.group(1) for match in JAVA_EXCEPTION.finditer(output))
+    clues = [f'Failed task {task}' for task in tasks]
+    clues += [label for label, pattern in GRADLE_FAILURE_CLUES
+              if re.search(r'^[ \t]*' + pattern, output, re.M)]
+    clues += [f'Java exception {name}' for name in exceptions]
+    if not clues:
+        clues.append('No recognized Gradle failure details' if output.strip()
+                     else 'Gradle produced no output')
+    return f'Gradle clean/run failed (exit {error.returncode}). ' + '. '.join(clues) + '.'
+
 
 def main():
     if not shutil.which('gradle'):
@@ -45,9 +79,13 @@ def main():
     with tempfile.TemporaryDirectory(prefix='youdozi-http-clients-') as directory:
         root = Path(directory)
         extract_example(KEY, root, editions[0])
-        result = subprocess.run(COMMAND.split(), cwd=root, env=env, check=True,
-                                text=True, capture_output=True, timeout=240)
-        assert result.stdout.strip() == EXPECTED, result.stdout + result.stderr
+        try:
+            result = subprocess.run(COMMAND.split(), cwd=root, env=env, check=True,
+                                    text=True, capture_output=True, timeout=240)
+        except subprocess.CalledProcessError as error:
+            raise SystemExit(gradle_failure(error)) from None
+        if result.stdout.strip() != EXPECTED:
+            raise SystemExit('Gradle clean/run succeeded (exit 0), but stdout did not match the expected HTTP contract.')
         print(EXPECTED)
         print('[ok] Exact ZIP project executed: seven loopback HTTP requests, terminal/subscription timing and both 404/503 error contracts. No performance or timeout test.')
 
