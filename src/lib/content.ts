@@ -70,6 +70,22 @@ import * as awsFinOpsScopeKo from '../content/renewal-updates/aws-finops-agent-p
 import * as awsFinOpsScopeEn from '../content/renewal-updates/aws-finops-agent-preview-scope-en.md';
 import * as aiSecurityIdentityKo from '../content/renewal-updates/ai-security-panel-identity-and-testing-ko.md';
 import * as aiSecurityIdentityEn from '../content/renewal-updates/ai-security-panel-identity-and-testing-en.md';
+import * as cloudflareMcpIdentityKo from '../content/renewal-updates/cloudflare-mcp-identity-and-governance-ko.md';
+import * as cloudflareMcpIdentityEn from '../content/renewal-updates/cloudflare-mcp-identity-and-governance-en.md';
+import * as thirdPartyAgentValidationKo from '../content/renewal-updates/third-party-coding-agent-security-validation-ko.md';
+import * as thirdPartyAgentValidationEn from '../content/renewal-updates/third-party-coding-agent-security-validation-en.md';
+import * as securityInsightsBatchingKo from '../content/renewal-updates/security-insights-batching-and-adaptive-scheduling-ko.md';
+import * as securityInsightsBatchingEn from '../content/renewal-updates/security-insights-batching-and-adaptive-scheduling-en.md';
+import * as windowsAgentContainmentKo from '../content/renewal-updates/windows-agent-containment-and-audit-mode-ko.md';
+import * as windowsAgentContainmentEn from '../content/renewal-updates/windows-agent-containment-and-audit-mode-en.md';
+import * as argoCdRcSecurityKo from '../content/renewal-updates/argo-cd-release-candidate-security-configuration-ko.md';
+import * as argoCdRcSecurityEn from '../content/renewal-updates/argo-cd-release-candidate-security-configuration-en.md';
+import * as aiSecurityCourseScopeKo from '../content/renewal-updates/ai-security-course-announcement-scope-ko.md';
+import * as aiSecurityCourseScopeEn from '../content/renewal-updates/ai-security-course-announcement-scope-en.md';
+import * as cloudSecurityPodcastIsolationKo from '../content/renewal-updates/cloud-security-podcast-isolation-and-learning-ko.md';
+import * as cloudSecurityPodcastIsolationEn from '../content/renewal-updates/cloud-security-podcast-isolation-and-learning-en.md';
+import * as innersourceRemediationKo from '../content/renewal-updates/innersource-advisories-and-remediation-ko.md';
+import * as innersourceRemediationEn from '../content/renewal-updates/innersource-advisories-and-remediation-en.md';
 import * as copilotRiskAssessmentKo from '../content/renewal-updates/copilot-risk-assessment-context-ko.md';
 import * as copilotRiskAssessmentEn from '../content/renewal-updates/copilot-risk-assessment-context-en.md';
 import * as cloudflareSecurityOverviewKo from '../content/renewal-updates/cloudflare-security-overview-scope-ko.md';
@@ -228,6 +244,38 @@ export const renewalUpdates: Record<string, {
   'eea31f00e6ce7be1': {
     updatedAt: aiSecurityIdentityKo.frontmatter.updatedAt,
     editions: {ko: aiSecurityIdentityKo, en: aiSecurityIdentityEn},
+  },
+  'e858b2ec6331d84e': {
+    updatedAt: cloudflareMcpIdentityKo.frontmatter.updatedAt,
+    editions: {ko: cloudflareMcpIdentityKo, en: cloudflareMcpIdentityEn},
+  },
+  '3f90329447f77e33': {
+    updatedAt: thirdPartyAgentValidationKo.frontmatter.updatedAt,
+    editions: {ko: thirdPartyAgentValidationKo, en: thirdPartyAgentValidationEn},
+  },
+  'db11f89181439d98': {
+    updatedAt: securityInsightsBatchingKo.frontmatter.updatedAt,
+    editions: {ko: securityInsightsBatchingKo, en: securityInsightsBatchingEn},
+  },
+  'ce26c7555a2bf537': {
+    updatedAt: windowsAgentContainmentKo.frontmatter.updatedAt,
+    editions: {ko: windowsAgentContainmentKo, en: windowsAgentContainmentEn},
+  },
+  '7067e48d153e8525': {
+    updatedAt: argoCdRcSecurityKo.frontmatter.updatedAt,
+    editions: {ko: argoCdRcSecurityKo, en: argoCdRcSecurityEn},
+  },
+  'e467e85426c883ef': {
+    updatedAt: aiSecurityCourseScopeKo.frontmatter.updatedAt,
+    editions: {ko: aiSecurityCourseScopeKo, en: aiSecurityCourseScopeEn},
+  },
+  'd17b2ae1f047cf94': {
+    updatedAt: cloudSecurityPodcastIsolationKo.frontmatter.updatedAt,
+    editions: {ko: cloudSecurityPodcastIsolationKo, en: cloudSecurityPodcastIsolationEn},
+  },
+  'e458b053b5a9f878': {
+    updatedAt: innersourceRemediationKo.frontmatter.updatedAt,
+    editions: {ko: innersourceRemediationKo, en: innersourceRemediationEn},
   },
   '1e8ba1d86d179142': {
     updatedAt: copilotRiskAssessmentKo.frontmatter.updatedAt,
