@@ -8,7 +8,7 @@ title: "PostgreSQL 스키마 변경 후 Spring Boot 롤백을 검증하는 방�
 description: "마이그레이션한 PostgreSQL에 실제 롤백 빌드를 연결합니다. 이전 앱이 새 앱이 쓴 행을 읽고 수정하는지, 파생 값까지 갱신됐는지 확인합니다."
 categories: ["springboot"]
 tags: ["postgresql", "database-migrations", "rollback"]
-updatedAt: "2026-12-02T00:51:50Z"
+updatedAt: "2026-12-13T04:41:28+00:00"
 reviewedAt: "2026-12-01"
 reviewStatus: "source-audited"
 reviewScope: "PostgreSQL DDL과 Spring Boot 데이터베이스 초기화 동작을 공식 문서와 대조했습니다. HTTP 결과는 합성 예제를 사용한 로컬 실습에서 얻었습니다."
@@ -48,6 +48,19 @@ ALTER TABLE items
 2. 새 앱으로 행을 하나 씁니다. 같은 데이터베이스에 연결해 실제 롤백에 사용할 빌드를 시작합니다.
 3. 이전 API로 그 행을 읽고 수정합니다. HTTP 응답이 예상과 일치하는지 확인하고 행을 다시 읽어 저장 값과 파생 값을 검증합니다.
 
+Spring 없이 읽기 실패를 재현하려면 폐기 가능한 PostgreSQL 17 데이터베이스에 `psql`로 연결하고, 같은 세션에서 아래 문장을 순서대로 입력하세요. 기본 대화형 설정을 사용하면 예상 오류 뒤에 `ROLLBACK`을 입력할 수 있습니다.
+
+```sql
+BEGIN;
+CREATE TEMP TABLE items (id integer PRIMARY KEY, name text NOT NULL);
+INSERT INTO items (id, name) VALUES (42, 'before');
+ALTER TABLE items RENAME COLUMN name TO display_name;
+SELECT name FROM items WHERE id = 42;
+ROLLBACK;
+```
+
+`SELECT`의 예상 결과는 PostgreSQL SQLSTATE `42703`(`undefined_column`)입니다. PostgreSQL 17.5를 쓰는 PGlite에서 이 코드를 확인했습니다. 마지막 `ROLLBACK`으로 실패한 트랜잭션을 종료하면 임시 테이블도 사라집니다. 커밋된 마이그레이션에서 실제 이전 빌드가 이 오류를 낸다면 이미지 롤백을 중단하세요. 현재 버전이 정상이라면 그대로 서비스하면서 복제 데이터베이스에서 호환되는 후속 마이그레이션을 연습하고, 이전 API의 읽기와 수정을 다시 확인하세요. 임시 테이블 실습은 실제 스키마에 영향을 주지 않습니다.
+
 생성 열이 있는 경로를 확인하려면 빈 테스트 데이터베이스에서 아래 SQL을 실행하세요. 수정 후 예상 행은 `42 | after | after`입니다. SQL은 PostgreSQL 동작만 따로 확인합니다. 앞의 HTTP 결과는 Spring Boot 실습에서 얻었습니다. PGlite의 PostgreSQL 17.5에서 SQL을 실행해 예상한 행을 확인했습니다.
 
 ```sql
@@ -62,5 +75,7 @@ ROLLBACK;
 ```
 
 이 실습에서 확인한 범위는 로컬 환경에서의 읽기와 쓰기 호환성입니다. 운영 환경에서의 잠금과 테이블 재작성 영향, 대용량 테이블, 백업 복원, 무중단 배포는 테스트 범위에서 제외했습니다. [다이제스트로 앱 이미지 교체와 롤백 연습하기](../2026-12-02-spring-docker-rehearsal/)
+
+요청 단계에서는 [잘못된 입력이 서비스 호출 전에 400을 반환하는지 검사](/ko/posts/2026-11-28-spring-boot-request-validation/)하세요. 유효한 요청이 마이그레이션 이후에 실패하면 서버에서 원인을 확인해야 합니다.
 
 제가 판매하는 롤백 키트는 미화 15달러입니다. 전체 로컬 실습과 HTTP 통합 테스트 두 건, 수정할 수 있는 릴리스 체크리스트가 들어 있습니다. [롤백 키트 보기](https://dozi3.gumroad.com/l/cldhfl?utm_source=youdozi-blog&utm_medium=article&utm_campaign=rollback-readiness-kit&utm_content=spring-postgres-rollback-ko)

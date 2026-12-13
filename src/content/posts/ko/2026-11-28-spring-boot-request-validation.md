@@ -2,7 +2,7 @@
 kind: "post"
 publishedAt: "2026-11-30T13:53:53Z"
 language: ko
-updatedAt: "2026-12-01T02:19:44+00:00"
+updatedAt: "2026-12-13T04:41:58+00:00"
 translationKey: 2026-11-28-spring-boot-request-validation
 routeSlug: 2026-11-28-spring-boot-request-validation
 title: "Spring Boot에서 메모 제목을 빠뜨리면 왜 500이 돌아올까?"
@@ -176,12 +176,17 @@ for body in '{}' '{"title":null}' '{"title":""}' '{"title":"   "}' '{"title":"Pl
 done
 find notes -type f -name 'note-*.txt' -print -exec cat {} \;
 printf '\n'
-mv notes notes.off
-post '{"title":"Plan"}'
-mv notes.off notes
+(
+  test ! -e notes.off && test ! -L notes.off || exit 1
+  mv notes notes.off || exit 1
+  trap 'mv notes.off notes' EXIT
+  post '{"title":"Plan"}'
+) && test -d notes && post '{"title":"Plan"}'
 ```
 
 첫 터미널에서 Ctrl+C로 종료한 뒤 앞의 의존성과 애너테이션 변경을 적용한다. 같은 빌드·실행 명령으로 서버를 다시 띄우고 요청을 반복하면 표의 두 열을 비교할 수 있다.
+
+마지막 요청은 디렉터리를 복구한 뒤 같은 제목을 보냅니다. 로컬 복구 실습에서 수정 전과 후 모두 두 요청에 차례대로 500과 201을 반환했습니다. 서브셸이 끝날 때 디렉터리를 되돌립니다. `notes.off`가 이미 있어 이동 전에 중단했거나 이전 실행을 강제로 끝냈다면 두 경로를 확인하세요. 서버를 중지하고 `notes`가 없을 때만 `notes.off`를 `notes`로 되돌립니다. 첫 파일 목록은 복구 검증보다 먼저 출력하므로 앞의 반복문에서 작성한 노트 한 개를 확인할 수 있습니다.
 
 매번 빈 `notes` 디렉터리에서 시작하고 다른 프로세스가 18081 포트를 사용하지 않는지 확인합니다. 파일 목록에는 `Plan`이 들어 있는 메모 한 개가 나와야 합니다. curl에 연결 오류나 시간 초과가 나오면 서버 시작 로그와 수신 주소를 먼저 확인하세요. 수정 후에도 `{}`가 500을 반환하면 패키징한 의존성에 검증 스타터가 있는지, 컨트롤러 매개변수에 `@Valid`가 붙어 있는지, 서버 예외가 어느 단계에서 났는지 확인합니다. 제목 검증 실패는 `title` 필드의 `MethodArgumentNotValidException`으로, 저장 디렉터리 누락은 `NoSuchFileException`으로 드러납니다.
 

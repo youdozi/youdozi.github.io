@@ -3,18 +3,26 @@ import assert from 'node:assert/strict';
 import {readFile,mkdtemp,mkdir,copyFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {resolve,dirname,join} from 'node:path';
-import {inspectTechnicalTranslations,compareManuscript} from './check-technical-translations.mjs';
+import {inspectTechnicalTranslations,compareManuscript,readPinnedEnglishSource} from './check-technical-translations.mjs';
 const root=resolve(import.meta.dirname,'..');
 const manifestPath='.pipeline/technical-translations/batch-050/manifest.json';
 const manifest=JSON.parse(await readFile(join(root,manifestPath),'utf8'));
 test('rollback translations preserve technical references and leave the kit offer in the source editions',async()=>{
   const key='2026-11-29-spring-postgres-rollback';
-  const source=await readFile(join(root,`src/content/posts/en/${key}.md`),'utf8');
-  const draft=await readFile(join(root,`.pipeline/technical-translations/batch-171/es/${key}.md`),'utf8');
+  const batch=JSON.parse(await readFile(join(root,'.pipeline/technical-translations/batch-171/manifest.json'),'utf8'));
+  const row=batch.editions.find(row=>row.language==='es'&&row.translationKey===key);
+  assert.ok(row);
+  const source=await readPinnedEnglishSource(root,row.source);
+  const draft=await readFile(join(root,row.draft.path),'utf8');
   const options={formatVersion:3,mainVisual:{path:'assets/img/architecture/spring-postgres-rollback-en.svg'}};
   const offer=source.trimEnd().split('\n\n').at(-1);
   assert.match(offer,/dozi3\.gumroad\.com/);
+  for(const lang of ['en','ko']){
+    const current=await readFile(join(root,`src/content/posts/${lang}/${key}.md`),'utf8');
+    assert.match(current.trimEnd().split('\n\n').at(-1),/dozi3\.gumroad\.com/);
+  }
   assert.doesNotThrow(()=>compareManuscript(source,draft,null,key,'es',options));
+  assert.throws(()=>compareManuscript(source,draft.replace('SELECT id, name, display_name','SELECT id, name'),null,key,'es',options),/Executable code changed/);
   assert.throws(()=>compareManuscript(source,draft+'\n'+offer+'\n',null,key,'es',options),/Source links/);
   assert.throws(()=>compareManuscript(source,draft.replace(/ \[PostgreSQL 17 COMMIT\]\([^)]+\)/,''),null,key,'es',options),/Source links/);
 });

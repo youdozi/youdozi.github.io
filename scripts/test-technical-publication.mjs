@@ -176,6 +176,16 @@ test('recent batch keeps all supplementary figures private until exact approval,
     assert.equal(architectures.length,6);
     assert.equal(await prepareTechnicalAssets(base),0);
     await assert.rejects(readFile(join(base,'public',architectures[0].additionalDiagrams[0].url)),{code:'ENOENT'});
+    const retry=batch.editions.find(e=>e.data.translationKey==='2026-10-30-webclient-timeout-retry');
+    assert.ok(retry);
+    const {sourcePath,sourceSha256}=retry.data;
+    await assert.rejects(prepareApprovedTechnicalBatch(base,approval,batch.manifestSha256,selected),{
+      message:`Approval must use the current English source: ${sourcePath}`
+    });
+    assert.deepEqual(await readdir(join(base,'src/content/technical-translations')),[]);
+    const reviewedSource=await readFile(join(base,'.pipeline/technical-translations/source-revisions',`${sourceSha256}.md`));
+    assert.equal(sha(reviewedSource),sourceSha256);
+    await writeFile(join(base,sourcePath),reviewedSource);
     await prepareApprovedTechnicalBatch(base,approval,batch.manifestSha256,selected);
     assert.equal(await prepareTechnicalAssets(base),72);
     for(const edition of architectures){
