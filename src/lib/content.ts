@@ -56,6 +56,24 @@ import * as dependabotRetentionKo from '../content/renewal-updates/dependabot-al
 import * as dependabotRetentionEn from '../content/renewal-updates/dependabot-alert-retention-and-archives-en.md';
 import * as geminiRetirementKo from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-ko.md';
 import * as geminiRetirementEn from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-en.md';
+import * as copyFailKo from '../content/renewal-updates/cloudflare-copy-fail-response-ko.md';
+import * as copyFailEn from '../content/renewal-updates/cloudflare-copy-fail-response-en.md';
+import * as metisKo from '../content/renewal-updates/arm-metis-repository-context-ko.md';
+import * as metisEn from '../content/renewal-updates/arm-metis-repository-context-en.md';
+import * as athenaKo from '../content/renewal-updates/athena-coalition-and-disclosure-conditions-ko.md';
+import * as athenaEn from '../content/renewal-updates/athena-coalition-and-disclosure-conditions-en.md';
+import * as gitlabKo from '../content/renewal-updates/gitlab-security-features-and-upgrade-prerequisites-ko.md';
+import * as gitlabEn from '../content/renewal-updates/gitlab-security-features-and-upgrade-prerequisites-en.md';
+import * as copilotCreditsKo from '../content/renewal-updates/copilot-credit-pools-and-additional-spending-ko.md';
+import * as copilotCreditsEn from '../content/renewal-updates/copilot-credit-pools-and-additional-spending-en.md';
+import * as npmPolicyKo from '../content/renewal-updates/npm-installation-defaults-and-token-restrictions-ko.md';
+import * as npmPolicyEn from '../content/renewal-updates/npm-installation-defaults-and-token-restrictions-en.md';
+import * as regionalFailoverKo from '../content/renewal-updates/multi-region-replication-and-failover-trade-offs-ko.md';
+import * as regionalFailoverEn from '../content/renewal-updates/multi-region-replication-and-failover-trade-offs-en.md';
+import * as inferenceCostKo from '../content/renewal-updates/cloudflare-inference-cost-optimization-ko.md';
+import * as inferenceCostEn from '../content/renewal-updates/cloudflare-inference-cost-optimization-en.md';
+import * as phpWafKo from '../content/renewal-updates/php-patching-and-waf-protection-ko.md';
+import * as phpWafEn from '../content/renewal-updates/php-patching-and-waf-protection-en.md';
 import * as springBootNetworkKo from '../content/renewal-updates/spring-boot-client-network-and-telemetry-ko.md';
 import * as springBootNetworkEn from '../content/renewal-updates/spring-boot-client-network-and-telemetry-en.md';
 import * as timeSeriesIdentityKo from '../content/renewal-updates/time-series-identity-and-cardinality-ko.md';
@@ -70,6 +88,22 @@ import * as awsFinOpsScopeKo from '../content/renewal-updates/aws-finops-agent-p
 import * as awsFinOpsScopeEn from '../content/renewal-updates/aws-finops-agent-preview-scope-en.md';
 import * as aiSecurityIdentityKo from '../content/renewal-updates/ai-security-panel-identity-and-testing-ko.md';
 import * as aiSecurityIdentityEn from '../content/renewal-updates/ai-security-panel-identity-and-testing-en.md';
+import * as cloudflareMcpIdentityKo from '../content/renewal-updates/cloudflare-mcp-identity-and-governance-ko.md';
+import * as cloudflareMcpIdentityEn from '../content/renewal-updates/cloudflare-mcp-identity-and-governance-en.md';
+import * as thirdPartyAgentValidationKo from '../content/renewal-updates/third-party-coding-agent-security-validation-ko.md';
+import * as thirdPartyAgentValidationEn from '../content/renewal-updates/third-party-coding-agent-security-validation-en.md';
+import * as securityInsightsBatchingKo from '../content/renewal-updates/security-insights-batching-and-adaptive-scheduling-ko.md';
+import * as securityInsightsBatchingEn from '../content/renewal-updates/security-insights-batching-and-adaptive-scheduling-en.md';
+import * as windowsAgentContainmentKo from '../content/renewal-updates/windows-agent-containment-and-audit-mode-ko.md';
+import * as windowsAgentContainmentEn from '../content/renewal-updates/windows-agent-containment-and-audit-mode-en.md';
+import * as argoCdRcSecurityKo from '../content/renewal-updates/argo-cd-release-candidate-security-configuration-ko.md';
+import * as argoCdRcSecurityEn from '../content/renewal-updates/argo-cd-release-candidate-security-configuration-en.md';
+import * as aiSecurityCourseScopeKo from '../content/renewal-updates/ai-security-course-announcement-scope-ko.md';
+import * as aiSecurityCourseScopeEn from '../content/renewal-updates/ai-security-course-announcement-scope-en.md';
+import * as cloudSecurityPodcastIsolationKo from '../content/renewal-updates/cloud-security-podcast-isolation-and-learning-ko.md';
+import * as cloudSecurityPodcastIsolationEn from '../content/renewal-updates/cloud-security-podcast-isolation-and-learning-en.md';
+import * as innersourceRemediationKo from '../content/renewal-updates/innersource-advisories-and-remediation-ko.md';
+import * as innersourceRemediationEn from '../content/renewal-updates/innersource-advisories-and-remediation-en.md';
 import * as copilotRiskAssessmentKo from '../content/renewal-updates/copilot-risk-assessment-context-ko.md';
 import * as copilotRiskAssessmentEn from '../content/renewal-updates/copilot-risk-assessment-context-en.md';
 import * as cloudflareSecurityOverviewKo from '../content/renewal-updates/cloudflare-security-overview-scope-ko.md';
@@ -201,6 +235,42 @@ export const renewalUpdates: Record<string, {
     updatedAt: geminiRetirementKo.frontmatter.updatedAt,
     editions: {ko: geminiRetirementKo, en: geminiRetirementEn},
   },
+  '46983b9e8a1cf49c': {
+    updatedAt: copyFailKo.frontmatter.updatedAt,
+    editions: {ko: copyFailKo, en: copyFailEn},
+  },
+  'ecc191be72688d94': {
+    updatedAt: metisKo.frontmatter.updatedAt,
+    editions: {ko: metisKo, en: metisEn},
+  },
+  '92303a0e5010240e': {
+    updatedAt: athenaKo.frontmatter.updatedAt,
+    editions: {ko: athenaKo, en: athenaEn},
+  },
+  '4380abffaf1a31e0': {
+    updatedAt: gitlabKo.frontmatter.updatedAt,
+    editions: {ko: gitlabKo, en: gitlabEn},
+  },
+  '0a337adda878feca': {
+    updatedAt: copilotCreditsKo.frontmatter.updatedAt,
+    editions: {ko: copilotCreditsKo, en: copilotCreditsEn},
+  },
+  'd123262315e62321': {
+    updatedAt: npmPolicyKo.frontmatter.updatedAt,
+    editions: {ko: npmPolicyKo, en: npmPolicyEn},
+  },
+  '7c3a8ce4dcd53d2b': {
+    updatedAt: regionalFailoverKo.frontmatter.updatedAt,
+    editions: {ko: regionalFailoverKo, en: regionalFailoverEn},
+  },
+  '68e2ee5d21f7dc1b': {
+    updatedAt: inferenceCostKo.frontmatter.updatedAt,
+    editions: {ko: inferenceCostKo, en: inferenceCostEn},
+  },
+  '4a59615041b968ae': {
+    updatedAt: phpWafKo.frontmatter.updatedAt,
+    editions: {ko: phpWafKo, en: phpWafEn},
+  },
   'f05ff63990b375e2': {
     updatedAt: springBootNetworkKo.frontmatter.updatedAt,
     editions: {ko: springBootNetworkKo, en: springBootNetworkEn},
@@ -228,6 +298,38 @@ export const renewalUpdates: Record<string, {
   'eea31f00e6ce7be1': {
     updatedAt: aiSecurityIdentityKo.frontmatter.updatedAt,
     editions: {ko: aiSecurityIdentityKo, en: aiSecurityIdentityEn},
+  },
+  'e858b2ec6331d84e': {
+    updatedAt: cloudflareMcpIdentityKo.frontmatter.updatedAt,
+    editions: {ko: cloudflareMcpIdentityKo, en: cloudflareMcpIdentityEn},
+  },
+  '3f90329447f77e33': {
+    updatedAt: thirdPartyAgentValidationKo.frontmatter.updatedAt,
+    editions: {ko: thirdPartyAgentValidationKo, en: thirdPartyAgentValidationEn},
+  },
+  'db11f89181439d98': {
+    updatedAt: securityInsightsBatchingKo.frontmatter.updatedAt,
+    editions: {ko: securityInsightsBatchingKo, en: securityInsightsBatchingEn},
+  },
+  'ce26c7555a2bf537': {
+    updatedAt: windowsAgentContainmentKo.frontmatter.updatedAt,
+    editions: {ko: windowsAgentContainmentKo, en: windowsAgentContainmentEn},
+  },
+  '7067e48d153e8525': {
+    updatedAt: argoCdRcSecurityKo.frontmatter.updatedAt,
+    editions: {ko: argoCdRcSecurityKo, en: argoCdRcSecurityEn},
+  },
+  'e467e85426c883ef': {
+    updatedAt: aiSecurityCourseScopeKo.frontmatter.updatedAt,
+    editions: {ko: aiSecurityCourseScopeKo, en: aiSecurityCourseScopeEn},
+  },
+  'd17b2ae1f047cf94': {
+    updatedAt: cloudSecurityPodcastIsolationKo.frontmatter.updatedAt,
+    editions: {ko: cloudSecurityPodcastIsolationKo, en: cloudSecurityPodcastIsolationEn},
+  },
+  'e458b053b5a9f878': {
+    updatedAt: innersourceRemediationKo.frontmatter.updatedAt,
+    editions: {ko: innersourceRemediationKo, en: innersourceRemediationEn},
   },
   '1e8ba1d86d179142': {
     updatedAt: copilotRiskAssessmentKo.frontmatter.updatedAt,
