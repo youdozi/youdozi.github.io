@@ -121,7 +121,12 @@
         {
           "path": "src/test/java/ExternalApiTest.java",
           "language": "java",
-          "selector": "unique-fence"
+          "selector": "heading"
+        },
+        {
+          "path": "src/test/java/GreetingEndpointTest.java",
+          "language": "java",
+          "selector": "heading"
         }
       ],
       "inlineFiles": [
@@ -136,8 +141,8 @@
         "ko": "JDK 17·Gradle 8.4. 글의 재현 환경은 JDK 17.0.8.1·Boot BOM 3.5.7·MockWebServer 4.12.0입니다. 최초 의존성 해결에는 네트워크가 필요합니다. Gradle wrapper는 포함하지 않습니다."
       },
       "scope": {
-        "en": "Eight client response contracts use a local MockWebServer. No running Boot application is required. The tests do not establish production redirect, timeout or retry policies. Recorded dependency versions are reproduction inputs, not current production recommendations.",
-        "ko": "로컬 MockWebServer로 클라이언트 응답 계약 8개를 확인합니다. 실행 중인 Boot 애플리케이션은 필요하지 않습니다. 운영 리디렉션·타임아웃·재시도 정책을 검증하는 테스트는 아닙니다. 고정 의존성 버전은 재현 입력이며 현재 운영 버전 추천이 아닙니다."
+        "en": "Eight client response contracts use a local MockWebServer. One WebTestClient test checks a standalone WebFlux controller. No running Boot application is required. The tests do not establish production redirect, timeout or retry policies. Recorded dependency versions are reproduction inputs, not current production recommendations.",
+        "ko": "로컬 MockWebServer로 클라이언트 응답 계약 8개를, WebTestClient로 독립 WebFlux 컨트롤러의 응답 1개를 확인합니다. 실행 중인 Boot 애플리케이션은 필요하지 않습니다. 운영 리디렉션·타임아웃·재시도 정책을 검증하는 테스트는 아닙니다. 고정 의존성 버전은 재현 입력이며 현재 운영 버전 추천이 아닙니다."
       }
     },
     {

@@ -261,13 +261,34 @@ function defensiveSource(sourceRaw, row, manifestPath) {
   return sourceRaw.slice(0, sourceRaw.length - body.length) + excerpts.join('\n\n');
 }
 
+async function readDeclaredFile(base,path){
+  const file=await realpath(resolve(base,path));
+  if(relative(base,file)!==path)fail('Pinned file escapes its declared path');
+  return readFile(file,'utf8');
+}
+
+export async function readPinnedEnglishSource(base,record){
+  if(!/^src\/content\/posts\/en\/\d{4}-\d{2}-\d{2}-[a-z0-9.-]+\.md$/.test(record?.path)
+      ||!/^[a-f0-9]{64}$/.test(record.sha256))fail('Invalid pinned English source');
+  base=await realpath(base);
+  const current=await readDeclaredFile(base,record.path);
+  if(sha(current)===record.sha256)return current;
+  // Existing translations retain the English revision named by their approval.
+  const snapshotPath=`.pipeline/technical-translations/source-revisions/${record.sha256}.md`;
+  try{
+    const snapshot=await readDeclaredFile(base,snapshotPath);
+    if(sha(snapshot)===record.sha256)return snapshot;
+  }catch(error){if(error.code!=='ENOENT')throw error;}
+  fail(`Pinned file changed: ${record.path}`);
+}
+
 export async function inspectTechnicalTranslations(base=root,manifestPath=defaultManifest){
   const canonicalBase=await realpath(base);
   async function pinned(record,prefix){
     if(!record||!record.path?.startsWith(prefix)||!(/^[a-f0-9]{64}$/).test(record.sha256))fail('Invalid pinned file');
-    const file=await realpath(resolve(canonicalBase,record.path));
-    if(relative(canonicalBase,file)!==record.path)fail('Pinned file escapes its declared path');
-    const raw=await readFile(file,'utf8');if(sha(raw)!==record.sha256)fail(`Pinned file changed: ${record.path}`);return raw;
+    const raw=await readDeclaredFile(canonicalBase,record.path);
+    if(sha(raw)!==record.sha256)fail(`Pinned file changed: ${record.path}`);
+    return raw;
   }
   if(!manifestPath.startsWith('.pipeline/technical-translations/'))fail('Expected private technical manifest');
   const manifestFile=await realpath(resolve(canonicalBase,manifestPath));
@@ -282,8 +303,8 @@ export async function inspectTechnicalTranslations(base=root,manifestPath=defaul
     const {language,translationKey:key}=row;
     if(!manifest.languages.includes(language)||!/^\d{4}-\d{2}-\d{2}-[a-z0-9.-]+$/.test(key)||row.key!==`${language}-${key}`||seen.has(row.key))fail('Duplicate or invalid translation key');
     seen.add(row.key);byTopic.set(key,[...(byTopic.get(key)??[]),language]);
-    const sourceRaw=defensiveSource(await pinned(row.source,'src/content/posts/en/'),row,manifestPath);
-    if(row.source.path!==`src/content/posts/en/${key}.md`)fail('Wrong English source');
+    if(row.source?.path!==`src/content/posts/en/${key}.md`)fail('Wrong English source');
+    const sourceRaw=defensiveSource(await readPinnedEnglishSource(canonicalBase,row.source),row,manifestPath);
     const draftRaw=await pinned(row.draft,prefix),svg=await pinned(row.diagram,prefix);
     if(manifest.formatVersion===3){
       if(row.draft.path!==`${prefix}${language}/${key}.md`||row.diagram.path!==`${prefix}${language}/${key}.svg`)fail('Noncanonical draft asset path');

@@ -13,17 +13,20 @@ tags:
   - "webclient"
 legacyUrl: "/springboot/springboot-test-webclient/"
 legacySource: "_posts/spring/test/webclient/2023-09-19-springboot-test-webclient.markdown"
-updatedAt: "2026-10-30T13:01:05.739661+00:00"
-reviewedAt: "2026-10-30"
+updatedAt: "2026-12-12T16:15:00.000Z"
+reviewedAt: "2026-12-13"
 reviewStatus: "revised"
-reviewScope: "공식 문서 대조, 재현 절차와 버전별 적용 조건 보강"
+reviewScope: "Verified MockWebServer response contracts and standalone WebTestClient endpoint assertions."
 archiveBodySha256: "2e7abc1e5f3ccd2ff3b59e43e886b2a5e6a6f582b1058f2d1cf726ba260e7964"
 reviewSources:
-  - "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-testing.html"
-  - "https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-exchange.html"
-description: "MockWebServer로 WebClient의 상태·Content-Type·JSON 디코딩·완료 신호를 함께 검증합니다. HTTP 200의 HTML 응답이 계약을 위반하는 경우를 확인합니다."
+  - "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-testing.html"
+  - "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-exchange.html"
+  - "https://docs.spring.io/spring-framework/reference/testing/webtestclient.html"
+description: "MockWebServer로 외부 API를 호출하는 WebClient 코드를 검증하고, WebTestClient로 내 서버의 상태 코드와 응답 본문을 확인합니다."
 ---
-로컬 MockWebServer로 WebClient를 테스트하면서 HTTP 상태·응답 Content-Type·본문 디코딩·완료 또는 오류 신호를 함께 확인하세요. HTTP 200에 HTML이 들어오면 상태는 성공이어도 클라이언트의 응답 계약을 위반할 수 있습니다. `Accept: application/json`을 보내도 JSON 응답이 보장되지는 않습니다. Spring은 실제 HTTP 클라이언트를 사용하는 [모의 웹 서버 테스트](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-testing.html)를 안내합니다.
+외부 API를 호출하는 코드가 대상이면 **WebClient + MockWebServer**, 내 서버의 컨트롤러가 대상이면 **WebTestClient**를 사용하세요. 전자는 외부 서버의 응답을 준비해 내 클라이언트가 보낸 요청과 응답 처리 결과를 확인합니다. 후자는 내 서버에 요청을 보내 상태 코드와 응답 본문을 검사합니다. 아래 예제는 같은 Gradle 프로젝트에서 각각 실행할 수 있습니다. [Spring의 WebClient 테스트 안내](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-testing.html) · [WebTestClient 설정](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html) [WebTestClient 예제로 이동](#webtestclient)
+
+MockWebServer 예제는 HTTP 상태·Content-Type·본문 디코딩·완료 또는 오류 신호를 확인합니다. HTTP 200에 HTML이 들어오면 클라이언트의 응답 계약을 위반할 수 있습니다. `Accept: application/json`을 보내도 JSON 응답이 보장되지는 않습니다.
 
 fluent API 체인을 모킹하는 대신 실제 WebClient로 로컬 HTTP 서버에 요청합니다. 아래의 응답 계약을 검증하며, 운영 타임아웃과 재시도 정책은 별도 테스트가 필요합니다.
 
@@ -32,6 +35,9 @@ fluent API 체인을 모킹하는 대신 실제 WebClient로 로컬 HTTP 서버�
 ![HTTP 응답 계약 확인 흐름도](/assets/diagrams/2023-09-19-springboot-test-webclient-ko.svg)
 
 클라이언트는 상태 코드 다음에 미디어 타입을 검사하고 거절한 본문을 해제합니다. StepVerifier는 값뿐 아니라 완료·오류 신호도 확인합니다.
+
+<span id="mockwebserver"></span>
+<span id="종속성-추가"></span>
 
 ## 독립적인 테스트 프로젝트 만들기
 
@@ -55,9 +61,13 @@ test { useJUnitPlatform() }
 
 Boot Gradle 플러그인이 없어도 Spring·Reactor 의존성의 버전이 정해지도록 BOM을 명시했습니다. 이미 Boot로 의존성을 관리하는 애플리케이션이라면 해당 애플리케이션의 BOM에 맞춰 테스트 의존성을 적용하세요.
 
+<span id="mockwebservertest"></span>
+
 ## 응답 계약 여덟 가지 테스트하기
 
-다음 클래스를 `src/test/java/ExternalApiTest.java`로 저장합니다.
+다음 클래스를 테스트 소스 디렉터리에 저장합니다.
+
+### `src/test/java/ExternalApiTest.java`
 
 ```java
 import java.io.IOException;
@@ -203,7 +213,7 @@ JDK 17을 선택하고 Gradle 8.4가 설치된 환경에서 실행합니다.
 ```sh
 java -version
 gradle --version
-gradle --no-daemon test
+gradle --no-daemon test --tests ExternalApiTest
 ```
 
 여덟 테스트가 모두 통과해야 합니다. 개별 결과는 `build/reports/tests/test/index.html`에서 확인할 수 있습니다. Gradle의 태스크 출력에 통과한 테스트 이름이 모두 표시되는 것은 아닙니다.
@@ -221,6 +231,51 @@ gradle --no-daemon test
 
 빈 본문 처리는 이 예제에서 선택한 계약입니다. 반드시 payload가 있어야 하는 API라면 `switchIfEmpty(Mono.error(...))`를 추가하고 빈 JSON 본문 테스트도 애플리케이션 오류를 기대하도록 바꿔야 합니다.
 
+<span id="webtestclient"></span>
+
+## WebTestClient로 내 서버의 엔드포인트 테스트하기
+
+위와 같은 프로젝트에 다음 클래스를 추가하세요. WebFlux의 `bindToController`는 이 컨트롤러만 연결하므로 별도 서버 프로세스나 포트가 필요 없습니다. 예제에서는 `GET /greeting`의 HTTP 200과 본문 `hello`를 확인합니다.
+
+### `src/test/java/GreetingEndpointTest.java`
+
+```java
+import org.junit.jupiter.api.Test;
+import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+class GreetingEndpointTest {
+    @RestController
+    static class GreetingController {
+        @GetMapping("/greeting")
+        String greeting() {
+            return "hello";
+        }
+    }
+
+    @Test
+    void servesGreeting() {
+        WebTestClient.bindToController(new GreetingController()).build()
+            .get().uri("/greeting")
+            .exchange()
+            .expectStatus().isOk()
+            .expectBody(String.class).isEqualTo("hello");
+    }
+}
+```
+
+필요한 테스트만 골라 실행할 수 있습니다.
+
+```sh
+gradle --no-daemon test --tests ExternalApiTest
+gradle --no-daemon test --tests GreetingEndpointTest
+```
+
+위의 JDK 17·Gradle 8.4 환경에서 외부 응답 테스트 8개와 엔드포인트 테스트 1개가 통과했습니다. 엔드포인트 테스트의 요청 경로를 `/missing`으로 바꾸면 상태 검증에서 HTTP 404로 실패합니다. 404라면 요청 메서드·경로와 연결한 컨트롤러를 확인하세요. 200에서 본문 검증만 실패하면 컨트롤러 반환값과 인코딩을 확인하세요. MockWebServer 쪽에서 실패했다면 먼저 기록된 요청의 메서드·경로·`Accept`와 준비한 응답의 상태·Content-Type을 비교하세요.
+
+실제 앱의 필터·보안 설정까지 확인해야 한다면 실행 중인 서버에 `bindToServer()`로 연결하세요. Spring MVC에서 컨트롤러만 연결할 때는 `MockMvcWebTestClient.bindToController(...)`를 사용합니다. [Spring의 바인딩 방식별 범위](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html)
+
 <span id="상태와-디코딩을-나눠-확인하는-이유"></span>
 
 ## HTTP 200 응답을 클라이언트가 거부하는 이유는 무엇인가요?
@@ -229,7 +284,7 @@ gradle --no-daemon test
 
 오류 상태가 아니면 `application/json`과 `application/*+json` 미디어 타입을 허용하고, 실제 본문은 디코더가 검사하게 합니다. 잘못된 Content-Type과 잘못된 JSON을 서로 다른 오류로 구분할 수 있습니다. 이는 예제의 계약이며 리다이렉트나 모든 성공 상태를 다루는 완전한 정책은 아닙니다.
 
-성공 응답의 형식을 거부할 때는 본문을 해제한 뒤 애플리케이션 오류를 반환합니다. `exchangeToMono`에서는 콜백 안에서 본문을 소비하거나 처리해야 합니다. [Spring의 exchange 안내](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-webclient/client-exchange.html)는 완료 후 소비하지 않은 본문을 해제하는 동작을 설명합니다.
+성공 응답의 형식을 거부할 때는 본문을 해제한 뒤 애플리케이션 오류를 반환합니다. `exchangeToMono`에서는 콜백 안에서 본문을 소비하거나 처리해야 합니다. [Spring의 exchange 안내](https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-exchange.html)는 완료 후 소비하지 않은 본문을 해제하는 동작을 설명합니다.
 
 `setBody(html)`은 HTML 원문을 보냅니다. 먼저 JSON 문자열로 직렬화하면 테스트하려던 응답 자체가 바뀝니다. 기록된 요청으로 실제 전송한 메서드·경로·`Accept` 헤더도 확인합니다.
 
@@ -239,6 +294,6 @@ gradle --no-daemon test
 
 이 클라이언트 테스트는 로컬 모의 서버를 사용하므로 배포 애플리케이션의 정적 파일을 확인하지 않습니다. Vue 앱을 함께 패키징한다면 [Gradle 프런트엔드 패키징 예제](/ko/posts/2021-07-23-multiple-gradle-build/)에서 실행 JAR과 HTML·JavaScript 응답을 확인할 수 있습니다. 두 예제의 고정 환경이 다르므로 의존성을 맞추지 않고 하나의 프로젝트로 합치면 안 됩니다.
 
-MockWebServer API는 [OkHttp 4.12.0 소스와 예제](https://github.com/square/okhttp/tree/parent-4.12.0/mockwebserver)를 참고할 수 있습니다.
+의존성 좌표는 [Maven Central의 MockWebServer 4.12.0](https://central.sonatype.com/artifact/com.squareup.okhttp3/mockwebserver/4.12.0)에서 확인할 수 있습니다.
 
 시간 제한과 재시도 횟수는 [WebClient 타임아웃·제한된 재시도 테스트](/ko/posts/2026-10-30-webclient-timeout-retry/)에서 이어서 확인할 수 있습니다. 이 후속 예제는 GET 응답 중 503만 재시도하며 시도별 제한과 전체 재시도 예산을 구분합니다.
