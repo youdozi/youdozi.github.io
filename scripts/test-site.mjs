@@ -414,6 +414,9 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     const manifest=JSON.parse(await readFile('.pipeline/archive-renewal/manifest.json','utf8'));
     assert.deepEqual(renewals.map(f=>f.replace(/\.json$/,'')).sort(),manifest.items.filter(r=>r.status==='published').map(r=>r.id).sort());
     const renewalUpdates={
+      'f05ff63990b375e2': {file:'spring-boot-client-network-and-telemetry-ko.md',languages:['en','ko']},
+      '942a88912e2e412f': {file:'time-series-identity-and-cardinality-ko.md',languages:['en','ko']},
+      '38bfcb4310c98b8d': {file:'workers-on-demand-profiling-ko.md',languages:['en','ko']},
       '568305543e6754fa': {file:'spring-boot-42-ko.md',languages:['en','ko']},
       '9d263cda22c982a1': {file:'spring-boot-and-ai-platform-baselines-ko.md',languages:['en','ko']},
       '6ad4fb7dea8c6f87': {file:'cost-center-user-budgets-and-membership-ko.md',languages:['en','ko']},

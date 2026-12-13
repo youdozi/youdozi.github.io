@@ -38,6 +38,12 @@ import * as dependabotRetentionKo from '../content/renewal-updates/dependabot-al
 import * as dependabotRetentionEn from '../content/renewal-updates/dependabot-alert-retention-and-archives-en.md';
 import * as geminiRetirementKo from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-ko.md';
 import * as geminiRetirementEn from '../content/renewal-updates/copilot-gemini-retirement-and-alternatives-en.md';
+import * as springBootNetworkKo from '../content/renewal-updates/spring-boot-client-network-and-telemetry-ko.md';
+import * as springBootNetworkEn from '../content/renewal-updates/spring-boot-client-network-and-telemetry-en.md';
+import * as timeSeriesIdentityKo from '../content/renewal-updates/time-series-identity-and-cardinality-ko.md';
+import * as timeSeriesIdentityEn from '../content/renewal-updates/time-series-identity-and-cardinality-en.md';
+import * as workersProfilingKo from '../content/renewal-updates/workers-on-demand-profiling-ko.md';
+import * as workersProfilingEn from '../content/renewal-updates/workers-on-demand-profiling-en.md';
 export {localeInfo,translationLanguages};
 export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -120,6 +126,18 @@ export const renewalUpdates: Record<string, {
   'd92a8a6927fa76ff': {
     updatedAt: geminiRetirementKo.frontmatter.updatedAt,
     editions: {ko: geminiRetirementKo, en: geminiRetirementEn},
+  },
+  'f05ff63990b375e2': {
+    updatedAt: springBootNetworkKo.frontmatter.updatedAt,
+    editions: {ko: springBootNetworkKo, en: springBootNetworkEn},
+  },
+  '942a88912e2e412f': {
+    updatedAt: timeSeriesIdentityKo.frontmatter.updatedAt,
+    editions: {ko: timeSeriesIdentityKo, en: timeSeriesIdentityEn},
+  },
+  '38bfcb4310c98b8d': {
+    updatedAt: workersProfilingKo.frontmatter.updatedAt,
+    editions: {ko: workersProfilingKo, en: workersProfilingEn},
   },
 };
 export type Entry = {
