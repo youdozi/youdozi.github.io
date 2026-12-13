@@ -22,6 +22,24 @@ import * as buildkiteSecretsKo from '../content/renewal-updates/buildkite-scoped
 import * as buildkiteSecretsEn from '../content/renewal-updates/buildkite-scoped-secrets-and-validation-en.md';
 import * as cloudflareWafKo from '../content/renewal-updates/cloudflare-waf-response-rule-limits-ko.md';
 import * as cloudflareWafEn from '../content/renewal-updates/cloudflare-waf-response-rule-limits-en.md';
+import * as cncfKusariKo from '../content/renewal-updates/cncf-kusari-supply-chain-review-ko.md';
+import * as cncfKusariEn from '../content/renewal-updates/cncf-kusari-supply-chain-review-en.md';
+import * as kubernetesAdmissionKo from '../content/renewal-updates/kubernetes-1-36-admission-and-user-namespaces-ko.md';
+import * as kubernetesAdmissionEn from '../content/renewal-updates/kubernetes-1-36-admission-and-user-namespaces-en.md';
+import * as copilotCloudMultipliersKo from '../content/renewal-updates/copilot-cloud-agent-model-multipliers-ko.md';
+import * as copilotCloudMultipliersEn from '../content/renewal-updates/copilot-cloud-agent-model-multipliers-en.md';
+import * as microsoftMdashKo from '../content/renewal-updates/microsoft-mdash-preview-and-model-ensemble-ko.md';
+import * as microsoftMdashEn from '../content/renewal-updates/microsoft-mdash-preview-and-model-ensemble-en.md';
+import * as advancedSecurityBudgetKo from '../content/renewal-updates/github-advanced-security-hard-budget-limits-ko.md';
+import * as advancedSecurityBudgetEn from '../content/renewal-updates/github-advanced-security-hard-budget-limits-en.md';
+import * as starletteBadHostKo from '../content/renewal-updates/badhost-starlette-authorization-and-proxy-conditions-ko.md';
+import * as starletteBadHostEn from '../content/renewal-updates/badhost-starlette-authorization-and-proxy-conditions-en.md';
+import * as trackingSchemaDeliveryKo from '../content/renewal-updates/tracking-service-schemas-and-delivery-ko.md';
+import * as trackingSchemaDeliveryEn from '../content/renewal-updates/tracking-service-schemas-and-delivery-en.md';
+import * as netscalerOriginControlsKo from '../content/renewal-updates/netscaler-patching-and-origin-controls-ko.md';
+import * as netscalerOriginControlsEn from '../content/renewal-updates/netscaler-patching-and-origin-controls-en.md';
+import * as emudhraTrustReviewKo from '../content/renewal-updates/emudhra-certificate-trust-review-ko.md';
+import * as emudhraTrustReviewEn from '../content/renewal-updates/emudhra-certificate-trust-review-en.md';
 import * as claudeBenchmarkKo from '../content/renewal-updates/claude-code-language-benchmark-conditions-ko.md';
 import * as claudeBenchmarkEn from '../content/renewal-updates/claude-code-language-benchmark-conditions-en.md';
 import * as gptRetirementCorrectionsKo from '../content/renewal-updates/copilot-gpt-retirement-date-corrections-ko.md';
@@ -114,6 +132,42 @@ export const renewalUpdates: Record<string, {
   '59c87ea544e0e5db': {
     updatedAt: cloudflareWafKo.frontmatter.updatedAt,
     editions: {ko: cloudflareWafKo, en: cloudflareWafEn},
+  },
+  'bb5be26c24786b21': {
+    updatedAt: cncfKusariKo.frontmatter.updatedAt,
+    editions: {ko: cncfKusariKo, en: cncfKusariEn},
+  },
+  'fecc68bc1f0f9da3': {
+    updatedAt: kubernetesAdmissionKo.frontmatter.updatedAt,
+    editions: {ko: kubernetesAdmissionKo, en: kubernetesAdmissionEn},
+  },
+  '973739bcb859e5ab': {
+    updatedAt: copilotCloudMultipliersKo.frontmatter.updatedAt,
+    editions: {ko: copilotCloudMultipliersKo, en: copilotCloudMultipliersEn},
+  },
+  'c2532ba4f69bf1ba': {
+    updatedAt: microsoftMdashKo.frontmatter.updatedAt,
+    editions: {ko: microsoftMdashKo, en: microsoftMdashEn},
+  },
+  '5fe80662057aa753': {
+    updatedAt: advancedSecurityBudgetKo.frontmatter.updatedAt,
+    editions: {ko: advancedSecurityBudgetKo, en: advancedSecurityBudgetEn},
+  },
+  '9aee971925826c50': {
+    updatedAt: starletteBadHostKo.frontmatter.updatedAt,
+    editions: {ko: starletteBadHostKo, en: starletteBadHostEn},
+  },
+  'c505a5c997b12684': {
+    updatedAt: trackingSchemaDeliveryKo.frontmatter.updatedAt,
+    editions: {ko: trackingSchemaDeliveryKo, en: trackingSchemaDeliveryEn},
+  },
+  '72477d086944244f': {
+    updatedAt: netscalerOriginControlsKo.frontmatter.updatedAt,
+    editions: {ko: netscalerOriginControlsKo, en: netscalerOriginControlsEn},
+  },
+  'c78cf468160e1a45': {
+    updatedAt: emudhraTrustReviewKo.frontmatter.updatedAt,
+    editions: {ko: emudhraTrustReviewKo, en: emudhraTrustReviewEn},
   },
   'd9492522fb4514ef': {
     updatedAt: claudeBenchmarkKo.frontmatter.updatedAt,
