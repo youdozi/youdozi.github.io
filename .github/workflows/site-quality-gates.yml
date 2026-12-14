@@ -40,19 +40,133 @@ jobs:
         with:
           python-version: '3.11'
       - run: npm ci
-      - name: Python collection and bilingual evidence tests
-        run: npm run test:python
       - name: Migration regression tests
         run: npm test
+
+  source:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci
+      - name: Python collection and bilingual evidence tests
+        run: npm run test:python
       - name: Verify local browser checks block Analytics collection
         run: npm run check:browser-isolation
       - name: Check Astro types and content schemas
         run: npm run check
+      - name: Check the committed translation review packet without writing an artifact
+        run: npm run check:translation-review
+
+  # PR rendering need not wait for independent example or translation builds.
+  render:
+    outputs:
+      tree: ${{ steps.seal.outputs.tree }}
+      digest: ${{ steps.seal.outputs.digest }}
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci
+      - name: Render the PR site once for all verification jobs
+        run: node scripts/prepare-public.mjs && node_modules/.bin/astro build
+      - name: Bind the checked site to its source tree and file digests
+        id: seal
+        run: |
+          python3 -B scripts/ci_artifact.py seal --dist dist --output "$RUNNER_TEMP/site-build-evidence.json"
+          echo "tree=$(jq -er .tree "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
+          echo "digest=$(jq -er .site_digest "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-build-evidence
+          path: ${{ runner.temp }}/site-build-evidence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-build-output
+          path: dist
+          include-hidden-files: true
+
+  # Each runner reads the exact bytes eligible for reuse after merge.
+  verify:
+    if: github.event_name == 'pull_request'
+    needs: render
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [links, content, archives, search, language]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        if: matrix.group == 'search' || matrix.group == 'language'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        if: matrix.group == 'search' || matrix.group == 'language'
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-build-output
+          path: dist
+      - name: Verify the rendered site digest
+        env:
+          EXPECTED_TREE: ${{ needs.render.outputs.tree }}
+          EXPECTED_DIGEST: ${{ needs.render.outputs.digest }}
+        run: python3 -B scripts/ci_artifact.py verify --dist dist
+      - name: Check the rendered site
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          case "$GROUP" in
+            links)
+              python3 -B scripts/check_dist_parallel.py scripts/check_site.py scripts/check_seo.py scripts/check_metadata.py scripts/check_discovery.py scripts/check_migration.py
+              ;;
+            content)
+              python3 -B scripts/check_dist_parallel.py scripts/check_listing_metadata.py scripts/check_learning_paths.py scripts/check_reader_content.py scripts/check_article_images.py
+              python3 -B scripts/check_technical_preview.py --published
+              ;;
+            archives)
+              python3 -B scripts/build_example_archives.py --check-dist dist
+              python3 -B scripts/indexnow.py
+              python3 -B scripts/content_maintenance.py
+              ;;
+            search)
+              python3 -B scripts/check_dist_parallel.py scripts/check_search_navigation.mjs scripts/check_reader_experience.mjs
+              ;;
+            language)
+              node scripts/test-adsense.mjs
+              python3 -B scripts/check_dist_parallel.py scripts/check_language_preference.mjs scripts/check_analytics_preference.mjs
+              ;;
+            *) exit 1 ;;
+          esac
 
   # Keep the protected check "build / build" even when an upstream job fails.
   required:
     name: build / build
-    needs: [build, regression]
+    needs: [build, regression, source, render, verify]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -60,13 +174,20 @@ jobs:
         env:
           SITE: ${{ needs.build.result }}
           REGRESSION: ${{ needs.regression.result }}
+          SOURCE: ${{ needs.source.result }}
+          RENDER: ${{ needs.render.result }}
+          VERIFY: ${{ needs.verify.result }}
         run: |
           test "$SITE" = success
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            test "$REGRESSION" = success
+            expected=success
           else
-            test "$REGRESSION" = skipped
+            expected=skipped
           fi
+          test "$REGRESSION" = "$expected"
+          test "$SOURCE" = "$expected"
+          test "$RENDER" = "$expected"
+          test "$VERIFY" = "$expected"
 
   deploy:
     needs: build

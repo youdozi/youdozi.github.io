@@ -347,13 +347,13 @@ jobs:
         if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm run check
       - name: Build and check generated pages, assets and internal links
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm run build
       - name: Report public technical translation coverage
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm run audit:content
       - name: Verify reading, search, language and Analytics preferences in isolated browsers
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: >-
           python3 -B scripts/check_dist_parallel.py
           scripts/check_search_navigation.mjs scripts/check_language_preference.mjs
@@ -365,18 +365,18 @@ jobs:
         if: steps.find.outputs.reuse != 'true' && (steps.plan.outputs.previews == 'true')
         run: npm run check:technical-preview
       - name: Check the committed translation review packet without writing an artifact
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm run check:translation-review
       - name: Bind the checked site to its source tree and file digests
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: python3 -B scripts/ci_artifact.py seal --dist dist --output "$RUNNER_TEMP/site-build-evidence.json"
       - uses: actions/upload-artifact@v4
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         with:
           name: site-build-evidence
           path: ${{ runner.temp }}/site-build-evidence.json
       - uses: actions/upload-artifact@v4
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         with:
           name: site-build-output
           path: dist
