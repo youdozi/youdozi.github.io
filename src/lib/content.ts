@@ -4,6 +4,12 @@ import {checkTechnicalPublications} from '../../scripts/technical-publication.mj
 import extraText from './localized-ui.json' with {type:'json'};
 import {nativeLanguages,translationLanguages,localeInfo,type Language,type NativeLanguage} from './locales';
 import {translatedEdition,validateTranslationSource} from './translation-schema';
+import * as pqRoadmapKo from '../content/renewal-updates/cloudflare-post-quantum-authentication-roadmap-ko.md';
+import * as pqRoadmapEn from '../content/renewal-updates/cloudflare-post-quantum-authentication-roadmap-en.md';
+import * as runtimeContextKo from '../content/renewal-updates/dynatrace-github-runtime-alert-context-ko.md';
+import * as runtimeContextEn from '../content/renewal-updates/dynatrace-github-runtime-alert-context-en.md';
+import * as orgAssessmentKo from '../content/renewal-updates/github-code-security-risk-assessment-ko.md';
+import * as orgAssessmentEn from '../content/renewal-updates/github-code-security-risk-assessment-en.md';
 import * as springBoot42Ko from '../content/renewal-updates/spring-boot-42-ko.md';
 import * as springBoot42En from '../content/renewal-updates/spring-boot-42-en.md';
 import * as springBootAiKo from '../content/renewal-updates/spring-boot-and-ai-platform-baselines-ko.md';
@@ -122,11 +128,27 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export const languages = nativeLanguages;
 export const SITE = "youdozi's memory";
 // The original renewal is pinned by translation review records.
+const supplements = import.meta.glob<import('astro').MarkdownInstance<{updatedAt: string}>>(
+  '../content/renewal-supplements/*.md', {eager: true}
+);
+
 export const renewalUpdates: Record<string, {
   updatedAt: string;
   editions: Partial<Record<NativeLanguage, typeof springBoot42Ko>>;
   sources?: readonly string[];
 }> = {
+  'fb47d93f2cc47316': {
+    updatedAt: pqRoadmapKo.frontmatter.updatedAt,
+    editions: {ko: pqRoadmapKo, en: pqRoadmapEn},
+  },
+  '87db18d4899cc26c': {
+    updatedAt: runtimeContextKo.frontmatter.updatedAt,
+    editions: {ko: runtimeContextKo, en: runtimeContextEn},
+  },
+  'b4cc1e300a7d9c1b': {
+    updatedAt: orgAssessmentKo.frontmatter.updatedAt,
+    editions: {ko: orgAssessmentKo, en: orgAssessmentEn},
+  },
   '568305543e6754fa': {
     updatedAt: springBoot42Ko.frontmatter.updatedAt,
     editions: {ko: springBoot42Ko, en: springBoot42En},
@@ -364,6 +386,7 @@ export type Entry = {
   legacyUrl?: string; legacySource?: string; post?: CollectionEntry<'posts'> | CollectionEntry<'technicalTranslations'>; digest?: CollectionEntry<'digests'>;
   renewal?: CollectionEntry<'renewals'>;
   translation?: CollectionEntry<'translations'>;
+  supplement?: (typeof supplements)[string];
   renewalEdition?: CollectionEntry<'renewals'>['data']['editions']['en']; renewalFocus?:string;
 };
 const baseText = {
@@ -411,7 +434,8 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
       if(!renewal)throw new Error('Translation refers to an unknown approved renewal');
       validateTranslationSource(t,renewal.data,await readFile(`src/content/renewals/${t.renewalId}.json`,'utf8'));
       const edition=translatedEdition(t,renewal.data);
-      result.push({title:edition.title,language:t.language,translationKey:`renewal-${t.renewalId}`,slug:renewal.data.slug,kind:'digest',publishedAt:new Date(t.publishedAt),updatedAt:new Date(t.updatedAt),categories:['dev','digest'],tags:renewal.data.tags,description:edition.claims[0].text,url:`/${t.language}/digest/${renewal.data.slug}/`,renewal,translation,renewalEdition:edition,renewalFocus:t.reviewFocus});
+      const supplement=supplements[`../content/renewal-supplements/${renewal.data.slug}-${t.language}.md`];
+      result.push({title:edition.title,language:t.language,translationKey:`renewal-${t.renewalId}`,slug:renewal.data.slug,kind:'digest',publishedAt:new Date(t.publishedAt),updatedAt:new Date(supplement?.frontmatter.updatedAt ?? t.updatedAt),supplement,categories:['dev','digest'],tags:renewal.data.tags,description:edition.claims[0].text,url:`/${t.language}/digest/${renewal.data.slug}/`,renewal,translation,renewalEdition:edition,renewalFocus:t.reviewFocus});
     }
     const technical = await checkTechnicalPublications();
     if(technical.approvedEditions){

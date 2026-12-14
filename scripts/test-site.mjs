@@ -414,6 +414,9 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     const manifest=JSON.parse(await readFile('.pipeline/archive-renewal/manifest.json','utf8'));
     assert.deepEqual(renewals.map(f=>f.replace(/\.json$/,'')).sort(),manifest.items.filter(r=>r.status==='published').map(r=>r.id).sort());
     const renewalUpdates={
+      'fb47d93f2cc47316': {file:'cloudflare-post-quantum-authentication-roadmap-ko.md',languages:['en','ko']},
+      '87db18d4899cc26c': {file:'dynatrace-github-runtime-alert-context-ko.md',languages:['en','ko']},
+      'b4cc1e300a7d9c1b': {file:'github-code-security-risk-assessment-ko.md',languages:['en','ko']},
       '46983b9e8a1cf49c': {file:'cloudflare-copy-fail-response-ko.md',languages:['en','ko']},
       'ecc191be72688d94': {file:'arm-metis-repository-context-ko.md',languages:['en','ko']},
       '92303a0e5010240e': {file:'athena-coalition-and-disclosure-conditions-ko.md',languages:['en','ko']},
@@ -521,6 +524,23 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     for(const internal of ['활용 가이드','검토 기록 —','직접 적용 결과가 아닌 편집 제안'])assert.ok(!legacyIndex.content.includes(internal));
     assert.ok(!sitemap.includes('pilot-001'));
 
+    const supplementDates=new Map();
+    for(const file of await readdir('src/content/renewal-supplements')){
+      if(!file.endsWith('.md'))continue;
+      const markdown=await readFile(`src/content/renewal-supplements/${file}`,'utf8');
+      const {updatedAt}=YAML.parse(markdown.split('---\n')[1]);
+      const [,slug,lang]=file.match(/^(.+)-(zh-CN|[a-z]{2})\.md$/);
+      const route=`/${lang}/digest/${slug}/`;
+      const html=await readFile(`dist${route}index.html`,'utf8');
+      const posting=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).find(item=>item['@type']==='BlogPosting');
+      assert.equal(posting.dateModified,new Date(updatedAt).toISOString());
+      assert.ok(Date.parse(posting.datePublished)<Date.parse(updatedAt));
+      assert.ok(html.includes(markdown.match(/^## (.+)$/m)[1]),route);
+      const feed=await readFile(`dist/${lang}/feed.xml`,'utf8');
+      const item=recentFeedItem(feed,`https://youdozi.github.io${route}`,updatedAt);
+      if(item)assert.ok(item.includes(`<atom:updated>${posting.dateModified}</atom:updated>`));
+      supplementDates.set(route,posting.dateModified);
+    }
     for(const record of published){
       const lang=record.language,url=`https://youdozi.github.io/${lang}/digest/${source.slug}/`;
       const html=await readFile(`dist/${lang}/digest/${source.slug}/index.html`,'utf8');
@@ -538,7 +558,8 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       const posting=graph.find(item=>item['@type']==='BlogPosting');
       assert.equal(posting.inLanguage,lang);assert.equal(posting.datePublished,record.publishedAt);
-      assert.equal(posting.dateModified,record.updatedAt);
+      const modified=supplementDates.get(new URL(url).pathname) ?? record.updatedAt;
+      assert.equal(posting.dateModified,modified);
       assert.ok(!html.includes(source.editions.en.claims[0].evidence[0].quote));
       assert.ok(!html.includes(record.reviewFocus));
       assert.ok(html.includes(source.url));
@@ -547,7 +568,7 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.ok(index.find(entry=>entry.url===`/${lang}/digest/${source.slug}/`)?.content.includes(record.edition.claims[0]));
       const feed=await readFile(`dist/${lang}/feed.xml`,'utf8');
       assert.ok(feed.includes(`<language>${lang}</language>`));
-      const item=recentFeedItem(feed,url,record.updatedAt);
+      const item=recentFeedItem(feed,url,modified);
       if(item)assert.ok(item.includes(record.edition.claims[0].replaceAll('&','&amp;').replaceAll("'",'&apos;')));
       assert.ok(sitemap.includes(`<loc>${url}</loc>`));
       assert.equal(sitemap.includes(`<loc>https://youdozi.github.io/${lang}/posts/</loc>`),availability[lang]);
@@ -571,7 +592,7 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.ok(esIndex.some(entry=>entry.url===route&&entry.content.includes(draft.edition.claims[0])));
       const record=approvedTranslations.find(item=>item.language==='es'&&item.renewalId===draft.renewalId);
       assert.ok(record);
-      recentFeedItem(esFeed,url,record.updatedAt);
+      recentFeedItem(esFeed,url,supplementDates.get(route) ?? record.updatedAt);
       assert.ok(sitemap.includes(`<loc>${url}</loc>`));
       for(const lang of ['en','ko','zh-CN','ja','de','fr','ru']){
         const counterpart=await readFile(`dist/${lang}/digest/${original.slug}/index.html`,'utf8');

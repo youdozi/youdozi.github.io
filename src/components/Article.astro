@@ -51,6 +51,7 @@ const socialImage = entry.translationKey === '2026-11-23-mac-for-ai-agents'
   : entry.socialImage;
 const metadata = articleMetadata(entry);
 const citations = answerCitations(entry);
+const Supplement = entry.supplement?.Content;
 const renewalSources = entry.renewal
   ? renewalUpdates[entry.renewal.data.id]?.sources ?? entry.renewal.data.documents.map(document => document.url)
   : [];
@@ -84,6 +85,7 @@ const hasTopics = all.some(candidate => candidate.language === lang && candidate
     <div class="prose">
       {Content && <Content />}
       {entry.renewal && <ArchiveRenewal article={entry.renewal.data} lang={lang} edition={entry.renewalEdition!} sources={renewalSources} />}
+      {Supplement && <Supplement />}
       {digestNote && editorNote && <section class="digest-article">
         <h2>{lang === 'ko' ? '편집 해설' : 'Editor’s note'}</h2>
         <p>{digestNote.body}</p>
