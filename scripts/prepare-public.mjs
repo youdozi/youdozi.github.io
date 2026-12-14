@@ -1,15 +1,26 @@
 import {prepareTechnicalAssets} from './technical-publication.mjs';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
+
+const run = promisify(execFile);
+async function generate(script) {
+  const {stdout, stderr} = await run('python3', ['-B', script]);
+  process.stdout.write(stdout);
+  process.stderr.write(stderr);
+}
+
 await mkdir('public/assets', { recursive: true });
-await cp('assets/img', 'public/assets/img', { recursive: true });
 for (const file of await readdir('.')) {
   if (/^(google|naver)[a-z0-9]+\.html$/.test(file)) await cp(file, `public/${file}`);
 }
 await writeFile('public/.nojekyll', '');
 
-// Both normal builds and integration fixtures prepare the same generated assets.
-execFileSync('python3', ['-B', 'scripts/build_example_archives.py'], { stdio: 'inherit' });
-execFileSync('python3', ['-B', 'scripts/build_algorithm_diagrams.py'], { stdio: 'inherit' });
-
-console.log(`[ok] ${await prepareTechnicalAssets()} approved technical diagram assets prepared`);
+// Each producer owns distinct output paths. Rendering requires all four.
+const [count] = await Promise.all([
+  prepareTechnicalAssets(),
+  cp('assets/img', 'public/assets/img', { recursive: true }),
+  generate('scripts/build_example_archives.py'),
+  generate('scripts/build_algorithm_diagrams.py'),
+]);
+console.log(`[ok] ${count} approved technical diagram assets prepared`);
