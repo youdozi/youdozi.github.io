@@ -6,7 +6,7 @@ kind: "post"
 categories: ["springboot"]
 tags: ["springboot", "webclient", "test", "reactor"]
 publishedAt: "2026-10-30T13:00:04.233793+00:00"
-updatedAt: "2026-12-13T04:41:28+00:00"
+updatedAt: "2026-12-14T14:39:23+00:00"
 title: "WebClient 타임아웃과 제한된 재시도를 Reactor로 테스트하기"
 description: "연결·응답·시도별·전체 타임아웃을 구분합니다. 503만 최대 두 번 재시도하는 GET 정책을 로컬 HTTP 서버와 Reactor 가상 시간으로 검증합니다."
 reviewedAt: "2026-10-30"
@@ -291,6 +291,8 @@ gradle --no-daemon clean test
 | 시도 400 ms·대기 200 ms·시도 400 ms | 각 시도는 500 ms 이내. 가상 시간을 1초 진행한 뒤 성공·완료 확인 |
 
 TCP 연결 수립 타임아웃, DNS 오류, TLS 협상, 풀 고갈, 리디렉션, 분산된 부수 효과는 재현하지 않았습니다. 연결 제한은 설정했지만 여기서 실험으로 검증한 항목은 아닙니다. OS 스케줄링은 실제 경과 시간에 영향을 줄 수 있으므로 정확한 밀리초 대신 오류 타입과 요청 수를 단언합니다. 상태·미디어 타입·JSON 처리는 [WebClient 응답 계약 예제](/ko/posts/2023-09-19-springboot-test-webclient/)에서 이어서 확인할 수 있습니다.
+
+클라이언트를 선택하는 단계라면 [RestClient와 WebClient 비교 예제](/ko/posts/2026-10-31-webclient-restclient-comparison/)에서 요청이 시작되는 시점과 두 클라이언트의 기본 `retrieve()`가 404·503을 어떻게 전달하는지 확인하세요. 비교 예제에서는 같은 WebClient `Mono`를 두 번 구독하면 요청도 두 번 나갑니다. 재시도 테스트에서 요청 수가 예상보다 많다면 호출자가 별도로 구독했는지도 확인하세요.
 
 ## 테스트가 실패하면
 
