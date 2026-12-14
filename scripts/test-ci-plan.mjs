@@ -121,6 +121,18 @@ test('registered introductions and their diagrams keep site gates without unrela
   }
 });
 
+test('a bilingual Spring Boot post stays on the site path unless validation also changes', () => {
+  const key = '2026-12-14-spring-boot-graceful-shutdown';
+  const files = ['content/ci/site-only-files.json', ...['ko', 'en'].flatMap(lang => [
+    `src/content/posts/${lang}/${key}.md`, `assets/img/architecture/${key}-${lang}.svg`,
+  ])];
+  const result = plan(files);
+  assert.equal(result.full, false);
+  assert.equal(result.previews, false);
+  assert.deepEqual(result.steps, []);
+  assert.equal(plan([...files, 'scripts/test-site.mjs']).full, true);
+});
+
 test('site-only content cannot suppress unknown assets, validation changes or affected examples', () => {
   const guide = 'src/content/posts/ko/2026-11-16-aside-browser-introduction.md';
   for (const path of ['assets/img/architecture/unknown.svg', 'scripts/ci-plan.mjs',
