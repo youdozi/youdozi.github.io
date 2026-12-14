@@ -34,7 +34,7 @@ if(values.url){
 const browser=await chromium.launch({executablePath:await chromePath(),headless:true});
 const checks=[];
 try{
-  for(const width of [320,1360]){
+  await Promise.all([320,1360].map(async width=>{
     const {context,summary}=await isolatedContext(browser,{viewport:{width,height:900}});
     try{
       const page=await context.newPage();
@@ -115,7 +115,7 @@ try{
       assert.equal(await page.locator('#results').getAttribute('aria-busy'),'false');
       console.log(JSON.stringify({width,editions:checks.filter(check=>check.width===width).length,retry:true,compositionEvents:true,popstate:true,literalQuery:true,staleResponse:true,isolation:summary()}));
     }finally{await context.close();}
-  }
+  }));
 }finally{
   await browser.close();if(server)await new Promise(done=>server.close(done));
 }

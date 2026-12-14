@@ -62,6 +62,8 @@ jobs:
         run: npm run test:python
       - name: Verify local browser checks block Analytics collection
         run: npm run check:browser-isolation
+      - name: Prepare local images for the Astro content loader
+        run: node scripts/prepare-public.mjs
       - name: Check Astro types and content schemas
         run: npm run check
       - name: Check the committed translation review packet without writing an artifact
@@ -103,6 +105,7 @@ jobs:
           name: site-build-output
           path: dist
           include-hidden-files: true
+          compression-level: 1
 
   # Each runner reads the exact bytes eligible for reuse after merge.
   verify:

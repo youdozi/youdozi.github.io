@@ -780,6 +780,9 @@ test('required build fails closed and runs regression checks exactly once per fr
   }
   const local = JSON.parse(await readFile('package.json', 'utf8')).scripts;
   assert.ok(local.check.startsWith('npm run check:digests &&'));
+  const sourceCommands = jobs.source.steps.map(step => step.run);
+  const prepare = sourceCommands.indexOf('node scripts/prepare-public.mjs');
+  assert.ok(prepare >= 0 && prepare < sourceCommands.indexOf('npm run check'));
   const fallback = checks.jobs.build.steps;
   const fresh = "steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'";
   for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check', 'npm run check:translation-review']) {
