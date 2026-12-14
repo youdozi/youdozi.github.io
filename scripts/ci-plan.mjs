@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import YAML from 'yaml';
 
 const workflow = YAML.parse(readFileSync('.github/workflows/site-checks.yml', 'utf8'));
-const steps = workflow.jobs.site.steps;
+const steps = workflow.jobs.build.steps;
 const packageScripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
 const keys = text => [...text.matchAll(/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/g)].map(match => match[0]);
 

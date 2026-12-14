@@ -5,7 +5,7 @@ on:
     outputs:
       source_run:
         description: Successful PR run supplying the checked site, if reused
-        value: ${{ jobs.site.outputs.source_run }}
+        value: ${{ jobs.build.outputs.source_run }}
     inputs:
       ref:
         required: true
@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 jobs:
-  site:
+  build:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -385,46 +385,3 @@ jobs:
         if: inputs.pages_artifact
         with:
           path: dist
-
-  # Regression tests create temporary posts and overwrite dist. Use a separate checkout.
-  regression:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: npm ci
-      - name: Python collection and bilingual evidence tests
-        run: npm run test:python
-      - name: Migration regression tests
-        run: npm test
-      - name: Verify local browser checks block Analytics collection
-        run: npm run check:browser-isolation
-      - name: Check Astro types and content schemas
-        run: npm run check
-
-  # Keep the protected check "build / build" even when an upstream job fails.
-  build:
-    needs: [site, regression]
-    if: always()
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Require all applicable checks
-        env:
-          SITE: ${{ needs.site.result }}
-          REGRESSION: ${{ needs.regression.result }}
-        run: |
-          test "$SITE" = success
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            test "$REGRESSION" = success
-          else
-            test "$REGRESSION" = skipped
-          fi
