@@ -82,6 +82,7 @@ def expected_paragraphs(body):
 
 
 def check(base, published=False):
+    descriptions = json.loads((base / 'src/lib/page-descriptions.json').read_text())
     records = technical_records(base)
     selected = {f"{r['language']}-{r['translationKey']}": (url, r) for url, r in records.items()}
     if published:
@@ -131,8 +132,10 @@ def check(base, published=False):
         html = article_file(dist, url).read_text()
         page, body = metadata(url, html), TechnicalHTML()
         body.feed(html)
-        if normalize(''.join(page.h1)) != normalize(record['title']) or page.meta.get('og:title') != [record['title']] or page.meta.get('description') != [record['description']]:
-            raise ValueError('Technical visible title or description changed')
+        if normalize(''.join(page.h1)) != normalize(record['title']) or page.meta.get('og:title') != [record['title']]:
+            raise ValueError('Technical title changed')
+        if page.meta.get('description') != [descriptions.get(url, record['description'])]:
+            raise ValueError('Technical page meta description changed')
         row = indexes[lang].get(url)
         if not row or row['title'] != record['title'] or row['description'] != record['description']:
             raise ValueError('Technical search metadata changed')

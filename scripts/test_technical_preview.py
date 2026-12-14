@@ -22,6 +22,9 @@ class TechnicalPreviewTests(unittest.TestCase):
         self.assertEqual(list(expected_paragraphs('Literal `<span id="literal"></span>` remains.\n')), ['literal <span id="literal"></span> remains.'])
 
     def fixture(self, base):
+        descriptions = base/'src/lib/page-descriptions.json'
+        descriptions.parent.mkdir(parents=True)
+        descriptions.write_text('{}')
         path = base/f'src/content/technical-translations/es/{SLUG}.md'; path.parent.mkdir(parents=True)
         data = {'state':'approved','kind':'post','language':'es','translationKey':SLUG,'routeSlug':SLUG,'title':'Producto escalar','description':'Calcula productos.',
                 'updatedAt':'2026-10-29T00:00:00+00:00','approval':{'kind':'render-fixture','reviewedBy':'AUTOMATED_RENDER_FIXTURE_NOT_HUMAN_APPROVAL'}}
@@ -44,6 +47,17 @@ class TechnicalPreviewTests(unittest.TestCase):
             base=Path(folder);self.fixture(base)
             self.assertEqual(check(base)['fixtureEditions'],1)
             self.assertEqual(check(base)['completeParagraphsAndTableRows'],2)
+
+    def test_page_description_can_differ_from_approved_search_and_feed_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            self.fixture(base)
+            (base/'src/lib/page-descriptions.json').write_text(json.dumps({URL: 'Guía de productos escalares.'}))
+            with self.assertRaisesRegex(ValueError, 'page meta description'):
+                check(base)
+            page = base/('dist'+URL+'index.html')
+            page.write_text(page.read_text().replace('content="Calcula productos."', 'content="Guía de productos escalares."'))
+            self.assertEqual(check(base)['rssEditions'], 1)
 
     def test_hidden_paragraph_cannot_replace_visible_prose(self):
         with tempfile.TemporaryDirectory() as folder:
