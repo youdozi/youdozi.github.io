@@ -8,6 +8,20 @@ title: "Why Did My PC Slow Down Yesterday? A Look at Argus, a Windows Task Manag
 description: "Use Argus History to investigate a Windows slowdown during a Gradle build, and see what its five-second aggregation, retention limits, and MCP access cover."
 categories: [dev, rust]
 tags: [argus, windows, monitoring, gradle, mcp]
+reviewedAt: "2026-12-15"
+reviewStatus: source-audited
+reviewScope: "Checked Argus v0.8.0 platform support and features, History retention, MCP access, and the conditions of the project benchmarks against official sources. The Gradle scenario is fictional. No Windows runtime testing or independent performance measurements were performed."
+reviewSources:
+  - https://github.com/Ray-lea/Argus/blob/v0.8.0/readme/README.ko.md
+  - https://github.com/Ray-lea/Argus/blob/v0.8.0/LICENSE
+  - https://github.com/Ray-lea/Argus/releases/tag/v0.8.0
+  - https://github.com/Ray-lea/Argus/blob/v0.8.0/docs/architecture/core/history.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs-en/guide/history.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs-en/architecture/core/history.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs-en/guide/settings/ai-access.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs/start/comparison.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/website/src/data/README.md
+  - https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html
 ---
 
 A development PC suddenly slows down during a Gradle build in IntelliJ. Docker Desktop and Chrome are open too. By the time Windows Task Manager opens, CPU usage is back to normal. **If Argus was recording during the slowdown, you can find the system load and busiest processes in History and match them against the build log.**

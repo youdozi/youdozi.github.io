@@ -8,6 +8,20 @@ title: "어제 내 PC는 왜 느려졌을까? Rust로 만든 Windows 작업 관�
 description: "Argus의 History 기록으로 Gradle 빌드 중 느려진 Windows 개발 PC를 조사하는 방법과 5초 집계, 보관 한계, MCP의 조회 범위를 살펴봅니다."
 categories: [dev, rust]
 tags: [argus, windows, monitoring, gradle, mcp]
+reviewedAt: "2026-12-15"
+reviewStatus: source-audited
+reviewScope: "Argus v0.8.0의 지원 환경과 기능, History 보관 방식, MCP의 조회 범위, 프로젝트의 비교 측정 조건을 공식 자료와 대조했다. Gradle 사례는 가상 예시이며 Windows에서 직접 실행하거나 독립적으로 성능을 측정하지 않았다."
+reviewSources:
+  - https://github.com/Ray-lea/Argus/blob/v0.8.0/readme/README.ko.md
+  - https://github.com/Ray-lea/Argus/blob/v0.8.0/LICENSE
+  - https://github.com/Ray-lea/Argus/releases/tag/v0.8.0
+  - https://github.com/Ray-lea/Argus/blob/v0.8.0/docs/architecture/core/history.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs-en/guide/history.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs-en/architecture/core/history.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs-en/guide/settings/ai-access.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/docs/start/comparison.md
+  - https://github.com/Ray-lea/Argus/blob/edf5b0a80a593af8440a9bc61c71d0ab7562ebc9/website/src/data/README.md
+  - https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html
 ---
 
 IntelliJ에서 Gradle 빌드를 돌리던 개발 PC가 갑자기 느려진다. Docker Desktop과 Chrome도 켜져 있다. 뒤늦게 Windows 작업 관리자를 열었을 때는 CPU 사용률이 이미 평소 수준으로 돌아왔다. **느려진 시각에 Argus가 기록 중이었다면, History에서 당시의 시스템 부하와 주요 프로세스를 찾아 빌드 로그와 대조할 수 있다.**
