@@ -46,5 +46,9 @@
   "src/content/posts/ko/2026-11-22-spring-boot-4-2-restclient-migration.md",
   "assets/img/architecture/2026-11-22-spring-boot-4-2-restclient-migration-ko.svg",
   "src/content/posts/en/2026-11-22-spring-boot-4-2-restclient-migration.md",
-  "assets/img/architecture/2026-11-22-spring-boot-4-2-restclient-migration-en.svg"
+  "assets/img/architecture/2026-11-22-spring-boot-4-2-restclient-migration-en.svg",
+  "src/content/posts/ko/2026-12-14-spring-boot-graceful-shutdown.md",
+  "assets/img/architecture/2026-12-14-spring-boot-graceful-shutdown-ko.svg",
+  "src/content/posts/en/2026-12-14-spring-boot-graceful-shutdown.md",
+  "assets/img/architecture/2026-12-14-spring-boot-graceful-shutdown-en.svg"
 ]
