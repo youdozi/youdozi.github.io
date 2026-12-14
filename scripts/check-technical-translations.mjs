@@ -376,13 +376,15 @@ export async function registeredManifests(base=root){
   if(registry.schemaVersion!==1||!Array.isArray(registry.manifests)||!registry.manifests.length||new Set(registry.manifests).size!==registry.manifests.length||registry.manifests.some(p=>typeof p!=='string'||!/^\.pipeline\/technical-translations\/batch-[0-9]+\/manifest\.json$/.test(p)))fail('Invalid technical batch registry');
   return registry.manifests;
 }
-export async function inspectAllTechnicalTranslations(base=root){
+export async function inspectAllTechnicalTranslations(base=root,onBatch){
   const manifests=await registeredManifests(base),batches=[],seen=new Set(),topics=new Set(),ids=new Set();
   for(const path of manifests){
-    const summary=await inspectTechnicalTranslations(base,path),manifest=JSON.parse(await readFile(resolve(base,path),'utf8'));
+    const summary=await inspectTechnicalTranslations(base,path);
+    const bytes=await readFile(resolve(base,path),'utf8'),manifest=JSON.parse(bytes);
     if(ids.has(manifest.batchId))fail('Duplicate technical batch ID');ids.add(manifest.batchId);
     for(const row of manifest.editions){if(seen.has(row.key))fail('Duplicate edition across technical batches');seen.add(row.key);topics.add(row.translationKey);}
     batches.push({...summary,manifest:path});
+    if(onBatch)await onBatch(path,manifest,bytes);
   }
   return {batches,topics:topics.size,preparedEditions:seen.size,manifestApprovalRecorded:false,publicFilesWritten:0};
 }

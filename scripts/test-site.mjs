@@ -175,10 +175,10 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     const assets=spawnSync(process.execPath,['scripts/prepare-public.mjs'],{encoding:'utf8'});assert.equal(assets.status,0,assets.stderr);
     const build=spawnSync(process.execPath,['node_modules/astro/bin/astro.mjs','build'],{encoding:'utf8',maxBuffer:8*1024*1024});
     assert.equal(build.status,0,build.stderr);
-    const checked=spawnSync('python3',['-B','scripts/check_site.py'],{encoding:'utf8'});assert.equal(checked.status,0,checked.stdout+checked.stderr);
-    const seoChecked=spawnSync('python3',['-B','scripts/check_seo.py'],{encoding:'utf8'});assert.equal(seoChecked.status,0,seoChecked.stdout+seoChecked.stderr);
-    const metadataChecked=spawnSync('python3',['-B','scripts/check_metadata.py'],{encoding:'utf8'});assert.equal(metadataChecked.status,0,metadataChecked.stdout+metadataChecked.stderr);
-    const discoveryChecked=spawnSync('python3',['-B','scripts/check_discovery.py'],{encoding:'utf8'});assert.equal(discoveryChecked.status,0,discoveryChecked.stdout+discoveryChecked.stderr);
+    const checked=spawnSync('python3',['-B','scripts/check_dist_parallel.py',
+      'scripts/check_site.py','scripts/check_seo.py','scripts/check_metadata.py','scripts/check_discovery.py'
+    ],{encoding:'utf8'});
+    assert.equal(checked.status,0,checked.stdout+checked.stderr);
     const metadataHtml=await readFile('dist/en/posts/2000-01-02-metadata-fixture/index.html','utf8');
     const metadataRaw=metadataHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
     assert.equal(JSON.parse(metadataRaw).find(item=>item['@type']==='BlogPosting').headline,metadataTitle);
@@ -770,26 +770,77 @@ test('required build fails closed and runs regression checks exactly once per fr
   const checks = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8'));
   assert.equal(jobs.build.name, 'site');
   assert.equal(jobs.required.name, 'build / build');
-  assert.deepEqual(jobs.required.needs, ['build', 'regression']);
+  const prJobs = ['regression', 'source', 'render', 'verify'];
+  assert.deepEqual(jobs.required.needs, ['build', ...prJobs]);
   assert.equal(jobs.required.if, 'always()');
-  assert.equal(jobs.regression.if, "github.event_name == 'pull_request'");
-  assert.equal(jobs.regression.steps[0].with.ref, jobs.build.with.ref);
-  for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check']) {
-    assert.ok(jobs.regression.steps.some(step => step.run === command && !step.if));
-    assert.equal(checks.jobs.build.steps.find(step => step.run === command).if,
-      "steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'");
+  for (const name of prJobs) {
+    assert.equal(jobs[name].if, "github.event_name == 'pull_request'");
+    assert.equal(jobs[name].steps[0].with.ref, jobs.build.with.ref);
+    assert.ok(jobs[name].steps.every(step => !step['continue-on-error']));
   }
+  const local = JSON.parse(await readFile('package.json', 'utf8')).scripts;
+  assert.ok(local.check.startsWith('npm run check:digests &&'));
+  assert.deepEqual(jobs.regression.strategy.matrix.shard, ['1/2','2/2']);
+  assert.equal(jobs.regression.steps.find(step => step.run === 'npm test').env.NODE_OPTIONS,
+    '--test-shard=${{ matrix.shard }}');
+  const sourceCommands = jobs.source.steps.map(step => step.run);
+  const prepare = sourceCommands.indexOf('node scripts/prepare-public.mjs');
+  assert.ok(prepare >= 0 && prepare < sourceCommands.indexOf('npm run check'));
+  const fallback = checks.jobs.build.steps;
+  const fresh = "steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'";
+  for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check', 'npm run check:translation-review']) {
+    const runs = [...jobs.regression.steps, ...jobs.source.steps].filter(step => step.run === command && !step.if);
+    assert.equal(runs.length, 1, command);
+    assert.equal(fallback.find(step => step.run === command).if, fresh);
+  }
+  assert.equal(fallback.find(step => step.run === 'npm run build').if, fresh);
   const gate = jobs.required.steps[0];
-  assert.deepEqual(gate.env, {SITE: '${{ needs.build.result }}', REGRESSION: '${{ needs.regression.result }}'});
-  for (const event of ['pull_request', 'push']) {
-    for (const site of ['success', 'failure', 'skipped', 'cancelled']) {
-      for (const regression of ['success', 'failure', 'skipped', 'cancelled']) {
-        const result = spawnSync('bash', ['-ec', gate.run], {
-          env: {...process.env, GITHUB_EVENT_NAME: event, SITE: site, REGRESSION: regression}
-        });
-        assert.equal(result.status === 0, site === 'success' &&
-          regression === (event === 'pull_request' ? 'success' : 'skipped'));
+  const expected = {SITE:'success', REGRESSION:'success', SOURCE:'success', RENDER:'success', VERIFY:'success'};
+  for (const [key, job] of Object.entries({SITE:'build', REGRESSION:'regression', SOURCE:'source', RENDER:'render', VERIFY:'verify'})) {
+    assert.equal(gate.env[key], '${{ needs.' + job + '.result }}');
+  }
+  for (const event of ['pull_request', 'push', 'workflow_dispatch']) {
+    const env = {...process.env, GITHUB_EVENT_NAME:event, ...expected};
+    if (event !== 'pull_request') for (const job of prJobs) env[job.toUpperCase()] = 'skipped';
+    for (const key of Object.keys(expected)) {
+      for (const outcome of ['success', 'failure', 'skipped', 'cancelled', '']) {
+        const result = spawnSync('bash', ['-ec', gate.run], {env:{...env, [key]:outcome}});
+        assert.equal(result.status === 0, outcome === env[key], `${event} ${key} ${outcome}`);
       }
     }
   }
+});
+
+test('parallel PR groups cover the normal build and browser checks on the sealed site', async () => {
+  const {jobs} = YAML.parse(await readFile('.github/workflows/site-quality-gates.yml', 'utf8'));
+  const fallback = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8')).jobs.build.steps;
+  const scripts = JSON.parse(await readFile('package.json','utf8')).scripts;
+  const render = jobs.render.steps;
+  assert.ok(render.some(step => step.run === 'node scripts/prepare-public.mjs && node_modules/.bin/astro build'));
+  assert.deepEqual(render.filter(step => step.uses?.startsWith('actions/upload-artifact')).map(step => step.with.name),
+    ['site-build-evidence','site-build-output']);
+  assert.equal(jobs.verify.needs, 'render');
+  const steps = jobs.verify.steps;
+  const download = steps.findIndex(step => step.uses?.startsWith('actions/download-artifact'));
+  assert.equal(steps[download].with.name, 'site-build-output');
+  const verify = steps.findIndex(step => step.run?.includes('ci_artifact.py verify'));
+  assert.ok(download < verify && verify < steps.length-1);
+  assert.deepEqual(steps[verify].env, {EXPECTED_TREE:'${{ needs.render.outputs.tree }}', EXPECTED_DIGEST:'${{ needs.render.outputs.digest }}'});
+  const commands = steps.at(-1).run;
+  const groups = [...commands.matchAll(/^  (\w+)\)$/gm)].map(match => match[1]);
+  assert.deepEqual(jobs.verify.strategy.matrix.group, groups);
+  assert.ok(groups.length && commands.includes('*) exit 1'));
+  const browser = fallback.find(step => step.run?.includes('check_search_navigation.mjs'));
+  const files = text => text.match(/scripts\/[\w-]+\.(?:py|mjs)/g)
+    .filter(path => !path.endsWith('check_dist_parallel.py')).sort();
+  assert.deepEqual(files(commands), files([scripts.build.split('astro build && ')[1],scripts['audit:content'],browser.run].join(' ')));
+  assert.ok(commands.includes('check_technical_preview.py --published'));
+  const {spawnSync} = await import('node:child_process');
+  for (const fail of ['check_technical_preview','build_example_archives','indexnow','content_maintenance','none']) {
+    const script = 'python3(){ [[ "$*" != *"$FAIL"* ]]; }\n' + commands;
+    const result = spawnSync('bash', ['-ec', script], {env:{...process.env, GROUP:'archives', FAIL:fail}});
+    assert.equal(result.status === 0, fail === 'none', fail);
+  }
+  assert.ok(commands.includes('build_example_archives.py --check-dist dist'));
+  assert.ok(!commands.includes('--submit'));
 });

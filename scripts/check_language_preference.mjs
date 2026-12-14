@@ -62,7 +62,7 @@ try{
   }));
   const untranslated=[...english].find(path=>korean.has(path)&&!hindi.has(path));
   assert.ok(untranslated,'Missing English/Korean article for the unavailable Hindi edition check');
-  for(const width of [320,1360]){
+  await Promise.all([320,1360].map(async width=>{
     for(const [locale,expected] of [['en-GB','en'],['ko-KR','ko'],['zh-CN','zh-CN'],['ja-JP','ja'],['de-AT','de'],['fr-CA','fr'],['ru-RU','ru'],['es-419','es'],['hi-IN','hi'],['pt-BR','en'],['zh-TW','en']]){
       await run(`browser-${locale}-${width}`,{locale,viewport:{width,height:950}},async page=>{
         await root(page,expected,'?from=language-test#main');
@@ -138,7 +138,7 @@ try{
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io'+destination);
       }
     });
-  }
+  }));
   await run('priority-and-saved-validation',{locale:'en-US'},async page=>{
     await root(page,'fr');
     await page.evaluate(key=>localStorage.setItem(key,'../../review'),key);

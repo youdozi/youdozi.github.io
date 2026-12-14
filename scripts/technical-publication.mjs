@@ -26,9 +26,14 @@ export async function inspectTechnicalBatch(base=root,selectedManifest=manifestP
   if(!(await registeredManifests(base)).includes(selectedManifest))throw new Error('Unregistered technical manifest');
   const summary=await inspectTechnicalTranslations(base,selectedManifest);
   const bytes=await readFile(resolve(base,selectedManifest),'utf8'),manifest=JSON.parse(bytes);
+  return {summary,manifestSha256:sha(bytes),editions:await reviewedEditions(base,selectedManifest,manifest,bytes)};
+}
+async function reviewedEditions(base,selectedManifest,manifest,bytes){
   const editions=[];
   for(const row of manifest.editions){
-    const draft=readArticle(await readFile(resolve(base,row.draft.path),'utf8'));
+    const raw=await readFile(resolve(base,row.draft.path),'utf8');
+    if(sha(raw)!==row.draft.sha256)throw new Error('Reviewed draft changed during inspection');
+    const draft=readArticle(raw);
     const source=readArticle(await readPinnedEnglishSource(base,row.source));
     const {language,translationKey:key}=row;
     let body=draft.body.replace(`](${key}.svg)`,`](${assetURL(language,key)})`);
@@ -42,11 +47,13 @@ export async function inspectTechnicalBatch(base=root,selectedManifest=manifestP
         sourcePath:row.source.path,sourceSha256:row.source.sha256,draftSha256:row.draft.sha256,
         manifestPath:selectedManifest,manifestSha256:sha(bytes)}});
   }
-  return {summary,manifestSha256:sha(bytes),editions};
+  return editions;
 }
 export async function inspectTechnicalBatches(base=root){
-  const summary=await inspectAllTechnicalTranslations(base),editions=[];
-  for(const manifest of await registeredManifests(base))editions.push(...(await inspectTechnicalBatch(base,manifest)).editions);
+  const editions=[];
+  const summary=await inspectAllTechnicalTranslations(base,async (path,manifest,bytes)=>{
+    editions.push(...await reviewedEditions(base,path,manifest,bytes));
+  });
   return {summary,editions};
 }
 export function publicationPlan(batch,approval,at=new Date().toISOString()){
@@ -92,8 +99,10 @@ export async function publishedTechnicalFiles(base=root){
 }
 export async function checkTechnicalPublications(base=root){
   base=await realpath(base);
-  const paths=await publishedTechnicalFiles(base);
-  const batch=await inspectTechnicalBatches(base),records=[];
+  return checkPublishedRecords(base,await inspectTechnicalBatches(base));
+}
+async function checkPublishedRecords(base,batch){
+  const paths=await publishedTechnicalFiles(base),records=[];
   for(const path of paths){
     const {data,body}=readArticle(await readFile(resolve(base,path),'utf8'));
     const record=await validatePublishedEdition(data,body,batch,base);
@@ -145,14 +154,15 @@ export async function stageTechnicalFixtures(sandbox,actualRoot,records){
 }
 export async function prepareTechnicalAssets(base=root){
   base=await realpath(base);
-  const result=await checkTechnicalPublications(base);
+  const batch=await inspectTechnicalBatches(base);
+  const result=await checkPublishedRecords(base,batch);
   const destination=resolve(base,'public/assets/diagrams/technical');
   await mkdir(dirname(destination),{recursive:true});
   if(await realpath(dirname(destination))!==dirname(destination))throw new Error('Technical asset parent must not be a symlink');
   // This generated namespace is owned solely by this preparer; remove withdrawn editions too.
   await rm(destination,{recursive:true,force:true});
   if(!result.records.length)return 0;
-  const batch=await inspectTechnicalBatches(base);await mkdir(destination);
+  await mkdir(destination);
   for(const record of result.records){
     const edition=batch.editions.find(e=>e.key===`${record.data.language}-${record.data.translationKey}`);
     const svg=await readFile(resolve(base,edition.diagramPath));
