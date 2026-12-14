@@ -129,7 +129,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [links, metadata, content, archives, search, reader, language]
+        group: [links, metadata, content, archives, search-mobile, search-desktop, reader, language, language-mobile, language-desktop]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -138,12 +138,12 @@ jobs:
         with:
           python-version: '3.11'
       - uses: actions/setup-node@v4
-        if: matrix.group == 'search' || matrix.group == 'reader' || matrix.group == 'language'
+        if: contains(fromJSON('["search-mobile","search-desktop","reader","language","language-mobile","language-desktop"]'), matrix.group)
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-        if: matrix.group == 'search' || matrix.group == 'reader' || matrix.group == 'language'
+        if: contains(fromJSON('["search-mobile","search-desktop","reader","language","language-mobile","language-desktop"]'), matrix.group)
       - uses: actions/download-artifact@v4
         with:
           name: site-build-output
@@ -175,15 +175,24 @@ jobs:
               python3 -B scripts/content_maintenance.py
               wait "$translations"
               ;;
-            search)
-              node scripts/check_search_navigation.mjs
+            search-mobile)
+              node scripts/check_search_navigation.mjs --width 320
+              ;;
+            search-desktop)
+              node scripts/check_search_navigation.mjs --width 1360
               ;;
             reader)
               node scripts/check_reader_experience.mjs
               ;;
             language)
               node scripts/test-adsense.mjs
-              python3 -B scripts/check_dist_parallel.py scripts/check_language_preference.mjs scripts/check_analytics_preference.mjs
+              node scripts/check_analytics_preference.mjs
+              ;;
+            language-mobile)
+              node scripts/check_language_preference.mjs --width 320
+              ;;
+            language-desktop)
+              node scripts/check_language_preference.mjs --width 1360
               ;;
             *) exit 1 ;;
           esac

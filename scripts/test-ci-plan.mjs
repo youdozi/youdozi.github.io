@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {inventory, plan} from './ci-plan.mjs';
+import {execFileSync} from 'node:child_process';
+import {mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join} from 'node:path';
+import {changesSince, inventory, plan as planChanges} from './ci-plan.mjs';
 
 const checks = inventory();
+const plan = files => planChanges(files?.map(file => ({file, status: 'M', mode: '100644'})), checks);
 const mvc = checks.find(check => check.keys.has('2026-11-09-spring-mvc-webclient-execution'));
 test('MVC publication selects its actual 16-case runner, JDK 21 and Gradle only', () => {
   const result = plan(['src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md',
@@ -178,4 +182,106 @@ test('source-audited prose takes the site path, unregistered code still runs all
   assert.deepEqual(plan([prose]).steps, []);
   assert.equal(plan([prose, example]).full, true);
   assert.equal(plan([prose, 'src/content/posts/ko/2026-12-12-deleted.md']).full, true);
+});
+
+test('new ordinary posts and static diagrams use Git additions and preserve other checks', () => {
+  const original = process.cwd();
+  const fixture = mkdtempSync(join(tmpdir(), 'ci-post-diagrams-'));
+  const git = (...args) => execFileSync('git', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
+  const write = (path, content) => {
+    mkdirSync(dirname(path), {recursive: true});
+    writeFileSync(path, content);
+  };
+  const commit = () => {
+    git('add', '-A');
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false',
+      '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'Test fixture');
+    return git('rev-parse', 'HEAD');
+  };
+  const key = '2026-12-15-ordinary-guide';
+  const post = lang => `src/content/posts/${lang}/${key}.md`;
+  const diagram = lang => `assets/img/architecture/ordinary-flow-${lang}.svg`;
+  const svg = lang => `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${lang}" viewBox="0 0 32 24"><title>Flow</title><rect width="12" height="8"/></svg>`;
+  const prose = (lang, image = diagram(lang)) => `---\nkind: post\nlanguage: ${lang}\ntranslationKey: ${key}\nreviewStatus: source-audited\n---\n\n![Local flow](/${image})\n`;
+  try {
+    process.chdir(fixture);
+    git('init', '-q');
+    write('content/ci/site-only-files.json', '[]');
+    write('src/layouts/Base.astro', '<main/>');
+    write('assets/img/shared.svg', svg('ko'));
+    const base = commit();
+    for (const lang of ['en', 'ko']) {
+      write(post(lang), prose(lang));
+      write(diagram(lang), svg(lang));
+    }
+    const ordinary = commit();
+    const changes = changesSince(base);
+    assert.equal(changes.length, 4);
+    assert.ok(changes.every(change => change.status === 'A' && change.mode === '100644'));
+    const result = planChanges(changes, checks);
+    assert.equal(result.full, false);
+    assert.equal(result.previews, false);
+    assert.deepEqual(result.steps, []);
+
+    const mixed = (file, contents, baseline = base) => {
+      write(file, contents);
+      commit();
+      const plan = planChanges(changesSince(baseline), checks);
+      git('reset', '--hard', ordinary);
+      return plan;
+    };
+    assert.ok(mixed('src/layouts/Base.astro', '<main>changed</main>').previews);
+    assert.ok(mixed('scripts/check_example.py', 'pass').full);
+    assert.ok(mixed('assets/img/shared.svg', svg('en')).full);
+    assert.ok(mixed('assets/img/architecture/orphan-ko.svg', svg('ko')).full);
+    assert.ok(mixed('public/img/outside-ko.svg', svg('ko')).full);
+    assert.ok(mixed('src/content/posts/ko/2026-12-15-unknown.md', '# Unknown').full);
+    assert.ok(mixed('src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md', '# Registered').steps.includes(mvc.id));
+    assert.ok(mixed(post('ko'), prose('ko').replace('reviewStatus: source-audited\n', '')).full);
+    const audited = prose('ko').replace('reviewStatus: source-audited\n',
+      'reviewStatus: source-audited\nreviewedAt: "2026-12-15"\nreviewScope: Local references\nreviewSources: [https://example.invalid]\n');
+    const lookup = '\n```powershell\n$listeners = Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue\n$listeners | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object {\n    Get-Process -Id $_\n}\n```\n';
+    const pseudocode = '\n```text\nstore_sample()\n```\n';
+    assert.equal(mixed(post('ko'), audited + lookup + pseudocode).full, false);
+    assert.ok(mixed(post('ko'), prose('ko') + lookup).full);
+    assert.ok(mixed(post('ko'), audited + lookup.replace('Get-Process', 'Stop-Process')).full);
+    assert.ok(mixed(post('ko'), audited + '\n```sh\ntrue\n```\n').full);
+    assert.ok(mixed(post('ko'), audited + pseudocode + '\n~~~text\nunclosed\n').full);
+    assert.ok(mixed(post('ko'), audited.replace(/(!\[.*\))/,'```text\n$1\n```')).full);
+    assert.ok(mixed(post('ko'), prose('ko').replace('Local flow', ' ')).full);
+    assert.ok(mixed(post('ko'), prose('ko', diagram('en'))).full);
+    assert.ok(mixed('src/layouts/Base.astro', `<img src="/${diagram('ko')}"/>`).full);
+    assert.ok(mixed(diagram('ko'), svg('ko').replace('Flow', 'Updated'), ordinary).full);
+    for (const invalid of [
+      svg('en'), '<svg>', svg('ko').replace('0 0 32 24', '0 0 0 24'), svg('ko').replace('</svg>', ''),
+      '<?xml-stylesheet href="remote.css"?>' + svg('ko'), '<!DOCTYPE svg>' + svg('ko'),
+      svg('ko').replace('<rect', '<rect onload="active"'),
+      svg('ko').replace('<rect', '<rect style="fill: red"'),
+      svg('ko').replace('<rect', '<rect fill="url(https://example.invalid/paint)"'),
+      svg('ko').replace('<rect', '<rect fill="&#117;rl(https://example.invalid/paint)"'),
+      svg('ko').replace('<rect', '<rect marker-end="url(https://example.invalid/marker)"'),
+      svg('ko').replace('<rect', '<rect href="/shared.svg"'),
+      svg('ko').replace('<rect', '<image href="/shared.svg"'),
+      svg('ko').replace('<rect', '<script'),
+      svg('ko').replace('<rect', '<foreignObject'),
+    ]) assert.ok(mixed(diagram('ko'), invalid).full, invalid);
+
+    rmSync(diagram('ko'));
+    symlinkSync('ordinary-flow-en.svg', diagram('ko'));
+    commit();
+    assert.ok(planChanges(changesSince(base), checks).full);
+    assert.ok(planChanges(changesSince(ordinary), checks).full);
+    git('reset', '--hard', ordinary);
+    rmSync(diagram('ko'));
+    commit();
+    assert.ok(planChanges(changesSince(ordinary), checks).full);
+    git('reset', '--hard', ordinary);
+    renameSync(diagram('ko'), 'assets/img/architecture/renamed-flow-ko.svg');
+    commit();
+    assert.deepEqual(changesSince(ordinary).map(change => change.status), ['D', 'A']);
+    assert.ok(planChanges(changesSince(ordinary), checks).full);
+  } finally {
+    process.chdir(original);
+    rmSync(fixture, {recursive: true, force: true});
+  }
 });

@@ -827,18 +827,24 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   assert.ok(download < verify && verify < steps.length-1);
   assert.deepEqual(steps[verify].env, {EXPECTED_TREE:'${{ needs.render.outputs.tree }}', EXPECTED_DIGEST:'${{ needs.render.outputs.digest }}'});
   const commands = steps.at(-1).run;
-  const groups = [...commands.matchAll(/^  (\w+)\)$/gm)].map(match => match[1]);
+  const casePattern = /^  ([\w-]+)\)$/gm;
+  const groups = [...commands.matchAll(casePattern)].map(match => match[1]);
   assert.deepEqual(jobs.verify.strategy.matrix.group, groups);
   for (const step of steps.filter(step => step.uses?.startsWith('actions/setup-node') || step.run === 'npm ci')) {
-    const nodeGroups = [...step.if.matchAll(/matrix.group == '([a-z]+)'/g)].map(match => match[1]);
-    const scriptsByGroup = commands.split(/^  \w+\)$/m).slice(1);
+    const nodeGroups = JSON.parse(step.if.match(/^contains\(fromJSON\('(.+)'\), matrix.group\)$/)[1]);
+    const scriptsByGroup = commands.split(/^  [\w-]+\)$/m).slice(1);
     assert.deepEqual(nodeGroups, groups.filter((_, i) => scriptsByGroup[i].includes('.mjs')));
   }
   assert.ok(groups.length && commands.includes('*) exit 1'));
   const browser = fallback.find(step => step.run?.includes('check_search_navigation.mjs'));
-  const files = text => text.match(/scripts\/[\w-]+\.(?:py|mjs)/g)
+  const files = text => [...new Set(text.match(/scripts\/[\w-]+\.(?:py|mjs)/g))]
     .filter(path => !path.endsWith('check_dist_parallel.py')).sort();
   assert.deepEqual(files(commands), files([scripts.build.split('astro build && ')[1],scripts['audit:content'],browser.run].join(' ')));
+  for (const [group, script] of [['search', 'check_search_navigation'], ['language', 'check_language_preference']]) {
+    for (const [device, width] of [['mobile', 320], ['desktop', 1360]]) {
+      assert.ok(commands.includes(`  ${group}-${device})\n    node scripts/${script}.mjs --width ${width}\n`));
+    }
+  }
   assert.ok(commands.includes('check_technical_preview.py --published'));
   const {spawnSync} = await import('node:child_process');
   for (const fail of ['check_technical_preview','build_example_archives','indexnow','content_maintenance','none']) {

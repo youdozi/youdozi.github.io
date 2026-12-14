@@ -9,7 +9,9 @@ import {chromium} from 'playwright-core';
 import {isolatedContext} from './browser/isolated-context.mjs';
 import {chromePath} from './browser/chrome.mjs';
 
-const {values}=parseArgs({options:{url:{type:'string'}}});
+const {values}=parseArgs({options:{url:{type:'string'},width:{type:'string'}}});
+assert.ok(values.width===undefined||['320','1360'].includes(values.width),'Use --width 320 or --width 1360');
+const widths=values.width?[Number(values.width)]:[320,1360];
 let server;
 let base;
 if(values.url){
@@ -34,7 +36,7 @@ if(values.url){
 const browser=await chromium.launch({executablePath:await chromePath(),headless:true});
 const checks=[];
 try{
-  await Promise.all([320,1360].map(async width=>{
+  await Promise.all(widths.map(async width=>{
     const {context,summary}=await isolatedContext(browser,{viewport:{width,height:900}});
     try{
       const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
