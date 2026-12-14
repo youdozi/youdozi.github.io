@@ -1,0 +1,49 @@
+name: Cache HTTP client example dependencies
+
+# Pages often reuses the checked PR artifact, so its main build never warms Gradle.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: http-client-cache-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: modules
+        with:
+          path: ${{ runner.temp }}/http-client-cache/modules-2
+          key: http-client-v1-linux-gradle-8.4-jdk17-${{ hashFiles('src/content/posts/en/2026-10-31-webclient-restclient-comparison.md', 'src/content/posts/ko/2026-10-31-webclient-restclient-comparison.md') }}
+      - uses: actions/setup-java@v4
+        if: steps.modules.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.modules.outputs.cache-hit != 'true'
+        with:
+          gradle-version: '8.4'
+          cache-disabled: true
+      - name: Populate only the verified example's dependency files and metadata
+        if: steps.modules.outputs.cache-hit != 'true'
+        env:
+          GRADLE_USER_HOME: ${{ runner.temp }}/http-client-gradle
+          GRADLE_OPTS: -Dorg.gradle.workers.max=1
+        run: |
+          python3 -B scripts/check_http_client_comparison.py
+          mkdir -p "$RUNNER_TEMP/http-client-cache"
+          cp -R "$GRADLE_USER_HOME/caches/modules-2" "$RUNNER_TEMP/http-client-cache/"
+          find "$RUNNER_TEMP/http-client-cache/modules-2" \( -name '*.lock' -o -name gc.properties \) -delete

@@ -95,6 +95,27 @@ test('automation creates a draft review PR and reusable validation cannot deploy
 
 });
 
+test('HTTP client cache is seeded only on main and never replaces the published example check', async () => {
+  const seed = YAML.parse(await readFile('.github/workflows/http-client-cache.yml', 'utf8'));
+  const checks = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8'));
+  assert.deepEqual(seed.on.push.branches, ['main']);
+  assert.equal(seed.jobs.warm.if, "github.ref == 'refs/heads/main'");
+  assert.deepEqual(seed.permissions, {contents: 'read'});
+  const writer = seed.jobs.warm.steps.find(step => step.id === 'modules');
+  const steps = checks.jobs.build.steps;
+  const restore = steps.find(step => step.id === 'http_client_modules');
+  const check = steps.find(step => step.id === 'example_http_client_comparison');
+  assert.equal(writer.uses, 'actions/cache@v4');
+  assert.equal(restore.uses, 'actions/cache/restore@v4');
+  assert.deepEqual(restore.with, writer.with);
+  assert.match(writer.with.path, /http-client-cache\/modules-2$/);
+  assert.ok(steps.indexOf(restore) < steps.indexOf(check));
+  assert.equal(restore.if, check.if);
+  assert.doesNotMatch(check.if, /cache-hit/);
+  assert.match(check.run, /GRADLE_RO_DEP_CACHE/);
+  assert.equal(check.run.trim().split('\n').at(-1), 'python3 -B scripts/check_http_client_comparison.py');
+});
+
 test('Astro renders paired editions, reciprocal language links, and escapes source titles', async () => {
   const { writeFile, unlink } = await import('node:fs/promises');
   const { spawnSync } = await import('node:child_process');
