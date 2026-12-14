@@ -9,11 +9,19 @@ import {guideIndexCopy} from '../lib/technical-guides';
 import {authorData,authorPath,profileCopy,profileLanguage} from '../lib/author';
 import {serializeJsonLd,alternateLocales,type ArticleMetadata} from '../lib/page-metadata';
 import discoveryUi from '../lib/discovery-ui.json';
+import pageDescriptions from '../lib/page-descriptions.json';
 interface Props { title: string; description?: string; lang: Language; alternates?: { language: Language; url: string }[]; canonical?: string; noindex?: boolean; showAds?: boolean; structuredData?: Record<string, unknown>[]; articleMetadata?: ArticleMetadata; socialImage?: {src:string;alt:string;width:1200;height:630}; }
-const { title, description = text[Astro.props.lang].about, lang, alternates = [], canonical = Astro.url.pathname, noindex = false } = Astro.props;
+const { title, lang, alternates = [], canonical = Astro.url.pathname, noindex = false } = Astro.props;
+const pageDescription = (pageDescriptions as Partial<Record<string, string>>)[Astro.url.pathname];
+const description = pageDescription ?? Astro.props.description ?? text[lang].about;
 const {availableLanguages, allEntries, sections} = await siteNavigation();
 const siteData = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, url: new URL('/', Astro.site).href, name: SITE, inLanguage: availableLanguages,publisher:authorData(lang) };
-const jsonLd = [siteData, ...(Astro.props.structuredData || [])];
+const structuredData = (Astro.props.structuredData || []).map(item =>
+  pageDescription && (item['@type'] === 'BlogPosting' || item['@type'] === 'CollectionPage')
+    ? { ...item, description: pageDescription }
+    : item
+);
+const jsonLd = [siteData, ...structuredData];
 const serializedJsonLd = serializeJsonLd(jsonLd);
 const articleMetadata = Astro.props.articleMetadata;
 const socialImage = Astro.props.socialImage;
