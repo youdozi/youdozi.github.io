@@ -829,6 +829,11 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const commands = steps.at(-1).run;
   const groups = [...commands.matchAll(/^  (\w+)\)$/gm)].map(match => match[1]);
   assert.deepEqual(jobs.verify.strategy.matrix.group, groups);
+  for (const step of steps.filter(step => step.uses?.startsWith('actions/setup-node') || step.run === 'npm ci')) {
+    const nodeGroups = [...step.if.matchAll(/matrix.group == '([a-z]+)'/g)].map(match => match[1]);
+    const scriptsByGroup = commands.split(/^  \w+\)$/m).slice(1);
+    assert.deepEqual(nodeGroups, groups.filter((_, i) => scriptsByGroup[i].includes('.mjs')));
+  }
   assert.ok(groups.length && commands.includes('*) exit 1'));
   const browser = fallback.find(step => step.run?.includes('check_search_navigation.mjs'));
   const files = text => text.match(/scripts\/[\w-]+\.(?:py|mjs)/g)

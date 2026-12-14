@@ -1,18 +1,17 @@
 ---
 import AdSense from '../components/AdSense.astro';
 import privacy from '../lib/privacy.json';
-import { SITE, text, localeInfo, publishedLanguages, taxonomyUrl, type Language } from '../lib/content';
+import { SITE, text, localeInfo, taxonomyUrl, type Language } from '../lib/content';
 import '../styles/global.css';
 import labels from '../lib/archive-ui.json';
-import {entries} from '../lib/content';
-import {guideIndexAlternates,guideIndexCopy} from '../lib/technical-guides';
+import {siteNavigation} from '../lib/site-navigation';
+import {guideIndexCopy} from '../lib/technical-guides';
 import {authorData,authorPath,profileCopy,profileLanguage} from '../lib/author';
 import {serializeJsonLd,alternateLocales,type ArticleMetadata} from '../lib/page-metadata';
-import {hasSection,archiveAlternates} from '../lib/discovery';
 import discoveryUi from '../lib/discovery-ui.json';
 interface Props { title: string; description?: string; lang: Language; alternates?: { language: Language; url: string }[]; canonical?: string; noindex?: boolean; showAds?: boolean; structuredData?: Record<string, unknown>[]; articleMetadata?: ArticleMetadata; socialImage?: {src:string;alt:string;width:1200;height:630}; }
 const { title, description = text[Astro.props.lang].about, lang, alternates = [], canonical = Astro.url.pathname, noindex = false } = Astro.props;
-const availableLanguages = await publishedLanguages();
+const {availableLanguages, allEntries, sections} = await siteNavigation();
 const siteData = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, url: new URL('/', Astro.site).href, name: SITE, inLanguage: availableLanguages,publisher:authorData(lang) };
 const jsonLd = [siteData, ...(Astro.props.structuredData || [])];
 const serializedJsonLd = serializeJsonLd(jsonLd);
@@ -20,13 +19,12 @@ const articleMetadata = Astro.props.articleMetadata;
 const socialImage = Astro.props.socialImage;
 const imageUrl = new URL(socialImage?.src || '/assets/img/profile.jpg', Astro.site);
 const t = text[lang];
-const allEntries=await entries();
-const archiveLink=archiveAlternates(allEntries).find(item=>item.language===lang);
-const guideLink=guideIndexAlternates(allEntries).find(a=>a.language===lang);
+const section = sections.get(lang);
+const {archiveLink, guideLink} = section ?? {};
 const navItems=[
-  ...(hasSection(allEntries,lang,'posts')?[{href:'/'+lang+'/posts/',label:t.posts}]:[]),
+  ...(section?.posts?[{href:'/'+lang+'/posts/',label:t.posts}]:[]),
   ...(guideLink?[{href:guideLink.url,label:guideIndexCopy[lang].label}]:[]),
-  ...(hasSection(allEntries,lang,'digest')?[{href:'/'+lang+'/digest/',label:t.digest}]:[]),
+  ...(section?.digest?[{href:'/'+lang+'/digest/',label:t.digest}]:[]),
   {href:'/'+lang+'/search/',label:t.search},
 ];
 const current=(href:string)=>Astro.url.pathname===href?'page':Astro.url.pathname.startsWith(href)?'location':undefined;
@@ -37,7 +35,7 @@ const categoryTerm = /^\/[^/]+\/categories\/[^/]+\/$/.test(currentPath) &&
   allEntries.find(entry => entry.language===lang && entry.categories.some(term=>taxonomyUrl(lang,'categories',term)===currentPath))
     ?.categories.find(term=>taxonomyUrl(lang,'categories',term)===currentPath);
 const languageTarget=(other:Language)=>alternates.find(a=>a.language===other)?.url ||
-  (isPaginatedDigest && hasSection(allEntries,other,'digest') ? `/${other}/digest/` : undefined) ||
+  (isPaginatedDigest && sections.get(other)?.digest ? `/${other}/digest/` : undefined) ||
   (categoryTerm && allEntries.some(entry=>entry.language===other && entry.categories.includes(categoryTerm))
     ? taxonomyUrl(other,'categories',categoryTerm) : undefined);
 ---
@@ -107,7 +105,7 @@ const languageTarget=(other:Language)=>alternates.find(a=>a.language===other)?.u
       </nav>
     </header>
     <main id="main" class="shell" tabindex="-1"><slot /></main>
-    <footer class="site-footer shell"><div><a class="brand" href={`/${lang}/`}>{SITE}</a><p>{t.footer}</p></div><div class="footer-links">{archiveLink && <a href={archiveLink.url} aria-current={current(archiveLink.url)}>{discoveryUi[lang].archive}</a>}<a href={authorPath(lang)} lang={profileLanguage(lang)}>{profileCopy[profileLanguage(lang)].label}</a><a href={`/${lang}/privacy/`} aria-current={current(`/${lang}/privacy/`)}>{privacy[lang].title}</a>{hasSection(allEntries,lang,'categories') && <a href={`/${lang}/categories/`} aria-current={current(`/${lang}/categories/`)}>{t.categories}</a>}{hasSection(allEntries,lang,'tags') && <a href={`/${lang}/tags/`} aria-current={current(`/${lang}/tags/`)}>{t.tags}</a>}<a href={`/${lang}/feed.xml`}>RSS</a><a href="https://github.com/youdozi">GitHub ↗</a></div></footer>
+    <footer class="site-footer shell"><div><a class="brand" href={`/${lang}/`}>{SITE}</a><p>{t.footer}</p></div><div class="footer-links">{archiveLink && <a href={archiveLink.url} aria-current={current(archiveLink.url)}>{discoveryUi[lang].archive}</a>}<a href={authorPath(lang)} lang={profileLanguage(lang)}>{profileCopy[profileLanguage(lang)].label}</a><a href={`/${lang}/privacy/`} aria-current={current(`/${lang}/privacy/`)}>{privacy[lang].title}</a>{section?.categories && <a href={`/${lang}/categories/`} aria-current={current(`/${lang}/categories/`)}>{t.categories}</a>}{section?.tags && <a href={`/${lang}/tags/`} aria-current={current(`/${lang}/tags/`)}>{t.tags}</a>}<a href={`/${lang}/feed.xml`}>RSS</a><a href="https://github.com/youdozi">GitHub ↗</a></div></footer>
     <script>import '../scripts/navigation';</script>
   </body>
 </html>

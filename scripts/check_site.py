@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check emitted HTML references and migration coverage without network access."""
 from technical_publications import technical_records
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, urljoin
@@ -56,16 +57,23 @@ def main():
             errors.append(f'{file.relative_to(ROOT)}: must have exactly one canonical')
         if file.name != '404.html' and any(lang in file.relative_to(ROOT).parts[:1] for lang in LANGUAGES) and page.h1 != 1:
             errors.append(f'{file.relative_to(ROOT)}: expected one h1, found {page.h1}')
+    # The sealed dist tree is immutable during this pass. Keep relative URLs
+    # page-specific and share filesystem lookups across repeated menu links.
+    @cache
+    def destination(path):
+        dest = ROOT / unquote(path).lstrip('/')
+        if dest.is_dir():
+            dest /= 'index.html'
+        return dest if dest.is_file() else None
+
     for file, page in pages.items():
         base = SITE + '/' + file.relative_to(ROOT).as_posix()
         for ref in page.references:
             target = urlsplit(urljoin(base, ref))
             if target.scheme not in ('http', 'https') or target.netloc != 'youdozi.github.io':
                 continue
-            dest = ROOT / unquote(target.path).lstrip('/')
-            if dest.is_dir():
-                dest /= 'index.html'
-            if not dest.is_file():
+            dest = destination(target.path)
+            if dest is None:
                 errors.append(f'{file.relative_to(ROOT)}: missing target {ref}')
             elif target.fragment and dest in pages and unquote(target.fragment) not in pages[dest].ids:
                 # Old taxonomy fragments are preserved separately in the migration redirects.

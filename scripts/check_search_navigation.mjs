@@ -37,39 +37,47 @@ try{
   await Promise.all([320,1360].map(async width=>{
     const {context,summary}=await isolatedContext(browser,{viewport:{width,height:900}});
     try{
+      const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
+      // Keep remote checks sequential per viewport. Local tabs own separate histories.
+      const tabs=values.url ? 1 : 2;
+      await Promise.all(Array.from({length:tabs},async (_,tab)=>{
+        const page=await context.newPage();
+        for(const lang of languages.filter((_,i)=>i%tabs===tab)){
+          const index=await (await context.request.get(`${base}/${lang}/search-index.json`)).json();
+          assert.ok(index.length>0);
+          const query=index[0].title;
+          const url=new URL(`/${lang}/search/`,base);url.searchParams.set('q',query);
+          await page.goto(url.href);
+          const input=page.locator('#search');
+          await page.waitForFunction(()=>document.querySelector('#results a'));
+          assert.equal(await input.inputValue(),query);
+          const links=await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+          assert.ok(links.includes(index[0].url));
+          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),`https://youdozi.github.io/${lang}/search/`);
+          assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+          await page.reload();await page.waitForFunction(()=>document.querySelector('#results a'));
+          assert.deepEqual(await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),links);
+          const searchURL=page.url();
+          await page.locator('#results a').first().click();await page.waitForURL(url=>!url.pathname.endsWith('/search/'));
+          await page.goBack();await page.waitForFunction(()=>document.querySelector('#results a'));
+          assert.equal(page.url(),searchURL);assert.equal(await input.inputValue(),query);
+          const historyLength=await page.evaluate(()=>history.length);
+          await input.fill('a query that has no matching article 064');
+          await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='a query that has no matching article 064'&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+          assert.equal(await page.locator('#results a').count(),0);
+          assert.ok((await page.locator('#status').textContent()).trim());
+          assert.equal(await page.evaluate(()=>history.length),historyLength);
+          await input.fill('');
+          await page.waitForFunction(()=>!new URL(location.href).searchParams.has('q'));
+          assert.equal(await page.locator('#results a').count(),0);
+          assert.equal(await page.locator('#status').textContent(),'');
+          checks.push({lang,width,restored:true,shared:true,back:true,clear:true});
+        }
+        await page.close();
+      }));
+      assert.equal(checks.filter(check=>check.width===width).length,languages.length);
       const page=await context.newPage();
-      for(const lang of ['en','ko','zh-CN','ja','de','fr','ru','es','hi']){
-        const index=await (await context.request.get(`${base}/${lang}/search-index.json`)).json();
-        assert.ok(index.length>0);
-        const query=index[0].title;
-        const url=new URL(`/${lang}/search/`,base);url.searchParams.set('q',query);
-        await page.goto(url.href);
-        const input=page.locator('#search');
-        await page.waitForFunction(()=>document.querySelector('#results a'));
-        assert.equal(await input.inputValue(),query);
-        const links=await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
-        assert.ok(links.includes(index[0].url));
-        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),`https://youdozi.github.io/${lang}/search/`);
-        assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
-        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-        await page.reload();await page.waitForFunction(()=>document.querySelector('#results a'));
-        assert.deepEqual(await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),links);
-        const searchURL=page.url();
-        await page.locator('#results a').first().click();await page.waitForURL(url=>!url.pathname.endsWith('/search/'));
-        await page.goBack();await page.waitForFunction(()=>document.querySelector('#results a'));
-        assert.equal(page.url(),searchURL);assert.equal(await input.inputValue(),query);
-        const historyLength=await page.evaluate(()=>history.length);
-        await input.fill('a query that has no matching article 064');
-        await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='a query that has no matching article 064'&&document.querySelector('#results').getAttribute('aria-busy')==='false');
-        assert.equal(await page.locator('#results a').count(),0);
-        assert.ok((await page.locator('#status').textContent()).trim());
-        assert.equal(await page.evaluate(()=>history.length),historyLength);
-        await input.fill('');
-        await page.waitForFunction(()=>!new URL(location.href).searchParams.has('q'));
-        assert.equal(await page.locator('#results a').count(),0);
-        assert.equal(await page.locator('#status').textContent(),'');
-        checks.push({lang,width,restored:true,shared:true,back:true,clear:true});
-      }
 
       // Real network failure, retry, and late-response cancellation in a separate page.
       let attempts=0;
