@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" width="360" height="470" xml:lang="ko" role="img" aria-labelledby="title">
+  <title id="title">빌드 로그 원본과 선택 조회의 흐름</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#355778"/>
+    </marker>
+  </defs>
+  <rect width="360" height="470" rx="16" fill="#f0f5fa"/>
+  <g stroke="#355778" fill="none" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 180 62 V 77 H 76 V 92"/>
+    <path d="M 180 62 V 77 H 246 V 92"/>
+    <path d="M 76 135 V 153"/>
+    <path d="M 246 135 V 153"/>
+    <path d="M 246 196 V 219"/>
+    <path d="M 246 271 V 314"/>
+    <path d="M 314 245 H 350 V 427 H 342"/>
+    <path d="M 246 361 V 403"/>
+  </g>
+  <g fill="#fff" stroke="#91abc4">
+    <rect x="70" y="16" width="220" height="46" rx="8"/>
+    <rect x="16" y="93" width="120" height="42" rx="8"/>
+    <rect x="160" y="93" width="172" height="42" rx="8"/>
+    <rect x="16" y="154" width="120" height="42" rx="8"/>
+    <rect x="160" y="154" width="172" height="42" rx="8"/>
+    <polygon points="178,245 246,220 314,245 246,270"/>
+    <rect x="151" y="315" width="190" height="46" rx="8"/>
+    <rect x="151" y="404" width="190" height="46" rx="8" fill="#dbeee8"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="650" fill="#142c45">
+    <text x="180" y="44">합성 빌드 로그</text>
+    <text x="76" y="120">파일 전체 읽기</text>
+    <text x="246" y="120">FTS5에 색인</text>
+    <text x="76" y="181">원본 바이트</text>
+    <text x="246" y="181">오류 코드 검색</text>
+    <text x="246" y="250">빠진 단서가 있나?</text>
+    <text x="227" y="296">예</text>
+    <text x="324" y="271">아니요</text>
+    <text x="246" y="343">오류 줄과 다음 두 줄</text>
+    <text x="246" y="432">응답 바이트와 단서</text>
+  </g>
+</svg>
