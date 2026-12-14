@@ -9,7 +9,9 @@ import {chromium} from 'playwright-core';
 import {isolatedContext} from './browser/isolated-context.mjs';
 import {chromePath} from './browser/chrome.mjs';
 
-const {values}=parseArgs({options:{url:{type:'string'}}});
+const {values}=parseArgs({options:{url:{type:'string'},width:{type:'string'}}});
+assert.ok(values.width===undefined||['320','1360'].includes(values.width),'Use --width 320 or --width 1360');
+const widths=values.width?[Number(values.width)]:[320,1360];
 const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
 const key='youdozi.language';
 let server,base;
@@ -62,7 +64,7 @@ try{
   }));
   const untranslated=[...english].find(path=>korean.has(path)&&!hindi.has(path));
   assert.ok(untranslated,'Missing English/Korean article for the unavailable Hindi edition check');
-  await Promise.all([320,1360].map(async width=>{
+  await Promise.all(widths.map(async width=>{
     for(const [locale,expected] of [['en-GB','en'],['ko-KR','ko'],['zh-CN','zh-CN'],['ja-JP','ja'],['de-AT','de'],['fr-CA','fr'],['ru-RU','ru'],['es-419','es'],['hi-IN','hi'],['pt-BR','en'],['zh-TW','en']]){
       await run(`browser-${locale}-${width}`,{locale,viewport:{width,height:950}},async page=>{
         await root(page,expected,'?from=language-test#main');
@@ -139,29 +141,31 @@ try{
       }
     });
   }));
-  await run('priority-and-saved-validation',{locale:'en-US'},async page=>{
-    await root(page,'fr');
-    await page.evaluate(key=>localStorage.setItem(key,'../../review'),key);
-    await root(page,'fr');
-    await page.evaluate(key=>localStorage.setItem(key,'de'),key);
-    await root(page,'de');
-  },()=>Object.defineProperty(navigator,'languages',{get:()=>['pt-BR','fr-CA','ko-KR']}));
-  await run('storage-blocked',{locale:'ko-KR'},async page=>{
-    await root(page,'ko');await choose(page,'ja');await page.waitForURL(url=>url.pathname==='/ja/');
-    await root(page,'ko');
-  },()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError');}}));
-  await run('javascript-disabled',{locale:'ko-KR',javaScriptEnabled:false},async page=>{
-    await page.goto(base+'/');await page.waitForURL(url=>url.pathname==='/en/');
-    await choose(page,'ko');await page.waitForURL(url=>url.pathname==='/ko/');
-  });
-  await run('entry-script-blocked',{locale:'ko-KR'},async page=>{
-    await page.route('**/*',async route=>route.request().resourceType()==='script'?route.abort():route.continue());
-    await page.goto(base+'/');assert.equal(new URL(page.url()).pathname,'/');
-    assert.equal(await page.locator('a[data-language-choice]').count(),languages.length);
-    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
-    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io/en/');
-    await page.locator('a[data-language-choice=ko]').click();await page.waitForURL(url=>url.pathname==='/ko/');
-  });
+  if(widths.includes(320)){
+    await run('priority-and-saved-validation',{locale:'en-US'},async page=>{
+      await root(page,'fr');
+      await page.evaluate(key=>localStorage.setItem(key,'../../review'),key);
+      await root(page,'fr');
+      await page.evaluate(key=>localStorage.setItem(key,'de'),key);
+      await root(page,'de');
+    },()=>Object.defineProperty(navigator,'languages',{get:()=>['pt-BR','fr-CA','ko-KR']}));
+    await run('storage-blocked',{locale:'ko-KR'},async page=>{
+      await root(page,'ko');await choose(page,'ja');await page.waitForURL(url=>url.pathname==='/ja/');
+      await root(page,'ko');
+    },()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError');}}));
+    await run('javascript-disabled',{locale:'ko-KR',javaScriptEnabled:false},async page=>{
+      await page.goto(base+'/');await page.waitForURL(url=>url.pathname==='/en/');
+      await choose(page,'ko');await page.waitForURL(url=>url.pathname==='/ko/');
+    });
+    await run('entry-script-blocked',{locale:'ko-KR'},async page=>{
+      await page.route('**/*',async route=>route.request().resourceType()==='script'?route.abort():route.continue());
+      await page.goto(base+'/');assert.equal(new URL(page.url()).pathname,'/');
+      assert.equal(await page.locator('a[data-language-choice]').count(),languages.length);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io/en/');
+      await page.locator('a[data-language-choice=ko]').click();await page.waitForURL(url=>url.pathname==='/ko/');
+    });
+  }
 }finally{
   if(browser)await browser.close();if(server)await new Promise(done=>server.close(done));
 }
