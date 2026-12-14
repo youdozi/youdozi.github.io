@@ -14,7 +14,7 @@ for (const [lang, copy] of Object.entries(privacy)) {
   assert.ok(article.includes(`>${copy.analytics}</p>`) && article.includes(`>${copy.ads}</p>`), `${lang}: disclosure`);
   assert.ok(article.includes('href="https://policies.google.com/technologies/partner-sites"'), `${lang}: Google link`);
 }
-const sourceSummaryDigests = ["2026-04-27", "2026-09-13", "2026-10-14"];
+const sourceSummaryDigests = ["2026-07-16", "2026-09-13", "2026-10-14"];
 const withoutAds = [
   "dist/index.html", "dist/404.html", "dist/review/index.html",
   "dist/en/search/index.html", "dist/en/about/index.html", "dist/en/archive/index.html",
@@ -31,7 +31,7 @@ for (const path of withoutAds) {
   assert.ok(!html.includes("pagead/js/adsbygoogle.js"), path);
 }
 const koreanSearch = JSON.parse(readFileSync("dist/ko/search-index.json", "utf8"));
-for (const date of sourceSummaryDigests) {
+for (const date of ["2026-04-27", ...sourceSummaryDigests]) {
   const url = `/ko/digest/${date}/`;
   const html = readFileSync(`dist${url}index.html`, "utf8");
   assert.ok(html.includes(`<link rel="canonical" href="https://youdozi.github.io${url}">`), url);
@@ -42,6 +42,7 @@ for (const path of [
   "dist/en/posts/2026-10-30-webclient-timeout-retry/index.html",
   "dist/ko/digest/2026-04-07/index.html",
   "dist/ko/digest/2026-04-12/index.html",
+  "dist/ko/digest/2026-04-27/index.html",
   "dist/ko/digest/2026-04-28/index.html",
   "dist/ko/digest/2026-09-24/index.html",
   "dist/ko/digest/2026-10-24/index.html",
