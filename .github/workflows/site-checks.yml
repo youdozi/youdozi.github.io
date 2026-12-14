@@ -161,10 +161,23 @@ jobs:
         id: example_webclient_example
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_webclient_example'))
         run: python3 -B scripts/check_webclient_example.py
+      - name: Restore HTTP client dependencies from main
+        id: http_client_modules
+        if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_http_client_comparison'))
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/http-client-cache/modules-2
+          key: http-client-v1-linux-gradle-8.4-jdk17-${{ hashFiles('src/content/posts/en/2026-10-31-webclient-restclient-comparison.md', 'src/content/posts/ko/2026-10-31-webclient-restclient-comparison.md') }}
       - name: Compare published RestClient and WebClient execution and status contracts
         id: example_http_client_comparison
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_http_client_comparison'))
-        run: python3 -B scripts/check_http_client_comparison.py
+        env:
+          GRADLE_OPTS: -Dorg.gradle.workers.max=1
+        run: |
+          if [[ "${{ steps.http_client_modules.outputs.cache-hit }}" == "true" ]]; then
+            export GRADLE_RO_DEP_CACHE="$RUNNER_TEMP/http-client-cache"
+          fi
+          python3 -B scripts/check_http_client_comparison.py
       - name: Execute published WebClient timeout and bounded retry contracts
         id: example_webclient_retry_example
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_webclient_retry_example'))
