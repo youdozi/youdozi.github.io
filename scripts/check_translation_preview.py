@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check disposable translation fixtures; never approve or publish editions."""
-from technical_publications import feed_date, localized_post_records, technical_records
+from technical_publications import digest_feed_record, feed_date, localized_post_records, technical_records
 import json
 from pathlib import Path
 import re
@@ -24,7 +24,7 @@ def check(base):
         record['previewSlug'] = source['slug']
         records[path.stem] = record
         languages.setdefault(record['renewalId'], {'en', 'ko'}).add(record['language'])
-        by_url[f"/{record['language']}/digest/{source['slug']}/"] = record
+        by_url[f"/{record['language']}/digest/{source['slug']}/"] = digest_feed_record(base, source['slug'], record)
     by_url.update(technical_records(base))
     by_url.update(localized_post_records(base, LANGUAGES))
     dist = base / 'dist'

@@ -1,5 +1,5 @@
 ---
-updatedAt: "2026-12-13T04:42:42Z"
+updatedAt: "2026-12-14T00:31:55Z"
 description: "Use an alert's closure date to decide whether to search the Dependabot UI and API or request an authorized archive export."
 ---
 
@@ -15,3 +15,5 @@ Suppose you look up four alerts on September 25, 2026 under the announced policy
 | Closed | September 24, 2024 | CSV archive |
 
 If an audit script stops finding the third alert, check when it was closed. An administrator or security manager can download archived alerts from the corresponding enterprise, organization, or repository security alerts page. GitHub says that it removes the alert data when the associated repository, organization, or account is deleted, or when an enterprise agreement ends. The table applies GitHub's published policy. No account rollout, API result, or archive download was tested. [Archive access and removal rules](https://github.blog/changelog/2026-06-30-cloud-data-retention-policy-for-closed-security-alerts)
+
+[2026-07-01 digest entry in Korean](/ko/digest/2026-07-01/#1-upcoming-cloud-data-retention-policy-for-closed-security-alerts)

@@ -1,5 +1,5 @@
 ---
-updatedAt: "2026-12-01T04:45:00+00:00"
+updatedAt: "2026-12-14T00:31:55Z"
 description: "Spring Boot 4.2.0-M2 발표에서 4.2.0 정식 출시까지 LDAP와 OpenTelemetry의 변경과 적용 조건을 살펴봅니다."
 ---
 
@@ -18,3 +18,5 @@ Spring Boot 4.2.0에는 Java 17 이상과 Spring Framework 7.1.0 이상이 필�
 **OpenTelemetry.** 기본값은 Micrometer와 Spring의 규약입니다. `management.observations.conventions`를 `open-telemetry`로 설정하면 안정화된 OpenTelemetry 규약이 적용되는 관측에 해당 규약을 사용합니다. OTLP 내보내기의 공통 설정은 별도입니다. `management.opentelemetry.otlp` 아래의 엔드포인트와 압축은 신호별 설정이 없을 때 사용되며, 헤더는 병합하되 같은 키에는 신호별 값이 우선합니다. [4.2 릴리스 노트](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes#semantic-conventions) · [4.2 관측성 문서](https://docs.spring.io/spring-boot/4.2/reference/actuator/observability.html#actuator.observability.opentelemetry.common-otlp-configuration)
 
 위 적용 조건은 공식 문서를 요약한 것입니다. 실제 Prometheus 출력과 404 조회 조건은 [Spring MVC와 RestClient의 HTTP 메트릭 실측](/ko/posts/2026-11-22-spring-boot-4-2-otel-http-metrics/)에서 확인할 수 있습니다.
+
+[2026-09-30 한국어 다이제스트의 해당 기사](/ko/digest/2026-09-30/#1-spring-news-roundup-second-milestone-releases-of-boot-framework-data-security-integration)
