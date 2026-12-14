@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="332" viewBox="0 0 400 332" role="img" aria-labelledby="title">
+<title id="title">During a report request, SIGTERM lets the active request finish with 200 while refusing a fresh connection. SIGKILL cuts off the active connection.</title>
+<rect width="400" height="332" rx="18" fill="#101d32"/>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#f5f9ff">
+<text x="21" y="32" font-weight="700">GET /report   ·   5 seconds of work</text>
+<path d="M48 78H349M48 246H110" stroke="#55dfc4" stroke-width="7" stroke-linecap="round"/>
+<path d="M354 78l-14 -10v20Z" fill="#55dfc4"/>
+<path d="M110 54v55M110 224v46" stroke="#ffca72" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="120" y="66" fill="#ffca72">SIGTERM</text>
+<text x="367" y="104" text-anchor="end" fill="#55dfc4">200 · done</text>
+<rect x="21" y="120" width="358" height="63" rx="10" fill="#203652"/>
+<text x="36" y="145">New connection 0.5 s after signal</text>
+<text x="36" y="168" fill="#ffca72">↳ ConnectionRefusedError</text>
+<path d="M21 203H379" stroke="#415572"/>
+<text x="120" y="235" fill="#ffca72">SIGKILL</text>
+<path d="M101 237l18 18m0 -18l-18 18" stroke="#ff9486" stroke-width="5"/>
+<text x="22" y="299" fill="#ffad9f">Active connection lost · RemoteDisconnected</text>
+</g></svg>
