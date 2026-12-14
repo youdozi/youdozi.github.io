@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {serializeJsonLd,articleMetadata,alternateLocales} from '../src/lib/page-metadata.ts';
+import {checkDescriptions} from './check-post-descriptions.mjs';
 
 test('JSON-LD round-trips special text without raw HTML opening delimiters or double escaping',()=>{
   const graph=[{headline:'Literal <tag> & "quote" </script><script>alert(1)</script>',description:'한글 日本語 简体 français русский \\u003c \u2028 \u2029'}];
@@ -22,4 +23,31 @@ test('social alternate locales use actual counterparts and exclude self and dupl
   assert.deepEqual(alternateLocales('en',[{language:'en'},{language:'ko'},{language:'ko'}]),['ko_KR']);
   assert.deepEqual(alternateLocales('ko',[{language:'ko'}]),[]);
   assert.deepEqual(alternateLocales('fr',[{language:'en'},{language:'fr'},{language:'zh-CN'}]),['en_US','zh_CN']);
+});
+
+test('new posts require a specific description and detect normalized same-language copies', () => {
+  const english = {kind: 'post', language: 'en', title: 'Transaction retries', tags: ['PostgreSQL']};
+  const articles = new Map([
+    ['existing', {...english, routeSlug: 'existing', description: 'Old description'}],
+    ['localized', {...english, language: 'fr', routeSlug: 'localized', description: 'PostgreSQL keeps both rows locked.'}],
+    ['good', {...english, routeSlug: 'good', description: 'PostgreSQL keeps both rows locked.'}],
+    ['duplicate', {...english, routeSlug: 'duplicate', description: 'ＰostgreSQL  keeps — a lock.'}],
+    ['missing', {...english, routeSlug: 'missing', description: '  '}],
+    ['title', {...english, routeSlug: 'title', description: 'Transaction retries!'}],
+    ['generic', {...english, routeSlug: 'generic', description: 'Learn how it works with a practical example.'}],
+    ['japanese', {kind: 'post', language: 'ja', routeSlug: 'japanese', title: '仮想スレッドの上限',
+      description: '仮想スレッドでデータベースへの同時接続を制御する。'}],
+    ['digest', {...english, kind: 'digest'}],
+    ['example', {...english, reviewStatus: 'example'}],
+    ['archive', {...english, routeSlug: 'archive'}],
+  ]);
+  const added = new Set(['good', 'duplicate', 'missing', 'title', 'generic', 'japanese', 'digest', 'example']);
+  const result = checkDescriptions(articles, added, {'/en/posts/existing/': 'PostgreSQL keeps a lock'});
+  assert.equal(result.checked, 6);
+  assert.deepEqual(result.errors, [
+    'duplicate: description duplicates existing',
+    'missing: add a description that summarizes this post',
+    'title: description repeats the title',
+  ]);
+  assert.deepEqual(result.warnings, ["generic: review whether the description identifies the post's specific topic"]);
 });

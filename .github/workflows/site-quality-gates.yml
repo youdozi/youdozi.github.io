@@ -64,6 +64,14 @@ jobs:
         with:
           python-version: '3.11'
       - run: npm ci
+      - name: Check new ordinary post descriptions
+        env:
+          DESCRIPTION_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git cat-file -e "${DESCRIPTION_BASE}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$DESCRIPTION_BASE"
+          fi
+          node scripts/check-post-descriptions.mjs "$DESCRIPTION_BASE"
       - name: Python collection and bilingual evidence tests
         run: npm run test:python
       - name: Verify local browser checks block Analytics collection
