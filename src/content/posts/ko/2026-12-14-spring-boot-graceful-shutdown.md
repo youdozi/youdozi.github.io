@@ -12,12 +12,12 @@
   ],
   "tags": [
     "spring-boot",
-    "http",
-    "deployment",
+    "tomcat",
+    "graceful-shutdown",
     "kubernetes"
   ],
   "reviewedAt": "2026-12-14",
-  "reviewStatus": "example",
+  "reviewStatus": "source-audited",
   "reviewScope": "JDK 21과 Spring Boot 3.5.16에서 두 종료 신호와 HTTP 응답을 확인했다. 컨테이너 종료 순서는 공식 문서로 확인했다.",
   "reviewSources": [
     "https://docs.spring.io/spring-boot/3.5/reference/web/graceful-shutdown.html",
