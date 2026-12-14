@@ -112,7 +112,9 @@ class ReaderContentTests(unittest.TestCase):
 
     def test_build_runs_gate_before_any_indexnow_submission_step(self):
         scripts = json.loads((gate.BASE/'package.json').read_text())['scripts']
-        self.assertIn('python3 -B scripts/check_reader_content.py', scripts['build'])
+        parallel = next(step for step in scripts['build'].split(' && ')
+                        if step.startswith('python3 -B scripts/check_dist_parallel.py '))
+        self.assertIn('scripts/check_reader_content.py', parallel.split()[3:])
         self.assertLess(scripts['build'].index('check_reader_content.py'), scripts['build'].index('indexnow.py'))
 
 

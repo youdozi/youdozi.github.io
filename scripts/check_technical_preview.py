@@ -101,6 +101,16 @@ def check(base, published=False):
     dist = base / 'dist'
     sitemap = {n.text for n in ET.parse(dist/'sitemap.xml').findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
     indexes, feeds, topics, paragraphs, rss_count = {}, {}, set(), 0, 0
+    # Each translation checks the same set of counterpart pages in this snapshot.
+    heads = {}
+
+    def metadata(url, source=None):
+        if url not in heads:
+            head = Metadata()
+            head.feed(source if source is not None else article_file(dist, url).read_text())
+            heads[url] = head
+        return heads[url]
+
     code_languages=Counter()
     for key in keys:
         url, record = selected[key]
@@ -119,8 +129,8 @@ def check(base, published=False):
             if [i.findtext('link') for i in items] != expected_feed: raise ValueError('Technical RSS latest 30 selection changed')
             feeds[lang] = {i.findtext('link'): i for i in items}
         html = article_file(dist, url).read_text()
-        page, body = Metadata(), TechnicalHTML()
-        page.feed(html); body.feed(html)
+        page, body = metadata(url, html), TechnicalHTML()
+        body.feed(html)
         if normalize(''.join(page.h1)) != normalize(record['title']) or page.meta.get('og:title') != [record['title']] or page.meta.get('description') != [record['description']]:
             raise ValueError('Technical visible title or description changed')
         row = indexes[lang].get(url)
@@ -154,7 +164,7 @@ def check(base, published=False):
         expected['x-default'] = SITE+f'/en/posts/{slug}/'
         for other, target in expected.items():
             if other == 'x-default': continue
-            head = Metadata(); head.feed(article_file(dist, target.removeprefix(SITE)).read_text())
+            head = metadata(target.removeprefix(SITE))
             if target not in sitemap or head.canonicals != [target] or head.noindex or head.refresh or dict(head.alternates) != expected:
                 raise ValueError('Technical counterpart missing or alternates changed')
         if 'AUTOMATED_RENDER_FIXTURE_NOT_HUMAN_APPROVAL' in html: raise ValueError('Internal approval leaked into HTML')

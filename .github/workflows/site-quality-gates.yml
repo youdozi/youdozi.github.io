@@ -17,11 +17,56 @@ concurrency:
 
 jobs:
   build:
+    name: site
     uses: ./.github/workflows/site-checks.yml
     with:
       ref: ${{ github.sha }}
       base: ${{ github.event_name != 'workflow_dispatch' && (github.event.pull_request.base.sha || github.event.before) || '' }}
       pages_artifact: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+
+  # Regression tests create temporary posts and overwrite dist. Use a separate checkout.
+  regression:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci
+      - name: Python collection and bilingual evidence tests
+        run: npm run test:python
+      - name: Migration regression tests
+        run: npm test
+      - name: Verify local browser checks block Analytics collection
+        run: npm run check:browser-isolation
+      - name: Check Astro types and content schemas
+        run: npm run check
+
+  # Keep the protected check "build / build" even when an upstream job fails.
+  required:
+    name: build / build
+    needs: [build, regression]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all applicable checks
+        env:
+          SITE: ${{ needs.build.result }}
+          REGRESSION: ${{ needs.regression.result }}
+        run: |
+          test "$SITE" = success
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test "$REGRESSION" = success
+          else
+            test "$REGRESSION" = skipped
+          fi
 
   deploy:
     needs: build

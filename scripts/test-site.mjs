@@ -747,3 +747,33 @@ test('archive schema accepts explicit legacy and stable extractor versions only'
   original.documents[0].extractorVersion = 'unknown-extractor';
   assert.equal(renewalSchema.safeParse(original).success, false);
 });
+
+test('required build fails closed and runs regression checks exactly once per fresh build', async () => {
+  const {spawnSync} = await import('node:child_process');
+  const {jobs} = YAML.parse(await readFile('.github/workflows/site-quality-gates.yml', 'utf8'));
+  const checks = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8'));
+  assert.equal(jobs.build.name, 'site');
+  assert.equal(jobs.required.name, 'build / build');
+  assert.deepEqual(jobs.required.needs, ['build', 'regression']);
+  assert.equal(jobs.required.if, 'always()');
+  assert.equal(jobs.regression.if, "github.event_name == 'pull_request'");
+  assert.equal(jobs.regression.steps[0].with.ref, jobs.build.with.ref);
+  for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check']) {
+    assert.ok(jobs.regression.steps.some(step => step.run === command && !step.if));
+    assert.equal(checks.jobs.build.steps.find(step => step.run === command).if,
+      "steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'");
+  }
+  const gate = jobs.required.steps[0];
+  assert.deepEqual(gate.env, {SITE: '${{ needs.build.result }}', REGRESSION: '${{ needs.regression.result }}'});
+  for (const event of ['pull_request', 'push']) {
+    for (const site of ['success', 'failure', 'skipped', 'cancelled']) {
+      for (const regression of ['success', 'failure', 'skipped', 'cancelled']) {
+        const result = spawnSync('bash', ['-ec', gate.run], {
+          env: {...process.env, GITHUB_EVENT_NAME: event, SITE: site, REGRESSION: regression}
+        });
+        assert.equal(result.status === 0, site === 'success' &&
+          regression === (event === 'pull_request' ? 'success' : 'skipped'));
+      }
+    }
+  }
+});

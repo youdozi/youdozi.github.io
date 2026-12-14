@@ -70,9 +70,6 @@ jobs:
         env:
           CI_BASE: ${{ inputs.base }}
         run: node scripts/ci-plan.mjs
-      - name: Python collection and bilingual evidence tests
-        if: steps.find.outputs.reuse != 'true'
-        run: npm run test:python
       - name: Verify T3 Code exercise failure and reference without an AI provider
         id: example_t3_code_workflow
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_t3_code_workflow'))
@@ -337,14 +334,17 @@ jobs:
         id: example_bucket4j_token_bucket
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_bucket4j_token_bucket'))
         run: python3 -B .pipeline/drafts/2026-11-11-bucket4j-token-bucket/check.py --jdk "$DB_SEMAPHORE_JDK21"
+      - name: Python collection and bilingual evidence tests
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
+        run: npm run test:python
       - name: Migration regression tests
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm test
       - name: Verify local browser checks block Analytics collection
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm run check:browser-isolation
       - name: Check Astro types and content schemas
-        if: steps.find.outputs.reuse != 'true'
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm run check
       - name: Build and check generated pages, assets and internal links
         if: steps.find.outputs.reuse != 'true'
@@ -352,18 +352,12 @@ jobs:
       - name: Report public technical translation coverage
         if: steps.find.outputs.reuse != 'true'
         run: npm run audit:content
-      - name: Verify mobile reading, keyboard navigation and reader script budget
+      - name: Verify reading, search, language and Analytics preferences in isolated browsers
         if: steps.find.outputs.reuse != 'true'
-        run: node scripts/check_reader_experience.mjs
-      - name: Verify multilingual search links, history, retry and input races
-        if: steps.find.outputs.reuse != 'true'
-        run: node scripts/check_search_navigation.mjs
-      - name: Verify root language selection, saved choices and explicit URLs
-        if: steps.find.outputs.reuse != 'true'
-        run: node scripts/check_language_preference.mjs
-      - name: Verify stored Analytics preferences and About page without measurement controls
-        if: steps.find.outputs.reuse != 'true'
-        run: node scripts/check_analytics_preference.mjs
+        run: >-
+          python3 -B scripts/check_dist_parallel.py
+          scripts/check_search_navigation.mjs scripts/check_language_preference.mjs
+          scripts/check_reader_experience.mjs scripts/check_analytics_preference.mjs
       - name: Render pending translations in a disposable snapshot without publication
         if: steps.find.outputs.reuse != 'true' && (steps.plan.outputs.previews == 'true')
         run: npm run check:translation-preview
@@ -391,4 +385,3 @@ jobs:
         if: inputs.pages_artifact
         with:
           path: dist
-
