@@ -88,9 +88,9 @@ test('automation creates a draft review PR and reusable validation cannot deploy
   assert.match(site.jobs.deploy.if,/github.event_name == 'push'/);
   assert.ok(site.jobs.deploy.steps.some(s=>s.uses==='actions/deploy-pages@v4'));
   const checks = YAML.parse(await readFile('.github/workflows/site-checks.yml','utf8'));
-  assert.deepEqual(Object.keys(checks.jobs),['build']);
+  assert.deepEqual(checks.jobs.build.needs,['site','regression']);
   assert.deepEqual(checks.permissions,{contents:'read'});
-  assert.equal(checks.jobs.build.steps[0].with.ref,'${{ inputs.ref }}');
+  assert.equal(checks.jobs.site.steps[0].with.ref,'${{ inputs.ref }}');
   assert.equal(checks.on.workflow_call.inputs.pages_artifact.default,false);
 
 });
@@ -102,7 +102,7 @@ test('HTTP client cache is seeded only on main and never replaces the published 
   assert.equal(seed.jobs.warm.if, "github.ref == 'refs/heads/main'");
   assert.deepEqual(seed.permissions, {contents: 'read'});
   const writer = seed.jobs.warm.steps.find(step => step.id === 'modules');
-  const steps = checks.jobs.build.steps;
+  const steps = checks.jobs.site.steps;
   const restore = steps.find(step => step.id === 'http_client_modules');
   const check = steps.find(step => step.id === 'example_http_client_comparison');
   assert.equal(writer.uses, 'actions/cache@v4');
@@ -746,4 +746,30 @@ test('archive schema accepts explicit legacy and stable extractor versions only'
   }
   original.documents[0].extractorVersion = 'unknown-extractor';
   assert.equal(renewalSchema.safeParse(original).success, false);
+});
+
+test('required build fails closed and runs regression checks exactly once per fresh build', async () => {
+  const {spawnSync} = await import('node:child_process');
+  const {jobs} = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8'));
+  assert.equal(jobs.build.if, 'always()');
+  assert.equal(jobs.regression.if, "github.event_name == 'pull_request'");
+  assert.equal(jobs.regression.steps[0].with.ref, jobs.site.steps[0].with.ref);
+  for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check']) {
+    assert.ok(jobs.regression.steps.some(step => step.run === command && !step.if));
+    assert.equal(jobs.site.steps.find(step => step.run === command).if,
+      "steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'");
+  }
+  const gate = jobs.build.steps[0];
+  assert.deepEqual(gate.env, {SITE: '${{ needs.site.result }}', REGRESSION: '${{ needs.regression.result }}'});
+  for (const event of ['pull_request', 'push']) {
+    for (const site of ['success', 'failure', 'skipped', 'cancelled']) {
+      for (const regression of ['success', 'failure', 'skipped', 'cancelled']) {
+        const result = spawnSync('bash', ['-ec', gate.run], {
+          env: {...process.env, GITHUB_EVENT_NAME: event, SITE: site, REGRESSION: regression}
+        });
+        assert.equal(result.status === 0, site === 'success' &&
+          regression === (event === 'pull_request' ? 'success' : 'skipped'));
+      }
+    }
+  }
 });

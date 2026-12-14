@@ -145,3 +145,25 @@ test('site-only registry contains existing articles and their referenced local d
     assert.ok(bodies.some(body => body.includes(`](/${path})`)), path);
   }
 });
+
+test('daily editions skip unrelated runtimes without hiding mixed changes', () => {
+  const dates = ['05-27','05-28','05-30','06-01','06-14','06-15','06-17']
+    .map(date => `src/content/posts/ko/digest-2026-${date}.md`);
+  const result = plan(dates);
+  assert.equal(result.full, false);
+  assert.equal(result.previews, false);
+  assert.deepEqual(result.steps, []);
+  assert.equal(plan([...dates, 'scripts/check_site.py']).full, true);
+  assert.equal(plan([...dates, 'src/layouts/Base.astro']).previews, true);
+  assert.equal(plan(['src/content/posts/ko/digest-2026-05-27-unknown.md']).full, true);
+  assert.ok(plan([...dates, 'src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md']).steps.includes(mvc.id));
+});
+
+test('source-audited prose takes the site path, unregistered code still runs all checks', () => {
+  const prose = 'src/content/posts/ko/2026-12-12-meta-muse-korea-launch.md';
+  const example = 'src/content/posts/ko/2026-12-12-atlas-code-visualization.md';
+  assert.equal(plan([prose]).full, false);
+  assert.deepEqual(plan([prose]).steps, []);
+  assert.equal(plan([prose, example]).full, true);
+  assert.equal(plan([prose, 'src/content/posts/ko/2026-12-12-deleted.md']).full, true);
+});

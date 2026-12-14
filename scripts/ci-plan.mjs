@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import YAML from 'yaml';
 
 const workflow = YAML.parse(readFileSync('.github/workflows/site-checks.yml', 'utf8'));
-const steps = workflow.jobs.build.steps;
+const steps = workflow.jobs.site.steps;
 const packageScripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
 const keys = text => [...text.matchAll(/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/g)].map(match => match[0]);
 
@@ -40,6 +40,19 @@ export function inventory() {
   return checks;
 }
 
+function auditedProse(file, key) {
+  if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(key)) return false;
+  try {
+    const source = readFileSync(file, 'utf8');
+    const parts = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+    if (!parts || /^\s*(?:```|~~~)|<pre\b|<code\b/im.test(parts[2])) return false;
+    const meta = YAML.parse(parts[1]);
+    return meta.kind === 'post' && meta.translationKey === key && meta.reviewStatus === 'source-audited';
+  } catch {
+    return false;
+  }
+}
+
 export function plan(files, checks = inventory()) {
   const siteOnly = new Set(JSON.parse(readFileSync('content/ci/site-only-files.json', 'utf8')));
   const all = steps.map(step => step.id).filter(id => id?.startsWith('runtime_') || id?.startsWith('example_') || id === 'boot_gradle');
@@ -55,7 +68,10 @@ export function plan(files, checks = inventory()) {
     if (article || draft) {
       const key = article ? article[2] : draft[1];
       const matches = checks.filter(check => check.keys.has(key));
-      if (!matches.length && !siteOnly.has(file)) return full(`No registered runtime for ${key}`);
+      const dailyDigest = /^src\/content\/posts\/(?:ko|en)\/digest-\d{4}-\d{2}-\d{2}\.md$/.test(file);
+      if (!matches.length && !dailyDigest && !siteOnly.has(file) && !(article && auditedProse(file, key))) {
+        return full(`No registered runtime for ${key}`);
+      }
       for (const check of matches) for (const id of [check.id, ...check.dependencies]) selected.add(id);
       continue;
     }
@@ -80,7 +96,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     try {
       try { execFileSync('git', ['cat-file', '-e', `${base}^{commit}`], {stdio: 'ignore'}); }
       catch { execFileSync('git', ['fetch', '--no-tags', '--depth=1', 'origin', base], {stdio: 'ignore'}); }
-      files = execFileSync('git', ['diff', '--name-only', '-z', base, 'HEAD'], {encoding: 'utf8'}).split('\0').filter(Boolean);
+      files = execFileSync('git', ['diff', '--no-renames', '--name-only', '-z', base, 'HEAD'], {encoding: 'utf8'}).split('\0').filter(Boolean);
     } catch { /* An incomplete diff must select the complete suite. */ }
   }
   const result = plan(files);
