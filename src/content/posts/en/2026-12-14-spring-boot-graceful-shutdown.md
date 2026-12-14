@@ -12,8 +12,8 @@
   ],
   "tags": [
     "spring-boot",
-    "tomcat",
-    "graceful-shutdown",
+    "http",
+    "deployment",
     "kubernetes"
   ],
   "reviewedAt": "2026-12-14",
