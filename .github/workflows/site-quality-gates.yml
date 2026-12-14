@@ -26,6 +26,10 @@ jobs:
 
   # Regression tests create temporary posts and overwrite dist. Use a separate checkout.
   regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['1/2', '2/2']
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
@@ -41,6 +45,8 @@ jobs:
           python-version: '3.11'
       - run: npm ci
       - name: Migration regression tests
+        env:
+          NODE_OPTIONS: --test-shard=${{ matrix.shard }}
         run: npm test
 
   source:
@@ -149,12 +155,14 @@ jobs:
               ;;
             content)
               python3 -B scripts/check_dist_parallel.py scripts/check_listing_metadata.py scripts/check_learning_paths.py scripts/check_reader_content.py scripts/check_article_images.py
-              python3 -B scripts/check_technical_preview.py --published
               ;;
             archives)
+              python3 -B scripts/check_technical_preview.py --published &
+              translations=$!
               python3 -B scripts/build_example_archives.py --check-dist dist
               python3 -B scripts/indexnow.py
               python3 -B scripts/content_maintenance.py
+              wait "$translations"
               ;;
             search)
               python3 -B scripts/check_dist_parallel.py scripts/check_search_navigation.mjs scripts/check_reader_experience.mjs

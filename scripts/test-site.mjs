@@ -780,6 +780,9 @@ test('required build fails closed and runs regression checks exactly once per fr
   }
   const local = JSON.parse(await readFile('package.json', 'utf8')).scripts;
   assert.ok(local.check.startsWith('npm run check:digests &&'));
+  assert.deepEqual(jobs.regression.strategy.matrix.shard, ['1/2','2/2']);
+  assert.equal(jobs.regression.steps.find(step => step.run === 'npm test').env.NODE_OPTIONS,
+    '--test-shard=${{ matrix.shard }}');
   const sourceCommands = jobs.source.steps.map(step => step.run);
   const prepare = sourceCommands.indexOf('node scripts/prepare-public.mjs');
   assert.ok(prepare >= 0 && prepare < sourceCommands.indexOf('npm run check'));
@@ -832,6 +835,12 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
     .filter(path => !path.endsWith('check_dist_parallel.py')).sort();
   assert.deepEqual(files(commands), files([scripts.build.split('astro build && ')[1],scripts['audit:content'],browser.run].join(' ')));
   assert.ok(commands.includes('check_technical_preview.py --published'));
+  const {spawnSync} = await import('node:child_process');
+  for (const fail of ['check_technical_preview','build_example_archives','indexnow','content_maintenance','none']) {
+    const script = 'python3(){ [[ "$*" != *"$FAIL"* ]]; }\n' + commands;
+    const result = spawnSync('bash', ['-ec', script], {env:{...process.env, GROUP:'archives', FAIL:fail}});
+    assert.equal(result.status === 0, fail === 'none', fail);
+  }
   assert.ok(commands.includes('build_example_archives.py --check-dist dist'));
   assert.ok(!commands.includes('--submit'));
 });
