@@ -6,7 +6,7 @@ kind: "post"
 categories: ["springboot"]
 tags: ["springboot", "webclient", "test", "reactor"]
 publishedAt: "2026-10-30T13:00:04.233793+00:00"
-updatedAt: "2026-12-13T04:41:28+00:00"
+updatedAt: "2026-12-14T14:39:23+00:00"
 title: "Test WebClient Timeouts and Bounded Retries with Reactor"
 description: "Separate connection, response, per-attempt and total timeouts. Test a GET policy that retries only HTTP 503 twice, using local HTTP and Reactor virtual time."
 reviewedAt: "2026-10-30"
@@ -291,6 +291,8 @@ The local reproduction used JDK 17.0.8.1 and Gradle 8.4. All nine tests passed. 
 | 400 ms attempt, 200 ms delay, 400 ms attempt | Each attempt fits 500 ms; success and completion checked after advancing virtual time by 1 s |
 
 These checks do not reproduce TCP connection-establishment timeout, DNS failure, TLS negotiation, pool exhaustion, redirects or distributed side effects. The connection limit is configured, not experimentally validated here. OS scheduling can affect real elapsed time; the tests assert error types and request counts, not exact wall-clock milliseconds. For status, media type and JSON handling, continue with the [WebClient response-contract example](/en/posts/2023-09-19-springboot-test-webclient/).
+
+If you’re choosing an HTTP client, the [RestClient and WebClient comparison](/en/posts/2026-10-31-webclient-restclient-comparison/) shows when each client starts a request and how default `retrieve()` handling surfaces 404 and 503. In the comparison, subscribing twice to the same WebClient `Mono` sends two requests. If a retry test counts more requests than expected, check whether the caller subscribed separately as well.
 
 ## If the test fails
 
