@@ -28,7 +28,7 @@ const common = {
   en: { extra: 'More articles', home: 'Home', categories: 'Categories' },
   ko: { extra: '다른 글', home: '홈', categories: '카테고리' },
 };
-const crossCategoryKeys: Partial<Record<string, readonly string[]>> = {
+export const crossCategoryKeys: Partial<Record<string, readonly string[]>> = {
   postgresql: [...postgresQueueKeys,'2026-11-29-spring-postgres-rollback'],
   jekyll: ['2026-04-07-ruby-rbenv-jekyll-build-troubleshooting'],
   jdk: ['2026-11-03-jdk-gc-evolution','2026-11-01-webflux-coroutines-mvc-virtual-threads','2026-10-31-failure-fallback','2026-11-02-grafana-lgtm-log-trace'],

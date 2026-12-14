@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import YAML from 'yaml';
+import { crossCategoryKeys } from '../src/lib/technical-guides.ts';
+import { readArticle } from './technical-publication.mjs';
 import { createHash } from 'node:crypto';
 import { convertPost } from './migrate-jekyll.mjs';
 
@@ -146,7 +148,7 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     await writeFile(metadataFixture,'---\n'+YAML.stringify({
       title:metadataTitle,description:'Literal <summary> & "quotes"',language:'en',
       translationKey:'metadata-regression-fixture',routeSlug:'2000-01-02-metadata-fixture',kind:'post',
-      publishedAt:'2000-01-02T00:00:00Z',updatedAt:'2000-01-03T00:00:00Z',categories:[],tags:[],
+      publishedAt:'2000-01-02T00:00:00Z',updatedAt:'2000-01-03T00:00:00Z',categories:['springboot'],tags:[],
     })+'---\nTemporary metadata test text.\n',{flag:'wx'});
     metadataCreated=true;
     const records=[],missing=[];
@@ -349,23 +351,37 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     assert.ok(graph.some(item=>item['@type']==='BreadcrumbList'));
 
 
-    // Check emitted paths rather than assuming the registry is rendered correctly.
-    const guideCounts=[['coding-test',10],['jdk',13],['springboot',27],['postgresql',3],['linux',5],['util',9],['automation',2],['jenkins',2],['jekyll',2],['security',13],['tips',20,19]];
+    // Derive membership from source, independently of the rendered guide and its JSON-LD.
+    const guideTerms=['coding-test','jdk','springboot','postgresql','linux','util','automation','jenkins','jekyll','security','tips'];
     for(const lang of ['en','ko']){
+      const posts=[];
+      const root=`src/content/posts/${lang}`;
+      for(const file of await readdir(root,{recursive:true})){
+        if(!file.endsWith('.md'))continue;
+        const {data}=readArticle(await readFile(`${root}/${file}`,'utf8'));
+        assert.equal(data.language,lang,file);
+        if(data.kind==='post' && data.reviewStatus!=='example' && Date.parse(data.publishedAt)<=Date.now())posts.push(data);
+      }
       const hubPath=`/${lang}/guides/`;
       const hub=await readFile(`dist${hubPath}index.html`,'utf8');
       const hubData=JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       const hubList=hubData.find(x=>x['@type']==='ItemList');
-      assert.deepEqual(hubList.itemListElement.map(x=>x.url),guideCounts.map(([term])=>`https://youdozi.github.io/${lang}/categories/${term}/`));
-      assert.equal(hubList.numberOfItems,guideCounts.length);
+      assert.deepEqual(hubList.itemListElement.map(x=>x.url),guideTerms.map(term=>`https://youdozi.github.io/${lang}/categories/${term}/`));
+      assert.equal(hubList.numberOfItems,guideTerms.length);
       assert.ok(!hubData.some(x=>x['@type']==='BlogPosting'));
-      for(const [term,count,koreanCount=count] of guideCounts){
+      for(const term of guideTerms){
         const path=`/${lang}/categories/${term}/`;
         const html=await readFile(`dist${path}index.html`,'utf8');
         const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
         const collection=data.find(x=>x['@type']==='CollectionPage');
         const list=data.find(x=>x['@type']==='ItemList');
-        assert.equal(list.numberOfItems,lang==='ko'?koreanCount:count);assert.equal(collection.inLanguage,lang);
+        const expected=posts
+          .filter(post=>post.categories?.includes(term) || crossCategoryKeys[term]?.includes(post.translationKey))
+          .map(post=>`https://youdozi.github.io/${lang}/posts/${post.routeSlug}/`);
+        assert.ok(expected.length>0,path);
+        assert.equal(list.numberOfItems,expected.length,path);
+        assert.deepEqual(list.itemListElement.map(item=>item.url).sort(),expected.sort(),path);
+        assert.equal(collection.inLanguage,lang);
         const groups=html.match(/<div class="algorithm-groups"[^>]*>([\s\S]*?)<\/div>/)[1];
         const extras=html.match(/<section class="algorithm-extras"[^>]*>([\s\S]*?)<\/section>/)?.[1]||'';
         const visible=[...groups.matchAll(/href="([^"]+)"/g),
