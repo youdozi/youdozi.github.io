@@ -1,5 +1,5 @@
 ---
-updatedAt: "2026-12-14T00:33:35Z"
+{"updatedAt": "2026-12-14T00:33:35Z"}
 ---
 
 ## Quand le modèle est disponible mais que le résultat déçoit

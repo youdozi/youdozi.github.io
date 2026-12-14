@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from datetime import datetime
 
-from technical_publications import feed_date, localized_post_records, technical_records
+from technical_publications import digest_feed_record, feed_date, localized_post_records, technical_records
 from check_metadata import Metadata
 from check_reader_content import normalize, article_file
 from check_seo import SITE, LANGUAGES
@@ -97,7 +97,7 @@ def check(base, published=False):
     for path in (base/'src/content/translations').glob('*.json'):
         news = json.loads(path.read_text())
         source = json.loads((base/f"src/content/renewals/{news['renewalId']}.json").read_text())
-        inventory[f"/{news['language']}/digest/{source['slug']}/"] = news
+        inventory[f"/{news['language']}/digest/{source['slug']}/"] = digest_feed_record(base, source['slug'], news)
     dist = base / 'dist'
     sitemap = {n.text for n in ET.parse(dist/'sitemap.xml').findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
     indexes, feeds, topics, paragraphs, rss_count = {}, {}, set(), 0, 0

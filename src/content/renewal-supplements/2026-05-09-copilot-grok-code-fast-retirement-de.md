@@ -1,5 +1,5 @@
 ---
-updatedAt: "2026-12-14T00:33:35Z"
+{"updatedAt": "2026-12-14T00:33:35Z"}
 ---
 
 ## Zwei Einträge für denselben Modellnamen

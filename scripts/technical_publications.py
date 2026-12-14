@@ -29,6 +29,14 @@ def localized_post_records(base, languages):
     return records
 
 
+def digest_feed_record(base, slug, record):
+    path = base / 'src/content/renewal-supplements' / f"{slug}-{record['language']}.md"
+    if not path.is_file():
+        return record
+    metadata = json.loads(path.read_text().split('---\n', 2)[1])
+    return {**record, 'updatedAt': metadata['updatedAt']}
+
+
 def feed_date(record):
     date = datetime.fromisoformat((record.get('updatedAt') or record['publishedAt']).replace('Z', '+00:00'))
     return date if date.tzinfo else date.replace(tzinfo=timezone.utc)
