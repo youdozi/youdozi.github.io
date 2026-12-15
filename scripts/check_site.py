@@ -38,6 +38,14 @@ class Page(HTMLParser):
 
 def main():
     errors = []
+    favicon = ROOT / 'favicon.ico'
+    if not favicon.is_file():
+        errors.append('missing root favicon.ico')
+    else:
+        with favicon.open('rb') as icon:
+            header = icon.read(6)
+        if len(header) != 6 or header[:4] != b'\x00\x00\x01\x00' or header[4:] == b'\x00\x00':
+            errors.append('favicon.ico: expected an ICO header with at least one image')
     expected_languages = {'en', 'ko'} | {json.loads(p.read_text())['language'] for p in Path('src/content/translations').glob('*.json')}
     expected_languages.update(record['language'] for record in technical_records(Path('.')).values())
     for lang in LANGUAGES:
