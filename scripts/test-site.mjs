@@ -251,7 +251,8 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.ok(search.includes('aria-controls="results"'));
       assert.ok(search.includes('data-loading='));assert.ok(search.includes('data-count='));
       assert.match(search,/<button[^>]*id="search-retry"[^>]*hidden/);
-      assert.ok(search.includes('<noscript>'));
+      const fallback=search.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+      assert.ok(fallback?.includes(`href="/${lang}/archive/"`));
       assert.ok(!sitemap.includes(`<loc>https://youdozi.github.io/${lang}/search/</loc>`));
     }
     const postLanguages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
@@ -276,7 +277,12 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
     assert.ok(!reviewShell.includes('Literal {{ 7 | times: 7 }}'));
     assert.ok(!reviewShell.includes('utteranc.es'));
 
-    for(const lang of ['en','ko']) {
+    const correctionCopy={
+      en:/article URL and what should be corrected.*Issues are public.*personal information and secrets/s,
+      ko:/글 URL과 고칠 부분.*공개.*개인정보나 API 키/s,
+      hi:/लेख का URL.*इश्यू सार्वजनिक होते हैं.*निजी जानकारी या API कुंजी/s,
+    };
+    for(const [lang,copy] of Object.entries(correctionCopy)) {
       const path=`/${lang}/about/`;const profile=await readFile(`dist${path}index.html`,'utf8');
       const schema=JSON.parse(profile.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       const data=schema.find(x=>x['@type']==='ProfilePage');
@@ -286,14 +292,13 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       assert.ok(!schema.some(x=>x['@type']==='BlogPosting'));
       const corrections=profile.match(/<section\b[^>]*\bid="corrections"[^>]*>([\s\S]*?)<\/section>/)?.[1];
       assert.ok(corrections?.includes('href="https://github.com/youdozi/youdozi.github.io/issues"'));
-      assert.match(corrections,lang==='ko'?/글 URL과 고칠 부분.*공개.*개인정보나 API 키/:/article URL and what should be corrected.*Issues are public.*personal information and secrets/s);
+      assert.match(corrections,copy);
       const sample=await readFile(`dist/${lang}/posts/2023-09-19-springboot-test-webclient/index.html`,'utf8');
       assert.ok(sample.includes(`href="${path}" rel="author"`));
       const articleSchema=JSON.parse(sample.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       const author=articleSchema.find(x=>x['@type']==='BlogPosting').author;
       assert.deepEqual(author,data.mainEntity);
     }
-    assert.ok(!(await readFile('dist/hi/about/index.html','utf8')).includes('id="corrections"'));
     for(const lang of ['ja','zh-CN','de','fr','ru','es']){
       const home=await readFile(`dist/${lang}/index.html`,'utf8');
       assert.ok(home.includes('href="/en/about/" lang="en"'));
