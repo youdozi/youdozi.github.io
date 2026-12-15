@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "formatVersion": 3,
+  "batchId": "technical-382",
+  "state": "awaiting-publication-approval",
+  "approval": null,
+  "baseCommit": "7f9440777c7c7e989b7d432b2c052536d7571681",
+  "sourceLanguage": "en",
+  "languages": [
+    "ja",
+    "zh-CN",
+    "de",
+    "fr",
+    "es",
+    "ru",
+    "hi"
+  ],
+  "review": {
+    "method": "Self-review against the English and Korean editions from PR #382, with code and diagram geometry preserved.",
+    "independentReviewer": false,
+    "humanOrNativeSpeakerReview": false,
+    "newExternalFactVerification": false,
+    "reports": []
+  },
+  "editions": [
+    {
+      "key": "ja-2026-12-15-llmfit-local-model-selection",
+      "language": "ja",
+      "translationKey": "2026-12-15-llmfit-local-model-selection",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "e1213fc1707e6b67c211f47e798b8ddbc35016dce2a9b8b3253d74a8a8ec44a0"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/ja/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "cbf7247d93c73c9fd375726e935a5c1cd7c954e4a1d7509c53d43d29014d38f3"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/ja/2026-12-15-llmfit-local-model-selection.svg",
+        "sha256": "6c75fd440784d9cba362b3179bcd972d2ce8ec23d63d609a784fff90de9a9df0"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/llmfit-selection-en.svg",
+        "sha256": "3b67bba39e21bbff7f9388594d1f7f3cb5debfbcf85b4a35cac3c4e394e3353a"
+      }
+    },
+    {
+      "key": "zh-CN-2026-12-15-llmfit-local-model-selection",
+      "language": "zh-CN",
+      "translationKey": "2026-12-15-llmfit-local-model-selection",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "e1213fc1707e6b67c211f47e798b8ddbc35016dce2a9b8b3253d74a8a8ec44a0"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/zh-CN/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "073b44046f89a766c35c8363e0ea06d478bf385998834b02a786df50fc389c06"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/zh-CN/2026-12-15-llmfit-local-model-selection.svg",
+        "sha256": "736979117e507bf6ed7757a70e066030631eef0e0c7d788eef7075259c9be29a"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/llmfit-selection-en.svg",
+        "sha256": "3b67bba39e21bbff7f9388594d1f7f3cb5debfbcf85b4a35cac3c4e394e3353a"
+      }
+    },
+    {
+      "key": "de-2026-12-15-llmfit-local-model-selection",
+      "language": "de",
+      "translationKey": "2026-12-15-llmfit-local-model-selection",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "e1213fc1707e6b67c211f47e798b8ddbc35016dce2a9b8b3253d74a8a8ec44a0"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/de/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "5799f24e672645b49518dd03363db5e75d29c66b23fc5b64af40eeec50b28026"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/de/2026-12-15-llmfit-local-model-selection.svg",
+        "sha256": "28f16270669e66d57738a41bd8f82148b712ae53ed51fb8cdc1938795a3180e1"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/llmfit-selection-en.svg",
+        "sha256": "3b67bba39e21bbff7f9388594d1f7f3cb5debfbcf85b4a35cac3c4e394e3353a"
+      }
+    },
+    {
+      "key": "fr-2026-12-15-llmfit-local-model-selection",
+      "language": "fr",
+      "translationKey": "2026-12-15-llmfit-local-model-selection",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "e1213fc1707e6b67c211f47e798b8ddbc35016dce2a9b8b3253d74a8a8ec44a0"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/fr/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "d7f08ee85ee9a2017e5004f17fd16e495f0a5573e916095ee1776ff60a0838d4"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/fr/2026-12-15-llmfit-local-model-selection.svg",
+        "sha256": "a9fb7271155df51e2581211cf2ba85c1f5bd5e2eedc2dab0621a9906d7506269"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/llmfit-selection-en.svg",
+        "sha256": "3b67bba39e21bbff7f9388594d1f7f3cb5debfbcf85b4a35cac3c4e394e3353a"
+      }
+    },
+    {
+      "key": "es-2026-12-15-llmfit-local-model-selection",
+      "language": "es",
+      "translationKey": "2026-12-15-llmfit-local-model-selection",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "e1213fc1707e6b67c211f47e798b8ddbc35016dce2a9b8b3253d74a8a8ec44a0"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/es/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "6f7eb5f57c635449d0358680ae5e6b8aacdbe1a0b6b8b451c2fce599933ae63f"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/es/2026-12-15-llmfit-local-model-selection.svg",
+        "sha256": "42e2af86b8b8d617aa6613a4a38723b2184889a49f01dfada50f840b5ce770dd"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/llmfit-selection-en.svg",
+        "sha256": "3b67bba39e21bbff7f9388594d1f7f3cb5debfbcf85b4a35cac3c4e394e3353a"
+      }
+    },
+    {
+      "key": "ru-2026-12-15-llmfit-local-model-selection",
+      "language": "ru",
+      "translationKey": "2026-12-15-llmfit-local-model-selection",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "e1213fc1707e6b67c211f47e798b8ddbc35016dce2a9b8b3253d74a8a8ec44a0"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/ru/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "f6ba881ba8baeec677da8020ded19515076a57c763c966b9f680fe4c2488a533"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/ru/2026-12-15-llmfit-local-model-selection.svg",
+        "sha256": "8e28377503d596e3dce134a7d2ff42b3a4f76fe9d477721ddcdf45e305f18cde"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/llmfit-selection-en.svg",
+        "sha256": "3b67bba39e21bbff7f9388594d1f7f3cb5debfbcf85b4a35cac3c4e394e3353a"
+      }
+    },
+    {
+      "key": "hi-2026-12-15-llmfit-local-model-selection",
+      "language": "hi",
+      "translationKey": "2026-12-15-llmfit-local-model-selection",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "e1213fc1707e6b67c211f47e798b8ddbc35016dce2a9b8b3253d74a8a8ec44a0"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/hi/2026-12-15-llmfit-local-model-selection.md",
+        "sha256": "1e5a51ebfd1998376fc3f9e7d82403afab484c88a4643b4a187b99c079dbbc01"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/hi/2026-12-15-llmfit-local-model-selection.svg",
+        "sha256": "02bcb129bc7a28a2138f7b7f6efc2fd4c2086b945aa2a306b04ffce0a2134fe9"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/llmfit-selection-en.svg",
+        "sha256": "3b67bba39e21bbff7f9388594d1f7f3cb5debfbcf85b4a35cac3c4e394e3353a"
+      }
+    },
+    {
+      "key": "ja-2026-12-15-magnitude-moe-inference",
+      "language": "ja",
+      "translationKey": "2026-12-15-magnitude-moe-inference",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "7724bc43823f3f602ad10b1b5304f9417df70e6a7a2d88c09f5cd362b29f4050"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/ja/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "6f6e8d03113ed5e1fc13b94a9f2f4ed3314bd8033fdf9ac13d1f754304e01248"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/ja/2026-12-15-magnitude-moe-inference.svg",
+        "sha256": "584103bf1f60671881203386ef1d2af8bb1db37ce5654945735140c974100195"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/magnitude-moe-tiers-en.svg",
+        "sha256": "2b0f172727ad034ecf3dd44d0705bc968e4ec3eaab44b166d89e14a767fef9c6"
+      }
+    },
+    {
+      "key": "zh-CN-2026-12-15-magnitude-moe-inference",
+      "language": "zh-CN",
+      "translationKey": "2026-12-15-magnitude-moe-inference",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "7724bc43823f3f602ad10b1b5304f9417df70e6a7a2d88c09f5cd362b29f4050"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/zh-CN/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "1429144114133020ee09fbeffbc777b1e59caab09965ee0a06e3a9ce7af60180"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/zh-CN/2026-12-15-magnitude-moe-inference.svg",
+        "sha256": "e0b97ca8e4a9f297cfd1fd436581d52e9e3308c6b44aebee8ca5e2ff08d66da7"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/magnitude-moe-tiers-en.svg",
+        "sha256": "2b0f172727ad034ecf3dd44d0705bc968e4ec3eaab44b166d89e14a767fef9c6"
+      }
+    },
+    {
+      "key": "de-2026-12-15-magnitude-moe-inference",
+      "language": "de",
+      "translationKey": "2026-12-15-magnitude-moe-inference",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "7724bc43823f3f602ad10b1b5304f9417df70e6a7a2d88c09f5cd362b29f4050"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/de/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "a064d28ec0f0398f4d6e8de49b68949f52990484ba5265fa51afb1c42de3f997"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/de/2026-12-15-magnitude-moe-inference.svg",
+        "sha256": "42af09fe8dd62061efd03a0ea2e5a0864c79e65dc70dad74aede94c9268883b9"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/magnitude-moe-tiers-en.svg",
+        "sha256": "2b0f172727ad034ecf3dd44d0705bc968e4ec3eaab44b166d89e14a767fef9c6"
+      }
+    },
+    {
+      "key": "fr-2026-12-15-magnitude-moe-inference",
+      "language": "fr",
+      "translationKey": "2026-12-15-magnitude-moe-inference",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "7724bc43823f3f602ad10b1b5304f9417df70e6a7a2d88c09f5cd362b29f4050"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/fr/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "9ad82f93694675b6e142f4d12e31a9b809b80924e55c3f9a8eb9e33d4731d6da"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/fr/2026-12-15-magnitude-moe-inference.svg",
+        "sha256": "a304b2b0c8f68f261cbfba00123b787e7e238948188135345a28967fc8d59b5e"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/magnitude-moe-tiers-en.svg",
+        "sha256": "2b0f172727ad034ecf3dd44d0705bc968e4ec3eaab44b166d89e14a767fef9c6"
+      }
+    },
+    {
+      "key": "es-2026-12-15-magnitude-moe-inference",
+      "language": "es",
+      "translationKey": "2026-12-15-magnitude-moe-inference",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "7724bc43823f3f602ad10b1b5304f9417df70e6a7a2d88c09f5cd362b29f4050"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/es/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "b83ffb687e87f80161e30bcdf608dec6e4568427640bfc27172f6c0471a31f06"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/es/2026-12-15-magnitude-moe-inference.svg",
+        "sha256": "9871efa9a4befb53eea902e448c4b4ca99c2297475084037fa6c012271548ae3"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/magnitude-moe-tiers-en.svg",
+        "sha256": "2b0f172727ad034ecf3dd44d0705bc968e4ec3eaab44b166d89e14a767fef9c6"
+      }
+    },
+    {
+      "key": "ru-2026-12-15-magnitude-moe-inference",
+      "language": "ru",
+      "translationKey": "2026-12-15-magnitude-moe-inference",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "7724bc43823f3f602ad10b1b5304f9417df70e6a7a2d88c09f5cd362b29f4050"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/ru/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "9bde93f5b8d4ff26fb6610d6bfa722bd304b9d69a9654eef8c5ec22bc368b677"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/ru/2026-12-15-magnitude-moe-inference.svg",
+        "sha256": "07f7a73d1934c8ae2674dac3218f47573592e764219f72737002e094bd5f8937"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/magnitude-moe-tiers-en.svg",
+        "sha256": "2b0f172727ad034ecf3dd44d0705bc968e4ec3eaab44b166d89e14a767fef9c6"
+      }
+    },
+    {
+      "key": "hi-2026-12-15-magnitude-moe-inference",
+      "language": "hi",
+      "translationKey": "2026-12-15-magnitude-moe-inference",
+      "source": {
+        "path": "src/content/posts/en/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "7724bc43823f3f602ad10b1b5304f9417df70e6a7a2d88c09f5cd362b29f4050"
+      },
+      "draft": {
+        "path": ".pipeline/technical-translations/batch-382/hi/2026-12-15-magnitude-moe-inference.md",
+        "sha256": "869203ae2de975203695d5eee2d2ead1efb373dba9093a2ce29ff54c574d5d2d"
+      },
+      "diagram": {
+        "path": ".pipeline/technical-translations/batch-382/hi/2026-12-15-magnitude-moe-inference.svg",
+        "sha256": "64ad701481bdb523e8272d152b54ee9a765af40bdd96139a2f7076cf33b731de"
+      },
+      "mainVisual": {
+        "path": "assets/img/architecture/magnitude-moe-tiers-en.svg",
+        "sha256": "2b0f172727ad034ecf3dd44d0705bc968e4ec3eaab44b166d89e14a767fef9c6"
+      }
+    }
+  ]
+}

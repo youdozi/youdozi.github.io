@@ -87,6 +87,9 @@ export function compareManuscript(sourceRaw,draftRaw,diagram,key,language,option
   const sourceLinks=links(source.body),draftLinks=links(draft.body);
   same(sourceLinks.length,draftLinks.length,'Source links changed, reordered or omitted');
   sourceLinks.forEach((link,index)=>{
+    if (['2026-12-15-llmfit-local-model-selection', '2026-12-15-magnitude-moe-inference'].includes(key)
+      && ['/en/posts/2026-11-05-local-llm-at-home/', '/en/posts/2026-12-15-llmfit-local-model-selection/', '/en/posts/2026-12-15-magnitude-moe-inference/'].includes(link)
+      && draftLinks[index] === link.replace('/en/posts/', `/${language}/posts/`)) return;
     const localized=key==='2026-11-23-mac-for-ai-agents' && link==='https://youdozi.github.io/en/posts/2026-11-23-macbook-personal-server/'
       ? `https://youdozi.github.io/${language}/posts/2026-11-23-macbook-personal-server/` : link;
     if(language==='hi' && [
