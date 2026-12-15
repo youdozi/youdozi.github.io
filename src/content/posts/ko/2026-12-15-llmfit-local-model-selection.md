@@ -39,7 +39,11 @@ fit() {
 fit --max-context 4096
 fit --ram-percent 62.5 --max-context 4096
 fit --ram-percent 62.5 --max-context 16384
+fit --cpu-cores 4 --max-context 4096
+fit --memory-percent 75 --max-context 4096
 ```
+
+마지막 두 명령은 기본 조건에서 CPU 코어 수와 감지된 GPU 메모리 예산을 각각 바꿉니다. 동일 GPU가 계산을 맡는 경로에서는 CPU 코어 가정만 조정해도 속도 추정치가 그대로일 수 있습니다. 외장 GPU에서 VRAM 비율을 낮출 때는 시스템 RAM과 별도로 보고, 통합 메모리 전체 예산을 제한할 때는 앞의 `--ram-percent`를 사용합니다.
 
 Apple M2·통합 메모리 16GB·macOS arm64에서 실행했을 때 상위 행의 권장 양자화가 `mlx-8bit`에서 `mlx-4bit`로 바뀌었고, 컨텍스트 상한까지 늘리자 상위 후보 목록도 바뀌었습니다. 여기서 실행한 것은 **추천 계산**입니다. `effective_context_length`는 그 행의 메모리 추정에 쓰인 컨텍스트이고, `estimated_tps`는 초당 생성 토큰의 추정치입니다. `measured_tps`에 값이 있다면 직접 실행한 기록인지 동일 하드웨어의 커뮤니티 기록인지 도구의 출처를 확인합니다. 점수는 적합도·속도·품질 등을 조합하므로 생성 속도 순위와 다를 수 있습니다. [점수와 속도 출처](https://github.com/AlexsJones/llmfit/blob/v1.1.26/docs/how-it-works.md)
 

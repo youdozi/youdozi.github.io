@@ -39,7 +39,11 @@ fit() {
 fit --max-context 4096
 fit --ram-percent 62.5 --max-context 4096
 fit --ram-percent 62.5 --max-context 16384
+fit --cpu-cores 4 --max-context 4096
+fit --memory-percent 75 --max-context 4096
 ```
+
+The last two commands vary the CPU core count and the detected GPU memory budget independently from the baseline. A different CPU core count can leave the speed estimate unchanged when the same GPU does the work. On a discrete GPU, read the VRAM cap separately from system RAM. Use the earlier `--ram-percent` setting to cap the shared pool on a unified-memory system.
 
 On an Apple M2 with 16 GB of unified memory running macOS arm64, the top row switched from `mlx-8bit` to `mlx-4bit`. Increasing the context cap also changed which candidates made the shortlist. This run exercised the **recommendation calculation**. `effective_context_length` is the context used for that row's memory estimate, and `estimated_tps` is the estimated number of generated tokens per second. If `measured_tps` has a value, check whether it came from your run or a community result for matching hardware. The composite score includes fit, speed, and quality, so it can rank models differently from generation speed alone. [Scoring and speed sources](https://github.com/AlexsJones/llmfit/blob/v1.1.26/docs/how-it-works.md)
 
