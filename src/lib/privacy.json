@@ -2,6 +2,7 @@
   "en": {
     "title": "Privacy",
     "analytics": "This site uses Google Analytics to understand how visitors use the site. When it runs, your browser shares information such as the page URL and IP address with Google; cookies or other identifiers may be used to measure visits and interactions.",
+    "consent": "In the European Economic Area (EEA), the United Kingdom and Switzerland, consent for advertising and Analytics cookies is denied by default. Where Google’s consent message appears, you can make your choices there and change them through Google’s privacy and cookie settings link. Google Analytics may receive limited measurement signals without using Analytics cookies when consent is denied.",
     "ads": "This site uses Google AdSense and may display advertising. When ads are served, Google and other third parties may place or read cookies, or use web beacons, IP addresses and other identifiers to collect information. They may use and share this information to provide and measure ads, prevent fraud, and, depending on your settings, personalize ads.",
     "adCookies": "Google, its partners, and other third-party vendors may use cookies to serve ads based on your past visits to this site or other websites.",
     "googleAdSettings": "Turn off ad personalization in Google Ads Settings",
@@ -11,6 +12,7 @@
   "ko": {
     "title": "개인정보",
     "analytics": "이 사이트는 방문자의 이용 방식을 파악하기 위해 Google Analytics를 사용합니다. 실행 시 브라우저는 페이지 주소와 IP 주소 등의 정보를 Google에 전달하며, 방문과 상호작용을 측정하기 위해 쿠키나 다른 식별자가 사용될 수 있습니다.",
+    "consent": "유럽경제지역(EEA), 영국, 스위스에서는 광고와 Google Analytics 쿠키 사용에 대한 동의가 기본적으로 거부됩니다. Google 동의 메시지가 표시되는 곳에서 동의 여부를 선택하고, Google의 개인정보 및 쿠키 설정 링크에서 나중에 변경할 수 있습니다. 동의를 거부해도 Google Analytics는 분석 쿠키를 사용하지 않고 제한적인 측정 신호를 수신할 수 있습니다.",
     "ads": "이 사이트는 Google AdSense를 사용하며 광고가 표시될 수 있습니다. 광고가 제공될 때 Google과 다른 제3자는 쿠키를 저장하거나 읽고, 웹 비콘, IP 주소 및 다른 식별자를 사용해 정보를 수집할 수 있습니다. 이들은 광고 제공과 측정, 부정행위 방지, 설정에 따른 광고 개인화를 위해 정보를 사용하고 공유할 수 있습니다.",
     "adCookies": "Google과 파트너 및 기타 제3자 광고 업체는 이 사이트나 다른 웹사이트의 이전 방문 기록을 바탕으로 광고를 게재하는 데 쿠키를 사용할 수 있습니다.",
     "googleAdSettings": "Google 광고 설정에서 맞춤 광고 끄기",
@@ -20,6 +22,7 @@
   "zh-CN": {
     "title": "隐私",
     "analytics": "本网站使用 Google Analytics 了解访客如何使用网站。运行时，浏览器会向 Google 发送页面网址和 IP 地址等信息，并可能使用 Cookie 或其他标识符来衡量访问和互动。",
+    "consent": "在欧洲经济区（EEA）、英国和瑞士，广告和 Google Analytics Cookie 的使用默认不获同意。如果页面显示 Google 的同意提示，您可以在提示中作出选择，并通过 Google 的隐私和 Cookie 设置链接更改选择。拒绝同意后，Google Analytics 仍可能在不使用分析 Cookie 的情况下接收有限的衡量信号。",
     "ads": "本网站使用 Google AdSense，可能会展示广告。投放广告时，Google 和其他第三方可能会设置或读取 Cookie，或使用网络信标、IP 地址及其他标识符收集信息。他们可能使用和分享这些信息，以提供和衡量广告、防止欺诈，并根据您的设置个性化广告。",
     "adCookies": "Google、其合作伙伴和其他第三方供应商可能会使用 Cookie，根据您之前访问本网站或其他网站的记录投放广告。",
     "googleAdSettings": "在 Google 广告设置中关闭个性化广告",
@@ -29,6 +32,7 @@
   "ja": {
     "title": "プライバシー",
     "analytics": "このサイトは訪問者の利用状況を把握するために Google Analytics を使用します。動作時には、ブラウザがページの URL や IP アドレスなどを Google に送信し、訪問や操作の測定に Cookie やその他の識別子が使われる場合があります。",
+    "consent": "欧州経済領域（EEA）、英国、スイスでは、広告および Google Analytics の Cookie の使用に対する同意は既定で拒否に設定されています。Google の同意メッセージが表示される場合は、そこで選択し、Google のプライバシーと Cookie の設定リンクから変更できます。同意を拒否しても、Google Analytics は分析用の Cookie を使用せずに限定的な測定シグナルを受け取ることがあります。",
     "ads": "このサイトは Google AdSense を使用し、広告が表示される場合があります。広告の配信時に、Google やその他の第三者が Cookie を保存・読み取り、ウェブビーコン、IP アドレス、その他の識別子を使って情報を収集する場合があります。収集した情報は広告の配信・測定、不正防止、設定に応じた広告のパーソナライズのために使用・共有される場合があります。",
     "adCookies": "Google とそのパートナーおよびその他の第三者配信事業者は、このサイトや他のウェブサイトへの過去のアクセスに基づいて広告を配信するために Cookie を使用する場合があります。",
     "googleAdSettings": "Google の広告設定でパーソナライズド広告を無効にする",
@@ -38,6 +42,7 @@
   "de": {
     "title": "Datenschutz",
     "analytics": "Diese Website verwendet Google Analytics, um die Nutzung durch Besucher zu verstehen. Dabei übermittelt der Browser Informationen wie Seiten-URL und IP-Adresse an Google; Cookies oder andere Kennungen können zur Messung von Besuchen und Interaktionen verwendet werden.",
+    "consent": "Im Europäischen Wirtschaftsraum (EWR), im Vereinigten Königreich und in der Schweiz ist die Einwilligung für Werbe- und Google-Analytics-Cookies standardmäßig verweigert. Wo der Einwilligungshinweis von Google erscheint, können Sie dort Ihre Auswahl treffen und sie später über den Link zu Googles Datenschutz- und Cookie-Einstellungen ändern. Bei verweigerter Einwilligung kann Google Analytics auch ohne Analyse-Cookies eingeschränkte Messsignale empfangen.",
     "ads": "Diese Website verwendet Google AdSense und kann Werbung anzeigen. Bei der Auslieferung von Anzeigen können Google und andere Dritte Cookies setzen oder auslesen und Informationen mittels Web-Beacons, IP-Adressen und anderen Kennungen erheben. Sie können diese Informationen verwenden und weitergeben, um Anzeigen bereitzustellen und zu messen, Betrug zu verhindern und Anzeigen abhängig von Ihren Einstellungen zu personalisieren.",
     "adCookies": "Google, seine Partner und andere Drittanbieter können Cookies verwenden, um Anzeigen auf Grundlage Ihrer früheren Besuche auf dieser oder anderen Websites zu schalten.",
     "googleAdSettings": "Personalisierte Werbung in den Google-Anzeigeneinstellungen deaktivieren",
@@ -47,6 +52,7 @@
   "fr": {
     "title": "Confidentialité",
     "analytics": "Ce site utilise Google Analytics pour comprendre son utilisation par les visiteurs. Lorsqu’il fonctionne, votre navigateur transmet à Google des informations comme l’URL de la page et l’adresse IP ; des cookies ou d’autres identifiants peuvent servir à mesurer les visites et les interactions.",
+    "consent": "Dans l’Espace économique européen (EEE), au Royaume-Uni et en Suisse, le consentement aux cookies publicitaires et Google Analytics est refusé par défaut. Lorsque le message de consentement de Google s’affiche, vous pouvez y faire vos choix et les modifier via le lien Google vers les paramètres de confidentialité et de cookies. En cas de refus, Google Analytics peut recevoir des signaux de mesure limités sans utiliser de cookies d’analyse.",
     "ads": "Ce site utilise Google AdSense et peut afficher des publicités. Lors de leur diffusion, Google et d’autres tiers peuvent déposer ou lire des cookies, ou utiliser des balises Web, des adresses IP et d’autres identifiants pour recueillir des informations. Ils peuvent les utiliser et les partager pour diffuser et mesurer les publicités, prévenir la fraude et, selon vos paramètres, personnaliser les publicités.",
     "adCookies": "Google, ses partenaires et d’autres fournisseurs tiers peuvent utiliser des cookies pour diffuser des publicités en fonction de vos visites précédentes sur ce site ou sur d’autres sites.",
     "googleAdSettings": "Désactiver les annonces personnalisées dans les paramètres des annonces Google",
@@ -56,6 +62,7 @@
   "ru": {
     "title": "Конфиденциальность",
     "analytics": "Этот сайт использует Google Analytics, чтобы понимать, как посетители им пользуются. При работе сервиса браузер передаёт Google адрес страницы, IP-адрес и другие сведения; для измерения посещений и взаимодействий могут использоваться файлы cookie и другие идентификаторы.",
+    "consent": "В Европейской экономической зоне (ЕЭЗ), Великобритании и Швейцарии согласие на использование рекламных файлов cookie и файлов cookie Google Analytics по умолчанию не предоставляется. Если на странице появляется запрос Google, вы можете сделать выбор в этом окне и затем изменить его по ссылке Google для настройки конфиденциальности и файлов cookie. При отказе Google Analytics может получать ограниченные сигналы измерений без использования аналитических файлов cookie.",
     "ads": "Этот сайт использует Google AdSense и может показывать рекламу. При её показе Google и другие третьи стороны могут сохранять или считывать файлы cookie и собирать сведения с помощью веб-маяков, IP-адресов и других идентификаторов. Они могут использовать и передавать эти сведения для показа и измерения рекламы, предотвращения мошенничества и, в зависимости от настроек, персонализации рекламы.",
     "adCookies": "Google, его партнёры и другие сторонние поставщики могут использовать файлы cookie для показа рекламы на основе ваших предыдущих посещений этого или других сайтов.",
     "googleAdSettings": "Отключить персонализированную рекламу в настройках рекламы Google",
@@ -65,6 +72,7 @@
   "es": {
     "title": "Privacidad",
     "analytics": "Este sitio utiliza Google Analytics para entender cómo lo usan sus visitantes. Cuando funciona, el navegador comparte con Google información como la URL de la página y la dirección IP; se pueden usar cookies u otros identificadores para medir visitas e interacciones.",
+    "consent": "En el Espacio Económico Europeo (EEE), el Reino Unido y Suiza, el consentimiento para las cookies publicitarias y de Google Analytics se deniega de forma predeterminada. Si aparece el mensaje de consentimiento de Google, puedes elegir allí y cambiar tus preferencias mediante el enlace de Google a la configuración de privacidad y cookies. Si deniegas el consentimiento, Google Analytics puede recibir señales de medición limitadas sin utilizar cookies de análisis.",
     "ads": "Este sitio utiliza Google AdSense y puede mostrar publicidad. Al publicar anuncios, Google y otros terceros pueden colocar o leer cookies, o usar balizas web, direcciones IP y otros identificadores para recopilar información. Pueden usar y compartir esa información para publicar y medir anuncios, prevenir fraudes y, según tu configuración, personalizar anuncios.",
     "adCookies": "Google, sus socios y otros proveedores externos pueden usar cookies para mostrar anuncios basados en tus visitas anteriores a este sitio o a otros sitios web.",
     "googleAdSettings": "Desactivar los anuncios personalizados en la configuración de anuncios de Google",
@@ -74,6 +82,7 @@
   "hi": {
     "title": "निजता",
     "analytics": "यह साइट Google Analytics की मदद से समझती है कि आगंतुक इसका उपयोग कैसे करते हैं। इसके चलने पर आपका ब्राउज़र पृष्ठ का URL और IP पता जैसी जानकारी Google को भेजता है। विज़िट और गतिविधि मापने के लिए कुकी या अन्य पहचानकर्ताओं का उपयोग हो सकता है।",
+    "consent": "यूरोपीय आर्थिक क्षेत्र (ईईए), यूनाइटेड किंगडम और स्विट्ज़रलैंड में विज्ञापन और Google Analytics की कुकी के लिए डिफ़ॉल्ट रूप से सहमति नहीं होती। जहाँ Google का सहमति संदेश दिखता है, आप उसमें अपनी पसंद चुन सकते हैं और बाद में Google के निजता और कुकी सेटिंग के लिंक से उसे बदल सकते हैं। सहमति न देने पर भी Google Analytics विश्लेषण की कुकी इस्तेमाल किए बिना सीमित मापन संकेत पा सकता है।",
     "ads": "यह साइट Google AdSense का उपयोग करती है और विज्ञापन दिखा सकती है। विज्ञापन दिखाते समय Google और अन्य पक्ष कुकी पढ़ या सहेज सकते हैं। वे वेब बीकन, IP पते और अन्य पहचानकर्ताओं से भी जानकारी जुटा सकते हैं। इस जानकारी का उपयोग और साझाकरण विज्ञापन दिखाने, उनका प्रदर्शन मापने, धोखाधड़ी रोकने और आपकी सेटिंग के अनुसार विज्ञापन वैयक्तिकृत करने के लिए हो सकता है।",
     "adCookies": "Google, उसके साझेदार और अन्य तृतीय-पक्ष विज्ञापन प्रदाता इस साइट या दूसरी वेबसाइटों पर आपकी पिछली विज़िट के आधार पर विज्ञापन दिखाने के लिए कुकी का इस्तेमाल कर सकते हैं।",
     "googleAdSettings": "Google की विज्ञापन सेटिंग में वैयक्तिकृत विज्ञापन बंद करें",

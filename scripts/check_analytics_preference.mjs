@@ -10,13 +10,16 @@ import {chromePath} from './browser/chrome.mjs';
 
 const key='youdozi-analytics-disabled',flag='ga-disable-G-XZVJ0K06M9';
 const html=await readFile('dist/en/about/index.html','utf8');
-const bootstrap=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes(key)&&s.includes('gtag'));
+const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const defaults=scripts.find(s=>s.includes("gtag('consent', 'default'"));
+const bootstrap=scripts.find(s=>s.includes(key)&&s.includes('gtag'));
+assert.ok(defaults,'Built production page must include consent defaults');
 assert.ok(bootstrap,'Built production page must include the measurement gate');
 assert.ok(!(await readFile('dist/review/index.html','utf8')).includes('googletagmanager.com/gtag/js'), 'Internal review visits must not load Analytics');
 for(const preference of [null,'true','false','unexpected','storage-error']){
  const appended=[],listeners={},window={addEventListener:(name,fn)=>{listeners[name]=fn;}};
  let stored=preference;
- runInNewContext(bootstrap,{window,location:{hostname:'youdozi.github.io'},localStorage:{getItem(){if(stored==='storage-error')throw Error('denied');return stored;}},document:{createElement:()=>({}),head:{append:tag=>appended.push(tag)}},Date});
+ runInNewContext(defaults+'\n'+bootstrap,{window,location:{hostname:'youdozi.github.io'},localStorage:{getItem(){if(stored==='storage-error')throw Error('denied');return stored;}},document:{createElement:()=>({}),head:{append:tag=>appended.push(tag)}},Date});
  assert.equal(appended.length,preference==='true'?0:1,'Opt-out must prevent loading the tag, not only hide the control');
  assert.equal(window[flag],preference==='true');
  stored='true';listeners.storage({key});assert.equal(window[flag],true,'Opt-out must disable an already open tab');
