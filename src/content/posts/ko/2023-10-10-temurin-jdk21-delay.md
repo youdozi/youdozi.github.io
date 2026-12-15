@@ -13,7 +13,7 @@ tags:
   - temurin
 legacyUrl: /jdk/temurin-jdk21-delay/
 legacySource: _posts/jdk/temurin-jdk21-delay/2023-10-10-temurin-jdk21-delay.markdown
-updatedAt: "2026-11-06T01:46:52.493673+00:00"
+updatedAt: "2026-12-15T02:53:00.000Z"
 reviewedAt: "2026-10-27"
 reviewStatus: revised
 reviewScope: Official sources checked; runnable examples checked separately from
@@ -47,6 +47,15 @@ Temurin 21의 2023년 첫 출시 지연은 OpenJDK 21 자체의 출시 지연과
 | 서비스 반영 | 실제 프로세스가 사용하는 실행기 | 서비스 재시작·배포 후 런타임 재확인 |
 
 메타데이터의 체크섬 형식을 검사한 것과 파일을 해시한 것은 다릅니다. 다운로드한 파일은 [SHA-256 검증 예제](/ko/posts/2026-10-30-verify-sha256-download/)로 이어서 확인할 수 있습니다.
+
+압축을 푼 뒤 `bin`을 포함하는 JDK 설치 디렉터리를 `JDK21_HOME`에 지정하세요. `PATH`에 있는 다른 설치의 영향을 피하려면 선택한 실행기를 절대 경로로 호출하세요.
+
+```sh
+"${JDK21_HOME:?Set JDK21_HOME to the installed JDK directory}/bin/java" -version
+"${JDK21_HOME:?Set JDK21_HOME to the installed JDK directory}/bin/javac" -version
+```
+
+두 명령에서 주 버전이 21인지, 런타임 버전이 선택한 빌드와 일치하는지 확인하세요. 이 명령은 직접 호출한 실행기를 확인합니다. 빌드나 서비스가 사용하는 JVM은 설정을 바꾼 뒤 별도로 확인하세요. [Gradle JVM과 툴체인 확인](/ko/posts/2023-09-07-springboot-initializer/#jdk-gradle)
 
 ## 공지와 릴리스 날짜 구분하기
 

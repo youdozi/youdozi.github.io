@@ -11,7 +11,7 @@ tags:
   - "springboot"
   - "test"
   - "webclient"
-updatedAt: "2026-12-12T16:15:00.000Z"
+updatedAt: "2026-12-15T02:52:00.000Z"
 reviewedAt: "2026-12-13"
 reviewStatus: "revised"
 reviewScope: "Verified MockWebServer response contracts and standalone WebTestClient endpoint assertions."
@@ -31,7 +31,7 @@ The tests use a real WebClient over local HTTP rather than a mock of its fluent 
 
 ![Validate the HTTP response workflow](/assets/diagrams/2023-09-19-springboot-test-webclient-en.svg)
 
-The client checks status before media type, releases rejected bodies and decodes supported JSON. StepVerifier checks completion or error as well as emitted values.
+The outbound client checks status before media type, releases rejected bodies and decodes supported JSON. StepVerifier checks completion or error as well as emitted values.
 
 ## Set up a standalone test project
 
@@ -227,12 +227,17 @@ The empty-body behavior is a deliberate contract in this sample. If your endpoin
 
 ## Test your own endpoint with WebTestClient
 
-Add this class to the same project. WebFlux's `bindToController` binds only the given controller, so the test needs no separate server process or listening port. It checks that `GET /greeting` returns HTTP 200 and the body `hello`.
+Add this class to the same project. WebFlux's `bindToController` binds only the given controller, so the test needs no separate server process or listening port.
+
+Both tests call `GET /greeting`. The controller declares `text/plain`. When the request accepts that type, Spring returns HTTP 200 and the test checks the response Content-Type and body. A request accepting only `application/json` gets HTTP 406 before the controller method runs. [Spring request mapping and producible media types](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-requestmapping.html#webflux-ann-requestmapping-produces)
+
+![GET /greeting returns 200 and hello when Accept allows text/plain, or 406 when Accept only allows JSON](/assets/img/springboot/webtestclient-accept-en.svg)
 
 ### `src/test/java/GreetingEndpointTest.java`
 
 ```java
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -240,19 +245,29 @@ import org.springframework.web.bind.annotation.RestController;
 class GreetingEndpointTest {
     @RestController
     static class GreetingController {
-        @GetMapping("/greeting")
+        @GetMapping(value = "/greeting", produces = MediaType.TEXT_PLAIN_VALUE)
         String greeting() {
             return "hello";
         }
     }
 
+    private final WebTestClient client =
+            WebTestClient.bindToController(new GreetingController()).build();
+
     @Test
-    void servesGreeting() {
-        WebTestClient.bindToController(new GreetingController()).build()
-            .get().uri("/greeting")
+    void servesPlainTextWhenAccepted() {
+        client.get().uri("/greeting").accept(MediaType.TEXT_PLAIN)
             .exchange()
             .expectStatus().isOk()
+            .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN)
             .expectBody(String.class).isEqualTo("hello");
+    }
+
+    @Test
+    void rejectsUnsupportedResponseType() {
+        client.get().uri("/greeting").accept(MediaType.APPLICATION_JSON)
+            .exchange()
+            .expectStatus().isEqualTo(406);
     }
 }
 ```
@@ -264,7 +279,7 @@ gradle --no-daemon test --tests ExternalApiTest
 gradle --no-daemon test --tests GreetingEndpointTest
 ```
 
-The eight upstream response tests and the endpoint test passed on JDK 17 and Gradle 8.4. Changing the endpoint test's request path to `/missing` fails the status assertion with HTTP 404. For a 404, check the request method, path, and controller binding. If the status is 200 and only the body assertion fails, check the controller's return value and encoding. For a MockWebServer failure, start with the recorded method, path, and `Accept` header and the stubbed response's status and Content-Type.
+The eight upstream response tests and both endpoint tests passed on JDK 17 and Gradle 8.4. If you see 406, compare the request’s `Accept` header with the mapping’s `produces` type. Changing the plain-text test's request path to `/missing` fails the status assertion with HTTP 404. For a 404, check the request method, path, and controller binding. If the status is 200 and only the body assertion fails, check the controller's return value and encoding. For a MockWebServer failure, start with the recorded method, path, and `Accept` header and the stubbed response's status and Content-Type.
 
 To exercise the running application with its filters and security configuration, connect to it with `bindToServer()`. For a standalone Spring MVC controller, use `MockMvcWebTestClient.bindToController(...)`. [Spring's binding options](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html)
 

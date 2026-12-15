@@ -12,7 +12,7 @@ tags:
   - springboot initializer
 legacyUrl: /springboot/springboot-initializer/
 legacySource: _posts/spring/initializer/2023-09-07-springboot-initializer.markdown
-updatedAt: 2026-12-12T16:15:00.000Z
+updatedAt: 2026-12-15T02:53:00.000Z
 reviewedAt: "2026-12-13"
 reviewStatus: revised
 reviewScope: Initializr CLI, Wrapper and HTTP startup checked on macOS.
@@ -163,6 +163,8 @@ java -version
 
 Gradle 9.x에서 이전 JDK 때문에 시작에 실패했다면 수정 후 `--version`에 Java 17이 표시되고 테스트가 `BUILD SUCCESSFUL`로 끝나는지 확인하세요. IDE에서만 문제가 남으면 Gradle JVM 설정도 같은 JDK로 맞춘 뒤 프로젝트를 다시 불러오세요.
 
+Initializr에서 **Java 21**을 선택할 때는 `JAVA_HOME`을 바꾸기 전에 생성된 Wrapper 버전을 확인하세요. Gradle 8.4는 자체 실행을 Java 17에서 하면서, 감지된 Java 21 툴체인으로 컴파일하고 테스트할 수 있습니다. Gradle 자체도 Java 21에서 실행하려면 8.5 이상이 필요합니다. 선택한 Spring Boot 버전은 이보다 더 높은 Gradle 버전을 요구할 수 있습니다. [Gradle Java 호환성 표](https://docs.gradle.org/current/userguide/compatibility.html#java) · [JDK 21 컴파일 확인](/ko/posts/2023-09-20-jdk-21-release/)
+
 ## 테스트와 실행 구분하기
 
 기본 `contextLoads()`가 통과하면 테스트 컨텍스트가 시작됐다는 의미입니다. 아직 컨트롤러가 없으므로 `/`의 응답이 404여도 서버 시작 실패라고 판단하지 않습니다. 다음 명령은 별도로 실행하고, 종료하려면 해당 터미널에서 Ctrl+C를 누릅니다.
@@ -184,3 +186,5 @@ curl -i http://localhost:8080/
 프로젝트를 보관할 때는 생성한 `build.gradle`과 [Gradle Wrapper 파일](https://docs.gradle.org/current/userguide/gradle_wrapper.html)을 함께 커밋하세요.
 
 다음 단계인 [IntelliJ에서 프로젝트 열기와 HTTP 실행](/ko/posts/2023-09-10-springboot-intellij-import/)에서는 이 프로젝트에 엔드포인트를 추가합니다. Boot와 Framework 버전 번호가 다른 이유는 [Spring Boot 릴리스와 버전 관계](/ko/posts/2023-09-13-springboot-history/)에서 확인할 수 있습니다.
+
+`contextLoads()`는 애플리케이션 컨텍스트가 시작되는지 확인합니다. 엔드포인트나 외부 API 호출을 추가한 뒤에는 [WebTestClient와 MockWebServer 예제](/ko/posts/2023-09-19-springboot-test-webclient/)에서 해당 HTTP 계약을 검증하는 방법을 확인하세요. 의존성은 프로젝트가 사용하는 Spring Boot 버전에 맞추세요.
