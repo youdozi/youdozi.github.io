@@ -127,6 +127,12 @@ test('approval hash for the first batch cannot publish the separate shell batch'
     const first=await inspectTechnicalBatch(base),secondPath='.pipeline/technical-translations/batch-052/manifest.json';
     await assert.rejects(prepareApprovedTechnicalBatch(base,approval,first.manifestSha256,secondPath),/exact reviewed manifest/);
     const second=await inspectTechnicalBatch(base,secondPath);
+    const comparator=second.editions.find(e=>e.data.translationKey==='2023-11-17-linux-shellscript-version-compare');
+    await assert.rejects(prepareApprovedTechnicalBatch(base,approval,second.manifestSha256,secondPath),
+      {message:`Approval must use the current English source: ${comparator.data.sourcePath}`});
+    assert.deepEqual(await readdir(join(base,'src/content/technical-translations')),[]);
+    await copyFile(join(base,`.pipeline/technical-translations/source-revisions/${comparator.data.sourceSha256}.md`),
+      join(base,comparator.data.sourcePath));
     assert.equal(await prepareApprovedTechnicalBatch(base,approval,second.manifestSha256,secondPath),18);
     assert.equal((await checkTechnicalPublications(base)).approvedEditions,18);
     assert.equal((await checkTechnicalPublications(base)).pendingEditions,(await inspectTechnicalBatches(base)).editions.length-18);

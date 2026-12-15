@@ -12,19 +12,17 @@ tags:
   - RUN/DEBUG configurations
 publishedAt: "2026-10-27T03:48:55+00:00"
 title: Open and Run a Spring Boot Gradle Project in IntelliJ IDEA
-updatedAt: 2026-10-27T05:23:47.316+00:00
-reviewedAt: "2026-10-27"
+updatedAt: "2026-12-15T07:53:00Z"
+reviewedAt: "2026-12-15"
 reviewStatus: revised
-reviewScope: Official documentation checked; CLI/project execution distinguished
-  from IDE UI verification.
+reviewScope: Wrapper JVM failure and project HTTP checks run locally.
+  IDE settings checked against JetBrains documentation.
 reviewSources:
   - https://www.jetbrains.com/help/idea/gradle.html
   - https://www.jetbrains.com/help/idea/gradle-jvm-selection.html
   - https://www.jetbrains.com/help/idea/running-applications.html
   - https://docs.gradle.org/current/userguide/compatibility.html
-description: Check Gradle sync, SDK and run settings in IntelliJ IDEA, then use
-  real HTTP tests to separate IDE configuration failures from application
-  behavior.
+description: "Open a Spring Boot Gradle project in IntelliJ, isolate Gradle sync failures with the Wrapper and Gradle JVM, and verify the running application over HTTP."
 ---
 When opening a Spring Boot project in IntelliJ, check Gradle synchronization first and compare the Wrapper build with IDE execution. A missing run button does not always require creating a manual configuration. You can also run a valid Java main method from the [editor gutter icon](https://www.jetbrains.com/help/idea/running-applications.html).
 
@@ -44,6 +42,23 @@ Use the Wrapper build to distinguish project failures from IDE setup. HTTP tests
 4. Run `./gradlew --version` and `./gradlew test` in a terminal to establish a result outside the IDE.
 
 See the [Gradle integration guide](https://www.jetbrains.com/help/idea/gradle.html) and [Gradle JVM selection rules](https://www.jetbrains.com/help/idea/gradle-jvm-selection.html). Menu labels vary with IDE version and OS. Project SDK, the JVM running Gradle, the Java toolchain, and the run configuration's JRE are distinct settings and do not always match automatically.
+
+## Troubleshoot a failed Gradle sync
+
+From the project root, confirm the Wrapper distribution and terminal JVM. Then check whether Gradle can load the build configuration without compiling Java.
+
+```sh
+grep '^distributionUrl=' gradle/wrapper/gradle-wrapper.properties
+java -version
+./gradlew --version
+./gradlew help --stacktrace
+```
+
+- If `help` fails too, start with the first failure message. For a Java version error, check the Wrapper against the JVM running Gradle. For a plugin or distribution download error, check the named URL, repository, or offline mode.
+- If `help` passes but sync fails in IntelliJ, start with the first error in the Build window. Check the Wrapper and **Gradle JVM** under **Settings → Build, Execution, Deployment → Build Tools → Gradle**, then reload the Gradle project. Changing only the Project SDK does not align the Gradle JVM.
+- If sync finishes but `test` fails, inspect the failed task and test results. The `help` task leaves Java compilation and application startup untested.
+
+On macOS arm64, `help --stacktrace` with an empty project's Gradle 9.8.2 Wrapper exited with `Gradle requires JVM 17 or later to run` on Zulu 8u392 and printed `BUILD SUCCESSFUL` on Corretto 17.0.8.1. This was a CLI test. The IDE sync steps follow JetBrains documentation. If you are opening a different Boot project, check that release's [Java and build tool requirements](/en/posts/2023-09-13-springboot-history/#choose-a-boot-release-for-your-jdk-and-build-tool) too.
 
 ## Add an endpoint and real HTTP tests
 
