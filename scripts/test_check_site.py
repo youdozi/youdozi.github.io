@@ -21,6 +21,7 @@ class SiteLinks(unittest.TestCase):
                     '<h1 id="title">Title</h1><a href="/en/#title">OK</a>'
                     '<a href="/en/#missing">Broken</a><img src="local.svg"></html>')
             (root / 'dist/en/local.svg').touch()
+            (root / 'dist/favicon.ico').write_bytes((script.parent.parent / 'public/favicon.ico').read_bytes())
             result = subprocess.run([sys.executable, '-B', script], cwd=root,
                                     text=True, capture_output=True)
             self.assertEqual(result.returncode, 1)
