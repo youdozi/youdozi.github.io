@@ -10,7 +10,7 @@
 }
 ---
 
-Lorsqu’il exécute un modèle MoE clairsemé pris en charge, Magnitude garde les poids les plus utilisés en mémoire rapide et récupère les poids des experts dont il a besoin depuis la RAM ou le SSD. Cette possibilité est utile quand le modèle entier ne tient pas sur le GPU, à condition que le moteur fournisse les bons poids à temps pour chaque jeton. Après l’[introduction à Ollama](/fr/posts/2026-11-05-local-llm-at-home/) et le [choix d’un modèle avec llmfit](/fr/posts/2026-12-15-llmfit-local-model-selection/), cet article examine la différence entre la taille du modèle et le placement réel de ses poids. [Dépôt Magnitude](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
+Lorsqu’il exécute un modèle MoE clairsemé pris en charge, Magnitude garde les poids les plus utilisés en mémoire rapide et récupère les poids des experts dont il a besoin depuis la RAM ou le SSD. Cette possibilité est utile quand le modèle entier ne tient pas sur le GPU, à condition que le moteur fournisse les bons poids à temps pour chaque jeton. Après l’[introduction à Ollama](/en/posts/2026-11-05-local-llm-at-home/) et le [choix d’un modèle avec llmfit](/en/posts/2026-12-15-llmfit-local-model-selection/), cet article examine la différence entre la taille du modèle et le placement réel de ses poids. [Dépôt Magnitude](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
 
 ## D’où viennent les experts sélectionnés par le routeur ?
 

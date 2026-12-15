@@ -10,7 +10,7 @@
 }
 ---
 
-Bei unterstützten dünn besetzten MoE-Modellen hält Magnitude häufig verwendete Gewichte im schnellen Speicher und lädt die benötigten Expertengewichte aus dem RAM oder von der SSD. Das kommt infrage, wenn das gesamte Modell für die GPU zu groß ist und die Laufzeit die passenden Gewichte für jedes Token rechtzeitig bereitstellen kann. Nach der [Ollama-Einführung](/de/posts/2026-11-05-local-llm-at-home/) und der [Modellauswahl mit llmfit](/de/posts/2026-12-15-llmfit-local-model-selection/) geht es hier um den Unterschied zwischen Modellgröße und tatsächlicher Platzierung. [Magnitude-Repository](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
+Bei unterstützten dünn besetzten MoE-Modellen hält Magnitude häufig verwendete Gewichte im schnellen Speicher und lädt die benötigten Expertengewichte aus dem RAM oder von der SSD. Das kommt infrage, wenn das gesamte Modell für die GPU zu groß ist und die Laufzeit die passenden Gewichte für jedes Token rechtzeitig bereitstellen kann. Nach der [Ollama-Einführung](/en/posts/2026-11-05-local-llm-at-home/) und der [Modellauswahl mit llmfit](/en/posts/2026-12-15-llmfit-local-model-selection/) geht es hier um den Unterschied zwischen Modellgröße und tatsächlicher Platzierung. [Magnitude-Repository](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
 
 ## Woher kommen die vom Router gewählten Experten?
 

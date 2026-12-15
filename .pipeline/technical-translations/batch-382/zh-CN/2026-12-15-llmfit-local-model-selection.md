@@ -10,7 +10,7 @@
 }
 ---
 
-llmfit 可以在下载模型前帮你选择适合当前电脑的量化方式和上下文长度。[Ollama 入门](/zh-CN/posts/2026-11-05-local-llm-at-home/)用一个模型总结了笔记。这里可以比较同一模型在两组条件下需要的内存。如果已经在 Ollama 中安装了该模型，还可以检查实际生成速度。下一篇介绍 [Magnitude 如何在 GPU 显存、RAM 和 SSD 之间分配模型](/zh-CN/posts/2026-12-15-magnitude-moe-inference/)。
+llmfit 可以在下载模型前帮你选择适合当前电脑的量化方式和上下文长度。[Ollama 入门](/en/posts/2026-11-05-local-llm-at-home/)用一个模型总结了笔记。这里可以比较同一模型在两组条件下需要的内存。如果已经在 Ollama 中安装了该模型，还可以检查实际生成速度。下一篇介绍 [Magnitude 如何在 GPU 显存、RAM 和 SSD 之间分配模型](/en/posts/2026-12-15-magnitude-moe-inference/)。
 
 ## 检测硬件并调整推荐的输入条件
 

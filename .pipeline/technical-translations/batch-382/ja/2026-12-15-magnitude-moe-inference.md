@@ -10,7 +10,7 @@
 }
 ---
 
-Magnitudeは、対応する疎なMoEモデルを実行するとき、よく使う重みを高速なメモリに残し、必要なエキスパートの重みをRAMやSSDから取得します。モデル全体をGPUに載せられないときの選択肢ですが、ランタイムが各トークンに必要な重みを間に合うように供給できることが条件です。[Ollama入門](/ja/posts/2026-11-05-local-llm-at-home/)と[llmfitでのモデル選び](/ja/posts/2026-12-15-llmfit-local-model-selection/)に続き、今回はモデルの大きさと実際の配置の違いを見ます。[Magnitudeのリポジトリ](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
+Magnitudeは、対応する疎なMoEモデルを実行するとき、よく使う重みを高速なメモリに残し、必要なエキスパートの重みをRAMやSSDから取得します。モデル全体をGPUに載せられないときの選択肢ですが、ランタイムが各トークンに必要な重みを間に合うように供給できることが条件です。[Ollama入門](/en/posts/2026-11-05-local-llm-at-home/)と[llmfitでのモデル選び](/en/posts/2026-12-15-llmfit-local-model-selection/)に続き、今回はモデルの大きさと実際の配置の違いを見ます。[Magnitudeのリポジトリ](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
 
 ## ルーターが選んだエキスパートをどこから取得するか
 

@@ -10,7 +10,7 @@
 }
 ---
 
-Al ejecutar un modelo MoE disperso compatible, Magnitude mantiene los pesos de uso frecuente en memoria rápida y recupera de la RAM o el SSD los pesos de los expertos que necesita. Esto ofrece una posibilidad cuando el modelo completo no cabe en la GPU, siempre que el entorno de ejecución pueda proporcionar a tiempo los pesos adecuados para cada token. Después de la [introducción a Ollama](/es/posts/2026-11-05-local-llm-at-home/) y de la [selección de modelos con llmfit](/es/posts/2026-12-15-llmfit-local-model-selection/), este artículo examina la diferencia entre el tamaño del modelo y su ubicación real. [Repositorio de Magnitude](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
+Al ejecutar un modelo MoE disperso compatible, Magnitude mantiene los pesos de uso frecuente en memoria rápida y recupera de la RAM o el SSD los pesos de los expertos que necesita. Esto ofrece una posibilidad cuando el modelo completo no cabe en la GPU, siempre que el entorno de ejecución pueda proporcionar a tiempo los pesos adecuados para cada token. Después de la [introducción a Ollama](/en/posts/2026-11-05-local-llm-at-home/) y de la [selección de modelos con llmfit](/en/posts/2026-12-15-llmfit-local-model-selection/), este artículo examina la diferencia entre el tamaño del modelo y su ubicación real. [Repositorio de Magnitude](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
 
 ## ¿De dónde salen los expertos que selecciona el enrutador?
 
@@ -124,7 +124,7 @@ curl --noproxy '*' -fsS --max-time 120 \
     {finish_reason: .choices[0].finish_reason, text: .choices[0].message.content, usage}'
 ```
 
-La CLI y el motor publicados se ejecutaron desde un directorio temporal en un Apple M2 con 16 GB de memoria unificada y macOS arm64. Magnitude detectó Metal y la solicitud indicó 13 tokens de prompt y 32 tokens generados antes de detenerse en el límite `length`. Como el modelo es denso, esta solicitud no permite verificar la lectura en flujo desde el SSD de los expertos de un MoE. Cuando termines, puedes descargar el modelo y quitar el registro de la carpeta con `magnitude models stop "$model_id"` y `magnitude models folders remove "$model_dir"`.
+La CLI y el motor publicados se ejecutaron desde un directorio temporal en un Apple M2 con 16 GB de memoria unificada y macOS arm64. Magnitude detectó Metal y la solicitud indicó 13 tokens de prompt y 32 tokens generados antes de detenerse en el límite `length`. Como el modelo es denso, esta solicitud no permite verificar la lectura en flujo desde el SSD de los expertos de un MoE. Cuando termines, puedes retirar el modelo de la memoria y quitar el registro de la carpeta con `magnitude models stop "$model_id"` y `magnitude models folders remove "$model_dir"`.
 
 ## Cuándo es válida una comparación con Ollama
 

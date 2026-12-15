@@ -10,7 +10,7 @@
 }
 ---
 
-运行受支持的稀疏 MoE 模型时，Magnitude 把常用权重留在快速内存中，并从 RAM 或 SSD 取回所需的专家权重。当整个模型放不进 GPU 时，这提供了一种选择，前提是运行时能及时为每个词元提供正确的权重。继 [Ollama 入门](/zh-CN/posts/2026-11-05-local-llm-at-home/)和[用 llmfit 选择模型](/zh-CN/posts/2026-12-15-llmfit-local-model-selection/)之后，本篇讨论模型大小和实际放置之间的区别。[Magnitude 仓库](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
+运行受支持的稀疏 MoE 模型时，Magnitude 把常用权重留在快速内存中，并从 RAM 或 SSD 取回所需的专家权重。当整个模型放不进 GPU 时，这提供了一种选择，前提是运行时能及时为每个词元提供正确的权重。继 [Ollama 入门](/en/posts/2026-11-05-local-llm-at-home/)和[用 llmfit 选择模型](/en/posts/2026-12-15-llmfit-local-model-selection/)之后，本篇讨论模型大小和实际放置之间的区别。[Magnitude 仓库](https://github.com/magnitudedev/magnitude/blob/7f57385b23d5131e70c17a400fddaa02bd1981d6/README.md)
 
 ## 路由器选中的专家从哪里获取？
 

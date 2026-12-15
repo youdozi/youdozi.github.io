@@ -7,7 +7,7 @@
   <text x="210" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Vérifier GPU → RAM → SSD</text>
   <path d="M210 153v21m-6-6 6 6 6-6" fill="none" stroke="#9dc6e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="24" y="184" width="372" height="56" rx="11" fill="#293b57" stroke="#7090ae"/>
-  <text x="210" y="219" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Mettre à jour le cache GPU et évincer</text>
+  <text x="210" y="219" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Cache GPU : mise à jour et éviction</text>
   <path d="M210 233v21m-6-6 6 6 6-6" fill="none" stroke="#9dc6e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="24" y="264" width="372" height="56" rx="11" fill="#392e50" stroke="#7090ae"/>
   <text x="210" y="299" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Afficher le compte par source</text>

@@ -10,7 +10,7 @@
 }
 ---
 
-llmfit aide à choisir une quantification et une taille de contexte adaptées à votre ordinateur avant de télécharger un modèle. Dans l’[introduction à Ollama](/fr/posts/2026-11-05-local-llm-at-home/), un seul modèle servait à résumer une note. Vous pouvez ici comparer la mémoire nécessaire à ce même modèle dans deux conditions et vérifier sa vitesse de génération réelle si vous l’avez déjà installé dans Ollama. L’article suivant explique [comment Magnitude répartit un modèle entre la mémoire du GPU, la RAM et le SSD](/fr/posts/2026-12-15-magnitude-moe-inference/).
+llmfit aide à choisir une quantification et une taille de contexte adaptées à votre ordinateur avant de télécharger un modèle. Dans l’[introduction à Ollama](/en/posts/2026-11-05-local-llm-at-home/), un seul modèle servait à résumer une note. Vous pouvez ici comparer la mémoire nécessaire à ce même modèle dans deux conditions et vérifier sa vitesse de génération réelle si vous l’avez déjà installé dans Ollama. L’article suivant explique [comment Magnitude répartit un modèle entre la mémoire du GPU, la RAM et le SSD](/en/posts/2026-12-15-magnitude-moe-inference/).
 
 ## Détecter le matériel et modifier les paramètres des recommandations
 

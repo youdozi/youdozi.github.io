@@ -10,7 +10,7 @@
 }
 ---
 
-Mit llmfit lässt sich vor dem Herunterladen eines Modells eine passende Quantisierung und Kontextgröße für den eigenen Rechner wählen. In der [Ollama-Einführung](/de/posts/2026-11-05-local-llm-at-home/) fasste ein einzelnes Modell eine Notiz zusammen. Hier lässt sich der Speicherbedarf desselben Modells unter zwei Bedingungen vergleichen. Ist es bereits in Ollama installiert, kann man auch seine tatsächliche Generierungsgeschwindigkeit ermitteln. Der nächste Artikel erklärt, [wie Magnitude ein Modell auf GPU-Speicher, RAM und SSD verteilt](/de/posts/2026-12-15-magnitude-moe-inference/).
+Mit llmfit lässt sich vor dem Herunterladen eines Modells eine passende Quantisierung und Kontextgröße für den eigenen Rechner wählen. In der [Ollama-Einführung](/en/posts/2026-11-05-local-llm-at-home/) fasste ein einzelnes Modell eine Notiz zusammen. Hier lässt sich der Speicherbedarf desselben Modells unter zwei Bedingungen vergleichen. Ist es bereits in Ollama installiert, kann man auch seine tatsächliche Generierungsgeschwindigkeit ermitteln. Der nächste Artikel erklärt, [wie Magnitude ein Modell auf GPU-Speicher, RAM und SSD verteilt](/en/posts/2026-12-15-magnitude-moe-inference/).
 
 ## Hardware erkennen und die Eingaben für die Empfehlung ändern
 
