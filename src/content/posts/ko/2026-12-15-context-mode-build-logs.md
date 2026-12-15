@@ -1,6 +1,7 @@
 ---
 kind: post
 publishedAt: "2026-12-15T00:58:04+09:00"
+updatedAt: "2026-12-15T05:45:00Z"
 language: ko
 translationKey: 2026-12-15-context-mode-build-logs
 routeSlug: 2026-12-15-context-mode-build-logs
@@ -170,3 +171,5 @@ macOS arm64, Node.js 25.5.0, Python 3.13.0에서 두 서버 모드의 결과가 
 | 도구 응답 합계 | 972 | 3/3 |
 
 첫 검색에는 `BUILD_E042`만 남았고, 원본 주변 줄을 읽자 `app/cache.py:2`와 `invalid syntax`도 확인됐다. 전체 응답은 이 입력의 원본보다 약 99.5% 작았다. 비교는 **도구 응답 텍스트의 바이트**에 한정된다. 에이전트의 기본 잘림과 실제 모델 입력, 토크나이저, 요청 반복, 비용은 측정 범위 밖이다. README의 성능 표는 프로젝트가 다른 작업에서 측정한 별도 자료다. [공식 벤치마크와 측정 조건](https://github.com/mksglu/context-mode/blob/v2.2.20/README.md#benchmarks)
+
+실제 Gradle 테스트 실패에 적용할 때는 먼저 [Spring Batch의 H2 재시작 테스트](/ko/posts/2023-10-27-springbatch5-migration/)처럼 재현할 테스트를 좁히세요. 에이전트가 로그 외에 셸이나 파일에 접근한다면 [에이전트에 부여할 실행 권한](/ko/posts/2026-11-01-ai-agent-permission-boundaries/)도 검토하세요.

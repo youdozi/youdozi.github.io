@@ -9,7 +9,7 @@ import { springGuide } from './spring-guide.ts';
 
 export const guideTerms = ['coding-test', 'jdk', 'springboot', 'postgresql', 'linux', 'util', 'automation', 'jenkins', 'jekyll', 'security', 'tips'] as const;
 const updatedAt = new Date('2026-10-30T10:10:46.396668+00:00');
-const pathUpdatedAt: Record<string,number> = {jdk:Date.parse('2026-11-06T01:49:27.840067+00:00'),util:Date.parse('2026-11-03T05:43:22.606306+00:00'),postgresql:Date.parse('2026-12-01T03:03:00Z')};
+const pathUpdatedAt: Record<string,number> = {jdk:Date.parse('2026-12-15T05:45:00Z'),util:Date.parse('2026-11-03T05:43:22.606306+00:00'),postgresql:Date.parse('2026-12-01T03:03:00Z')};
 const postgresQueueKeys = ['2026-11-26-postgres-skip-locked-queue','2026-11-27-postgres-queue-partial-index'] as const;
 const nativeGuideIndexCopy = {
   hi: { label:'मार्गदर्शिकाएँ',title:'तकनीकी मार्गदर्शिकाएँ',description:'व्यावहारिक उदाहरणों के साथ विकास और रखरखाव से जुड़े लेख पढ़ें।',intro:'जिस समस्या को हल करना चाहते हैं, उससे जुड़ी मार्गदर्शिका चुनें। उदाहरण आज़माने से पहले लेख में दिया गया परिवेश और जाँच की सीमा देखें।',home:'मुखपृष्ठ',open:'मार्गदर्शिका पढ़ें' },
@@ -33,6 +33,7 @@ export const crossCategoryKeys: Partial<Record<string, readonly string[]>> = {
   jekyll: ['2026-04-07-ruby-rbenv-jekyll-build-troubleshooting'],
   jdk: ['2026-11-03-jdk-gc-evolution','2026-11-01-webflux-coroutines-mvc-virtual-threads','2026-10-31-failure-fallback','2026-11-02-grafana-lgtm-log-trace'],
   util: ['2026-11-02-grafana-lgtm-log-trace'],
+  security: ['2026-12-15-context-mode-build-logs'],
 };
 const paths = {
   postgresql: {
@@ -63,7 +64,7 @@ const paths = {
         {id:'gitlab',title:'GitLab server upgrade',description:'Compare the RCE release threshold and follow upgrade stops before verifying adoption.',keys:['2026-10-30-gitlab2shell-cve-2026-110264']},
         {id:'kernel',title:'Running host kernel',description:'Separate local privilege escalation from web entry and collect kernel/package evidence without declaring patch completion.',keys:['2026-10-31-fragnesia-cve-2026-46300']},
         {id:'trust',title:'JVM certificate trust',description:'Distinguish supplier distrust guidance from the CA inventory of a newly started JVM.',keys:['2026-10-30-jdk-emudhra-truststore']},
-        {id:'agent',title:'AI agent permissions',description:'Separate task instructions from enforced authority and test approval scope, expiration and replay rejection.',keys:['2026-11-01-ai-agent-permission-boundaries']},
+        {id:'agent',title:'AI agent permissions',description:'Test approval scope, expiration and replay rejection, then use bounded excerpts to investigate a build failure.',keys:['2026-11-01-ai-agent-permission-boundaries','2026-12-15-context-mode-build-logs']},
         {id:'attack-defense',title:'AI-assisted attack defense',description:'Connect phishing, vulnerability and agent defenses with synthetic log correlation and incident response.',keys:['2026-11-02-ai-assisted-attack-defense']},
       ]},
     ko: {label:'보안 학습 안내',title:'보안 학습 안내: 런타임 패치·JVM 신뢰·AI 에이전트 권한',eyebrow:'런타임·에이전트 보안',
@@ -75,7 +76,7 @@ const paths = {
         {id:'gitlab',title:'GitLab 서버 업그레이드',description:'RCE 수정 기준을 비교하고 필수 경유 지점을 거쳐 실행 반영을 확인합니다.',keys:['2026-10-30-gitlab2shell-cve-2026-110264']},
         {id:'kernel',title:'실행 중인 호스트 커널',description:'웹 침입과 로컬 권한 상승을 구분하고 패치 완료 판정 없이 커널·패키지 증거를 수집합니다.',keys:['2026-10-31-fragnesia-cve-2026-46300']},
         {id:'trust',title:'JVM 인증서 신뢰',description:'공급자 신뢰 해제 안내와 새 JVM에서 수집한 CA 목록을 구분합니다.',keys:['2026-10-30-jdk-emudhra-truststore']},
-        {id:'agent',title:'AI 에이전트 권한',description:'작업 지침과 실제 인가를 구분하고 승인 범위·만료·재사용 차단을 검사합니다.',keys:['2026-11-01-ai-agent-permission-boundaries']},
+        {id:'agent',title:'AI 에이전트 권한',description:'승인 범위·만료·재사용 차단을 검사한 뒤 필요한 로그만 읽어 빌드 실패를 조사합니다.',keys:['2026-11-01-ai-agent-permission-boundaries','2026-12-15-context-mode-build-logs']},
         {id:'attack-defense',title:'AI를 활용한 공격에 대비',description:'피싱·취약점·에이전트 방어를 합성 로그 연결과 사고 대응으로 이어갑니다.',keys:['2026-11-02-ai-assisted-attack-defense']},
       ]},
   },
@@ -162,12 +163,12 @@ const paths = {
       intro:'Separate language/API status from the runtime you actually install. These articles include historical release events and preview material; use each recorded version and do not infer current support from an old release note.',
       groups:[
         {id:'features',title:'Distinguish feature status',description:'Start with final APIs and the boundaries of preview features.',keys:['2023-09-20-jdk-21-release']},
+        {id:'binaries',title:'Inspect runtime binaries',description:'Keep the historical Temurin delay separate from platform and binary-metadata checks.',keys:['2023-10-10-temurin-jdk21-delay']},
         {id:'virtual',title:'From virtual threads to operating an MVC service',description:'Compare JDK 21–25 behavior, evaluate the Kotlin/WebFlux to Java/MVC transition, bound DB admission, then connect failure policy with LGTM diagnosis.',keys:['2026-10-31-virtual-threads-jdk21-jdk25','2026-11-01-webflux-coroutines-mvc-virtual-threads','2026-11-03-virtual-threads-db-semaphore','2026-10-31-failure-fallback','2026-11-02-grafana-lgtm-log-trace']},
         {id:'scoped',title:'Bound request context',description:'Use finalized JDK 25 ScopedValue and distinguish binding restoration from asynchronous inheritance.',keys:['2026-10-31-jdk25-scopedvalue']},
         {id:'gc',title:'Compare garbage collectors',description:'Compare collector availability across JDK versions and inspect allocation and GC logging examples.',keys:['2026-11-03-jdk-gc-evolution']},
         {id:'capacity',title:'Plan API capacity',description:'Define a 10k RPS boundary, calculate illustrative budgets and separate admission checks from load-test evidence.',keys:['2026-10-31-jdk-10k-rps-architecture']},
         {id:'preview',title:'Read preview history',description:'Understand String Templates and the standard formatting alternative shown in the article.',keys:['2023-09-23-jdk-21-string-templates']},
-        {id:'binaries',title:'Inspect runtime binaries',description:'Keep the historical Temurin delay separate from platform and binary-metadata checks.',keys:['2023-10-10-temurin-jdk21-delay']},
         {id:'trust',title:'Check certificate trust',description:'Identify the JVM and supplier guidance before interpreting trust-store inventory.',keys:['2026-10-30-jdk-emudhra-truststore']},
         {id:'valhalla',title:'Try value-object semantics',description:'Compare records and value objects on JDK 28 EA without inferring a guaranteed memory layout.',keys:['2026-10-31-project-valhalla-value-objects']},
       ]},
@@ -176,12 +177,12 @@ const paths = {
       intro:'언어·API의 상태와 실제 설치할 실행기를 구분합니다. 과거 릴리스와 Preview 자료를 포함하므로 기록한 버전을 따르고 오래된 릴리스 글만으로 현재 지원 상태를 판단하지 않습니다.',
       groups:[
         {id:'features',title:'기능의 상태 구분',description:'정식 API와 Preview 기능의 적용 범위부터 확인합니다.',keys:['2023-09-20-jdk-21-release']},
+        {id:'binaries',title:'실행기 바이너리 확인',description:'과거 Temurin 출시 지연과 플랫폼·바이너리 메타데이터 검사를 구분합니다.',keys:['2023-10-10-temurin-jdk21-delay']},
         {id:'virtual',title:'가상 스레드에서 MVC 서비스 운영까지',description:'JDK 21·25 동작과 Kotlin·WebFlux에서 Java·MVC로의 전환을 살펴보고, DB 입장 제어·장애 정책·LGTM 진단으로 이어갑니다.',keys:['2026-10-31-virtual-threads-jdk21-jdk25','2026-11-01-webflux-coroutines-mvc-virtual-threads','2026-11-03-virtual-threads-db-semaphore','2026-10-31-failure-fallback','2026-11-02-grafana-lgtm-log-trace']},
         {id:'scoped',title:'요청 컨텍스트의 범위',description:'JDK 25 정식 ScopedValue를 실행하고 바인딩 복원과 비동기 상속의 경계를 구분합니다.',keys:['2026-10-31-jdk25-scopedvalue']},
         {id:'gc',title:'가비지 컬렉터 비교',description:'JDK 버전별 컬렉터 지원을 비교하고 할당·GC 로그 예제를 확인합니다.',keys:['2026-11-03-jdk-gc-evolution']},
         {id:'capacity',title:'API 용량 계획',description:'10k RPS의 경계를 정하고 예시 예산을 계산하며 입장 제어 검사와 부하 검증을 구분합니다.',keys:['2026-10-31-jdk-10k-rps-architecture']},
         {id:'preview',title:'Preview 이력 확인',description:'String Templates 이력과 본문이 제공하는 표준 포맷팅 대안을 살펴봅니다.',keys:['2023-09-23-jdk-21-string-templates']},
-        {id:'binaries',title:'실행기 바이너리 확인',description:'과거 Temurin 출시 지연과 플랫폼·바이너리 메타데이터 검사를 구분합니다.',keys:['2023-10-10-temurin-jdk21-delay']},
         {id:'trust',title:'인증서 신뢰 확인',description:'JVM과 공급자 공지를 식별한 뒤 신뢰 저장소 목록을 해석합니다.',keys:['2026-10-30-jdk-emudhra-truststore']},
         {id:'valhalla',title:'값 객체의 의미 실험',description:'JDK 28 EA에서 일반·값 레코드를 비교하고 특정 메모리 배치를 보장으로 해석하지 않습니다.',keys:['2026-10-31-project-valhalla-value-objects']},
       ]},

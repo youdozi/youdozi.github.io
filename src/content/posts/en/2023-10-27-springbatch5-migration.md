@@ -9,8 +9,8 @@ tags:
   - spring batch 5
   - migration
 publishedAt: "2026-10-27T03:19:18+00:00"
-title: "Spring Batch 5 Migration Guide: Schema, Job Parameters and Restart"
-updatedAt: 2026-10-30T05:22:10.381026+00:00
+title: "Spring Batch 4 to 5 Migration: Metadata Schema and Job Restarts"
+updatedAt: "2026-12-15T05:45:00Z"
 reviewedAt: "2026-10-30"
 reviewStatus: revised
 reviewScope: Official sources checked; runnable examples checked separately from
@@ -20,11 +20,13 @@ reviewSources:
   - https://docs.spring.io/spring-batch/reference/5.2/job/java-config.html
   - https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html
   - https://docs.spring.io/spring-boot/3.5/how-to/batch.html
-description: "Plan Spring Batch 5 schema and Job parameter migration, then run fresh-schema H2 tests for typed parameters, completed instances and failed-step restart."
+description: "Moving from Spring Batch 4 to 5? Check Java 17, the metadata schema and job parameters, then verify completed-job rejection and failed-step restart on fresh H2."
 ---
 Migrating to Spring Batch 5 requires checking the metadata schema, persisted Job parameter format, execution contexts, and restart policy alongside dependencies. Dropping populated columns first, or merely replacing type codes with class names, does not complete a data migration.
 
 This article covers moving to Batch 5 rather than adopting the newest major version. The [official 5.0 migration guide](https://github.com/spring-projects/spring-batch/wiki/Spring-Batch-5.0-Migration-Guide) defines the migration concerns; the example below checks execution behavior in a Batch 5 environment.
+
+Spring Batch 5 requires Java 17 or later. Use the [JDK guide to check the compiler target and runtime](/en/posts/2023-09-20-jdk-21-release/) separately. For dependency and Jakarta checks in an existing application, see [the Spring Boot 3 migration guide](/en/posts/2023-09-08-springboot3-migration/).
 
 ## Processing flow
 
