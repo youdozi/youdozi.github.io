@@ -15,7 +15,13 @@ def technical_records(base):
             raise ValueError('Unapproved technical publication')
         url = f"/{data['language']}/posts/{data['routeSlug']}/"
         if url in records: raise ValueError('Duplicate technical publication URL')
-        records[url] = {**data, 'body': parts[2]}
+        body = parts[2]
+        supplement = Path(base) / 'src/content/article-supplements' / f"{data['routeSlug']}-{data['language']}.md"
+        if supplement.is_file():
+            _, metadata, extra_body = supplement.read_text().split('---\n', 2)
+            data['updatedAt'] = json.loads(metadata)['updatedAt']
+            body = body.rstrip() + '\n\n' + extra_body.lstrip()
+        records[url] = {**data, 'body': body}
     return records
 
 

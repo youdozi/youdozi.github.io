@@ -1,7 +1,7 @@
 import type {Language} from './content';
 
 export const authorId='https://youdozi.github.io/#author';
-export function profileUpdatedAt(lang:typeof profileLanguages[number]){return lang==='hi'?'2026-11-27T02:40:54.030Z':'2026-12-12T16:32:00.000Z';}
+export function profileUpdatedAt(lang:typeof profileLanguages[number]){return lang==='hi'?'2026-12-15T01:15:00.000Z':'2026-12-12T16:32:00.000Z';}
 export const profileLanguages=['en','ko','hi'] as const;
 export function profileLanguage(lang:Language){return lang==='ko'||lang==='hi'?lang:'en';}
 export function authorPath(lang:Language){return `/${profileLanguage(lang)}/about/`;}
@@ -11,7 +11,8 @@ export const profileCopy={
   hi:{label:'परिचय',title:'youdozi का परिचय',description:'ब्लॉग के संचालक, तकनीकी मार्गदर्शिकाओं, विकास समाचार और अनुवादों के बारे में पढ़ें।',
     intro:'youdozi इस ब्लॉग और इसकी सार्वजनिक GitHub रिपॉज़िटरी का रखरखाव करते हैं। यहाँ Java, Spring और शेल की मार्गदर्शिकाएँ, विकास समाचार और कई भाषाओं में लेख मिलते हैं।',
     workTitle:'यहाँ क्या पढ़ सकते हैं',work:'तकनीकी लेख किसी खास समस्या को कोड, आरेख और परीक्षण के परिवेश के साथ समझाते हैं। समाचारों में मूल स्रोत के लिंक होते हैं और बाद के घटनाक्रम अलग बताए जाते हैं। मार्गदर्शिकाएँ संबंधित लेखों को पढ़ने का क्रम सुझाती हैं।',
-    github:'GitHub प्रोफ़ाइल',repository:'ब्लॉग की रिपॉज़िटरी',guides:'मार्गदर्शिकाएँ देखें',home:'मुखपृष्ठ'},
+    github:'GitHub प्रोफ़ाइल',repository:'ब्लॉग की रिपॉज़िटरी',guides:'मार्गदर्शिकाएँ देखें',home:'मुखपृष्ठ',
+    corrections:{title:'लेख में सुधार सुझाएँ',instructions:'GitHub Issues में New issue चुनें। लेख का URL दें और बताएँ कि क्या सुधारना चाहिए। इश्यू सार्वजनिक होते हैं, इसलिए निजी जानकारी या API कुंजी जैसी गोपनीय जानकारी साझा न करें।',link:'रिपॉज़िटरी के GitHub Issues देखें'}},
   en:{label:'About',title:'About youdozi',description:'Meet the maintainer of youdozi’s memory and explore Java, Spring and shell guides, development news and multilingual articles.',
     intro:'youdozi maintains this blog and its public GitHub repository. The site brings together Java, Spring and shell guides, development news and multilingual editions.',
     workTitle:'What you can read here',work:'Technical guides focus on a concrete problem, with code, flow diagrams and the environment used for a reproduction. News articles link to their sources and distinguish the original announcement from later developments. The learning guides connect related articles in a reading order.',

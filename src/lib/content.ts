@@ -127,9 +127,9 @@ export type {Language,NativeLanguage};
 import { getCollection, type CollectionEntry } from 'astro:content';
 export const languages = nativeLanguages;
 export const SITE = "youdozi's memory";
-// The original renewal is pinned by translation review records.
+// Keep article updates alongside the original editions pinned by translation review records.
 const supplements = import.meta.glob<import('astro').MarkdownInstance<{updatedAt: string}>>(
-  '../content/renewal-supplements/*.md', {eager: true}
+  ['../content/renewal-supplements/*.md', '../content/article-supplements/*.md'], {eager: true}
 );
 
 export const renewalUpdates: Record<string, {
@@ -411,7 +411,8 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
       if (d.publishedAt > new Date()) continue;
       for (const language of languages) {
         const note = d.editorNote?.[language];
-        result.push({ title: note?.title ?? (language === 'en' ? `Dev digest · ${d.date}` : `개발 다이제스트 · ${d.date}`), language, translationKey: `digest-${d.date}`, slug: d.date, kind: 'digest', publishedAt: d.publishedAt, updatedAt: d.updatedAt, categories: ['dev', 'digest'], tags: [...new Set(d.articles.flatMap(a => a.tags))], description: note?.description ?? d.articles[0].editions[language].summary, url: `/${language}/digest/${d.date}/`, digest });
+        const supplement = supplements[`../content/article-supplements/digest-${d.date}-${language}.md`];
+        result.push({ title: note?.title ?? (language === 'en' ? `Dev digest · ${d.date}` : `개발 다이제스트 · ${d.date}`), language, translationKey: `digest-${d.date}`, slug: d.date, kind: 'digest', publishedAt: d.publishedAt, updatedAt: supplement ? new Date(supplement.frontmatter.updatedAt) : d.updatedAt, supplement, categories: ['dev', 'digest'], tags: [...new Set(d.articles.flatMap(a => a.tags))], description: note?.description ?? d.articles[0].editions[language].summary, url: `/${language}/digest/${d.date}/`, digest });
       }
     }
     for (const renewal of await getCollection('renewals')) {
@@ -445,8 +446,9 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
         const record=approved.get(`src/content/technical-translations/${d.language}/${d.translationKey}.md`);
         // Astro's Markdown entry loader trims only the outer document whitespace.
         if(!record || post.body!==record.body.trim())throw new Error('Technical collection differs from validated publication');
+        const supplement=supplements[`../content/article-supplements/${d.routeSlug}-${d.language}.md`];
         result.push({title:d.title,language:d.language,translationKey:d.translationKey,slug:d.routeSlug,kind:'post',
-          publishedAt:new Date(d.publishedAt),updatedAt:new Date(d.updatedAt),categories:d.categories,tags:d.tags,
+          publishedAt:new Date(d.publishedAt),updatedAt:new Date(supplement?.frontmatter.updatedAt ?? d.updatedAt),supplement,categories:d.categories,tags:d.tags,
           description:d.description,url:`/${d.language}/posts/${d.routeSlug}/`,post});
       }
     }
