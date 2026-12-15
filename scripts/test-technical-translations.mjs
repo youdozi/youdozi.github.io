@@ -97,7 +97,7 @@ test('full translated manuscripts accept localized dates and reject changed date
  const m=JSON.parse(await readFile(join(root,'.pipeline/technical-translations/batch-058/manifest.json'),'utf8'));
  for(const language of m.languages){
   const row=m.editions.find(r=>r.language===language&&r.translationKey==='2023-10-10-temurin-jdk21-delay');
-  const f={row,source:await readFile(join(root,row.source.path),'utf8'),draft:await readFile(join(root,row.draft.path),'utf8'),diagram:JSON.parse(await readFile(join(root,row.diagramSource.path),'utf8'))};
+  const f={row,source:await readPinnedEnglishSource(root,row.source),draft:await readFile(join(root,row.draft.path),'utf8'),diagram:JSON.parse(await readFile(join(root,row.diagramSource.path),'utf8'))};
   assert.doesNotThrow(()=>check(f,f.draft));
   const changed=f.draft.replace(language==='zh-CN'||language==='ja'?'10月9日':language==='de'?'9. Oktober':language==='fr'?'9 octobre':language==='ru'?'9 октября':'9 de octubre',language==='zh-CN'||language==='ja'?'10月8日':language==='de'?'8. Oktober':language==='fr'?'8 octobre':language==='ru'?'8 октября':'8 de octubre');
   assert.notEqual(changed,f.draft);assert.throws(()=>check(f,changed),/Numeric values/);
