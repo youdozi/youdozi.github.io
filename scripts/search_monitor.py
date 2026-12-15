@@ -5,10 +5,12 @@ from copy import deepcopy
 import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import json
 from pathlib import Path
 import re
 import subprocess
+from threading import Lock
 import time
 from urllib.parse import quote, urlsplit
 from zoneinfo import ZoneInfo
@@ -25,6 +27,11 @@ from measurement_audit import PROPERTY, ga_session, ga_call, aligned_window, exa
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 OUTPUT = Path.home() / '.local/share/blog-audits/search-monitor'
+DAILY_BUDGET = 900
+DAILY_RETRY_STATUSES = {429, 502, 503, 504}
+DAILY_RETRY_LIMIT = 12
+DAILY_RETRY_MAX_WAIT = 2
+DAILY_RETRY_TIMEOUT = 10
 
 
 def weekly_slot(now):
@@ -57,21 +64,92 @@ def selected_targets(urls):
     return [public_target(url) for url in urls]
 
 
-def daily(get):
-    transport = get
-    deadline = time.monotonic() + 900
+def retry_after(value):
+    value = value.strip()
+    if value.isascii() and value.isdecimal():
+        return float(value)
+    try:
+        date = parsedate_to_datetime(value)
+    except (ValueError, OverflowError):
+        return 1
+    if date.tzinfo is None:
+        date = date.replace(tzinfo=timezone.utc)
+    return max(0, (date - datetime.now(timezone.utc)).total_seconds())
+
+
+class PageHTTPFailure(Exception):
+    pass
+
+
+def daily(transport):
+    deadline = time.monotonic() + DAILY_BUDGET
+    retries = []
+    remaining_retries = DAILY_RETRY_LIMIT
+    retry_lock = Lock()
+    sitemap_url = SITE + 'sitemap.xml'
+    sitemap_response = None
+
+    def request(url, timeout, **kwargs):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('Public audit time budget exceeded')
+        return transport(url, timeout=min(timeout, remaining), **kwargs)
+
+    def retry(url, response, timeout, **kwargs):
+        nonlocal remaining_retries
+        delay = retry_after(response.headers.get('Retry-After', ''))
+        event = {'url': url, 'initialHttpStatus': response.status_code,
+                 'finalHttpStatus': response.status_code, 'outcome': 'not-retried'}
+        with retry_lock:
+            retries.append(event)
+            if delay > DAILY_RETRY_MAX_WAIT:
+                event['reason'] = 'retry-after-exceeds-wait-limit'
+            elif deadline - time.monotonic() <= delay:
+                event['reason'] = 'audit-time-budget'
+            elif remaining_retries == 0:
+                event['reason'] = 'retry-request-budget'
+            else:
+                remaining_retries -= 1
+        if 'reason' in event:
+            return response
+        event.update({'delaySeconds': delay, 'outcome': 'failed', 'finalHttpStatus': None})
+        if delay:
+            time.sleep(delay)
+        try:
+            result = request(url, min(timeout, DAILY_RETRY_TIMEOUT), **kwargs)
+        except Exception as error:
+            event['error'] = type(error).__name__
+            raise
+        event.update({'finalHttpStatus': result.status_code,
+                      'outcome': 'recovered' if result.status_code == 200 else 'failed'})
+        return result
+
     def get(url, **kwargs):
-        if time.monotonic() >= deadline: raise TimeoutError('Public audit time budget exceeded')
-        return transport(url, **kwargs)
+        nonlocal sitemap_response
+        # URL selection and membership checks use the same sitemap observation.
+        if url == sitemap_url and sitemap_response is not None:
+            return sitemap_response
+        response = request(url, **kwargs)
+        if response.status_code in DAILY_RETRY_STATUSES:
+            response = retry(url, response, **kwargs)
+        if url == sitemap_url:
+            sitemap_response = response
+        return response
+
     public_map = sitemap(get)
     if 'urls' not in public_map:
-        return {'mode': 'daily', 'state': 'failed', 'errors': ['sitemap-unavailable'], 'sitemap': public_map}
+        return {'mode': 'daily', 'state': 'failed', 'errors': ['sitemap-unavailable'],
+                'sitemap': public_map, 'httpRetries': retries}
     selected = selected_targets(public_map['urls'])
-    errors, images = {}, {}
+    errors, images, failed_pages = {}, {}, {}
 
     def read(url, **kwargs):
         response = get(url, **kwargs)
-        if url in wanted and response.status_code == 200:
+        if url in wanted:
+            if response.status_code != 200:
+                # Keep the HTTP failure while letting the crawl audit mark incoming links unobserved.
+                failed_pages[url] = response.status_code
+                raise PageHTTPFailure
             page = Metadata(); page.feed(response.text)
             errors[url] = validate(url, page) if page.language in LOCALES else ['unknown-html-language']
             body = TechnicalHTML(); body.feed(response.text)
@@ -80,8 +158,16 @@ def daily(get):
 
     wanted = {row['url'] for row in selected}
     report = crawl_access.collect(selected, read)
-    assets = set()
+    assets = {}
     for row in report['urls']:
+        if row['httpStatus'] is None:
+            row['issues'] = [issue for issue in row['issues']
+                             if issue != 'published-edition-hreflang-missing-or-wrong']
+        if row['url'] in failed_pages:
+            status = failed_pages[row['url']]
+            row['httpStatus'] = status
+            row['unknown'].remove('response-unavailable:PageHTTPFailure')
+            row['issues'].append(f'http-status:{status}')
         row['issues'].extend(errors.get(row['url'], []))
         for image in images.get(row['url'], []):
             source = image.get('src', '')
@@ -90,7 +176,7 @@ def daily(get):
                 asset = urlsplit(SITE.rstrip('/') + source)
                 if asset.query or asset.fragment or '..' in asset.path.split('/'):
                     row['issues'].append('unexpected-image-path')
-                else: assets.add(asset.geturl())
+                else: assets.setdefault(asset.geturl(), set()).add(row['url'])
 
     def image_status(url):
         try:
@@ -102,9 +188,14 @@ def daily(get):
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         report['images'] = list(pool.map(image_status, sorted(assets)))
+    retried_urls = {event['url'] for event in retries}
+    for image in report['images']:
+        if image['state'] != 'checks-passed' or image['url'] in retried_urls:
+            image['referencedBy'] = sorted(assets[image['url']])
     for row in report['urls']:
         row['state'] = 'issue' if row['issues'] else 'unknown' if row['unknown'] else 'checks-passed'
     report.update({'mode': 'daily', 'metadataAndImagesChecked': True,
+                   'httpRetries': sorted(retries, key=lambda event: event['url']),
                    'state': 'passed' if all(row['state'] == 'checks-passed' for row in report['urls'] + report['images']) else 'failed'})
     report['summary'] = {state: sum(r['state'] == state for r in report['urls']) for state in ('checks-passed', 'issue', 'unknown')}
     return report

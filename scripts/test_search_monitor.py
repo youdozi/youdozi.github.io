@@ -1,5 +1,7 @@
-from datetime import datetime, timedelta, timezone
+from collections import Counter
 import contextlib
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 import io
 import json
 from pathlib import Path
@@ -16,17 +18,32 @@ def response(text, kind='text/html', status=200):
     return SimpleNamespace(text=text, status_code=status, headers={'Content-Type': kind, 'Set-Cookie': 'PRIVATE_COOKIE'})
 
 
-def public_pages():
-    urls = [monitor.SITE + lang + '/' for lang in ('en', 'ko')]
-    alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{url}">' for lang, url in zip(('en', 'ko', 'x-default'), urls + urls[:1]))
+def public_pages(languages=('en', 'ko'), article=''):
+    urls = [monitor.SITE + lang + '/' + article for lang in languages]
+    alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{url}">' for lang, url in zip((*languages, 'x-default'), urls + urls[:1]))
     pages = {monitor.SITE + 'sitemap.xml': response('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{url}</loc></url>' for url in urls) + '</urlset>', 'application/xml'),
              monitor.SITE + 'robots.txt': response('User-agent: *\nAllow: /\nSitemap: ' + monitor.SITE + 'sitemap.xml\n', 'text/plain')}
-    for url, lang, other in zip(urls, ('en', 'ko'), ('ko_KR', 'en_US')):
+    for url, lang in zip(urls, languages):
         meta = {'og:url': url, 'og:title': 'Title', 'twitter:title': 'Title', 'description': 'Description',
                 'og:description': 'Description', 'twitter:description': 'Description', 'og:site_name': 'Site',
-                'og:locale': monitor.LOCALES[lang]['ogLocale'], 'og:locale:alternate': other, 'og:type': 'website'}
+                'og:locale': monitor.LOCALES[lang]['ogLocale'], 'og:type': 'website'}
+        body = '<div class="prose"><img src="/assets/example.svg" alt="Flow"></div>'
+        graph = {'@type': 'WebPage'}
+        if article:
+            date = '2026-11-05T00:00:00Z'
+            author = monitor.SITE + (lang if lang in ('ko', 'hi') else 'en') + '/about/'
+            meta.update({'og:type': 'article', 'article:author': author,
+                         'article:published_time': date, 'article:modified_time': date})
+            graph = {'@type': 'BlogPosting', '@id': url + '#article', 'url': url, 'mainEntityOfPage': url,
+                     'headline': 'Title', 'description': 'Description', 'inLanguage': lang,
+                     'datePublished': date, 'dateModified': date,
+                     'author': {'url': author, '@id': monitor.SITE + '#author'}}
+            body += f'<h1>Title</h1><span class="publication-date"><time datetime="{date}"></time></span>'
         head = ''.join(f'<meta property="{key}" content="{value}">' for key, value in meta.items())
-        pages[url] = response(f'<html lang="{lang}"><head><link rel="canonical" href="{url}">{alternates}{head}<script type="application/ld+json">[{{"@type":"WebPage"}}]</script></head><body><div class="prose"><img src="/assets/example.svg" alt="Flow"></div></body></html>')
+        head += ''.join(f'<meta property="og:locale:alternate" content="{monitor.LOCALES[other]["ogLocale"]}">'
+                        for other in languages if other != lang)
+        pages[url] = response(f'<html lang="{lang}"><head><link rel="canonical" href="{url}">{alternates}{head}'
+                              f'<script type="application/ld+json">{json.dumps([graph])}</script></head><body>{body}</body></html>')
     pages[monitor.SITE + 'assets/example.svg'] = response('<svg/>', 'image/svg+xml')
     return urls, pages
 
@@ -76,6 +93,178 @@ class SearchMonitorTests(unittest.TestCase):
         for url in ('https://outside.example/en/', monitor.SITE + 'en/?secret=x', monitor.SITE + 'en/../ko/'):
             with self.assertRaises(ValueError): monitor.selected_targets([url])
         with self.assertRaises(ValueError): monitor.selected_targets([monitor.SITE + 'en/'] * 2)
+
+    def test_daily_replays_scheduled_failures_and_retains_recovered_requests(self):
+        languages = ('en', 'ko', 'hi', 'de', 'es', 'fr', 'ja', 'ru', 'zh-CN')
+        article = 'posts/2026-11-05-local-llm-at-home/'
+        urls, pages = public_pages(languages, article)
+        spanish = monitor.SITE + 'es/' + article
+        japanese_image = '/assets/diagrams/technical/ja-2026-11-19-website-building-agent-skills.svg'
+        german_image = '/assets/img/architecture/spring-ai-chatclient-de.svg'
+        for lang, path in [('ja', japanese_image), ('de', german_image)]:
+            url = monitor.SITE + lang + '/' + article
+            pages[url].text = pages[url].text.replace('/assets/example.svg', path)
+            pages[monitor.SITE.rstrip('/') + path] = response('<svg/>', 'image/svg+xml')
+        japanese_image = monitor.SITE.rstrip('/') + japanese_image
+        german_image = monitor.SITE.rstrip('/') + german_image
+
+        for failed_urls in [(spanish, japanese_image), (german_image,)]:
+            for recovers in (True, False):
+                with self.subTest(failed_urls=failed_urls, recovers=recovers):
+                    requested = Counter()
+
+                    def get(url, **kwargs):
+                        requested[url] += 1
+                        if url in failed_urls and (requested[url] == 1 or not recovers):
+                            return response('Unavailable', status=503)
+                        return pages[url]
+
+                    with patch.object(monitor.time, 'sleep') as sleep:
+                        report = monitor.daily(get)
+                    self.assertEqual(requested, {url: 1 + (url in failed_urls) for url in pages})
+                    self.assertEqual([call.args for call in sleep.call_args_list], [(1,)] * len(failed_urls))
+                    self.assertEqual(report['httpRetries'], [
+                        {'url': url, 'initialHttpStatus': 503, 'finalHttpStatus': 200 if recovers else 503,
+                         'outcome': 'recovered' if recovers else 'failed', 'delaySeconds': 1}
+                        for url in sorted(failed_urls)])
+                    self.assertEqual(report['state'], 'passed' if recovers else 'failed')
+                    blocked = not recovers and spanish in failed_urls
+                    self.assertEqual(report['summary'], {
+                        'checks-passed': 0 if blocked else len(urls),
+                        'issue': int(blocked), 'unknown': 8 if blocked else 0})
+                    if blocked:
+                        rows = {row['url']: row for row in report['urls']}
+                        self.assertEqual(rows[spanish]['httpStatus'], 503)
+                        self.assertEqual(rows[spanish]['issues'], ['http-status:503'])
+                        for url in set(urls) - {spanish}:
+                            self.assertEqual(rows[url]['issues'], [])
+                            self.assertEqual(rows[url]['unknown'], ['alternate-not-observed:' + spanish])
+                    image_url = failed_urls[-1]
+                    image = next(row for row in report['images'] if row['url'] == image_url)
+                    lang = 'ja' if image_url == japanese_image else 'de'
+                    self.assertEqual(image['referencedBy'], [monitor.SITE + lang + '/' + article])
+
+    def test_daily_keeps_http_404_and_observed_canonical_and_hreflang_errors(self):
+        urls, pages = public_pages(('en', 'ko', 'ja'))
+        english, korean, japanese = urls
+        pages[english].text = pages[english].text.replace(f'rel="canonical" href="{english}"', f'rel="canonical" href="{korean}"')
+        pages[korean].text = pages[korean].text.replace(f'hreflang="ja" href="{japanese}"', f'hreflang="ja" href="{korean}"')
+        pages[japanese] = response('Missing', status=404)
+        requested = Counter()
+
+        def get(url, **kwargs):
+            requested[url] += 1
+            return pages[url]
+
+        report = monitor.daily(get)
+        rows = {row['url']: row for row in report['urls']}
+        self.assertEqual(report['state'], 'failed')
+        self.assertEqual(report['httpRetries'], [])
+        self.assertEqual(requested[japanese], 1)
+        self.assertIn('http-or-canonical-or-refresh-mismatch', rows[english]['issues'])
+        self.assertIn('alternate-not-final-self-canonical:' + english, rows[korean]['issues'])
+        self.assertIn('published-edition-hreflang-missing-or-wrong', rows[korean]['issues'])
+        self.assertEqual(rows[japanese]['issues'], ['http-status:404'])
+        self.assertEqual(rows[japanese]['httpStatus'], 404)
+
+    def test_daily_respects_retry_after_and_does_not_retry_other_statuses(self):
+        now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+        for status, header, delay in (
+            (429, '2', 2), (502, format_datetime(now + timedelta(seconds=1), usegmt=True), 1),
+            (503, 'garbage', 1), (504, format_datetime(now - timedelta(seconds=1), usegmt=True), 0),
+            (429, '3', None), (503, format_datetime(now + timedelta(seconds=20), usegmt=True), None),
+            (404, '0', None), (500, '0', None),
+        ):
+            with self.subTest(status=status, header=header):
+                _, pages = public_pages()
+                image = monitor.SITE + 'assets/example.svg'
+                unavailable = response('', status=status)
+                unavailable.headers['Retry-After'] = header
+                calls = []
+
+                def get(url, **kwargs):
+                    if url == image:
+                        calls.append(kwargs)
+                        if len(calls) == 1:
+                            return unavailable
+                    return pages[url]
+
+                with patch.object(monitor, 'datetime', wraps=datetime) as calendar, patch.object(monitor.time, 'sleep') as sleep:
+                    calendar.now.return_value = now
+                    report = monitor.daily(get)
+                self.assertEqual(len(calls), 1 if delay is None else 2)
+                self.assertEqual([call.args for call in sleep.call_args_list], [(delay,)] if delay else [])
+                self.assertEqual(report['state'], 'failed' if delay is None else 'passed')
+                self.assertEqual(calls[0], {'timeout': 20, 'allow_redirects': False})
+                if delay is not None:
+                    self.assertEqual(calls[1], {'timeout': 10, 'allow_redirects': False})
+                elif status in monitor.DAILY_RETRY_STATUSES:
+                    self.assertEqual(report['httpRetries'][0]['reason'], 'retry-after-exceeds-wait-limit')
+                else:
+                    self.assertEqual(report['httpRetries'], [])
+
+    def test_daily_caps_extra_requests_under_concurrent_asset_failures(self):
+        urls, pages = public_pages()
+        image_paths = [f'/assets/failing-{index:02}.svg' for index in range(16)]
+        pages[urls[0]].text = pages[urls[0]].text.replace(
+            '</div>', ''.join(f'<img src="{path}" alt="Flow">' for path in image_paths) + '</div>')
+        failures = {monitor.SITE.rstrip('/') + path for path in image_paths}
+        requests = Counter()
+
+        def get(url, **kwargs):
+            requests[url] += 1
+            if url in failures:
+                return response('Unavailable', status=503)
+            return pages[url]
+
+        with patch.object(monitor.time, 'sleep') as sleep:
+            report = monitor.daily(get)
+        self.assertEqual(sum(requests.values()), len(pages) + len(failures) + 12)
+        self.assertEqual(max(requests.values()), 2)
+        self.assertEqual(sleep.call_count, 12)
+        self.assertEqual(sleep.call_args_list[0].args, (1,))
+        self.assertEqual(Counter(event['outcome'] for event in report['httpRetries']),
+                         {'failed': 12, 'not-retried': 4})
+        self.assertEqual(report['state'], 'failed')
+
+    def test_daily_retry_stays_within_audit_budget(self):
+        _, pages = public_pages()
+        sitemap_url = monitor.SITE + 'sitemap.xml'
+        for remaining, expected_timeout in ((1, None), (3, 1)):
+            with self.subTest(remaining=remaining):
+                clock = 0
+                calls = []
+                unavailable = response('Unavailable', status=503)
+                unavailable.headers['Retry-After'] = '2'
+
+                def sleep(seconds):
+                    nonlocal clock
+                    clock += seconds
+
+                def get(url, **kwargs):
+                    nonlocal clock
+                    if url == sitemap_url:
+                        calls.append(kwargs['timeout'])
+                        if len(calls) == 1:
+                            clock = 900 - remaining
+                            return unavailable
+                        raise TimeoutError
+                    return pages[url]
+
+                with patch.object(monitor, 'time', SimpleNamespace(monotonic=lambda: clock, sleep=sleep)):
+                    report = monitor.daily(get)
+                self.assertEqual(calls, [30] if expected_timeout is None else [30, expected_timeout])
+                event = report['httpRetries'][0]
+                self.assertEqual(event['initialHttpStatus'], 503)
+                self.assertEqual(report['state'], 'failed')
+                if expected_timeout is None:
+                    self.assertEqual(event['reason'], 'audit-time-budget')
+                    self.assertEqual(clock, 899)
+                else:
+                    self.assertEqual(event['outcome'], 'failed')
+                    self.assertIsNone(event['finalHttpStatus'])
+                    self.assertEqual(event['error'], 'TimeoutError')
+                    self.assertEqual(clock, 899)
 
     def test_weekly_dates_are_two_disjoint_seven_day_pt_windows(self):
         now = datetime(2026, 11, 3, 2, tzinfo=timezone.utc)
