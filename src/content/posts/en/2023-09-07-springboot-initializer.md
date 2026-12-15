@@ -10,7 +10,7 @@ tags:
   - springboot initializer
 publishedAt: "2026-10-27T03:48:55+00:00"
 title: Create and Test a Gradle Project with Spring Initializr
-updatedAt: 2026-12-12T16:15:00.000Z
+updatedAt: 2026-12-15T02:53:00.000Z
 reviewedAt: "2026-12-13"
 reviewStatus: revised
 reviewScope: Initializr CLI, Wrapper and HTTP startup checked on macOS.
@@ -155,6 +155,8 @@ java -version
 
 If an older JDK prevented Gradle 9.x from starting, confirm that `--version` now shows Java 17 and that the test run ends with `BUILD SUCCESSFUL`. If the issue persists only in the IDE, select the same JDK as its Gradle JVM and reload the project.
 
+When selecting **Java 21** in Initializr, check the generated Wrapper before setting `JAVA_HOME`. Gradle 8.4 can compile and test with a detected Java 21 toolchain while Gradle itself runs on Java 17. Gradle 8.5 is the first version that can also run Gradle itself on Java 21. The selected Spring Boot release can require a later Gradle version. [Gradle Java compatibility matrix](https://docs.gradle.org/current/userguide/compatibility.html#java) · [JDK 21 compilation check](/en/posts/2023-09-20-jdk-21-release/#compile-without-preview-flags)
+
 ## Distinguish tests from application startup
 
 A passing `contextLoads()` means the test context starts. With no controller yet, a 404 response from `/` does not indicate startup failure. Run the application separately and stop it with Ctrl+C in that terminal.
@@ -176,3 +178,5 @@ On December 13, 2026, the default download produced Boot 4.2.0 with a Gradle 9.9
 Commit the generated `build.gradle` and [Gradle Wrapper files](https://docs.gradle.org/current/userguide/gradle_wrapper.html) together.
 
 Continue with [opening the project in IntelliJ and serving HTTP](/en/posts/2023-09-10-springboot-intellij-import/). See [Spring Boot release history and version relationships](/en/posts/2023-09-13-springboot-history/) for why Boot and Framework use different version numbers.
+
+`contextLoads()` checks whether the application context starts. Once you add an HTTP endpoint or code that calls an external API, use the [WebTestClient and MockWebServer examples](/en/posts/2023-09-19-springboot-test-webclient/) to test the corresponding HTTP contract. Keep the dependencies aligned with your project's Spring Boot version.

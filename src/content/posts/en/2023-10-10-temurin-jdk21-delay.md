@@ -11,7 +11,7 @@ tags:
   - temurin
 publishedAt: "2026-10-27T03:19:18+00:00"
 title: "Temurin JDK 21: Check Binary Metadata and Understand the 2023 Delay"
-updatedAt: "2026-10-30T10:10:46.396668+00:00"
+updatedAt: "2026-12-15T02:53:00.000Z"
 reviewedAt: "2026-10-27"
 reviewStatus: revised
 reviewScope: Official sources checked; runnable examples checked separately from
@@ -96,4 +96,11 @@ This validates the checksum's **format**, not the integrity of a downloaded file
 
 For another asset-selection example, see [querying GitHub releases and assets](/en/posts/2023-09-23-linux-shellscript-github-latest/). For feature stability, see [JDK 21 final and preview features](/en/posts/2023-09-20-jdk-21-release/).
 
-After downloading the selected asset, [compare its SHA-256 checksum with a trusted expected value](/en/posts/2026-10-30-verify-sha256-download/). The checker reads local bytes; it does not download or authenticate the release.
+After downloading the selected asset, [compare its SHA-256 checksum with a trusted expected value](/en/posts/2026-10-30-verify-sha256-download/). After extraction, set `JDK21_HOME` to the installed JDK directory that contains `bin`. Run the selected binaries by absolute path so another installation on `PATH` does not affect this check.
+
+```sh
+"${JDK21_HOME:?Set JDK21_HOME to the installed JDK directory}/bin/java" -version
+"${JDK21_HOME:?Set JDK21_HOME to the installed JDK directory}/bin/javac" -version
+```
+
+Check that both report major version 21 and that the runtime version matches the build you selected. These commands verify the installed binaries you invoked. Verify the JVM used by your build or service separately after updating its configuration. [Check the Gradle JVM and toolchain](/en/posts/2023-09-07-springboot-initializer/#jdk-gradle)

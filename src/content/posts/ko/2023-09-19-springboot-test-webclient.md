@@ -13,7 +13,7 @@ tags:
   - "webclient"
 legacyUrl: "/springboot/springboot-test-webclient/"
 legacySource: "_posts/spring/test/webclient/2023-09-19-springboot-test-webclient.markdown"
-updatedAt: "2026-12-12T16:15:00.000Z"
+updatedAt: "2026-12-15T02:52:00.000Z"
 reviewedAt: "2026-12-13"
 reviewStatus: "revised"
 reviewScope: "Verified MockWebServer response contracts and standalone WebTestClient endpoint assertions."
@@ -34,7 +34,7 @@ fluent API 체인을 모킹하는 대신 실제 WebClient로 로컬 HTTP 서버�
 
 ![HTTP 응답 계약 확인 흐름도](/assets/diagrams/2023-09-19-springboot-test-webclient-ko.svg)
 
-클라이언트는 상태 코드 다음에 미디어 타입을 검사하고 거절한 본문을 해제합니다. StepVerifier는 값뿐 아니라 완료·오류 신호도 확인합니다.
+외부로 요청하는 클라이언트는 상태 코드 다음에 미디어 타입을 검사하고 거절한 본문을 해제합니다. StepVerifier는 값뿐 아니라 완료·오류 신호도 확인합니다.
 
 <span id="mockwebserver"></span>
 <span id="종속성-추가"></span>
@@ -235,12 +235,17 @@ gradle --no-daemon test --tests ExternalApiTest
 
 ## WebTestClient로 내 서버의 엔드포인트 테스트하기
 
-위와 같은 프로젝트에 다음 클래스를 추가하세요. WebFlux의 `bindToController`는 이 컨트롤러만 연결하므로 별도 서버 프로세스나 포트가 필요 없습니다. 예제에서는 `GET /greeting`의 HTTP 200과 본문 `hello`를 확인합니다.
+위와 같은 프로젝트에 다음 클래스를 추가하세요. WebFlux의 `bindToController`는 이 컨트롤러만 연결하므로 별도 서버 프로세스나 포트가 필요 없습니다.
+
+두 테스트 모두 `GET /greeting`을 호출합니다. 컨트롤러는 `text/plain`을 제공한다고 선언합니다. 이 형식을 허용하면 Spring이 HTTP 200을 반환하며 테스트에서 응답 Content-Type과 본문을 확인합니다. `application/json`만 허용하면 컨트롤러 메서드가 실행되기 전에 HTTP 406이 반환됩니다. [Spring 요청 매핑과 응답 미디어 타입](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-requestmapping.html#webflux-ann-requestmapping-produces)
+
+![GET /greeting은 Accept가 text/plain을 허용하면 200과 hello를, JSON만 허용하면 406을 반환합니다](/assets/img/springboot/webtestclient-accept-ko.svg)
 
 ### `src/test/java/GreetingEndpointTest.java`
 
 ```java
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -248,19 +253,29 @@ import org.springframework.web.bind.annotation.RestController;
 class GreetingEndpointTest {
     @RestController
     static class GreetingController {
-        @GetMapping("/greeting")
+        @GetMapping(value = "/greeting", produces = MediaType.TEXT_PLAIN_VALUE)
         String greeting() {
             return "hello";
         }
     }
 
+    private final WebTestClient client =
+            WebTestClient.bindToController(new GreetingController()).build();
+
     @Test
-    void servesGreeting() {
-        WebTestClient.bindToController(new GreetingController()).build()
-            .get().uri("/greeting")
+    void servesPlainTextWhenAccepted() {
+        client.get().uri("/greeting").accept(MediaType.TEXT_PLAIN)
             .exchange()
             .expectStatus().isOk()
+            .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN)
             .expectBody(String.class).isEqualTo("hello");
+    }
+
+    @Test
+    void rejectsUnsupportedResponseType() {
+        client.get().uri("/greeting").accept(MediaType.APPLICATION_JSON)
+            .exchange()
+            .expectStatus().isEqualTo(406);
     }
 }
 ```
@@ -272,7 +287,7 @@ gradle --no-daemon test --tests ExternalApiTest
 gradle --no-daemon test --tests GreetingEndpointTest
 ```
 
-위의 JDK 17·Gradle 8.4 환경에서 외부 응답 테스트 8개와 엔드포인트 테스트 1개가 통과했습니다. 엔드포인트 테스트의 요청 경로를 `/missing`으로 바꾸면 상태 검증에서 HTTP 404로 실패합니다. 404라면 요청 메서드·경로와 연결한 컨트롤러를 확인하세요. 200에서 본문 검증만 실패하면 컨트롤러 반환값과 인코딩을 확인하세요. MockWebServer 쪽에서 실패했다면 먼저 기록된 요청의 메서드·경로·`Accept`와 준비한 응답의 상태·Content-Type을 비교하세요.
+위의 JDK 17·Gradle 8.4 환경에서 외부 응답 테스트 8개와 엔드포인트 테스트 2개가 통과했습니다. 406이면 요청의 `Accept` 헤더와 매핑의 `produces` 타입을 비교하세요. 평문 테스트의 요청 경로를 `/missing`으로 바꾸면 상태 검증에서 HTTP 404로 실패합니다. 404라면 요청 메서드·경로와 연결한 컨트롤러를 확인하세요. 200에서 본문 검증만 실패하면 컨트롤러 반환값과 인코딩을 확인하세요. MockWebServer 쪽에서 실패했다면 먼저 기록된 요청의 메서드·경로·`Accept`와 준비한 응답의 상태·Content-Type을 비교하세요.
 
 실제 앱의 필터·보안 설정까지 확인해야 한다면 실행 중인 서버에 `bindToServer()`로 연결하세요. Spring MVC에서 컨트롤러만 연결할 때는 `MockMvcWebTestClient.bindToController(...)`를 사용합니다. [Spring의 바인딩 방식별 범위](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html)
 

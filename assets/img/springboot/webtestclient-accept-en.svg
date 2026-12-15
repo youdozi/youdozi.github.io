@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 360 175" width="360" height="175" role="img" aria-labelledby="title">
+  <title id="title">How WebFlux selects the endpoint response</title>
+  <rect width="360" height="175" rx="12" fill="#f2f7fb"/>
+  <g fill="#fff" stroke="#396586">
+    <rect x="88" y="10" width="184" height="32" rx="8"/>
+    <rect x="52" y="57" width="256" height="32" rx="8"/>
+    <rect x="12" y="127" width="154" height="36" rx="8"/>
+    <rect x="194" y="127" width="154" height="36" rx="8"/>
+  </g>
+  <path d="M180 42v14m-4-4 4 4 4-4m-4 37v13H89v24m-4-4 4 4 4-4m87-20h91v24m-4-4 4 4 4-4" fill="none" stroke="#396586" stroke-width="1.5"/>
+  <g fill="#162f47" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="180" y="31">GET /greeting</text>
+    <text x="180" y="78">Accept matches text/plain?</text>
+    <text x="65" y="118" font-size="12">Yes</text>
+    <text x="299" y="118" font-size="12">No</text>
+    <text x="89" y="150">200 · hello</text>
+    <text x="271" y="150">406 · Not Acceptable</text>
+  </g>
+</svg>
