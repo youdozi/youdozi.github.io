@@ -52,6 +52,25 @@ const languageTarget=(other:Language)=>alternates.find(a=>a.language===other)?.u
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
     <meta name="google-adsense-account" content="ca-pub-2488826942326109" />
+    {import.meta.env.PROD && !/^\/review\/?$/.test(Astro.url.pathname) && <script is:inline>
+      if (location.hostname === 'youdozi.github.io') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        // AdSense's Google CMP applies the visitor's choices on pages where it loads.
+        window.gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          region: [
+            'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE',
+            'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT',
+            'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'
+          ],
+          wait_for_update: 500
+        });
+      }
+    </script>}
     {Astro.props.showAds && <AdSense />}
     <title>{title === SITE ? SITE : `${title} · ${SITE}`}</title>
     <meta name="description" content={description} />
@@ -89,10 +108,8 @@ const languageTarget=(other:Language)=>alternates.find(a=>a.language===other)?.u
         }
       });
       if (location.hostname === 'youdozi.github.io' && !analyticsDisabled) {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){window.dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XZVJ0K06M9');
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-XZVJ0K06M9');
         const analytics = document.createElement('script');
         analytics.async = true;
         analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-XZVJ0K06M9';
