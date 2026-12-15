@@ -117,7 +117,7 @@ test('all guide families connect only eligible same-language steps in six transl
   assert.deepEqual(guide.sections.flatMap(g=>g.entries.map(e=>e.url)),[entries[2].url,entries[0].url]);
   assert.deepEqual(guide.sections.map(g=>g.start),[1,2]);
   assert.deepEqual(guide.extras,[entries[1]]);
-  assert.equal(guide.updatedAt.toISOString(),'2026-12-01T00:00:00.000Z');
+  assert.equal(guide.updatedAt.toISOString(),term==='jdk'?'2026-12-15T05:42:00.000Z':'2026-12-01T00:00:00.000Z');
   assert.ok(guide.ordered.every(e=>e.language===language));
   assert.ok(guide.title!==categoryGuide(term,'en',entries).title);
   assert.deepEqual(categoryGuideAlternates(term,entries).map(a=>a.language),['en',language]);

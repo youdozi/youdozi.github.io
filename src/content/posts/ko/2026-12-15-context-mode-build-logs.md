@@ -1,7 +1,7 @@
 ---
 kind: post
 publishedAt: "2026-12-15T00:58:04+09:00"
-updatedAt: "2026-12-15T05:45:00Z"
+updatedAt: "2026-12-15T05:42:00Z"
 language: ko
 translationKey: 2026-12-15-context-mode-build-logs
 routeSlug: 2026-12-15-context-mode-build-logs

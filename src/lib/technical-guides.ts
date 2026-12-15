@@ -9,7 +9,7 @@ import { springGuide } from './spring-guide.ts';
 
 export const guideTerms = ['coding-test', 'jdk', 'springboot', 'postgresql', 'linux', 'util', 'automation', 'jenkins', 'jekyll', 'security', 'tips'] as const;
 const updatedAt = new Date('2026-10-30T10:10:46.396668+00:00');
-const pathUpdatedAt: Record<string,number> = {jdk:Date.parse('2026-12-15T05:45:00Z'),util:Date.parse('2026-11-03T05:43:22.606306+00:00'),postgresql:Date.parse('2026-12-01T03:03:00Z')};
+const pathUpdatedAt: Record<string,number> = {jdk:Date.parse('2026-12-15T05:42:00Z'),util:Date.parse('2026-11-03T05:43:22.606306+00:00'),postgresql:Date.parse('2026-12-01T03:03:00Z')};
 const postgresQueueKeys = ['2026-11-26-postgres-skip-locked-queue','2026-11-27-postgres-queue-partial-index'] as const;
 const nativeGuideIndexCopy = {
   hi: { label:'मार्गदर्शिकाएँ',title:'तकनीकी मार्गदर्शिकाएँ',description:'व्यावहारिक उदाहरणों के साथ विकास और रखरखाव से जुड़े लेख पढ़ें।',intro:'जिस समस्या को हल करना चाहते हैं, उससे जुड़ी मार्गदर्शिका चुनें। उदाहरण आज़माने से पहले लेख में दिया गया परिवेश और जाँच की सीमा देखें।',home:'मुखपृष्ठ',open:'मार्गदर्शिका पढ़ें' },

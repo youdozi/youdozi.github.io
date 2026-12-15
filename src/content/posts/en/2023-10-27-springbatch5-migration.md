@@ -10,7 +10,7 @@ tags:
   - migration
 publishedAt: "2026-10-27T03:19:18+00:00"
 title: "Spring Batch 4 to 5 Migration: Metadata Schema and Job Restarts"
-updatedAt: "2026-12-15T05:45:00Z"
+updatedAt: "2026-12-15T05:42:00Z"
 reviewedAt: "2026-10-30"
 reviewStatus: revised
 reviewScope: Official sources checked; runnable examples checked separately from
