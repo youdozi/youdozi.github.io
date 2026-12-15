@@ -1,5 +1,5 @@
 ---
-title: "Spring Batch 5 마이그레이션: 스키마·Job 파라미터·재시작"
+title: "Spring Batch 4에서 5로 마이그레이션: 메타데이터와 Job 재시작"
 language: ko
 translationKey: 2023-10-27-springbatch5-migration
 routeSlug: 2023-10-27-springbatch5-migration
@@ -12,7 +12,7 @@ tags:
   - migration
 legacyUrl: /spring/springbatch5-migration/
 legacySource: _posts/spring/migration/2023-10-27-springbatch5-migration.markdown
-updatedAt: "2026-11-06T01:46:52.493673+00:00"
+updatedAt: "2026-12-15T05:42:00Z"
 reviewedAt: "2026-10-30"
 reviewStatus: revised
 reviewScope: Official sources checked; runnable examples checked separately from
@@ -23,11 +23,13 @@ reviewSources:
   - https://docs.spring.io/spring-batch/reference/5.2/job/java-config.html
   - https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html
   - https://docs.spring.io/spring-boot/3.5/how-to/batch.html
-description: "Spring Batch 5 스키마와 Job 파라미터 이관 조건을 정리합니다. 새 H2 스키마에서 타입별 파라미터·완료 인스턴스·실패 Step 재시작을 확인합니다."
+description: "Spring Batch 4에서 5로 옮길 때 Java 17, 메타데이터 스키마, Job 파라미터를 확인하세요. 새 H2 DB에서 완료 Job 거부와 실패 Step 재시작을 재현합니다."
 ---
 Spring Batch 5로 옮길 때는 의존성뿐 아니라 메타데이터 스키마, Job 파라미터의 저장 형식, 실행 컨텍스트와 재시작 정책을 함께 확인해야 합니다. 특히 기존 값이 남아 있는 컬럼을 먼저 삭제하거나 타입 코드만 클래스 이름으로 바꾸는 SQL은 데이터 이관을 완성하지 못합니다.
 
 이 글은 Batch 5로의 전환을 다룹니다. 현재 최신 주 버전의 도입 안내는 아닙니다. [5.0 공식 이관 가이드](https://github.com/spring-projects/spring-batch/wiki/Spring-Batch-5.0-Migration-Guide)를 기준으로 변경 범위를 정리하고, 아래 예제는 Batch 5 환경에서 실행 동작을 검사합니다.
+
+Spring Batch 5의 최소 실행 환경은 Java 17입니다. [JDK 21 글의 컴파일 대상과 실행기 확인](/ko/posts/2023-09-20-jdk-21-release/)을 참고해 빌드와 배포 환경의 Java 버전을 구분하세요. 기존 애플리케이션의 의존성과 Jakarta 전환은 [Spring Boot 3 마이그레이션](/ko/posts/2023-09-08-springboot3-migration/)에서 이어 확인할 수 있습니다.
 
 ## 처리 흐름
 

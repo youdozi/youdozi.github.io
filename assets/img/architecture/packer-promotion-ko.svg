@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="198" viewBox="0 0 328 198" role="img" aria-labelledby="title">
+  <title id="title">이미지 해시와 승인된 빌더 확인</title>
+  <g fill="#eef5ff" stroke="#426995">
+    <rect x="5" y="4" width="201" height="32" rx="6"/>
+    <rect x="5" y="57" width="201" height="32" rx="6"/>
+    <rect x="5" y="110" width="201" height="32" rx="6"/>
+    <rect x="63" y="163" width="85" height="32" rx="6"/>
+    <rect x="245" y="163" width="77" height="32" rx="6"/>
+  </g>
+  <path d="M106 36v19m-4-4 4 4 4-4M106 89v19m-4-4 4 4 4-4M106 142v19m-4-4 4 4 4-4M206 73h78v88m-4-4 4 4 4-4M206 126h78" fill="none" stroke="#426995" stroke-width="1.5"/>
+  <g fill="#172b46" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">
+    <text x="106" y="24">이미지 바이트 → SHA-256</text>
+    <text x="106" y="77">증명이 기록한 해시와 일치?</text>
+    <text x="106" y="130">승인된 빌더와 일치?</text>
+    <text x="106" y="183">승격</text>
+    <text x="284" y="183">보류</text>
+    <text x="123" y="104">예</text>
+    <text x="123" y="157">예</text>
+    <text x="245" y="68">아니요</text>
+    <text x="245" y="121">아니요</text>
+  </g>
+</svg>

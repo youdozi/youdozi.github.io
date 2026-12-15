@@ -1,6 +1,7 @@
 ---
 kind: post
 publishedAt: "2026-12-15T00:58:04+09:00"
+updatedAt: "2026-12-15T05:42:00Z"
 language: en
 translationKey: 2026-12-15-context-mode-build-logs
 routeSlug: 2026-12-15-context-mode-build-logs
@@ -170,3 +171,5 @@ Both server modes produced the same results on macOS arm64 with Node.js 25.5.0 a
 | Combined tool responses | 972 | 3/3 |
 
 The first search returned `BUILD_E042`. Reading the surrounding lines from the file also recovered `app/cache.py:2` and `invalid syntax`. The combined responses were about 99.5% smaller than the raw log for this input. The comparison counts **bytes of tool response text**. It leaves out the agents' default truncation and actual model inputs, tokenizer behavior, repeat requests, and costs. The README's benchmark table reports the project's own results for other workloads. [Official benchmarks and methodology](https://github.com/mksglu/context-mode/blob/v2.2.20/README.md#benchmarks)
+
+For a Gradle test failure, start by narrowing the reproduction to a specific test, such as the [Spring Batch restart checks on H2](/en/posts/2023-10-27-springbatch5-migration/). If the agent can run shell commands or read other files, review the [permissions that govern those actions](/en/posts/2026-11-01-ai-agent-permission-boundaries/).

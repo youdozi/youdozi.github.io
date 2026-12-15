@@ -7,7 +7,7 @@ import {springGuideLocales,springGuideLocalesUpdatedAt} from './spring-guide-loc
 const groups = [
   {id:'start',keys:['2023-09-07-springboot-initializer','2023-09-13-springboot-history','2023-09-10-springboot-intellij-import','2023-09-15-springboot-intellij-lombok']},
   {id:'data',keys:['2023-09-08-springboot3-migration','2023-09-05-querydsl-no-release','2023-09-09-springboot3-querydsl']},
-  {id:'deliver',keys:['2026-10-31-webclient-restclient-comparison','2026-11-09-spring-mvc-webclient-execution','2026-11-01-webflux-coroutines-mvc-virtual-threads','2023-09-19-springboot-test-webclient','2026-10-30-webclient-timeout-retry','2021-07-23-multiple-gradle-build']},
+  {id:'deliver',keys:['2026-10-31-webclient-restclient-comparison','2026-11-09-spring-mvc-webclient-execution','2026-11-01-webflux-coroutines-mvc-virtual-threads','2023-09-19-springboot-test-webclient','2026-10-30-webclient-timeout-retry','2021-07-23-multiple-gradle-build','2026-12-14-spring-boot-graceful-shutdown']},
 ] as const;
 const practice = {id:'practice',keys:['2026-11-28-spring-boot-request-validation','2026-11-29-spring-postgres-rollback']} as const;
 const practiceCopy = {
@@ -22,7 +22,7 @@ const copy = {
     groups:{
       start:{title:'Create and run',description:'Generate the project, distinguish component versions, then verify command-line execution and Lombok before diagnosing IDE recognition.'},
       data:{title:'Persistence and migration',description:'Review Java and Jakarta compatibility, compare representative query predicates, then generate and execute Querydsl Q types.'},
-      deliver:{title:'Test and package',description:'Compare synchronous and reactive HTTP clients, evaluate an MVC and virtual-thread migration, check response, timeout and retry contracts locally, then package separate Vue outputs into an executable JAR.'},
+      deliver:{title:'Test and package',description:'Compare synchronous and reactive HTTP clients, evaluate an MVC and virtual-thread migration, check response, timeout and retry contracts locally, then package separate Vue outputs into an executable JAR and verify how an in-flight request behaves at shutdown.'},
     }},
   ko:{label:'Spring Boot 학습 안내',title:'Spring Boot 학습 안내: 생성·영속성·테스트·패키징',
     description:'프로젝트 생성과 IDE 확인부터 Jakarta 영속성, 쿼리 비교, HTTP 테스트, 프런트엔드 패키징까지 재현 가능한 Spring Boot 예제를 연결합니다.',
@@ -31,7 +31,7 @@ const copy = {
     groups:{
       start:{title:'프로젝트 생성과 실행',description:'프로젝트를 생성하고 구성요소의 버전을 구분합니다. 명령행 실행과 Lombok 컴파일을 확인한 뒤 IDE 인식 문제를 살펴봅니다.'},
       data:{title:'영속성과 이관',description:'Java·Jakarta 호환성을 확인하고 대표 쿼리 조건을 비교합니다. 이후 Q 타입을 생성해 실제 조회를 실행합니다.'},
-      deliver:{title:'테스트와 패키징',description:'동기·반응형 HTTP 클라이언트를 비교하고 MVC·가상 스레드 전환을 살펴봅니다. 로컬 응답·타임아웃·재시도 계약을 확인한 뒤 별도 빌드한 Vue 앱을 실행 JAR에 패키징합니다.'},
+      deliver:{title:'테스트와 패키징',description:'동기·반응형 HTTP 클라이언트를 비교하고 MVC·가상 스레드 전환을 살펴봅니다. 로컬 응답·타임아웃·재시도 계약을 확인한 뒤 별도 빌드한 Vue 앱을 실행 JAR에 패키징하고, 종료할 때 처리 중인 요청이 어떻게 끝나는지 확인합니다.'},
     }},
   hi:{label:'Spring Boot की मार्गदर्शिकाएँ',title:'Spring Boot की मार्गदर्शिकाएँ: सेटअप, पर्सिस्टेंस, टेस्टिंग और पैकेजिंग',
     description:'प्रोजेक्ट और IDE के सेटअप से लेकर Jakarta पर्सिस्टेंस, क्वेरी की तुलना, HTTP टेस्ट और फ़्रंटएंड पैकेजिंग तक, Spring Boot के चलने वाले उदाहरण देखें।',
