@@ -22,7 +22,7 @@
     "next": "Next",
     "pagination": "Pagination",
     "searchError": "Search could not load. Please try again.",
-    "noScript": "Enable JavaScript to search, or browse the article lists.",
+    "noScript": "Enable JavaScript to search.",
     "newsDate": "News date"
   },
   "ko": {
@@ -48,7 +48,7 @@
     "next": "다음",
     "pagination": "페이지 이동",
     "searchError": "검색 정보를 불러오지 못했습니다. 다시 시도해주세요.",
-    "noScript": "검색하려면 JavaScript를 활성화하거나 글 목록을 이용하세요.",
+    "noScript": "검색하려면 JavaScript를 활성화하세요.",
     "newsDate": "소식 기준일"
   },
   "zh-CN": {
@@ -74,7 +74,7 @@
     "next": "下一页",
     "pagination": "分页",
     "searchError": "无法加载搜索，请重试。",
-    "noScript": "请启用 JavaScript 搜索，或浏览文章列表。",
+    "noScript": "请启用 JavaScript 以使用搜索。",
     "newsDate": "新闻日期"
   },
   "ja": {
@@ -100,7 +100,7 @@
     "next": "次へ",
     "pagination": "ページ移動",
     "searchError": "検索を読み込めませんでした。再試行してください。",
-    "noScript": "検索には JavaScript を有効にするか、記事一覧をご利用ください。",
+    "noScript": "検索するには JavaScript を有効にしてください。",
     "newsDate": "ニュースの日付"
   },
   "de": {
@@ -126,7 +126,7 @@
     "next": "Weiter",
     "pagination": "Seitennavigation",
     "searchError": "Die Suche konnte nicht geladen werden. Bitte erneut versuchen.",
-    "noScript": "JavaScript für die Suche aktivieren oder die Beitragslisten nutzen.",
+    "noScript": "Für die Suche muss JavaScript aktiviert sein.",
     "newsDate": "Datum der Meldung"
   },
   "fr": {
@@ -152,7 +152,7 @@
     "next": "Suivant",
     "pagination": "Pagination",
     "searchError": "Impossible de charger la recherche. Veuillez réessayer.",
-    "noScript": "Activez JavaScript pour rechercher ou parcourez les listes d’articles.",
+    "noScript": "Activez JavaScript pour utiliser la recherche.",
     "newsDate": "Date de l’information"
   },
   "ru": {
@@ -178,7 +178,7 @@
     "next": "Далее",
     "pagination": "Переход по страницам",
     "searchError": "Не удалось загрузить поиск. Повторите попытку.",
-    "noScript": "Включите JavaScript для поиска или откройте список статей.",
+    "noScript": "Для поиска включите JavaScript.",
     "newsDate": "Дата новости"
   },
   "es": {
@@ -204,7 +204,7 @@
     "next": "Siguiente",
     "pagination": "Paginación",
     "searchError": "No se pudo cargar la búsqueda. Inténtelo de nuevo.",
-    "noScript": "Active JavaScript para buscar o consulte las listas de artículos.",
+    "noScript": "Active JavaScript para usar la búsqueda.",
     "newsDate": "Fecha de la noticia"
   },
   "hi": {
@@ -230,7 +230,7 @@
     "next": "अगला",
     "pagination": "पृष्ठ चुनें",
     "searchError": "खोज लोड नहीं हो सकी। फिर कोशिश करें।",
-    "noScript": "खोजने के लिए JavaScript चालू करें या लेख सूची देखें।",
+    "noScript": "खोजने के लिए JavaScript चालू करें।",
     "newsDate": "समाचार की तारीख"
   }
 }

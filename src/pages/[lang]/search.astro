@@ -1,5 +1,6 @@
 ---
 import labels from '../../lib/archive-ui.json';
+import discovery from '../../lib/discovery-ui.json';
 import searchUi from '../../lib/search-ui.json';
 import Base from '../../layouts/Base.astro';
 import { publishedLanguages, text, type Language } from '../../lib/content';
@@ -13,7 +14,7 @@ const lang = Astro.params.lang as Language;
   <p id="status" role="status" aria-live="polite" data-empty={text[lang].noResults} data-error={labels[lang].searchError} data-loading={searchUi[lang].loading} data-count={searchUi[lang].count}></p>
   <button id="search-retry" class="button" type="button" hidden>{searchUi[lang].retry}</button>
   <div id="results" aria-busy="false"></div>
-  <noscript>{labels[lang].noScript}</noscript>
+  <noscript><p>{labels[lang].noScript} <a href={`/${lang}/archive/`}>{discovery[lang].archive}</a></p></noscript>
 </Base>
 <script>
   import '../../scripts/search';
