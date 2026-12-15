@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="344" viewBox="0 0 420 344">
+  <rect x="1" y="1" width="418" height="342" rx="18" fill="#101c2a" stroke="#435a72"/>
+  <rect x="24" y="24" width="372" height="56" rx="11" fill="#17334a" stroke="#7090ae"/>
+  <text x="210" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Select an expert per token</text>
+  <path d="M210 73v21m-6-6 6 6 6-6" fill="none" stroke="#9dc6e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="104" width="372" height="56" rx="11" fill="#17403e" stroke="#7090ae"/>
+  <text x="210" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Check GPU → RAM → SSD</text>
+  <path d="M210 153v21m-6-6 6 6 6-6" fill="none" stroke="#9dc6e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="184" width="372" height="56" rx="11" fill="#293b57" stroke="#7090ae"/>
+  <text x="210" y="219" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Update GPU cache and evict if full</text>
+  <path d="M210 233v21m-6-6 6 6 6-6" fill="none" stroke="#9dc6e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="264" width="372" height="56" rx="11" fill="#392e50" stroke="#7090ae"/>
+  <text x="210" y="299" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#f2f7ff">Print the count for each source</text>
+</svg>
