@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Orca Worktrees in Practice: A Spring Boot Feature and Bug Fix in Parallel</title>
+  <desc id="desc">Create status API and shipping-fee worktrees from the same main commit. The second app fails if both bind the same port. Check both apps on separate ports, integrate the fee fix and then the status API, and clean up.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52687a"/></marker>
+  </defs>
+  <rect width="400" height="480" rx="15" fill="#f5f8fa"/>
+  <g stroke="#52687a" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M200 72V86H105V101"/>
+    <path d="M200 72V86H295V101"/>
+    <path d="M105 155V170H162V184"/>
+    <path d="M295 155V170H238V184"/>
+    <path d="M200 237V258"/>
+    <path d="M200 311V332"/>
+    <path d="M200 385V406"/>
+  </g>
+  <g stroke="#9baeba" stroke-width="1.3">
+    <rect x="18" y="22" width="364" height="49" rx="9" fill="#fff"/>
+    <rect x="18" y="104" width="174" height="50" rx="9" fill="#e6efff"/>
+    <rect x="208" y="104" width="174" height="50" rx="9" fill="#eee8ff"/>
+    <rect x="18" y="187" width="364" height="49" rx="9" fill="#fff0dc"/>
+    <rect x="18" y="261" width="364" height="49" rx="9" fill="#e6f4ea"/>
+    <rect x="18" y="335" width="364" height="49" rx="9" fill="#fff"/>
+    <rect x="18" y="409" width="364" height="49" rx="9" fill="#e6f4ea"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182b38" text-anchor="middle">
+    <text x="200" y="53">Start from the same main</text>
+    <text x="105" y="135">Status API · test</text>
+    <text x="295" y="135">Shipping fee · test</text>
+    <text x="200" y="218">Same port: second app fails</text>
+    <text x="200" y="292">Check both on separate ports</text>
+    <text x="200" y="366">Fee fix → status API → all tests</text>
+    <text x="200" y="440">Review, back up, and clean up</text>
+  </g>
+</svg>

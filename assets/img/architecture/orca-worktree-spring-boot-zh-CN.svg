@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">Orca 工作树实战：并行开发 Spring Boot 功能与修复缺陷</title>
+  <desc id="desc">从同一个 main 提交创建状态接口和运费修复工作树。两个应用绑定同一端口时，第二个启动失败。分配不同端口后检查两个应用，依次合并运费修复和状态接口，再清理工作树。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52687a"/></marker>
+  </defs>
+  <rect width="400" height="480" rx="15" fill="#f5f8fa"/>
+  <g stroke="#52687a" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M200 72V86H105V101"/>
+    <path d="M200 72V86H295V101"/>
+    <path d="M105 155V170H162V184"/>
+    <path d="M295 155V170H238V184"/>
+    <path d="M200 237V258"/>
+    <path d="M200 311V332"/>
+    <path d="M200 385V406"/>
+  </g>
+  <g stroke="#9baeba" stroke-width="1.3">
+    <rect x="18" y="22" width="364" height="49" rx="9" fill="#fff"/>
+    <rect x="18" y="104" width="174" height="50" rx="9" fill="#e6efff"/>
+    <rect x="208" y="104" width="174" height="50" rx="9" fill="#eee8ff"/>
+    <rect x="18" y="187" width="364" height="49" rx="9" fill="#fff0dc"/>
+    <rect x="18" y="261" width="364" height="49" rx="9" fill="#e6f4ea"/>
+    <rect x="18" y="335" width="364" height="49" rx="9" fill="#fff"/>
+    <rect x="18" y="409" width="364" height="49" rx="9" fill="#e6f4ea"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182b38" text-anchor="middle">
+    <text x="200" y="53">从同一个 main 开始</text>
+    <text x="105" y="135">状态接口 · 测试</text>
+    <text x="295" y="135">运费修复 · 测试</text>
+    <text x="200" y="218">端口相同，第二个应用启动失败</text>
+    <text x="200" y="292">使用不同端口检查两个应用</text>
+    <text x="200" y="366">运费修复 → 状态接口 → 完整测试</text>
+    <text x="200" y="440">核对变更后备份并清理</text>
+  </g>
+</svg>

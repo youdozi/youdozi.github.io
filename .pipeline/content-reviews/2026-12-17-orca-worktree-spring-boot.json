@@ -1,0 +1,49 @@
+{
+  "article": "2026-12-17-orca-worktree-spring-boot",
+  "reviewedAt": "2026-12-17T05:39:08+09:00",
+  "review": "Author verification and translation parity review",
+  "environment": {
+    "platform": "macOS",
+    "orca": "1.4.311",
+    "git": "2.42.0",
+    "jdk": "21.0.1",
+    "maven": "3.9.11",
+    "springBoot": "3.5.8"
+  },
+  "observed": {
+    "sameInitialHead": true,
+    "childWorkspaceOnSameGitBase": true,
+    "setupFilesIndependent": true,
+    "duplicateBranchCheckout": "already checked out",
+    "baselineTests": 1,
+    "featureTests": 2,
+    "feeBeforeFix": {
+      "tests": 2,
+      "failures": 1,
+      "assertion": "expected: <0> but was: <5>"
+    },
+    "feeAfterFixTests": 2,
+    "firstPort": 50732,
+    "collision": "Port 50732 was already in use",
+    "secondPort": 50738,
+    "httpResponses": [
+      "ready",
+      "5",
+      "0",
+      "404"
+    ],
+    "fixSquashEqualTree": true,
+    "fixCommitAncestorAfterSquash": false,
+    "integratedTests": 3,
+    "originalFixRecoveredFromBackup": true,
+    "removal": {
+      "worktreesRemoved": 2,
+      "branchesRetained": 2
+    }
+  },
+  "limits": [
+    "Local disposable Git repository, with local squash integration simulating the example PR order.",
+    "The lab did not use hosted PRs, AI agents, containers, or a shared database.",
+    "Orca-specific behavior was exercised through the installed CLI."
+  ]
+}

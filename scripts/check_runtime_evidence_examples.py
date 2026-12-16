@@ -36,7 +36,7 @@ def run(root, image, args):
         '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
         '--mount', f'type=bind,src={root},dst=/work,readonly', '--workdir', '/work',
         image, *args,
-    ], check=True, capture_output=True, text=True, timeout=180)
+    ], check=True, stdout=subprocess.PIPE, text=True, timeout=180)
     return json.loads(result.stdout)
 
 
