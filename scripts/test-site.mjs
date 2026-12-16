@@ -835,7 +835,9 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const casePattern = /^  ([\w-]+)\)$/gm;
   const groups = [...commands.matchAll(casePattern)].map(match => match[1]);
   assert.deepEqual(jobs.verify.strategy.matrix.group, groups);
-  for (const step of steps.filter(step => step.uses?.startsWith('actions/setup-node') || step.run === 'npm ci')) {
+  const browserInstall = 'node scripts/install-browser-checks.mjs';
+  assert.equal(steps.filter(step => step.run === browserInstall).length, 1);
+  for (const step of steps.filter(step => step.uses?.startsWith('actions/setup-node') || step.run === browserInstall)) {
     const nodeGroups = JSON.parse(step.if.match(/^contains\(fromJSON\('(.+)'\), matrix.group\)$/)[1]);
     const scriptsByGroup = commands.split(/^  [\w-]+\)$/m).slice(1);
     assert.deepEqual(nodeGroups, groups.filter((_, i) => scriptsByGroup[i].includes('.mjs')));

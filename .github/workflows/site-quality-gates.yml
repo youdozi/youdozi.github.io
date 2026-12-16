@@ -141,8 +141,7 @@ jobs:
         if: contains(fromJSON('["search-mobile","search-desktop","reader","language","language-mobile","language-desktop"]'), matrix.group)
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - run: node scripts/install-browser-checks.mjs
         if: contains(fromJSON('["search-mobile","search-desktop","reader","language","language-mobile","language-desktop"]'), matrix.group)
       - uses: actions/download-artifact@v4
         with:

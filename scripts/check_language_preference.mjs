@@ -64,7 +64,7 @@ try{
   }));
   const untranslated=[...english].find(path=>korean.has(path)&&!hindi.has(path));
   assert.ok(untranslated,'Missing English/Korean article for the unavailable Hindi edition check');
-  await Promise.all(widths.map(async width=>{
+  async function detection(width){
     for(const [locale,expected] of [['en-GB','en'],['ko-KR','ko'],['zh-CN','zh-CN'],['ja-JP','ja'],['de-AT','de'],['fr-CA','fr'],['ru-RU','ru'],['es-419','es'],['hi-IN','hi'],['pt-BR','en'],['zh-TW','en']]){
       await run(`browser-${locale}-${width}`,{locale,viewport:{width,height:950}},async page=>{
         await root(page,expected,'?from=language-test#main');
@@ -76,7 +76,9 @@ try{
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
       });
     }
-    await run(`manual-choices-${width}`,{locale:'ja-JP',viewport:{width,height:950}},async page=>{
+  }
+  function manual(width){
+    return run(`manual-choices-${width}`,{locale:'ja-JP',viewport:{width,height:950}},async page=>{
       for(const language of languages){
         // Explicit URLs must win even after a different manual choice was saved.
         await page.goto(base+'/en/');
@@ -117,7 +119,9 @@ try{
       await choose(page,'ko');
       assert.equal(new URL(page.url()).searchParams.get('q'),'WebClient','selecting the current language preserves search state');
     });
-    await run(`digest-listing-choices-${width}`,{viewport:{width,height:950},hasTouch:width===320},async page=>{
+  }
+  function digest(width){
+    return run(`digest-listing-choices-${width}`,{viewport:{width,height:950},hasTouch:width===320},async page=>{
       const first='/ko/digest/';
       assert.equal((await page.goto(base+first)).status(),200);
       const editions=await page.locator('link[hreflang]:not([hreflang="x-default"])').evaluateAll(links=>links.map(link=>link.hreflang));
@@ -140,6 +144,11 @@ try{
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io'+destination);
       }
     });
+  }
+  await Promise.all(widths.map(async width=>{
+    // Single-width CI jobs have a dedicated browser. Each group owns its storage.
+    if(values.width && !values.url) await Promise.all([detection(width),manual(width),digest(width)]);
+    else {await detection(width);await manual(width);await digest(width);}
   }));
   if(widths.includes(320)){
     await run('priority-and-saved-validation',{locale:'en-US'},async page=>{

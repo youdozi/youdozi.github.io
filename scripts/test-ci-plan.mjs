@@ -175,7 +175,7 @@ test('daily editions skip unrelated runtimes without hiding mixed changes', () =
   assert.ok(plan([...dates, 'src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md']).steps.includes(mvc.id));
 });
 
-test('source-audited prose takes the site path, unregistered code still runs all checks', () => {
+test('existing unregistered code edits stay on the full path', () => {
   const prose = 'src/content/posts/ko/2026-12-12-meta-muse-korea-launch.md';
   const example = 'src/content/posts/ko/2026-12-12-atlas-code-visualization.md';
   assert.equal(plan([prose]).full, false);
@@ -240,6 +240,46 @@ test('new ordinary posts and static diagrams use Git additions and preserve othe
     assert.ok(mixed(post('ko'), prose('ko').replace('reviewStatus: source-audited\n', '')).full);
     const audited = prose('ko').replace('reviewStatus: source-audited\n',
       'reviewStatus: source-audited\nreviewedAt: "2026-12-15"\nreviewScope: Local references\nreviewSources: [https://example.invalid]\n');
+    const sample = lang => audited.replace('language: ko', `language: ${lang}\nrouteSlug: ${key}`)
+      .replace(diagram('ko'), diagram(lang)) + '\n```xml\n<project/>\n```\n```java\nint qty = 100;\n```\n';
+    for (const lang of ['ko', 'en']) {
+      write(post(lang), sample(lang));
+      write(diagram(lang), svg(lang).replace(` xml:lang="${lang}"`, ''));
+    }
+    const examples = commit();
+    const additions = changesSince(base);
+    const selected = planChanges(additions, checks);
+    assert.deepEqual(selected.staticExamples, [key]);
+    assert.deepEqual(selected.steps, []);
+    assert.equal(selected.previews, false);
+    const withFile = file => planChanges([...additions, {file, status:'M', mode:'100644'}], checks);
+    assert.ok(withFile('scripts/ci-plan.mjs').full);
+    assert.ok(withFile('src/layouts/Base.astro').previews);
+    assert.ok(withFile('.pipeline/technical-translations/batch-1/manifest.json').previews);
+    const registered = withFile('src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md');
+    assert.deepEqual(new Set(registered.steps), new Set([mvc.id, ...mvc.dependencies]));
+    for (const invalid of [
+      sample('ko').replace('100;', '101;'),
+      sample('ko').replace('reviewScope:', 'missing:'),
+      sample('ko').replace('https://example.invalid', ''),
+      sample('ko').replace('routeSlug:', 'other:'),
+      sample('ko').replace('```java', '```'),
+      sample('ko') + '\n~~~js\nunclosed',
+    ]) {
+      write(post('ko'), invalid);
+      commit();
+      assert.ok(planChanges(changesSince(base), checks).full);
+      git('reset', '--hard', examples);
+    }
+    write(diagram('ko'), svg('en'));
+    commit();
+    assert.ok(planChanges(changesSince(base), checks).full);
+    git('reset', '--hard', ordinary);
+    const plain = sample('ko').replace(/^!.*$/m, 'Order quantity');
+    write(post('ko'), plain);
+    commit();
+    assert.deepEqual(planChanges([{file:post('ko'), status:'A', mode:'100644'}], checks).staticExamples, [key]);
+    git('reset', '--hard', ordinary);
     const lookup = '\n```powershell\n$listeners = Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue\n$listeners | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object {\n    Get-Process -Id $_\n}\n```\n';
     const pseudocode = '\n```text\nstore_sample()\n```\n';
     assert.equal(mixed(post('ko'), audited + lookup + pseudocode).full, false);
