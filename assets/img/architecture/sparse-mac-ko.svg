@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 202" role="img"><title>64 MiB 파일의 처음과 끝에 1 MiB씩 쓰면 할당량이 1 MiB에서 2 MiB로 늘어난다.</title>
+<rect x="4" y="6" width="348" height="46" rx="10" fill="#eaf1fc"/><text x="178" y="35" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#112d45">임시 파일 길이 64 MiB</text>
+<path d="M178 52v21m-6-6 6 6 6-6" stroke="#126963" stroke-width="2" fill="none"/>
+<rect x="4" y="78" width="348" height="46" rx="10" fill="#d8f4ee"/><text x="178" y="107" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#112d45">처음 1 MiB 쓰기 → 할당 1 MiB</text>
+<path d="M178 124v21m-6-6 6 6 6-6" stroke="#126963" stroke-width="2" fill="none"/>
+<rect x="4" y="150" width="348" height="46" rx="10" fill="#124c52"/><text x="178" y="179" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">끝 1 MiB 쓰기 → 할당 2 MiB</text>
+</svg>
