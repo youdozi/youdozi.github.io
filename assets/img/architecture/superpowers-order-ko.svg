@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 330" role="img"><title>100개 주문에서 실패하는 테스트를 추가한 뒤 비교 연산자를 고쳐 5개 테스트가 모두 통과하는 흐름</title>
+<rect x="5" y="6" width="340" height="46" fill="#e3efff" rx="10"/><text x="175" y="35" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#142741">기존 테스트 4개 통과</text>
+<path d="M175 52v17m-5-5 5 5 5-5" fill="none" stroke="#405570" stroke-width="2"/>
+<rect x="5" y="74" width="340" height="46" fill="#e3efff" rx="10"/><text x="175" y="103" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#142741">100개 주문 테스트 추가</text>
+<path d="M175 120v17m-5-5 5 5 5-5" fill="none" stroke="#405570" stroke-width="2"/>
+<rect x="5" y="142" width="340" height="46" fill="#ffe0d8" rx="10"/><text x="175" y="171" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#142741">201 예상 → 400 반환</text>
+<path d="M175 188v17m-5-5 5 5 5-5" fill="none" stroke="#405570" stroke-width="2"/>
+<rect x="5" y="210" width="340" height="46" fill="#e3efff" rx="10"/><text x="175" y="239" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#142741">상한 조건을 qty > 100으로 수정</text>
+<path d="M175 256v17m-5-5 5 5 5-5" fill="none" stroke="#405570" stroke-width="2"/>
+<rect x="5" y="278" width="340" height="46" fill="#bcefdc" rx="10"/><text x="175" y="307" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#142741">테스트 5개 통과</text>
+</svg>
