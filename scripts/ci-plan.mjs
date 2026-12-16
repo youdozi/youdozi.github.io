@@ -43,11 +43,19 @@ export function inventory() {
   return checks;
 }
 
-function proseWithIllustrations(body, language, addedDiagrams) {
+// Registered examples are selected before this path. Markdown snippets have
+// no runner of their own and must never be treated as CI shell commands.
+function reviewedSnippets(body, language, addedDiagrams, examples) {
   if (/<(?:pre|code)\b/im.test(body)) return false;
   const fences = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)\r?\n([\s\S]*?)^ {0,3}\1[ \t]*$/gm;
   for (const [, , info, code] of body.matchAll(fences)) {
-    if (info.trim() === 'text') continue;
+    const tag = info.trim();
+    if (!code.trim() || /^\s*(?:```|~~~)/m.test(code)) return false;
+    if (tag === 'text') continue;
+    if (/^[a-z][a-z0-9_+.-]*$/i.test(tag) && !/^(powershell|pwsh)$/i.test(tag)) {
+      examples.push([tag, code.replaceAll('\r\n', '\n')]);
+      continue;
+    }
     // A display-only Windows socket lookup has no repository example to execute.
     if (info.trim() !== 'powershell') return false;
     const [query, pipeline, lookup, end, ...rest] = code.trim().split(/\r?\n/);
@@ -56,13 +64,15 @@ function proseWithIllustrations(body, language, addedDiagrams) {
         lookup?.trim() !== 'Get-Process -Id $_' || end !== '}' || rest.length) return false;
   }
   const prose = body.replace(fences, '');
-  if (!/^\s*(?:```|~~~)/m.test(prose) && prose.split(/\r?\n/).some(line => {
+  if (/^\s*(?:```|~~~)/m.test(prose)) return false;
+  if (examples.length) return prose.trim() ? prose : false;
+  if (prose.split(/\r?\n/).some(line => {
     const image = line.match(diagramImage);
     return image && image[2].endsWith(`-${language}.svg`) && addedDiagrams.has(image[2]);
   })) return prose;
 }
 
-function auditedProse(file, key, language, addedDiagrams) {
+function auditedProse(file, key, language, addedDiagrams, examples) {
   if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(key)) return false;
   try {
     const source = readFileSync(file, 'utf8');
@@ -73,8 +83,13 @@ function auditedProse(file, key, language, addedDiagrams) {
         meta.translationKey !== key || meta.reviewStatus !== 'source-audited') return false;
     const body = parts[2].replace(/<!--[\s\S]*?(?:-->|$)/g, '');
     if (!/^\s*(?:```|~~~)|<pre\b|<code\b/im.test(body)) return body;
-    if (addedDiagrams?.size && /^\d{4}-\d{2}-\d{2}$/.test(meta.reviewedAt) && meta.reviewScope?.trim() &&
-        Array.isArray(meta.reviewSources) && meta.reviewSources.length) return proseWithIllustrations(body, language, addedDiagrams);
+    if (addedDiagrams && /^\d{4}-\d{2}-\d{2}$/.test(meta.reviewedAt) && meta.reviewScope?.trim() &&
+        Array.isArray(meta.reviewSources) && meta.reviewSources.length &&
+        meta.reviewSources.every(url => typeof url === 'string' && /^https?:\/\/\S+$/.test(url))) {
+      const prose = reviewedSnippets(body, language, addedDiagrams, examples);
+      if (examples.length && meta.routeSlug !== key) return false;
+      return prose;
+    }
   } catch {
     return false;
   }
@@ -88,7 +103,7 @@ const staticAttributes = new Set(('id role aria-labelledby aria-describedby view
   'refX refY markerWidth markerHeight markerUnits orient dx dy').split(' '));
 const markers = new Set(['marker-start', 'marker-mid', 'marker-end']);
 
-function staticDiagram(file, language) {
+function staticDiagram(file, language, allowImplicitLanguage) {
   const xml = new TextDecoder('utf-8', {fatal: true}).decode(readFileSync(file));
   if (/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/u.test(xml)) return false;
   const parser = sax.parser(true, {xmlns: true, strictEntities: true});
@@ -100,7 +115,7 @@ function staticDiagram(file, language) {
     if (node.uri !== svgNamespace || node.prefix || !staticElements.has(node.local)) reject();
     if (depth === 0) {
       const box = node.attributes.viewBox?.value.trim().split(/[\s,]+/).map(Number);
-      if (rootSeen || node.local !== 'svg' || node.attributes['xml:lang']?.value !== language ||
+      if (rootSeen || node.local !== 'svg' || (!allowImplicitLanguage && !node.attributes['xml:lang']) ||
           box?.length !== 4 || !box.every(Number.isFinite) || box[2] <= 0 || box[3] <= 0) reject();
       rootSeen = true;
     }
@@ -117,7 +132,7 @@ function staticDiagram(file, language) {
   return rootSeen;
 }
 
-function isNewArticleDiagram(file, articles) {
+function isNewArticleDiagram(file, articles, snippets) {
   const language = file.match(diagramPath)?.[1];
   if (!language) return false;
   const owners = [...articles].filter(([path, body]) => path.startsWith(`src/content/posts/${language}/`) &&
@@ -127,10 +142,13 @@ function isNewArticleDiagram(file, articles) {
     }));
   if (owners.length !== 1) return false;
   try {
+    // With a reviewed example, the unique owner and locale suffix identify
+    // the language. Explicit xml:lang values are still checked on every node.
+    const key = owners[0][0].split('/').at(-1).slice(0, -3);
     // Count references in the checked tree, including sources outside the changed post.
     const refs = execFileSync('git', ['grep', '-l', '-z', '-F', '-e', file.split('/').at(-1), 'HEAD'],
       {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']});
-    return refs === `HEAD:${owners[0][0]}\0` && staticDiagram(file, language);
+    return refs === `HEAD:${owners[0][0]}\0` && staticDiagram(file, language, Boolean(snippets.get(key)));
   } catch {
     return false;
   }
@@ -145,6 +163,7 @@ export function plan(changes, checks = inventory()) {
     status === 'A' && mode === '100644' && diagramPath.test(file) && !siteOnly.has(file)).map(({file}) => file));
   const newArticles = new Map();
   const newDiagrams = [];
+  const snippets = new Map();
   const selected = new Set();
   let previews = false;
   for (const {file, status, mode} of changes) {
@@ -157,11 +176,17 @@ export function plan(changes, checks = inventory()) {
       const key = article ? article[2] : draft[1];
       const matches = checks.filter(check => check.keys.has(key));
       const dailyDigest = /^src\/content\/posts\/(?:ko|en)\/digest-\d{4}-\d{2}-\d{2}\.md$/.test(file);
-      const prose = article && !matches.length && auditedProse(file, key, article[1], status === 'A' ? addedDiagrams : undefined);
+      const examples = [];
+      const prose = article && !matches.length && auditedProse(file, key, article[1], status === 'A' ? addedDiagrams : undefined, examples);
       if (!matches.length && !dailyDigest && !siteOnly.has(file) && !prose) {
         return full(`No registered runtime for ${key}`);
       }
-      if (status === 'A' && prose) newArticles.set(file, prose);
+      if (status === 'A' && prose) {
+        newArticles.set(file, prose);
+        const signature = examples.length ? JSON.stringify(examples) : null;
+        if (snippets.has(key) && snippets.get(key) !== signature) return full(`Different examples across editions: ${key}`);
+        snippets.set(key, signature);
+      }
       for (const check of matches) for (const id of [check.id, ...check.dependencies]) selected.add(id);
       continue;
     }
@@ -180,9 +205,10 @@ export function plan(changes, checks = inventory()) {
     return full(`Unclassified change: ${file}`);
   }
   for (const file of newDiagrams) {
-    if (!isNewArticleDiagram(file, newArticles)) return full(`Shared or unregistered asset changed: ${file}`);
+    if (!isNewArticleDiagram(file, newArticles, snippets)) return full(`Shared or unregistered asset changed: ${file}`);
   }
-  return {steps: [...selected], previews, full: false, reason: 'Only affected example runtimes; all site checks remain enabled'};
+  const staticExamples = [...snippets].filter(([, code]) => code !== null).map(([key]) => key);
+  return {steps: [...selected], previews, full: false, staticExamples, reason: 'Only affected example runtimes; all site checks remain enabled'};
 }
 
 export function changesSince(base) {
