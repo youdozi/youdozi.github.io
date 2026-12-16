@@ -189,7 +189,6 @@ test "$(git -C "$fee_tree" rev-parse HEAD)" = "$(git rev-parse main)"
 ```sh
 git worktree list --porcelain
 git show-ref --verify refs/heads/main
-git -C "$fee_tree" status --short
 ```
 
 `lab-fee`를 활성 상태로 둔 채 같은 브랜치를 다시 체크아웃하는 실험에서는 Git이 `already checked out`으로 거부했습니다. 목록의 기존 작업 트리를 열거나 다른 브랜치를 사용합니다. 경로가 사라졌다면 먼저 이동 여부와 남은 변경을 확인합니다. [Git worktree 문서](https://git-scm.com/docs/git-worktree)
@@ -317,9 +316,9 @@ java -jar target/worktree-lab-0.0.1.jar \
 ```sh
 printf 'Status and fee ports, separated by a space: '
 read -r status_port fee_port
-curl -fsS "http://127.0.0.1:$status_port/status"
-curl -fsS "http://127.0.0.1:$status_port/fee?total=50"
-curl -fsS "http://127.0.0.1:$fee_port/fee?total=50"
+curl -fsS -w '\n' "http://127.0.0.1:$status_port/status"
+curl -fsS -w '\n' "http://127.0.0.1:$status_port/fee?total=50"
+curl -fsS -w '\n' "http://127.0.0.1:$fee_port/fee?total=50"
 curl -sS -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:$fee_port/status"
 ```
 

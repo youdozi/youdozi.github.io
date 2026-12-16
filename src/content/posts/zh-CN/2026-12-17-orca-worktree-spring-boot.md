@@ -189,7 +189,6 @@ test "$(git -C "$fee_tree" rev-parse HEAD)" = "$(git rev-parse main)"
 ```sh
 git worktree list --porcelain
 git show-ref --verify refs/heads/main
-git -C "$fee_tree" status --short
 ```
 
 原工作树仍存在时，尝试再次检出 `lab-fee`，Git 返回了 `already checked out`。打开列表中的现有工作树，或换用另一个分支。如果路径消失了，先确认目录是否被移动、还有没有需要保存的改动。 [Git worktree 文档](https://git-scm.com/docs/git-worktree)
@@ -317,9 +316,9 @@ java -jar target/worktree-lab-0.0.1.jar \
 ```sh
 printf 'Status and fee ports, separated by a space: '
 read -r status_port fee_port
-curl -fsS "http://127.0.0.1:$status_port/status"
-curl -fsS "http://127.0.0.1:$status_port/fee?total=50"
-curl -fsS "http://127.0.0.1:$fee_port/fee?total=50"
+curl -fsS -w '\n' "http://127.0.0.1:$status_port/status"
+curl -fsS -w '\n' "http://127.0.0.1:$status_port/fee?total=50"
+curl -fsS -w '\n' "http://127.0.0.1:$fee_port/fee?total=50"
 curl -sS -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:$fee_port/status"
 ```
 

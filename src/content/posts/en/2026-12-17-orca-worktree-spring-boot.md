@@ -189,7 +189,6 @@ In the exercise, both HEADs pointed to the same initial commit and Orca recorded
 ```sh
 git worktree list --porcelain
 git show-ref --verify refs/heads/main
-git -C "$fee_tree" status --short
 ```
 
 Trying to check out `lab-fee` again while its original worktree existed produced Git’s `already checked out` error. Open the listed worktree or use another branch. If a path has disappeared, first check for a move and any changes that still need saving. [Git worktree documentation](https://git-scm.com/docs/git-worktree)
@@ -317,9 +316,9 @@ In a separate shell, enter the two ports printed in the logs. The example used 5
 ```sh
 printf 'Status and fee ports, separated by a space: '
 read -r status_port fee_port
-curl -fsS "http://127.0.0.1:$status_port/status"
-curl -fsS "http://127.0.0.1:$status_port/fee?total=50"
-curl -fsS "http://127.0.0.1:$fee_port/fee?total=50"
+curl -fsS -w '\n' "http://127.0.0.1:$status_port/status"
+curl -fsS -w '\n' "http://127.0.0.1:$status_port/fee?total=50"
+curl -fsS -w '\n' "http://127.0.0.1:$fee_port/fee?total=50"
 curl -sS -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:$fee_port/status"
 ```
 
