@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="494" viewBox="0 0 390 494" role="img" aria-labelledby="title">
+<title id="title">Split one Git commit into shipping and label worktrees. Fix and rerun each failing test, review both diffs, then apply them to a disposable clone and run the full suite.</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#375b71"/></marker></defs>
+<rect width="390" height="494" rx="18" fill="#f1f6f9"/>
+<path d="M195 62v14" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M195 123v14H97.5v21" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M195 123v14h97.5v21" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M97.5 209v15" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M292.5 209v15" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M97.5 275v18H195v17" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M292.5 275v18H195v17" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M195 357v14" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M195 418v14" fill="none" stroke="#375b71" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="15" width="320" height="47" rx="9" fill="#fff" stroke="#587485"/>
+<text x="195" y="38.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Same Git commit</text>
+<rect x="35" y="76" width="320" height="47" rx="9" fill="#fff" stroke="#587485"/>
+<text x="195" y="99.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Two worktrees</text>
+<rect x="7" y="158" width="181" height="51" rx="9" fill="#ffefea" stroke="#587485"/>
+<text x="97.5" y="183.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Shipping test fails</text>
+<rect x="202" y="158" width="181" height="51" rx="9" fill="#ffefea" stroke="#587485"/>
+<text x="292.5" y="183.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Label test fails</text>
+<rect x="7" y="224" width="181" height="51" rx="9" fill="#fff" stroke="#587485"/>
+<text x="97.5" y="249.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Fix → rerun</text>
+<rect x="202" y="224" width="181" height="51" rx="9" fill="#fff" stroke="#587485"/>
+<text x="292.5" y="249.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Fix → rerun</text>
+<rect x="35" y="310" width="320" height="47" rx="9" fill="#fff" stroke="#587485"/>
+<text x="195" y="333.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Review both passing diffs</text>
+<rect x="35" y="371" width="320" height="47" rx="9" fill="#fff" stroke="#587485"/>
+<text x="195" y="394.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Apply to disposable clone</text>
+<rect x="35" y="432" width="320" height="47" rx="9" fill="#e0f3e8" stroke="#587485"/>
+<text x="195" y="455.5" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#182c39">Full test suite passes</text>
+</svg>
