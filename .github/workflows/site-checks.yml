@@ -70,6 +70,12 @@ jobs:
         env:
           CI_BASE: ${{ inputs.base }}
         run: node scripts/ci-plan.mjs
+      - name: Use anonymous Docker Hub access for public example images
+        if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_runtime_evidence_examples') || contains(fromJSON(steps.plan.outputs.steps), 'example_jenkins_examples'))
+        run: |
+          config_dir="$(mktemp -d "$RUNNER_TEMP/site-docker-config.XXXXXX")"
+          printf '%s\n' '{"auths":{"https://index.docker.io/v1/":{}}}' > "$config_dir/config.json"
+          printf 'DOCKER_CONFIG=%s\nDOCKER_AUTH_CONFIG=\n' "$config_dir" >> "$GITHUB_ENV"
       - name: Verify T3 Code exercise failure and reference without an AI provider
         id: example_t3_code_workflow
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'example_t3_code_workflow'))
