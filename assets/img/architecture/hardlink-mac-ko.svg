@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 202" role="img"><title>1 MiB 파일에 이름을 하나 더 붙이고 원래 이름을 지워도 남은 경로로 1 MiB 파일에 접근할 수 있다.</title>
+<rect x="4" y="6" width="348" height="46" rx="10" fill="#eaf1fc"/><text x="178" y="35" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#112d45">build.bin 한 개 · 1 MiB</text>
+<path d="M178 52v21m-6-6 6 6 6-6" stroke="#126963" stroke-width="2" fill="none"/>
+<rect x="4" y="78" width="348" height="46" rx="10" fill="#d8f4ee"/><text x="178" y="107" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#112d45">copy.bin 연결 → 이름 2개</text>
+<path d="M178 124v21m-6-6 6 6 6-6" stroke="#126963" stroke-width="2" fill="none"/>
+<rect x="4" y="150" width="348" height="46" rx="10" fill="#124c52"/><text x="178" y="179" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">build.bin 제거 → 1 MiB 유지</text>
+</svg>
