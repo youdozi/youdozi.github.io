@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 520 370" role="img" aria-labelledby="title">
+<title id="title">가격 키를 그대로 쓰면 2.0에 3개와 2.00에 4개로 나뉘고 두 자리로 맞추면 2.00에 7개가 모인다.</title>
+<rect width="520" height="370" rx="18" fill="#10243b"/>
+<g font-family="sans-serif" font-size="23" text-anchor="middle" fill="#ffffff">
+<text x="260" y="42">단가 × 수량</text>
+<text x="260" y="84" font-size="30" font-weight="700">2.0 × 3 + 2.00 × 4</text>
+<path d="M260 98V116H135V143 M260 116H385V143 M126 133L135 143L144 133 M376 133L385 143L394 133" fill="none" stroke="#b1c6e1" stroke-width="3"/>
+<rect x="18" y="155" width="234" height="192" rx="14" fill="#ffe6cc"/>
+<rect x="268" y="155" width="234" height="192" rx="14" fill="#b1f2e1"/>
+<g fill="#10243b">
+<text x="135" y="194">원래 키</text><text x="385" y="194">setScale(2)</text>
+<g font-size="29" font-weight="700"><text x="135" y="243">2.0 → 3</text><text x="135" y="280">2.00 → 4</text><text x="385" y="262">2.00 → 7</text></g>
+<text x="135" y="325">키 2개</text><text x="385" y="325">키 1개</text>
+</g></g></svg>
