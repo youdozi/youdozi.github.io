@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" viewBox="0 0 420 350" width="420" height="350" role="img" aria-labelledby="title description">
+  <title id="title">T3 CodeのGitHubからのインストール手順と最初のGitプロジェクトの実行</title>
+  <desc id="description">エージェントがチャットに使えるかを確認し、ローカルコマンドを実行して出力を確かめます。</desc>
+  <rect width="420" height="350" rx="15" fill="#eff4fa"/>
+  <path d="M210 60v19m0 51v19m0 51v19m0 51v19" fill="none" stroke="#31445c" stroke-width="3"/>
+  <path d="m204 73 6 6 6-6m-12 70 6 6 6-6m-12 70 6 6 6-6m-12 70 6 6 6-6" fill="none" stroke="#31445c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="25" y="10" width="370" height="50" rx="9" fill="#203e65"/>
+  <text x="210" y="43" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="650">リリースを選ぶ</text>
+  <rect x="25" y="80" width="370" height="50" rx="9" fill="#203e65"/>
+  <text x="210" y="113" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="650">アプリを開く</text>
+  <rect x="25" y="150" width="370" height="50" rx="9" fill="#624481"/>
+  <text x="210" y="183" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="650">エージェントの状態を確認</text>
+  <rect x="25" y="220" width="370" height="50" rx="9" fill="#203e65"/>
+  <text x="210" y="253" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="650">Gitプロジェクトで実行</text>
+  <rect x="25" y="290" width="370" height="50" rx="9" fill="#235a46"/>
+  <text x="210" y="323" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="650">出力とGitの状態を確認</text>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "article": "2026-12-17-t3-code-github-first-project",
+  "reviewedAt": "2026-12-17T16:09:28+09:00",
+  "review": "Source verification and self-review of Korean, English, Simplified Chinese and Japanese editions",
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "git": "2.42.0",
+    "python": "3.9.6",
+    "t3": "0.1.16",
+    "initialFreeGiB": 8.7
+  },
+  "observed": {
+    "releasePublishedAt": "2026-12-12T12:02:00Z",
+    "releaseArchive": "t3-0.1.16-darwin-arm64.tar.gz",
+    "sha256": "a9cb55a39c98e7d135e966edccc222a08c7ddba23c950e6730a3e045efd714b1",
+    "webApp": "Loopback only with isolated state",
+    "projectBranch": "main",
+    "terminalOutput": [
+      "T3 Code first run",
+      "RUN_OK"
+    ]
+  },
+  "limits": [
+    "Desktop installers, other OS paths, npm and package-manager commands, and provider setup were reviewed against documentation.",
+    "The isolated project run used a terminal with no provider account or model turn."
+  ]
+}
