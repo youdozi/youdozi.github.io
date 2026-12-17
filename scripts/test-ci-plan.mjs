@@ -27,13 +27,24 @@ test('shared harness, workflow, unknown article or missing diff runs every examp
     assert.equal(result.steps.filter(id => id.startsWith('example_')).length, checks.length);
   }
 });
-test('translation and shared rendering changes retain previews without unrelated runtimes', () => {
-  for (const path of ['src/content/posts/ja/2026-11-09-spring-mvc-webclient-execution.md',
-    '.pipeline/technical-translations/batch.json', 'src/layouts/Base.astro']) {
+test('preview selection follows staging and rendering inputs', () => {
+  const technical = '.pipeline/technical-translations/batch/manifest.json';
+  const technicalOnly = plan([technical]);
+  assert.deepEqual(technicalOnly.steps, []);
+  assert.equal(technicalOnly.previews, true);
+  assert.equal(technicalOnly.newsPreview, false);
+  for (const path of ['.pipeline/translations/releases/manifest.json', 'src/content/technical-translations/ja/a.md',
+    'src/content/translations/ja-a.json', 'src/content/renewals/a.json', 'src/layouts/Base.astro']) {
     const result = plan([path]);
     assert.deepEqual(result.steps, []);
     assert.equal(result.previews, true);
+    assert.equal(result.newsPreview, true);
+    assert.equal(plan([technical, path]).newsPreview, true);
   }
+  const registered = plan(['src/content/posts/ja/2026-11-09-spring-mvc-webclient-execution.md']);
+  assert.deepEqual(registered.steps, [mvc.id, ...mvc.dependencies]);
+  assert.equal(registered.previews, true);
+  assert.equal(registered.newsPreview, true);
 });
 test('virtual thread article executes both JDK 21 and 25 probes', () => {
   const matches = checks.filter(check => check.keys.has('2026-10-31-virtual-threads-jdk21-jdk25'));
@@ -252,12 +263,64 @@ test('new ordinary posts and static diagrams use Git additions and preserve othe
     assert.deepEqual(selected.staticExamples, [key]);
     assert.deepEqual(selected.steps, []);
     assert.equal(selected.previews, false);
+    assert.equal(selected.newsPreview, false);
     const withFile = file => planChanges([...additions, {file, status:'M', mode:'100644'}], checks);
     assert.ok(withFile('scripts/ci-plan.mjs').full);
     assert.ok(withFile('src/layouts/Base.astro').previews);
     assert.ok(withFile('.pipeline/technical-translations/batch-1/manifest.json').previews);
     const registered = withFile('src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md');
     assert.deepEqual(new Set(registered.steps), new Set([mvc.id, ...mvc.dependencies]));
+    const localized = JSON.parse(readFileSync(join(original, 'src/lib/locales.json'), 'utf8')).translationLanguages;
+    for (const lang of localized) {
+      write(post(lang), sample(lang));
+      write(diagram(lang), svg(lang).replace(` xml:lang="${lang}"`, ''));
+    }
+    const multilingual = commit();
+    const multilingualChanges = changesSince(base);
+    assert.equal(multilingualChanges.length, (localized.length + 2) * 2);
+    assert.deepEqual(planChanges(multilingualChanges, checks), selected);
+    assert.ok(planChanges(changesSince(examples), checks).full, 'localized editions added without both source additions');
+    const mixedWith = (file, status = 'M') =>
+      planChanges([...multilingualChanges, {file, status, mode: '100644'}], checks);
+    assert.ok(mixedWith('.github/workflows/site-checks.yml').full);
+    assert.deepEqual(mixedWith('src/content/posts/ja/2026-11-09-spring-mvc-webclient-execution.md').steps,
+      [mvc.id, ...mvc.dependencies]);
+    assert.equal(mixedWith('.pipeline/technical-translations/batch/manifest.json').newsPreview, false);
+    assert.equal(mixedWith('src/content/translations/ja-a.json').newsPreview, true);
+    assert.equal(mixedWith('src/layouts/Base.astro').newsPreview, true);
+    assert.ok(mixedWith('src/content/posts/unknown/2026-12-15-ordinary-guide.md', 'A').full);
+    const review = `.pipeline/content-reviews/${key}.json`;
+    write(review, JSON.stringify({article: key}));
+    commit();
+    assert.deepEqual(planChanges(changesSince(base), checks), selected);
+    assert.ok(planChanges(changesSince(multilingual), checks).full);
+    write(review, JSON.stringify({article: 'another-topic'}));
+    commit();
+    assert.ok(planChanges(changesSince(base), checks).full);
+    git('reset', '--hard', multilingual);
+    for (const [file, contents] of [
+      [post('ja'), sample('ja').replace('100;', '101;')],
+      [post('ja'), sample('ja') + '\n> ```sh\n> unexpected\n> ```\n'],
+      [post('ja'), sample('ja').replace('language: ja', 'language: ko')],
+      [post('ja'), sample('ja').replace('source-audited', 'example')],
+      [post('fr'), sample('fr').replace('reviewScope:', 'missing:')],
+      [post('zh-CN'), sample('zh-CN').replace('routeSlug:', 'other:')],
+      [post('es'), sample('es').replace('Local flow', ' ')],
+      [post('de'), sample('de').replace(diagram('de'), diagram('en'))],
+      [post('hi'), sample('hi').replace(/^!.*$/m, 'No diagram')],
+      [diagram('ru'), svg('ko')],
+      [diagram('zh-CN'), svg('zh-CN').replace('<rect', '<rect onload="active"')],
+    ]) {
+      write(file, contents);
+      commit();
+      const result = planChanges(changesSince(base), checks);
+      assert.ok(result.full && result.previews && result.newsPreview, file);
+      git('reset', '--hard', multilingual);
+    }
+    rmSync(diagram('ja'));
+    commit();
+    assert.ok(planChanges(changesSince(base), checks).full, 'referenced diagram is missing');
+    git('reset', '--hard', examples);
     for (const invalid of [
       sample('ko').replace('100;', '101;'),
       sample('ko').replace('reviewScope:', 'missing:'),

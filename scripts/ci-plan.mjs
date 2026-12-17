@@ -7,9 +7,13 @@ import YAML from 'yaml';
 const workflow = YAML.parse(readFileSync('.github/workflows/site-checks.yml', 'utf8'));
 const steps = workflow.jobs.build.steps;
 const packageScripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
+const {baseLanguages, translationLanguages} = JSON.parse(readFileSync('src/lib/locales.json', 'utf8'));
+const languages = [...baseLanguages, ...translationLanguages];
 const keys = text => [...text.matchAll(/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/g)].map(match => match[0]);
-const diagramPath = /^assets\/img\/architecture\/[a-z0-9-]+-(en|ko)\.svg$/;
-const diagramImage = /^ {0,3}!\[([^\]\r\n]+)\]\(\/(assets\/img\/architecture\/[a-z0-9-]+\.svg)\)[ \t]*$/;
+const articlePath = /^src\/content\/posts\/([^/]+)\/([^/]+)\.md$/;
+const diagramPath = new RegExp(`^assets/img/architecture/[a-z0-9-]+-(${languages.join('|')})\\.svg$`);
+const diagramImage = /^ {0,3}!\[([^\]\r\n]+)\]\(\/(assets\/img\/architecture\/[a-zA-Z0-9-]+\.svg)\)[ \t]*$/;
+const fences = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)\r?\n([\s\S]*?)^ {0,3}\1[ \t]*$/gm;
 
 export function inventory() {
   let java, gradle, ruby, yaml, jdk21, preserved21;
@@ -45,9 +49,8 @@ export function inventory() {
 
 // Registered examples are selected before this path. Markdown snippets have
 // no runner of their own and must never be treated as CI shell commands.
-function reviewedSnippets(body, language, addedDiagrams, examples) {
+function reviewedSnippets(body, language, addedDiagrams, examples, localized) {
   if (/<(?:pre|code)\b/im.test(body)) return false;
-  const fences = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)\r?\n([\s\S]*?)^ {0,3}\1[ \t]*$/gm;
   for (const [, , info, code] of body.matchAll(fences)) {
     const tag = info.trim();
     if (!code.trim() || /^\s*(?:```|~~~)/m.test(code)) return false;
@@ -62,17 +65,18 @@ function reviewedSnippets(body, language, addedDiagrams, examples) {
     const variable = query.match(/^\$([a-z]\w*) = Get-NetTCPConnection -LocalPort \d{1,5} -State Listen -ErrorAction SilentlyContinue$/)?.[1];
     if (!variable || pipeline !== `$${variable} | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object {` ||
         lookup?.trim() !== 'Get-Process -Id $_' || end !== '}' || rest.length) return false;
+    if (localized) examples.push([tag, code.replaceAll('\r\n', '\n')]);
   }
   const prose = body.replace(fences, '');
   if (/^\s*(?:```|~~~)/m.test(prose)) return false;
-  if (examples.length) return prose.trim() ? prose : false;
+  if (examples.some(([tag]) => tag !== 'powershell')) return prose.trim() ? prose : false;
   if (prose.split(/\r?\n/).some(line => {
     const image = line.match(diagramImage);
     return image && image[2].endsWith(`-${language}.svg`) && addedDiagrams.has(image[2]);
   })) return prose;
 }
 
-function auditedProse(file, key, language, addedDiagrams, examples) {
+function auditedProse(file, key, language, addedDiagrams, examples, localized) {
   if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(key)) return false;
   try {
     const source = readFileSync(file, 'utf8');
@@ -82,12 +86,16 @@ function auditedProse(file, key, language, addedDiagrams, examples) {
     if (meta.kind !== 'post' || meta.language !== language ||
         meta.translationKey !== key || meta.reviewStatus !== 'source-audited') return false;
     const body = parts[2].replace(/<!--[\s\S]*?(?:-->|$)/g, '');
-    if (!/^\s*(?:```|~~~)|<pre\b|<code\b/im.test(body)) return body;
-    if (addedDiagrams && /^\d{4}-\d{2}-\d{2}$/.test(meta.reviewedAt) && meta.reviewScope?.trim() &&
+    if (localized && /^(?: {0,3}(?:> *|[-+*] +|\d+[.)] +)+[`~]{3}|(?: {4}|\t)\S)/m.test(body.replace(fences, ''))) return false;
+    const hasCode = /^\s*(?:```|~~~)|<pre\b|<code\b/im.test(body);
+    if (!localized && !hasCode) return body;
+    if (addedDiagrams && (!localized || meta.routeSlug === key) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(meta.reviewedAt) && meta.reviewScope?.trim() &&
         Array.isArray(meta.reviewSources) && meta.reviewSources.length &&
         meta.reviewSources.every(url => typeof url === 'string' && /^https?:\/\/\S+$/.test(url))) {
-      const prose = reviewedSnippets(body, language, addedDiagrams, examples);
-      if (examples.length && meta.routeSlug !== key) return false;
+      if (!hasCode) return body;
+      const prose = reviewedSnippets(body, language, addedDiagrams, examples, localized);
+      if (examples.some(([tag]) => tag !== 'powershell') && meta.routeSlug !== key) return false;
       return prose;
     }
   } catch {
@@ -132,7 +140,7 @@ function staticDiagram(file, language, allowImplicitLanguage) {
   return rootSeen;
 }
 
-function isNewArticleDiagram(file, articles, snippets) {
+function newArticleDiagramOwner(file, articles, snippets) {
   const language = file.match(diagramPath)?.[1];
   if (!language) return false;
   const owners = [...articles].filter(([path, body]) => path.startsWith(`src/content/posts/${language}/`) &&
@@ -148,7 +156,9 @@ function isNewArticleDiagram(file, articles, snippets) {
     // Count references in the checked tree, including sources outside the changed post.
     const refs = execFileSync('git', ['grep', '-l', '-z', '-F', '-e', file.split('/').at(-1), 'HEAD'],
       {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']});
-    return refs === `HEAD:${owners[0][0]}\0` && staticDiagram(file, language, Boolean(snippets.get(key)));
+    if (refs === `HEAD:${owners[0][0]}\0` && staticDiagram(file, language, Boolean(snippets.get(key)))) {
+      return owners[0][0];
+    }
   } catch {
     return false;
   }
@@ -157,42 +167,67 @@ function isNewArticleDiagram(file, articles, snippets) {
 export function plan(changes, checks = inventory()) {
   const siteOnly = new Set(JSON.parse(readFileSync('content/ci/site-only-files.json', 'utf8')));
   const all = steps.map(step => step.id).filter(id => id?.startsWith('runtime_') || id?.startsWith('example_') || id === 'boot_gradle');
-  const full = reason => ({steps: all, previews: true, full: true, reason});
+  const full = reason => ({steps: all, previews: true, newsPreview: true, full: true, reason});
   if (!changes?.length) return full('No reliable content diff; run the complete suite');
   const addedDiagrams = new Set(changes.filter(({file, status, mode}) =>
     status === 'A' && mode === '100644' && diagramPath.test(file) && !siteOnly.has(file)).map(({file}) => file));
   const newArticles = new Map();
   const newDiagrams = [];
+  const reviewFiles = [];
   const snippets = new Map();
+  const localizedAdditions = new Set();
+  for (const {file, status} of changes) {
+    const article = file.match(articlePath);
+    if (status === 'A' && article && translationLanguages.includes(article[1])) localizedAdditions.add(article[2]);
+  }
+  const localizedTopics = new Set();
   const selected = new Set();
   let previews = false;
+  let newsPreview = false;
   for (const {file, status, mode} of changes) {
     if (!['A', 'M'].includes(status) || mode !== '100644') return full(`Removal, move or non-regular change: ${file}`);
     if (file === 'content/ci/site-only-files.json') continue;
     if (/^(?:\.github\/|scripts\/|package(?:-lock)?\.json$|\.nvmrc$|astro\.config|tsconfig|src\/content\.config)/.test(file)) return full(`Shared validation or schema changed: ${file}`);
-    const article = file.match(/^src\/content\/posts\/(en|ko)\/(.+)\.md$/);
+    const article = file.match(articlePath);
     const draft = file.match(/^\.pipeline\/drafts\/([^/]+)\//);
+    if (file.startsWith('src/content/posts/') && (!article || !languages.includes(article[1]))) {
+      return full(`Unrecognized post path: ${file}`);
+    }
+    const review = file.match(/^\.pipeline\/content-reviews\/(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)\.json$/);
+    if (review && status === 'A') {
+      reviewFiles.push([file, review[1]]);
+      continue;
+    }
     if (article || draft) {
       const key = article ? article[2] : draft[1];
       const matches = checks.filter(check => check.keys.has(key));
       const dailyDigest = /^src\/content\/posts\/(?:ko|en)\/digest-\d{4}-\d{2}-\d{2}\.md$/.test(file);
+      const localizedEdition = article && translationLanguages.includes(article[1]);
       const examples = [];
-      const prose = article && !matches.length && auditedProse(file, key, article[1], status === 'A' ? addedDiagrams : undefined, examples);
+      const prose = article && !matches.length && auditedProse(file, key, article[1],
+        status === 'A' ? addedDiagrams : undefined, examples, localizedAdditions.has(key));
+      if (localizedEdition && !matches.length && (status !== 'A' || !prose)) {
+        return full(`Unverified localized edition: ${file}`);
+      }
       if (!matches.length && !dailyDigest && !siteOnly.has(file) && !prose) {
         return full(`No registered runtime for ${key}`);
       }
       if (status === 'A' && prose) {
         newArticles.set(file, prose);
+        if (localizedEdition) localizedTopics.add(key);
         const signature = examples.length ? JSON.stringify(examples) : null;
         if (snippets.has(key) && snippets.get(key) !== signature) return full(`Different examples across editions: ${key}`);
         snippets.set(key, signature);
       }
+      if (localizedEdition && matches.length) previews = newsPreview = true;
       for (const check of matches) for (const id of [check.id, ...check.dependencies]) selected.add(id);
       continue;
     }
-    if (/^(?:\.pipeline\/(?:technical-translations|translations)|src\/content\/(?:technicalTranslations|translations|renewals))/.test(file)) { previews = true; continue; }
-    if (/^src\/(?:layouts|components|lib|pages)\//.test(file)) { previews = true; continue; }
-    if (/^src\/content\//.test(file)) { previews = true; continue; }
+    if (file.startsWith('.pipeline/technical-translations/')) { previews = true; continue; }
+    if (/^(?:\.pipeline\/translations\/|src\/(?:content|layouts|components|lib|pages)\/)/.test(file)) {
+      previews = newsPreview = true;
+      continue;
+    }
     if (/^assets\//.test(file)) {
       const matches = checks.filter(check => check.source.includes(file.split('/').at(-1)));
       if (!matches.length && !siteOnly.has(file)) {
@@ -204,11 +239,27 @@ export function plan(changes, checks = inventory()) {
     }
     return full(`Unclassified change: ${file}`);
   }
+  const illustrated = new Set();
   for (const file of newDiagrams) {
-    if (!isNewArticleDiagram(file, newArticles, snippets)) return full(`Shared or unregistered asset changed: ${file}`);
+    const owner = newArticleDiagramOwner(file, newArticles, snippets);
+    if (!owner) return full(`Shared or unregistered asset changed: ${file}`);
+    illustrated.add(owner);
+  }
+  for (const key of localizedTopics) {
+    const editions = languages.map(lang => `src/content/posts/${lang}/${key}.md`);
+    if (!editions.slice(0, baseLanguages.length).every(file => newArticles.has(file)) ||
+        editions.some(file => newArticles.has(file) && !illustrated.has(file))) {
+      return full(`Missing source edition or localized diagram: ${key}`);
+    }
+  }
+  for (const [file, key] of reviewFiles) {
+    try {
+      if (localizedTopics.has(key) && JSON.parse(readFileSync(file, 'utf8')).article === key) continue;
+    } catch { /* An unreadable record cannot be associated with this topic. */ }
+    return full(`Unassociated article review record: ${file}`);
   }
   const staticExamples = [...snippets].filter(([, code]) => code !== null).map(([key]) => key);
-  return {steps: [...selected], previews, full: false, staticExamples, reason: 'Only affected example runtimes; all site checks remain enabled'};
+  return {steps: [...selected], previews, newsPreview, full: false, staticExamples, reason: 'Only affected example runtimes; all site checks remain enabled'};
 }
 
 export function changesSince(base) {
@@ -238,5 +289,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const result = plan(changes);
   console.log(JSON.stringify(result, null, 2));
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT,
-    `steps=${JSON.stringify(result.steps)}\npreviews=${result.previews}\n`);
+    `steps=${JSON.stringify(result.steps)}\npreviews=${result.previews}\nnews_preview=${result.newsPreview}\n`);
 }
