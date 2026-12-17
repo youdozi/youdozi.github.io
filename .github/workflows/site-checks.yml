@@ -365,7 +365,7 @@ jobs:
           scripts/check_search_navigation.mjs scripts/check_language_preference.mjs
           scripts/check_reader_experience.mjs scripts/check_analytics_preference.mjs
       - name: Render pending translations in a disposable snapshot without publication
-        if: steps.find.outputs.reuse != 'true' && (steps.plan.outputs.previews == 'true')
+        if: steps.find.outputs.reuse != 'true' && steps.plan.outputs.news_preview == 'true'
         run: npm run check:translation-preview
       - name: Render technical and news translations together without publication
         if: steps.find.outputs.reuse != 'true' && (steps.plan.outputs.previews == 'true')
