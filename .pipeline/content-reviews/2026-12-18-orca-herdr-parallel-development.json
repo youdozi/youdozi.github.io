@@ -1,0 +1,52 @@
+{
+  "article": "2026-12-18-orca-herdr-parallel-development",
+  "reviewedAt": "2026-12-18T15:31:50+09:00",
+  "review": "Source verification and self-review of Korean, English, Simplified Chinese, and Japanese editions",
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "git": "2.42.0",
+    "orca": "1.4.313",
+    "herdrTui": "0.9.5",
+    "codexCli": "0.177.4",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "sandbox": "workspace-write",
+    "approvals": "never"
+  },
+  "observed": {
+    "base": "90f8d4661e52498a0bfdab5ef548db28fc05b387",
+    "herdrWrongRootExitCodes": [
+      1,
+      1
+    ],
+    "herdrSpaceInCheckoutPaths": true,
+    "builtInWorkspaceProbes": {
+      "workspaceWritesAllowed": 4,
+      "labWritesOutsideWorktreeDenied": 4
+    },
+    "unsupportedInitialModel": "gpt-5.4-mini",
+    "orca": {
+      "individualPasses": 2,
+      "integrationTestsPassed": 2,
+      "worktreesRemoved": 2,
+      "taskBranchesRetained": 2
+    },
+    "herdr": {
+      "individualPasses": 2,
+      "integrationTestsPassed": 2,
+      "worktreesRemoved": 2,
+      "taskBranchesRetained": 2
+    },
+    "matchingPatchesAcrossTools": true,
+    "articleShellReplay": {
+      "individualPassesAcrossBothTools": 4,
+      "integrationTestsPassedPerTool": 2,
+      "worktreesRemovedAcrossBothTools": 4
+    }
+  },
+  "limits": [
+    "Two accepted runs per task and tool on the same macOS fixture. No measured latency comparison, GUI task tracking, other operating systems, or team permissions.",
+    "The write probe used the built-in :workspace profile. The model runs separately reported workspace-write and approvals never.",
+    "The search-performance figures provided for the older Chinese comparison informed topic selection only."
+  ]
+}
