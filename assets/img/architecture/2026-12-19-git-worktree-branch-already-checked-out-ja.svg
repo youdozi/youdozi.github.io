@@ -23,7 +23,7 @@
     <text x="103" y="244" font-weight="700">変更を引き継ぐ</text>
     <text x="103" y="273">差分とメモを読む</text>
     <text x="297" y="234" font-weight="700">別の作業を始める</text>
-    <text x="297" y="262">新しいブランチとパス</text>
+    <text x="297" y="262">別ブランチとパス</text>
     <text x="297" y="287">両方の状態を確認</text>
   </g>
 </svg>
