@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" viewBox="0 0 480 322" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">Docker イメージの SBOM を比較</title>
+  <desc id="description">ローカルの Docker イメージごとに CycloneDX JSON を生成し、パッケージ名とバージョンの組を比較する。古い一覧にだけあれば削除、新しい一覧にだけあれば追加と表示する。</desc>
+  <rect width="480" height="322" rx="18" fill="#eff6ff"/>
+  <g stroke="#64748b" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M40 58v82m-6-6 6 6 6-6M40 159v82m-6-6 6 6 6-6"/>
+  </g>
+  <g fill="#1d4ed8">
+    <circle cx="40" cy="51" r="7"/>
+    <circle cx="40" cy="152" r="7"/>
+    <circle cx="40" cy="253" r="7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0f172a">
+    <g font-size="23" font-weight="700">
+      <text x="66" y="59">ローカルイメージ 2 つ</text>
+      <text x="66" y="160">Trivy で SBOM を生成</text>
+      <text x="66" y="261">名前とバージョンの組を比較</text>
+    </g>
+    <g font-size="20" fill="#334155">
+      <text x="66" y="87">sbom-demo 1.0.0 と 2.0.0</text>
+      <text x="66" y="188">各イメージに CycloneDX JSON</text>
+      <text x="66" y="288">古い一覧にだけある → 削除</text>
+      <text x="66" y="312">新しい一覧にだけある → 追加</text>
+    </g>
+  </g>
+</svg>

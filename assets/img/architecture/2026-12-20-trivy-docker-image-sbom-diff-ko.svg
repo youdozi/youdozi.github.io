@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 480 322" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">Docker 이미지에서 SBOM 비교</title>
+  <desc id="description">로컬 Docker 이미지 두 개에서 각각 CycloneDX JSON을 생성한다. 패키지 이름과 버전 쌍을 비교해 이전에만 있으면 삭제, 이후에만 있으면 추가로 표시한다.</desc>
+  <rect width="480" height="322" rx="18" fill="#eff6ff"/>
+  <g stroke="#64748b" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M40 58v82m-6-6 6 6 6-6M40 159v82m-6-6 6 6 6-6"/>
+  </g>
+  <g fill="#1d4ed8">
+    <circle cx="40" cy="51" r="7"/>
+    <circle cx="40" cy="152" r="7"/>
+    <circle cx="40" cy="253" r="7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0f172a">
+    <g font-size="23" font-weight="700">
+      <text x="66" y="59">로컬 이미지 두 개</text>
+      <text x="66" y="160">Trivy로 SBOM 생성</text>
+      <text x="66" y="261">이름과 버전 쌍 비교</text>
+    </g>
+    <g font-size="20" fill="#334155">
+      <text x="66" y="87">sbom-demo 1.0.0과 2.0.0</text>
+      <text x="66" y="188">이미지마다 CycloneDX JSON 저장</text>
+      <text x="66" y="288">이전에만 있음 → 삭제</text>
+      <text x="66" y="312">이후에만 있음 → 추가</text>
+    </g>
+  </g>
+</svg>
