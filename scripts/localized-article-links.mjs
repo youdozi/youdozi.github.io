@@ -6,17 +6,19 @@ async function articleIndex(base,now) {
   const routes=new Map(),editions=new Map();
   for(const directory of ['posts','technical-translations']){
     const root=resolve(base,'src/content',directory);
-    for(const file of await readdir(root,{recursive:true})){
-      if(!file.endsWith('.md'))continue;
-      const raw=await readFile(resolve(root,file),'utf8');
-      const front=/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(raw);
-      if(!front)throw new Error('Article link index requires frontmatter');
-      const data=parse(front[1]);
-      if(data.kind!=='post'||data.reviewStatus==='example'||new Date(data.publishedAt)>now)continue;
-      if(directory==='technical-translations'&&data.state!=='approved')continue;
-      const url=`/${data.language}/posts/${data.routeSlug}/`;
-      routes.set(url,data.translationKey);
-      editions.set(`${data.language}:${data.translationKey}`,url);
+    const files=(await readdir(root,{recursive:true})).filter(file=>file.endsWith('.md'));
+    for(let offset=0;offset<files.length;offset+=32){
+      const articles=await Promise.all(files.slice(offset,offset+32).map(file=>readFile(resolve(root,file),'utf8')));
+      for(const raw of articles){
+        const front=/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(raw);
+        if(!front)throw new Error('Article link index requires frontmatter');
+        const data=parse(front[1]);
+        if(data.kind!=='post'||data.reviewStatus==='example'||new Date(data.publishedAt)>now)continue;
+        if(directory==='technical-translations'&&data.state!=='approved')continue;
+        const url=`/${data.language}/posts/${data.routeSlug}/`;
+        routes.set(url,data.translationKey);
+        editions.set(`${data.language}:${data.translationKey}`,url);
+      }
     }
   }
   return {routes,editions};

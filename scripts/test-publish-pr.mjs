@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtemp, rm, symlink} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import test from 'node:test';
 import {checkPublishPr} from './check_publish_pr.mjs';
+
+test('CLI reports usage when invoked through a symlink from home', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'publish-pr-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const script = join(dir, 'check.mjs');
+  await symlink(new URL('./check_publish_pr.mjs', import.meta.url), script);
+  const result = spawnSync(process.execPath, [script], {cwd: dir, encoding: 'utf8'});
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Usage:/);
+});
 
 const main = 'a'.repeat(40);
 const head = 'b'.repeat(40);
@@ -37,6 +51,22 @@ function fixture() {
 
 test('accepts the approved additions and completed checks on the expected HEAD', () => {
   assert.deepEqual(checkPublishPr(fixture(), head, paths), {head, main, files: 3, checks: 3, runId: 123, errors: []});
+});
+
+test('prepares during CI with separate blockers and rechecks readiness in strict mode', () => {
+  const repo = fixture();
+  const pr = repo.pullRequest;
+  pr.mergeStateStatus = 'BLOCKED';
+  pr.reviewDecision = 'REVIEW_REQUIRED';
+  pr.commits.nodes[0].commit.statusCheckRollup.contexts.nodes[0].conclusion = null;
+  const prepared = checkPublishPr(repo, head, paths, {prepare: true});
+  assert.equal(prepared.ready, false);
+  assert.deepEqual(prepared.runIds, [123]);
+  assert.deepEqual(prepared.errors, []);
+  assert.match(prepared.blockers.join('\n'), /REVIEW_REQUIRED/);
+  assert.deepEqual(checkPublishPr(repo, head, paths).errors, prepared.blockers);
+  assert.match(checkPublishPr(repo, main, paths, {prepare: true}).errors.join('\n'), /CI commit differs/);
+  assert.match(checkPublishPr(repo, head, paths.slice(0, 1), {prepare: true}).errors.join('\n'), /Changed files/);
 });
 
 for (const [description, change, error] of [

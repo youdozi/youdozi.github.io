@@ -9,10 +9,15 @@ import {chromium} from 'playwright-core';
 import {isolatedContext} from './browser/isolated-context.mjs';
 import {chromePath} from './browser/chrome.mjs';
 
-const {values}=parseArgs({options:{url:{type:'string'},width:{type:'string'}}});
+const {values}=parseArgs({options:{url:{type:'string'},width:{type:'string'},part:{type:'string'}}});
 assert.ok(values.width===undefined||['320','1360'].includes(values.width),'Use --width 320 or --width 1360');
+assert.ok(values.part===undefined||(!values.url&&values.width&&['1','2'].includes(values.part)),
+  'Use --part 1 or --part 2 with a local --width');
 const widths=values.width?[Number(values.width)]:[320,1360];
 const navigation=values.width&&!values.url?{waitUntil:'domcontentloaded'}:undefined;
+const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi']
+  .filter((_,i)=>values.part===undefined||i%2===Number(values.part)%2);
+const checkBehavior=values.part!=='2';
 let server;
 let base;
 if(values.url){
@@ -41,9 +46,8 @@ try{
     const {context,summary}=await isolatedContext(browser,{viewport:{width,height:900}});
     try{
       async function checkEditions(){
-        const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
         // Keep remote checks sequential per viewport. Local tabs own separate histories.
-        const tabs=values.url ? 1 : (values.width ? (width===1360 ? 5 : 3) : 2);
+        const tabs=values.url ? 1 : (values.width && !values.part ? (width===1360 ? 5 : 3) : 2);
         await Promise.all(Array.from({length:tabs},async (_,tab)=>{
           const page=await context.newPage();
           for(const lang of languages.filter((_,i)=>i%tabs===tab)){
@@ -128,7 +132,9 @@ try{
         assert.equal(await page.locator('#status').textContent(),'');
         assert.equal(await page.locator('#results').getAttribute('aria-busy'),'false');
       }
-      if(values.width&&!values.url){
+      if(!checkBehavior){
+        await checkEditions();
+      }else if(values.width&&!values.url){
         const results=await Promise.allSettled([checkEditions(),checkSearchBehavior()]);
         const failure=results.find(result=>result.status==='rejected');
         if(failure)throw failure.reason;
@@ -136,7 +142,8 @@ try{
         await checkEditions();
         await checkSearchBehavior();
       }
-      console.log(JSON.stringify({width,editions:checks.filter(check=>check.width===width).length,retry:true,compositionEvents:true,popstate:true,literalQuery:true,staleResponse:true,isolation:summary()}));
+      console.log(JSON.stringify({width,editions:checks.filter(check=>check.width===width).length,
+        ...(checkBehavior&&{retry:true,compositionEvents:true,popstate:true,literalQuery:true,staleResponse:true}),isolation:summary()}));
     }finally{await context.close();}
   }));
 }finally{
