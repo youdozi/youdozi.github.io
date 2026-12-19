@@ -391,7 +391,17 @@ jobs:
           path: ${{ runner.temp }}/site-dist.tar.zst
           compression-level: 0
           if-no-files-found: error
-      - uses: actions/upload-pages-artifact@v3
+      - name: Package the checked site for Pages
         if: inputs.pages_artifact
+        run: >-
+          tar --dereference --hard-dereference --directory dist
+          --exclude=.git --exclude=.github -cf "$RUNNER_TEMP/artifact.tar" .
+      - name: Upload the checked Pages artifact
+        if: inputs.pages_artifact
+        uses: actions/upload-artifact@v4
         with:
-          path: dist
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          compression-level: 1
+          if-no-files-found: error

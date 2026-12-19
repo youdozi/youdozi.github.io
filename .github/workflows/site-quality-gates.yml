@@ -270,6 +270,8 @@ jobs:
       - name: Deploy checked static artifact
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          reporting_interval: 2500
       - uses: actions/checkout@v4
         id: indexnow_checkout
         continue-on-error: true
