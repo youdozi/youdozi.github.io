@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="360" height="338" viewBox="0 0 360 338" role="img" aria-labelledby="title desc">
+  <title id="title">Ponytailの認識確認とTSVの回帰テスト</title>
+  <desc id="desc">スキルの認識を確認し、大文字のTSVのテストが失敗することを確かめてから拡張子の集合を修正し、再度テストする。</desc>
+  <rect x="0" y="0" width="360" height="338" rx="14" fill="#eef3fb"/>
+  <rect x="16" y="12" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="38" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">スキルの認識を確認</text>
+  <text x="180" y="60" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">skills/list で Ponytail が有効</text>
+  <path d="M180 77v15m-4-5 4 5 4-5" fill="none" stroke="#42629a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="95" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="121" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">回帰テストを実行</text>
+  <text x="180" y="143" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">CSVとTXTは成功、大文字のTSVは失敗</text>
+  <path d="M180 160v15m-4-5 4 5 4-5" fill="none" stroke="#42629a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="178" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="204" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">既存の集合に .tsv を追加</text>
+  <text x="180" y="226" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">拡張子の小文字化は維持</text>
+  <path d="M180 243v15m-4-5 4 5 4-5" fill="none" stroke="#42629a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="261" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="287" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">同じテストを再実行</text>
+  <text x="180" y="309" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">3件すべて成功</text>
+</svg>
