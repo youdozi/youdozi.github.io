@@ -44,7 +44,7 @@ function publicationPaths(paths) {
     paths.every(path => postPath.test(path) || [...topics].some(topic => path.match(assetPath)?.[1]?.startsWith(topic + '-')));
 }
 
-export function checkPublishPr(repo, head, paths) {
+export function checkPublishPr(repo, head, paths, {prepare = false} = {}) {
   const {pullRequest: pr, ref} = repo;
   const main = ref?.target.oid;
   const errors = [];
@@ -61,15 +61,15 @@ export function checkPublishPr(repo, head, paths) {
   require(pr.headRefOid === head && commit?.oid === head, 'PR HEAD or CI commit differs from the expected SHA');
   const parents = pr.potentialMergeCommit?.parents.nodes.map(parent => parent.oid);
   require(main && pr.baseRefOid === main && parents?.[0] === main && parents[1] === head, 'PR or test merge is not based on current main');
-  require(pr.mergeable === 'MERGEABLE' && pr.mergeStateStatus === 'CLEAN', `GitHub merge state is ${pr.mergeStateStatus}`);
-  require(pr.reviewDecision === null || pr.reviewDecision === 'APPROVED', `Review decision is ${pr.reviewDecision}`);
-  require(complete(pr.reviewThreads) && pr.reviewThreads.nodes.every(thread => thread.isResolved), 'Unresolved threads or incomplete thread listing');
-
   const files = pr.files?.nodes ?? [];
   const allowed = new Set(paths);
   require(publicationPaths(paths) && complete(pr.files) && files.length === allowed.size &&
     files.every(file => file.changeType === 'ADDED' && allowed.delete(file.path)), 'Changed files differ from the approved new post and asset list');
-  require(complete(rollup?.contexts) && rollup.state === 'SUCCESS' && gate, 'HEAD check listing or protected site gate is incomplete');
+  const blockers = [];
+  if (pr.mergeable !== 'MERGEABLE' || pr.mergeStateStatus !== 'CLEAN') blockers.push(`GitHub merge state is ${pr.mergeStateStatus}`);
+  if (pr.reviewDecision !== null && pr.reviewDecision !== 'APPROVED') blockers.push(`Review decision is ${pr.reviewDecision}`);
+  if (!complete(pr.reviewThreads) || !pr.reviewThreads.nodes.every(thread => thread.isResolved)) blockers.push('Unresolved threads or incomplete thread listing');
+  if (!complete(rollup?.contexts) || rollup.state !== 'SUCCESS' || !gate) blockers.push('HEAD check listing or protected site gate is incomplete');
   for (const check of checks) {
     if (check.__typename === 'StatusContext' && check.state === 'SUCCESS') continue;
     if (check.__typename === 'CheckRun' && check.status === 'COMPLETED') {
@@ -78,22 +78,29 @@ export function checkPublishPr(repo, head, paths) {
       if (!check.isRequired && check.name === 'deploy' && check.conclusion === 'SKIPPED' &&
           siteRun(check) && workflow(check).databaseId === workflow(gate)?.databaseId) continue;
     }
-    errors.push(`Check ${check.name ?? check.context} is ${check.conclusion ?? check.state ?? check.status}`);
+    blockers.push(`Check ${check.name ?? check.context} is ${check.conclusion ?? check.state ?? check.status}`);
   }
-  return {head, main, files: files.length, checks: checks.length, runId: gate && workflow(gate).databaseId, errors};
+  const result = {head, main, files: files.length, checks: checks.length, runId: gate && workflow(gate).databaseId, errors};
+  if (prepare) {
+    const runIds = [...new Set(checks.filter(siteRun).map(check => workflow(check).databaseId))];
+    return {...result, ready: errors.length === 0 && blockers.length === 0, runIds, blockers};
+  }
+  errors.push(...blockers);
+  return result;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
-    const [number, head, ...paths] = process.argv.slice(2);
+    const prepare = process.argv[2] === '--prepare';
+    const [number, head, ...paths] = process.argv.slice(prepare ? 3 : 2);
     if (!/^[1-9]\d*$/.test(number) || !/^[a-f0-9]{40}$/.test(head) || !publicationPaths(paths)) {
-      throw new Error('Usage: node scripts/check_publish_pr.mjs PR_NUMBER EXPECTED_HEAD APPROVED_NEW_POST_PATH [APPROVED_PATH ...]');
+      throw new Error('Usage: node scripts/check_publish_pr.mjs [--prepare] PR_NUMBER EXPECTED_HEAD APPROVED_NEW_POST_PATH [APPROVED_PATH ...]');
     }
     const result = execFileSync('gh', ['api', 'graphql', '--hostname', 'github.com', '-f', `query=${query}`, '-f', `owner=${owner}`,
-      '-f', `repo=${repository}`, '-F', `number=${number}`], {encoding: 'utf8'});
+      '-f', `repo=${repository}`, '-F', `number=${number}`], {encoding: 'utf8', timeout: 15000});
     const snapshot = JSON.parse(result);
     if (snapshot.errors?.length) throw new Error(JSON.stringify(snapshot.errors));
-    const report = checkPublishPr(snapshot.data.repository, head, paths);
+    const report = checkPublishPr(snapshot.data.repository, head, paths, {prepare});
     console.log(JSON.stringify({pr: Number(number), ...report}, null, 2));
     if (report.errors.length) process.exitCode = 1;
   } catch (error) {

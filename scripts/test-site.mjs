@@ -822,7 +822,7 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const fallback = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8')).jobs.build.steps;
   const scripts = JSON.parse(await readFile('package.json','utf8')).scripts;
   const render = jobs.render.steps;
-  assert.ok(render.some(step => step.run === 'node scripts/prepare-public.mjs && node_modules/.bin/astro build'));
+  assert.ok(render.some(step => step.run === 'node scripts/prepare-public.mjs && node_modules/.bin/astro build --silent'));
   assert.deepEqual(render.flatMap(step => step.parallel ?? [step])
     .filter(step => step.uses?.startsWith('actions/upload-artifact')).map(step => step.with.name),
     ['site-build-evidence','site-build-output']);
@@ -844,7 +844,10 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const groups = [...commands.matchAll(casePattern)].map(match => match[1]);
   assert.deepEqual(jobs.verify.strategy.matrix.group, groups);
   const browserInstall = 'node scripts/install-browser-checks.mjs';
-  assert.equal(steps.filter(step => step.run === browserInstall).length, 1);
+  const install = steps.findIndex(step => step.run === browserInstall);
+  const waitForInstall = steps.findIndex(step => step.wait === steps[install].id);
+  assert.equal(steps[install].background, true);
+  assert.ok(install < verify && verify < waitForInstall && waitForInstall < steps.length-1);
   const nodeGroups = JSON.parse(jobs.verify.env.BROWSER_CHECK.match(/contains\(fromJSON\('(.+)'\), matrix.group\)/)[1]);
   const scriptsByGroup = commands.split(/^  [\w-]+\)$/m).slice(1);
   assert.deepEqual(nodeGroups, groups.filter((_, i) => scriptsByGroup[i].includes('.mjs')));
@@ -857,7 +860,9 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
     .filter(path => !path.endsWith('check_dist_parallel.py')).sort();
   assert.deepEqual(files(commands), files([scripts.build.split('astro build && ')[1],scripts['audit:content'],browser.run].join(' ')));
   for (const [device, width] of [['mobile', 320], ['desktop', 1360]]) {
-    assert.ok(commands.includes(`  search-${device})\n    node scripts/check_search_navigation.mjs --width ${width}\n`));
+    for (const [suffix, part] of [['', 1], ['-2', 2]]) {
+      assert.ok(commands.includes(`  search-${device}${suffix})\n    node scripts/check_search_navigation.mjs --width ${width} --part ${part}\n`));
+    }
     assert.ok(commands.includes(`  language-${device})\n    node scripts/check_language_preference.mjs --width ${width} --group automatic\n`));
     assert.ok(commands.includes(`  language-manual-${device})\n    node scripts/check_language_preference.mjs --width ${width} --group manual\n`));
   }

@@ -39,6 +39,22 @@ test('accepts the approved additions and completed checks on the expected HEAD',
   assert.deepEqual(checkPublishPr(fixture(), head, paths), {head, main, files: 3, checks: 3, runId: 123, errors: []});
 });
 
+test('prepares during CI with separate blockers and rechecks readiness in strict mode', () => {
+  const repo = fixture();
+  const pr = repo.pullRequest;
+  pr.mergeStateStatus = 'BLOCKED';
+  pr.reviewDecision = 'REVIEW_REQUIRED';
+  pr.commits.nodes[0].commit.statusCheckRollup.contexts.nodes[0].conclusion = null;
+  const prepared = checkPublishPr(repo, head, paths, {prepare: true});
+  assert.equal(prepared.ready, false);
+  assert.deepEqual(prepared.runIds, [123]);
+  assert.deepEqual(prepared.errors, []);
+  assert.match(prepared.blockers.join('\n'), /REVIEW_REQUIRED/);
+  assert.deepEqual(checkPublishPr(repo, head, paths).errors, prepared.blockers);
+  assert.match(checkPublishPr(repo, main, paths, {prepare: true}).errors.join('\n'), /CI commit differs/);
+  assert.match(checkPublishPr(repo, head, paths.slice(0, 1), {prepare: true}).errors.join('\n'), /Changed files/);
+});
+
 for (const [description, change, error] of [
   ['changed HEAD', pr => { pr.headRefOid = 'c'.repeat(40); }, /CI commit differs/],
   ['stale CI', (pr, commit) => { commit.oid = main; }, /CI commit differs/],
