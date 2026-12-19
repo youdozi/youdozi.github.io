@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 640 590" width="640" height="590" role="img" aria-labelledby="title">
+  <title id="title">Lombok resolution and compilation</title>
+  <rect width="640" height="590" rx="18" fill="#f5f8fe"/>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" fill="#142841">
+    <text x="320" y="48" font-size="30" font-weight="700">Lombok resolution and compilation</text>
+    <rect x="22" y="68" width="596" height="227" rx="14" fill="#fff" stroke="#91a2bd"/>
+    <text x="320" y="105" font-family="monospace" font-size="27" font-weight="700">dependencyInsight</text>
+    <path d="M44 119h552m-552 56h552m-552 54h552" stroke="#d4deed"/>
+    <g font-size="25" dominant-baseline="middle">
+      <text x="54" y="147" text-anchor="start" font-family="monospace">runtimeClasspath</text>
+      <text x="588" y="147" text-anchor="end">No matching dependency</text>
+      <text x="54" y="202" text-anchor="start" font-family="monospace">compileClasspath</text>
+      <text x="588" y="202" text-anchor="end" font-family="monospace">1.18.48</text>
+      <text x="54" y="257" text-anchor="start" font-family="monospace">annotationProcessor</text>
+      <text x="588" y="257" text-anchor="end" font-family="monospace">1.18.48</text>
+    </g>
+    <path d="M320 295v22m-7-7 7 7 7-7" fill="none" stroke="#375f9b" stroke-width="3"/>
+    <rect x="119" y="323" width="402" height="56" rx="28" fill="#234b80"/>
+    <text x="320" y="359" font-family="monospace" font-size="28" font-weight="700" fill="#fff">annotationProcessor</text>
+    <path d="M320 379v20H167v53m-7-7 7 7 7-7M320 399h153v53m-7-7 7 7 7-7" fill="none" stroke="#375f9b" stroke-width="3"/>
+    <rect x="58" y="411" width="218" height="28" rx="5" fill="#f5f8fe"/>
+    <rect x="364" y="411" width="218" height="28" rx="5" fill="#f5f8fe"/>
+    <text x="167" y="433" font-size="25">Processor removed</text>
+    <text x="473" y="433" font-size="25">Processor restored</text>
+    <rect x="22" y="458" width="290" height="107" rx="12" fill="#fff1ec" stroke="#a54731"/>
+    <rect x="328" y="458" width="290" height="107" rx="12" fill="#e8f7ef" stroke="#257354"/>
+    <text x="167" y="487" font-family="monospace" font-size="23">clean compileJava</text>
+    <text x="473" y="487" font-family="monospace" font-size="23">clean compileJava</text>
+    <text x="167" y="520" font-size="25" font-weight="700">Compilation fails</text>
+    <text x="473" y="520" font-size="25" font-weight="700">Compilation succeeds</text>
+    <text x="167" y="550" font-family="monospace" font-size="23">getName() missing</text>
+    <text x="473" y="550" font-family="monospace" font-size="26">notebook</text>
+  </g>
+</svg>
