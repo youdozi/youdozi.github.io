@@ -26,7 +26,7 @@
 ---
 如果 `git worktree add` 报出 `already checked out at`，就按错误中的路径找到该分支。**要继续未提交的工作，重新打开原工作树。要开始另一项任务，从所需的提交创建一个新分支。** 各工作树共享分支引用，同时各自拥有工作目录和索引。[Git 2.42.0 worktree 文档](https://git-scm.com/docs/git-worktree/2.42.0)
 
-[Orca 工作树入门（英文）](/en/posts/2026-11-12-orca-worktree-guide/)介绍如何打开并验证工作区，[Spring Boot 并行工作树实战](/zh-CN/posts/2026-12-17-orca-worktree-spring-boot/)介绍两个已打开的工作树如何处理应用端口冲突。这里的错误发生在应用启动前，Git 拒绝重复检出同一分支。
+[Orca 工作树入门](/zh-CN/posts/2026-11-12-orca-worktree-guide/)介绍如何打开并验证工作区，[Spring Boot 并行工作树实战](/zh-CN/posts/2026-12-17-orca-worktree-spring-boot/)介绍两个已打开的工作树如何处理应用端口冲突。这里的错误发生在应用启动前，Git 拒绝重复检出同一分支。
 
 ![Git 拒绝重复检出后，找到现有分支的路径并检查各路径的状态。可以继续现有改动，也可以从同一提交创建新分支并检查两个工作树。](/assets/img/architecture/2026-12-19-git-worktree-branch-already-checked-out-zh-CN.svg)
 
