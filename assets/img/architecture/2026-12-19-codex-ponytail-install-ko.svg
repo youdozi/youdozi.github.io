@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="360" height="338" viewBox="0 0 360 338" role="img" aria-labelledby="title desc">
+  <title id="title">Ponytail 인식과 TSV 회귀 테스트 흐름</title>
+  <desc id="desc">스킬 인식을 확인하고 대문자 TSV 실패를 재현한 뒤 확장자 집합을 수정해 같은 테스트를 다시 실행한다.</desc>
+  <rect x="0" y="0" width="360" height="338" rx="14" fill="#eef3fb"/>
+  <rect x="16" y="12" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="38" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">Ponytail 인식 확인</text>
+  <text x="180" y="60" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">skills/list에서 활성 상태 확인</text>
+  <path d="M180 77v15m-4-5 4 5 4-5" fill="none" stroke="#42629a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="95" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="121" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">회귀 테스트 실행</text>
+  <text x="180" y="143" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">CSV와 TXT는 통과, 대문자 TSV는 실패</text>
+  <path d="M180 160v15m-4-5 4 5 4-5" fill="none" stroke="#42629a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="178" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="204" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">기존 집합에 .tsv 추가</text>
+  <text x="180" y="226" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">확장자 소문자 변환 유지</text>
+  <path d="M180 243v15m-4-5 4 5 4-5" fill="none" stroke="#42629a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="261" width="328" height="65" rx="10" fill="#ffffff" stroke="#bac8db"/>
+  <text x="180" y="287" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="17" font-weight="650">같은 테스트 다시 실행</text>
+  <text x="180" y="309" text-anchor="middle" fill="#162742" font-family="system-ui, sans-serif" font-size="14" font-weight="400">CSV·TSV·TXT 검사 3개 통과</text>
+</svg>
