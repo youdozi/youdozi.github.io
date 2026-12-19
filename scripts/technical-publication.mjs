@@ -22,6 +22,18 @@ export const serializeArticle=(data,body)=>`---\n${JSON.stringify(data,null,2)}\
 export const assetURL=(language,key)=>`/assets/diagrams/technical/${language}-${key}.svg`;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 
+async function inBatches(items,action){
+  const results=[];
+  for(let offset=0;offset<items.length;offset+=16){
+    const batch=await Promise.allSettled(items.slice(offset,offset+16).map(action));
+    for(const result of batch){
+      if(result.status==='rejected')throw result.reason;
+      results.push(result.value);
+    }
+  }
+  return results;
+}
+
 export async function inspectTechnicalBatch(base=root,selectedManifest=manifestPath){
   if(!(await registeredManifests(base)).includes(selectedManifest))throw new Error('Unregistered technical manifest');
   const summary=await inspectTechnicalTranslations(base,selectedManifest);
@@ -29,8 +41,8 @@ export async function inspectTechnicalBatch(base=root,selectedManifest=manifestP
   return {summary,manifestSha256:sha(bytes),editions:await reviewedEditions(base,selectedManifest,manifest,bytes)};
 }
 async function reviewedEditions(base,selectedManifest,manifest,bytes){
-  const editions=[];
-  for(const row of manifest.editions){
+  const manifestSha256=sha(bytes);
+  return inBatches(manifest.editions,async row=>{
     const raw=await readFile(resolve(base,row.draft.path),'utf8');
     if(sha(raw)!==row.draft.sha256)throw new Error('Reviewed draft changed during inspection');
     const draft=readArticle(raw);
@@ -39,15 +51,14 @@ async function reviewedEditions(base,selectedManifest,manifest,bytes){
     let body=draft.body.replace(`](${key}.svg)`,`](${assetURL(language,key)})`);
     const additionalDiagrams=(row.additionalVisuals??[]).map(visual=>({path:visual.draft.path,sha256:visual.draft.sha256,url:assetURL(language,key+'-architecture')}));
     for(const visual of additionalDiagrams)body=body.replace(`](${key}-architecture.svg)`,`](${visual.url})`);
-    editions.push({key:row.key,path:`src/content/technical-translations/${language}/${key}.md`,body,
+    return {key:row.key,path:`src/content/technical-translations/${language}/${key}.md`,body,
       diagramPath:row.diagram.path,diagramSha256:row.diagram.sha256,
       ...(additionalDiagrams.length?{additionalDiagrams}:{}),
       data:{schemaVersion:1,state:'approved',language,translationKey:key,routeSlug:source.data.routeSlug,kind:'post',
         title:draft.data.title,description:draft.data.description,categories:source.data.categories??[],tags:source.data.tags??[],
         sourcePath:row.source.path,sourceSha256:row.source.sha256,draftSha256:row.draft.sha256,
-        manifestPath:selectedManifest,manifestSha256:sha(bytes)}});
-  }
-  return editions;
+        manifestPath:selectedManifest,manifestSha256}};
+  });
 }
 export async function inspectTechnicalBatches(base=root){
   const editions=[];
@@ -89,11 +100,11 @@ export async function publishedTechnicalFiles(base=root){
   for(const item of await readdir(directory,{withFileTypes:true})){
     if(item.name==='.gitkeep'&&item.isFile())continue;
     if(!item.isDirectory()||!translationLanguages.includes(item.name))throw new Error('Unknown technical publication directory or file');
-    for(const file of await readdir(resolve(directory,item.name))){
+    files.push(...await inBatches(await readdir(resolve(directory,item.name)),async file=>{
       const path=`src/content/technical-translations/${item.name}/${file}`;
       if(!/^\d{4}-\d{2}-\d{2}-[a-z0-9.-]+\.md$/.test(file)||await realpath(resolve(base,path))!==resolve(base,path))throw new Error('Invalid technical publication filename or symlink');
-      files.push(path);
-    }
+      return path;
+    }));
   }
   return files;
 }
@@ -102,13 +113,13 @@ export async function checkTechnicalPublications(base=root){
   return checkPublishedRecords(base,await inspectTechnicalBatches(base));
 }
 async function checkPublishedRecords(base,batch){
-  const paths=await publishedTechnicalFiles(base),records=[];
-  for(const path of paths){
+  const paths=await publishedTechnicalFiles(base);
+  const records=await inBatches(paths,async path=>{
     const {data,body}=readArticle(await readFile(resolve(base,path),'utf8'));
     const record=await validatePublishedEdition(data,body,batch,base);
     if(path!==`src/content/technical-translations/${record.language}/${record.translationKey}.md`)throw new Error('Publication path and identity differ');
-    records.push({path,data:record,body});
-  }
+    return {path,data:record,body};
+  });
   return {approvedEditions:records.length,records,pendingEditions:batch.editions.length-records.length};
 }
 async function writeRecords(base,records){
@@ -163,17 +174,18 @@ export async function prepareTechnicalAssets(base=root){
   await rm(destination,{recursive:true,force:true});
   if(!result.records.length)return 0;
   await mkdir(destination);
-  for(const record of result.records){
-    const edition=batch.editions.find(e=>e.key===`${record.data.language}-${record.data.translationKey}`);
-    const svg=await readFile(resolve(base,edition.diagramPath));
-    if(sha(svg)!==edition.diagramSha256)throw new Error('Reviewed technical SVG changed');
-    await writeFile(resolve(base,'public'+assetURL(record.data.language,record.data.translationKey)),svg,{flag:'wx'});
-    for(const visual of edition.additionalDiagrams??[]){
-      const bytes=await readFile(resolve(base,visual.path));
-      if(sha(bytes)!==visual.sha256)throw new Error('Reviewed supplementary SVG changed');
-      await writeFile(resolve(base,'public'+visual.url),bytes,{flag:'wx'});
-    }
-  }
+  // Reject collisions before publishing assets concurrently with exclusive creation.
+  const assets=result.records.flatMap(({data})=>{
+    const edition=batch.editions.find(e=>e.key===`${data.language}-${data.translationKey}`);
+    return [{path:edition.diagramPath,sha256:edition.diagramSha256,url:assetURL(data.language,data.translationKey)},
+      ...(edition.additionalDiagrams??[])];
+  });
+  if(new Set(assets.map(asset=>asset.url)).size!==assets.length)throw new Error('Duplicate published technical asset destination');
+  await inBatches(assets,async asset=>{
+    const bytes=await readFile(resolve(base,asset.path));
+    if(sha(bytes)!==asset.sha256)throw new Error('Reviewed technical SVG changed');
+    await writeFile(resolve(base,'public'+asset.url),bytes,{flag:'wx'});
+  });
   return result.records.length;
 }
 async function main(){

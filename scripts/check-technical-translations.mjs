@@ -283,7 +283,11 @@ export async function readPinnedEnglishSource(base,record){
 }
 
 export async function inspectTechnicalTranslations(base=root,manifestPath=defaultManifest){
-  const canonicalBase=await realpath(base);
+  const {summary}=await readTechnicalBatch(await realpath(base),manifestPath);
+  return summary;
+}
+
+async function readTechnicalBatch(canonicalBase,manifestPath){
   async function pinned(record,prefix){
     if(!record||!record.path?.startsWith(prefix)||!(/^[a-f0-9]{64}$/).test(record.sha256))fail('Invalid pinned file');
     const raw=await readDeclaredFile(canonicalBase,record.path);
@@ -293,7 +297,7 @@ export async function inspectTechnicalTranslations(base=root,manifestPath=defaul
   if(!manifestPath.startsWith('.pipeline/technical-translations/'))fail('Expected private technical manifest');
   const manifestFile=await realpath(resolve(canonicalBase,manifestPath));
   if(relative(canonicalBase,manifestFile)!==manifestPath)fail('Manifest escapes private path');
-  const manifest=JSON.parse(await readFile(manifestFile,'utf8'));
+  const bytes=await readFile(manifestFile,'utf8'),manifest=JSON.parse(bytes);
   if(manifest.formatVersion!==undefined&&![2,3].includes(manifest.formatVersion))fail('Unknown technical manuscript format');
   if(manifest.schemaVersion!==1||manifest.state!=='awaiting-publication-approval'||manifest.approval!==null||!manifest.editions?.length)fail('Expected unapproved translation manifest');
   if(!Array.isArray(manifest.languages)||!manifest.languages.length||new Set(manifest.languages).size!==manifest.languages.length||manifest.languages.some(language=>!policy.translationLanguages.includes(language)))fail('Invalid target languages');
@@ -367,7 +371,8 @@ export async function inspectTechnicalTranslations(base=root,manifestPath=defaul
     if((svg.match(/marker-end="url\(#arrow\)"/g)??[]).length!==diagram.steps.length-1+diagram.steps.filter(s=>s.branch).length+(diagram.loop?1:0))fail('SVG arrows do not match reviewed flow');
   }
   for(const languages of byTopic.values())same([...languages].sort(),[...manifest.languages].sort(),'Incomplete language group');
-  return {batchId:manifest.batchId,topics:byTopic.size,preparedEditions:seen.size,byLanguage:Object.fromEntries(manifest.languages.map(l=>[l,manifest.editions.filter(r=>r.language===l).length])),manifestApprovalRecorded:false,publicFilesWritten:0};
+  const summary={batchId:manifest.batchId,topics:byTopic.size,preparedEditions:seen.size,byLanguage:Object.fromEntries(manifest.languages.map(l=>[l,manifest.editions.filter(r=>r.language===l).length])),manifestApprovalRecorded:false,publicFilesWritten:0};
+  return {summary,manifest,bytes};
 }
 export async function registeredManifests(base=root){
   const canonical=await realpath(base),path=resolve(canonical,'.pipeline/technical-translations/batches.json');
@@ -377,14 +382,18 @@ export async function registeredManifests(base=root){
   return registry.manifests;
 }
 export async function inspectAllTechnicalTranslations(base=root,onBatch){
-  const manifests=await registeredManifests(base),batches=[],seen=new Set(),topics=new Set(),ids=new Set();
-  for(const path of manifests){
-    const summary=await inspectTechnicalTranslations(base,path);
-    const bytes=await readFile(resolve(base,path),'utf8'),manifest=JSON.parse(bytes);
-    if(ids.has(manifest.batchId))fail('Duplicate technical batch ID');ids.add(manifest.batchId);
-    for(const row of manifest.editions){if(seen.has(row.key))fail('Duplicate edition across technical batches');seen.add(row.key);topics.add(row.translationKey);}
-    batches.push({...summary,manifest:path});
-    if(onBatch)await onBatch(path,manifest,bytes);
+  const canonical=await realpath(base);
+  const manifests=await registeredManifests(canonical),batches=[],seen=new Set(),topics=new Set(),ids=new Set();
+  for(let offset=0;offset<manifests.length;offset+=8){
+    const inspected=await Promise.all(manifests.slice(offset,offset+8).map(async path=>({
+      path,...await readTechnicalBatch(canonical,path),
+    })));
+    for(const {path,summary,manifest,bytes} of inspected){
+      if(ids.has(manifest.batchId))fail('Duplicate technical batch ID');ids.add(manifest.batchId);
+      for(const row of manifest.editions){if(seen.has(row.key))fail('Duplicate edition across technical batches');seen.add(row.key);topics.add(row.translationKey);}
+      batches.push({...summary,manifest:path});
+      if(onBatch)await onBatch(path,manifest,bytes);
+    }
   }
   return {batches,topics:topics.size,preparedEditions:seen.size,manifestApprovalRecorded:false,publicFilesWritten:0};
 }
