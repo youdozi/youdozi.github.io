@@ -39,12 +39,10 @@ cleanup() {
   local status=$?
   trap - EXIT
   printf '\nAllocated KiB before cleanup:\n'
-  for directory in site/node_modules site/dist site/public/assets site/.astro tmp; do
-    if [[ -e "$scratch/$directory" && ! -L "$scratch/$directory" ]]; then
-      du -sk "$scratch/$directory" || true
-    fi
-  done
-  du -sk "$scratch" || true
+  du -k -d 3 "$scratch" | awk -F '\t' -v root="$scratch" '
+    $2 == root || $2 == root "/site/node_modules" || $2 == root "/site/dist" ||
+    $2 == root "/site/public/assets" || $2 == root "/site/.astro" || $2 == root "/tmp"
+  ' || true
   rm -rf -- "$scratch" || exit 1
   exit "$status"
 }
