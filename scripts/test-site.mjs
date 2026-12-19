@@ -822,7 +822,7 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const fallback = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8')).jobs.build.steps;
   const scripts = JSON.parse(await readFile('package.json','utf8')).scripts;
   const render = jobs.render.steps;
-  assert.ok(render.some(step => step.run === 'node scripts/prepare-public.mjs && node_modules/.bin/astro build --silent'));
+  assert.ok(render.some(step => step.run === 'node scripts/prepare-public.mjs && node_modules/.bin/astro build'));
   assert.deepEqual(render.flatMap(step => step.parallel ?? [step])
     .filter(step => step.uses?.startsWith('actions/upload-artifact')).map(step => step.with.name),
     ['site-build-evidence','site-build-output']);
@@ -847,6 +847,7 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const install = steps.findIndex(step => step.run === browserInstall);
   const waitForInstall = steps.findIndex(step => step.wait === steps[install].id);
   assert.equal(steps[install].background, true);
+  assert.equal(steps[waitForInstall].if, undefined);
   assert.ok(install < verify && verify < waitForInstall && waitForInstall < steps.length-1);
   const nodeGroups = JSON.parse(jobs.verify.env.BROWSER_CHECK.match(/contains\(fromJSON\('(.+)'\), matrix.group\)/)[1]);
   const scriptsByGroup = commands.split(/^  [\w-]+\)$/m).slice(1);
