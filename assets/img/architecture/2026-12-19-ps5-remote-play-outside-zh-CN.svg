@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="352" height="382" viewBox="0 0 352 382" role="img" aria-labelledby="title">
+  <title id="title">在家能连但外出连接失败时，先测试待机唤醒，再比较两个外部网络，根据结果记录并求助的流程</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#526881"/>
+    </marker>
+  </defs>
+  <rect width="352" height="382" rx="14" fill="#f2f6fc"/>
+  <g fill="none" stroke="#526881" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M176 56V77"/>
+    <path d="M136 116V130H80V172"/>
+    <path d="M216 116V130H252V172"/>
+    <path d="M228 215V231H87V278"/>
+    <path d="M274 215V278"/>
+  </g>
+  <rect x="55" y="18" width="242" height="38" rx="8" fill="#ffffff" stroke="#8095ae"/>
+  <rect x="55" y="78" width="242" height="38" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="173" width="144" height="42" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="162" y="173" width="182" height="42" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="279" width="159" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="177" y="279" width="167" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#162f49">
+    <text x="176" y="42">家中能连 · 外出失败</text>
+    <text x="176" y="102">能从待机模式连接吗？</text>
+    <text x="101" y="153">失败</text>
+    <text x="274" y="153">成功</text>
+    <text x="80" y="199">回家检查主机设置</text>
+    <text x="253" y="199">比较两个外部网络</text>
+    <text x="87" y="259">仅一个失败</text>
+    <text x="303" y="259">两个都失败</text>
+    <text x="87" y="320">联系该网络负责人</text>
+    <text x="260" y="320">记录结果并求助</text>
+  </g>
+</svg>

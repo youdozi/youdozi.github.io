@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="352" height="382" viewBox="0 0 352 382" role="img" aria-labelledby="title">
+  <title id="title">집에서는 접속되지만 밖에서 실패할 때 대기 모드 재접속, 외부 네트워크 두 곳 비교, 실패 기록과 문의로 이어지는 흐름</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#526881"/>
+    </marker>
+  </defs>
+  <rect width="352" height="382" rx="14" fill="#f2f6fc"/>
+  <g fill="none" stroke="#526881" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M176 56V77"/>
+    <path d="M136 116V130H80V172"/>
+    <path d="M216 116V130H252V172"/>
+    <path d="M228 215V231H87V278"/>
+    <path d="M274 215V278"/>
+  </g>
+  <rect x="55" y="18" width="242" height="38" rx="8" fill="#ffffff" stroke="#8095ae"/>
+  <rect x="55" y="78" width="242" height="38" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="173" width="144" height="42" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="162" y="173" width="182" height="42" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="279" width="159" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="177" y="279" width="167" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#162f49">
+    <text x="176" y="42">집 Wi-Fi 성공 · 외부 실패</text>
+    <text x="176" y="102">대기 모드에서 재접속?</text>
+    <text x="101" y="153">실패</text>
+    <text x="274" y="153">성공</text>
+    <text x="80" y="199">집에서 상태·설정 확인</text>
+    <text x="253" y="199">외부망 두 곳에서 비교</text>
+    <text x="87" y="259">한 곳만 실패</text>
+    <text x="303" y="259">두 곳 모두 실패</text>
+    <text x="87" y="320">해당 망에 문의</text>
+    <text x="260" y="320">기록 후 지원 문의</text>
+  </g>
+</svg>

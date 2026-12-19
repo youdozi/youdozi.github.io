@@ -1,0 +1,15 @@
+{
+  "article": "2026-12-19-ps5-remote-play-outside",
+  "reviewedAt": "2026-12-19",
+  "review": "Compared the four localized editions with Sony PlayStation's mobile setup, connection troubleshooting and NW-102308-4 support pages. Kept first-time setup in the November 30 guide and linked to each existing edition.",
+  "releaseBaseline": "2b23b733754b57a70c6238a2da9d93b834132b7e",
+  "limits": [
+    "No PS5, phone or router was used to test a connection or reproduce an error.",
+    "The troubleshooting sequence uses observations from the reader. The shared pseudocode illustrates the decisions and performs no device or network operations."
+  ],
+  "localVerification": [
+    "The Content Description check accepted all four new editions without errors or warnings.",
+    "Isolated Chrome at 320 and 390 CSS pixels with JavaScript disabled verified the four post routes, SVG display and text bounds, visible language switches, canonical and hreflang metadata, tips taxonomy and related guide links.",
+    "The four locale feeds and the sitemap each contained their expected post URL once. The four existing setup guides returned HTTPS 200."
+  ]
+}

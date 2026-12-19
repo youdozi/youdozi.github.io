@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="352" height="382" viewBox="0 0 352 382" role="img" aria-labelledby="title">
+  <title id="title">自宅でつながり外出先で失敗する場合に、レストモードからの接続と外部回線2つを確認して相談先を決めるフロー</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#526881"/>
+    </marker>
+  </defs>
+  <rect width="352" height="382" rx="14" fill="#f2f6fc"/>
+  <g fill="none" stroke="#526881" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M176 56V77"/>
+    <path d="M136 116V130H80V172"/>
+    <path d="M216 116V130H252V172"/>
+    <path d="M228 215V231H87V278"/>
+    <path d="M274 215V278"/>
+  </g>
+  <rect x="55" y="18" width="242" height="38" rx="8" fill="#ffffff" stroke="#8095ae"/>
+  <rect x="55" y="78" width="242" height="38" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="173" width="144" height="42" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="162" y="173" width="182" height="42" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="279" width="159" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="177" y="279" width="167" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#162f49">
+    <text x="176" y="42">自宅で成功・外出先で失敗</text>
+    <text x="176" y="102">レストモードから接続？</text>
+    <text x="101" y="153">失敗</text>
+    <text x="274" y="153">成功</text>
+    <text x="80" y="199">自宅で本体を確認</text>
+    <text x="253" y="199">外部回線を2つ比較</text>
+    <text x="87" y="259">片方のみ失敗</text>
+    <text x="303" y="259">両方で失敗</text>
+    <text x="87" y="320">該当回線の窓口へ</text>
+    <text x="260" y="320">結果を記録して相談</text>
+  </g>
+</svg>
