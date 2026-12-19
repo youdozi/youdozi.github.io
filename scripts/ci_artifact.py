@@ -1,5 +1,6 @@
 """Promote only checked site files from a successful same-repository PR run."""
 import argparse
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -107,6 +108,8 @@ def read_proof(repository, artifact):
 
 
 def find(repository, sha, tree):
+    # Leave the push run its Pages artifact lifetime to finish using the PR output.
+    usable_until = datetime.now(timezone.utc) + timedelta(days=1)
     for pr in api(f'repos/{repository}/commits/{sha}/pulls'):
         if not eligible_pr(pr, repository, sha):
             continue
@@ -119,6 +122,9 @@ def find(repository, sha, tree):
             sites = [a for a in artifacts if a['name'] == 'site-build-output' and not a['expired']]
             evidence = [a for a in artifacts if a['name'] == 'site-build-evidence' and not a['expired']]
             if len(sites) != 1 or len(evidence) != 1:
+                continue
+            expires_at = sites[0].get('expires_at')
+            if not isinstance(expires_at, str) or datetime.fromisoformat(expires_at.replace('Z', '+00:00')) <= usable_until:
                 continue
             proof = read_proof(repository, evidence[0])
             if proof and valid_evidence(proof, run, repository, tree):

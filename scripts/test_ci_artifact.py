@@ -1,4 +1,5 @@
 import copy
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 import os
 import shutil
@@ -62,6 +63,21 @@ class ArtifactTest(unittest.TestCase):
         with patch('ci_artifact.api', side_effect=[[pr], {'workflow_runs': [{'id': 123, 'head_sha': 'old'}]}]) as requests:
             self.assertEqual(find('owner/blog', 'merged', 'tree'), {'reuse': 'false'})
             self.assertEqual(requests.call_count, 2)
+
+    def test_pr_output_must_last_through_the_pages_artifact_window(self):
+        pr = {'merged_at': 'now', 'merge_commit_sha': 'merged',
+              'head': {'sha': 'head', 'repo': {'full_name': 'owner/blog'}},
+              'base': {'ref': 'main', 'repo': {'full_name': 'owner/blog'}}}
+        run = {'id': 123, 'head_sha': 'head'}
+        for expired, lifetime, reusable in [(True, 48, False), (False, 23, False), (False, 25, True)]:
+            expires_at = (datetime.now(timezone.utc) + timedelta(hours=lifetime)).isoformat()
+            artifacts = [{'name': 'site-build-output', 'expired': expired, 'expires_at': expires_at},
+                         {'name': 'site-build-evidence', 'expired': False}]
+            with patch('ci_artifact.api', side_effect=[[pr], {'workflow_runs': [run]}, {'artifacts': artifacts}]), \
+                 patch('ci_artifact.read_proof', return_value={'site_digest': 'digest'}) as read, \
+                 patch('ci_artifact.valid_evidence', return_value=True):
+                self.assertEqual(find('owner/blog', 'merged', 'tree')['reuse'], str(reusable).lower())
+                self.assertEqual(read.call_count, int(reusable))
 
     def test_file_names_hidden_files_and_bytes_are_bound_and_symlinks_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

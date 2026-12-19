@@ -389,6 +389,7 @@ jobs:
         with:
           name: site-build-output
           path: ${{ runner.temp }}/site-dist.tar.zst
+          retention-days: 32
           compression-level: 0
           if-no-files-found: error
       - name: Package the checked site for Pages
