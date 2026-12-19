@@ -18,8 +18,9 @@ import {articleSections,articleUi,visibleModified} from '../lib/article-navigati
 import {articleMetadata} from '../lib/page-metadata';
 import {listingPage} from '../lib/listing-metadata';
 import macSocialImage from '../lib/mac-for-ai-agents-social.json';
-import {categoryGuide,additionalArticleGuides} from '../lib/technical-guides';
-import { entries, text, alternateLinks, formatDate, taxonomyUrl, renewalUpdates, type Entry } from '../lib/content';
+import {additionalArticleGuides} from '../lib/technical-guides';
+import {siteNavigation} from '../lib/site-navigation';
+import { text, alternateLinks, formatDate, taxonomyUrl, renewalUpdates, type Entry } from '../lib/content';
 interface Props { entry: Entry; }
 const { entry } = Astro.props;
 const lang = entry.language;
@@ -37,7 +38,8 @@ const sourceSummaryOnly = !archiveIntro?.trim() && archiveItems.length > 0 && ar
 );
 const showAds = entry.reviewStatus !== 'example' && !sourceSummaryOnly;
 const download = exampleDownload(entry);
-const all = await entries();
+const {allEntries: all, sections: navigation} = await siteNavigation();
+const guides = navigation.get(lang)?.guides ?? [];
 const digestPages = entry.kind === 'digest'
   ? listingPage(all.filter(candidate => candidate.language === lang && candidate.kind === 'digest'), 1).totalPages
   : undefined;
@@ -71,10 +73,14 @@ const articleData: Record<string, unknown>[] = entry.reviewStatus === 'example' 
 ];
 const related = relatedEntries(entry, all);
 const visibleTags = entry.tags.filter(tag => tag !== 'archive-renewal');
-const visibleCategories = entry.categories.filter(category => !['dev', 'digest'].includes(category) &&
-  (categoryGuide(category,lang,all) || !visibleTags.includes(category)));
-const additionalGuides=additionalArticleGuides(entry,all);
-const learningPath=articleLearningPath(entry,all);
+const visibleCategories = entry.categories.flatMap(category => {
+  if (['dev', 'digest'].includes(category)) return [];
+  const url = taxonomyUrl(lang, 'categories', category);
+  const guide = guides.find(item => item.url === url);
+  return guide || !visibleTags.includes(category) ? [{url, label: guide?.label || categoryName(category,lang)}] : [];
+});
+const additionalGuides=additionalArticleGuides(entry,all,guides);
+const learningPath=articleLearningPath(entry,all,guides);
 const hasTopics = all.some(candidate => candidate.language === lang && candidate.tags.some(tag => tag !== 'archive-renewal'));
 ---
 <Base title={entry.title} description={entry.description} lang={lang} structuredData={articleData} socialImage={socialImage} articleMetadata={entry.reviewStatus === 'example' ? undefined : metadata} noindex={entry.reviewStatus === 'example'} showAds={showAds} alternates={alternateLinks(entry, all)}>
@@ -94,7 +100,7 @@ const hasTopics = all.some(candidate => candidate.language === lang && candidate
       {Supplement && <Supplement />}
     </div>
     {learningPath&&<ArticleLearningPath path={learningPath} lang={lang} />}
-    {(hasTopics || visibleCategories.length > 0) && <footer class="article-footer"><nav class="chips" aria-label={text[lang].tags}>{hasTopics && <a href={`/${lang}/tags/`}>{text[lang].tags}</a>}{visibleCategories.map(category => <a href={taxonomyUrl(lang, 'categories', category)}>{categoryGuide(category,lang,all)?.label || categoryName(category,lang)}</a>)}{additionalGuides.map(guide => <a href={guide.url}>{guide.label}</a>)}{visibleTags.map(tag => <a href={taxonomyUrl(lang, 'tags', tag)}>#{tag}</a>)}</nav></footer>}
+    {(hasTopics || visibleCategories.length > 0) && <footer class="article-footer"><nav class="chips" aria-label={text[lang].tags}>{hasTopics && <a href={`/${lang}/tags/`}>{text[lang].tags}</a>}{visibleCategories.map(category => <a href={category.url}>{category.label}</a>)}{additionalGuides.map(guide => <a href={guide.url}>{guide.label}</a>)}{visibleTags.map(tag => <a href={taxonomyUrl(lang, 'tags', tag)}>#{tag}</a>)}</nav></footer>}
   </article>
   {related.length > 0 && <section class="related"><h2>{text[lang].related}</h2><EntryList items={related} lang={lang} /></section>}
   <Comments entry={entry} />

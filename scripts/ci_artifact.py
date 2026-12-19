@@ -5,7 +5,9 @@ import json
 import os
 import re
 from pathlib import Path
+import stat
 import subprocess
+import tarfile
 import tempfile
 from zipfile import ZipFile
 
@@ -20,16 +22,32 @@ def site_digest(root):
     root = Path(root)
     rows = []
     for path in sorted(root.rglob('*')):
-        if path.is_symlink():
+        mode = path.lstat().st_mode
+        if stat.S_ISLNK(mode):
             raise ValueError('Site artifacts must not contain symlinks')
-        if path.is_file():
-            relative = path.relative_to(root).as_posix()
-            if any(part in ('.git', '.github') for part in path.relative_to(root).parts):
+        if stat.S_ISREG(mode):
+            relative = path.relative_to(root)
+            if any(part in ('.git', '.github') for part in relative.parts):
                 raise ValueError('Repository metadata in site artifact')
-            rows.append([relative, hashlib.sha256(path.read_bytes()).hexdigest()])
+            rows.append([relative.as_posix(), hashlib.sha256(path.read_bytes()).hexdigest()])
     if not rows or not (root / 'index.html').is_file():
         raise ValueError('Site artifact is empty or lacks index.html')
     return hashlib.sha256(json.dumps(rows, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
+
+
+def unpack(archive, root):
+    def site_member(member, _directory):
+        if not (member.isfile() or member.isdir()):
+            raise ValueError('Site archive must contain only files and directories')
+        if member.name.startswith('/') or any(part in ('..', '.git', '.github') for part in member.name.split('/')):
+            raise ValueError(f'Unexpected path in site archive: {member.name}')
+        # The destination is new and no member can introduce filesystem links.
+        return member.replace(uid=None, gid=None, uname=None, gname=None,
+                              mode=0o755 if member.isdir() else 0o644)
+
+    root.mkdir()
+    with tarfile.open(archive, mode='r|*') as site:
+        site.extractall(root, filter=site_member)
 
 
 def api(path):
@@ -93,10 +111,16 @@ def find(repository, sha, tree):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['seal', 'find', 'verify'])
-    parser.add_argument('--dist', default='dist')
+    parser.add_argument('command', choices=['seal', 'find', 'verify', 'unpack'])
+    parser.add_argument('--dist', type=Path, default=Path('dist'))
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--archive', type=Path)
     args = parser.parse_args()
+    if args.command == 'unpack':
+        if not args.archive:
+            parser.error('unpack requires --archive')
+        unpack(args.archive, args.dist)
+        return
     tree = git('rev-parse', 'HEAD^{tree}')
     if args.command == 'seal':
         proof = {'schema': 1, 'repository': os.environ['GITHUB_REPOSITORY'],
@@ -104,6 +128,8 @@ def main():
                  'commit': git('rev-parse', 'HEAD'), 'tree': tree, 'site_digest': site_digest(args.dist)}
         args.output.write_text(json.dumps(proof) + '\n')
     elif args.command == 'verify':
+        if args.archive:
+            unpack(args.archive, args.dist)
         if tree != os.environ['EXPECTED_TREE'] or site_digest(args.dist) != os.environ['EXPECTED_DIGEST']:
             raise SystemExit('Checked site files or source tree changed; refusing deployment')
         print('Verified checked site files and exact merged source tree')

@@ -25,11 +25,11 @@ class LearningPage(Metadata):
         if 'data-article-learning-path' in attrs:
             path = {'attrs': attrs, 'links': []}
             self.paths.append(path)
-        inside = next((frame[2] for frame in reversed(self.stack) if frame[2] is not None), None)
-        group = any('algorithm-group' in frame[1].get('class', '').split() for frame in self.stack)
-        if tag == 'a' and (inside is not None or group):
-            role = 'guide' if 'data-learning-guide' in attrs else attrs.get('data-learning-direction', 'unexpected')
-            self.anchor = {'url': urljoin(SITE, attrs.get('href', '')), 'role': role, 'text': [], 'path': inside}
+        if tag == 'a':
+            inside = next((frame[2] for frame in reversed(self.stack) if frame[2] is not None), None)
+            if inside is not None or any('algorithm-group' in frame[1].get('class', '').split() for frame in self.stack):
+                role = 'guide' if 'data-learning-guide' in attrs else attrs.get('data-learning-direction', 'unexpected')
+                self.anchor = {'url': urljoin(SITE, attrs.get('href', '')), 'role': role, 'text': [], 'path': inside}
         if tag not in VOID:
             self.stack.append((tag, attrs, path))
 

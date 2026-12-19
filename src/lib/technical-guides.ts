@@ -280,8 +280,8 @@ export function guideIndexStructuredData(lang:Language,guides:CategoryGuide[],si
   ];
 }
 
-export function additionalArticleGuides(entry:Entry,all:Entry[]) {
-  return technicalGuides(entry.language,all).filter(guide=>
+export function additionalArticleGuides(entry:Entry,all:Entry[],guides=technicalGuides(entry.language,all)) {
+  return guides.filter(guide=>
     !entry.categories.some(term=>guide.url===`/${entry.language}/categories/${term}/`) &&
     guide.ordered.some(candidate=>candidate.url===entry.url));
 }

@@ -463,8 +463,14 @@ export async function entries(includeExamples = false): Promise<Entry[]> {
   })());
   return includeExamples ? all : all.filter(entry => entry.reviewStatus !== 'example');
 }
+const dateFormats = new Map<Language, Intl.DateTimeFormat>();
 export function formatDate(date: Date, lang: Language) {
-  return new Intl.DateTimeFormat(localeInfo[lang].dateLocale, { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(date);
+  let formatter = dateFormats.get(lang);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(localeInfo[lang].dateLocale, { dateStyle: 'medium', timeZone: 'Asia/Seoul' });
+    dateFormats.set(lang, formatter);
+  }
+  return formatter.format(date);
 }
 export function taxonomySlug(value: string) {
   const readable = value.normalize('NFKC').toLocaleLowerCase('en-US').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'topic';

@@ -84,8 +84,9 @@ try{
       if(failure)throw failure.reason;
     }
   }
-  function manual(width){
-    return run(`manual-choices-${width}`,{locale:'ja-JP',viewport:{width,height:950}},async page=>{
+  async function manual(width){
+    const options={locale:'ja-JP',viewport:{width,height:950}};
+    async function homeChoices(page){
       for(const language of languages){
         // Explicit URLs must win even after a different manual choice was saved.
         await page.goto(base+'/en/');
@@ -95,6 +96,8 @@ try{
         assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),language);
         await root(page,language);
       }
+    }
+    async function hindiArticles(page){
       for(const slug of ['2026-11-26-astro-clean-checkout','2026-11-26-postgres-skip-locked-queue','2026-11-27-docker-desktop-mac-disk-space','2023-09-19-springboot-test-webclient']){
         const path='/posts/'+slug+'/';
         await page.goto(base+'/en'+path);
@@ -109,6 +112,8 @@ try{
         await choose(page,'en');
         await page.waitForURL(url=>url.pathname==='/en'+path);
       }
+    }
+    async function historyAndSearch(page){
       const article='/en'+untranslated;
       await page.goto(base+article);
       assert.equal(new URL(page.url()).pathname,article);
@@ -125,7 +130,22 @@ try{
       await page.locator('#results a').first().waitFor();
       await choose(page,'ko');
       assert.equal(new URL(page.url()).searchParams.get('q'),'WebClient','selecting the current language preserves search state');
-    });
+    }
+    if(values.group==='manual'){
+      const results=await Promise.allSettled([
+        run(`manual-choices-${width}`,options,homeChoices),
+        run(`hindi-articles-${width}`,options,hindiArticles),
+        run(`history-and-search-${width}`,options,historyAndSearch),
+      ]);
+      const failure=results.find(result=>result.status==='rejected');
+      if(failure)throw failure.reason;
+    }else{
+      await run(`manual-choices-${width}`,options,async page=>{
+        await homeChoices(page);
+        await hindiArticles(page);
+        await historyAndSearch(page);
+      });
+    }
   }
   function digest(width){
     return run(`digest-listing-choices-${width}`,{viewport:{width,height:950},hasTouch:width===320},async page=>{
