@@ -160,7 +160,7 @@ jobs:
         env:
           EXPECTED_TREE: ${{ needs.render.outputs.tree }}
           EXPECTED_DIGEST: ${{ needs.render.outputs.digest }}
-        run: python3 -B scripts/ci_artifact.py verify --artifact-dir "$RUNNER_TEMP/checked-site"
+        run: python3 -B scripts/ci_artifact.py verify --archive "$RUNNER_TEMP/checked-site/site-dist.tar.zst"
       - name: Check the rendered site
         env:
           GROUP: ${{ matrix.group }}
