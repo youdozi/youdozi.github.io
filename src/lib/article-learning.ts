@@ -14,11 +14,11 @@ export type ArticleLearningPath = {
   previous?:LearningStep; next?:LearningStep;
 };
 
-export function articleLearningPath(entry:Entry,all:Entry[]):ArticleLearningPath|undefined {
+export function articleLearningPath(entry:Entry,all:Entry[],guides?:ReturnType<typeof technicalGuides>):ArticleLearningPath|undefined {
   if(entry.kind!=='post'||entry.reviewStatus==='example')return;
   // Only the explicitly curated sections establish a reading sequence. Extras
   // and related-entry scores must not become implied prerequisites or lessons.
-  for(const guide of technicalGuides(entry.language,all)){
+  for(const guide of guides ?? technicalGuides(entry.language,all)){
     const steps=guide.sections.flatMap(section=>section.entries);
     const index=steps.findIndex(step=>step.url===entry.url);
     if(index<0||steps.length<2)continue;

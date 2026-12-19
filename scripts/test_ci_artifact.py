@@ -1,10 +1,12 @@
 import copy
+from io import BytesIO
+import tarfile
 import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 from ci_artifact import find, read_proof
-from ci_artifact import eligible_pr, valid_evidence, site_digest
+from ci_artifact import eligible_pr, valid_evidence, site_digest, unpack
 
 
 class ArtifactTest(unittest.TestCase):
@@ -60,6 +62,33 @@ class ArtifactTest(unittest.TestCase):
             self.assertNotEqual(second, site_digest(root))
             (root / 'link').symlink_to(root / 'index.html')
             with self.assertRaises(ValueError): site_digest(root)
+
+    def test_site_archive_preserves_the_digest_and_rejects_unsafe_members(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original = root / 'original'
+            original.mkdir()
+            (original / 'index.html').write_text('checked')
+            (original / '.nojekyll').touch()
+            (original / 'image with spaces.png').write_bytes(b'\x89PNG\x00')
+            archive = root / 'site.tar'
+            with tarfile.open(archive, 'w') as site:
+                site.add(original, arcname='.')
+            unpack(archive, root / 'restored')
+            self.assertEqual(site_digest(original), site_digest(root / 'restored'))
+
+            unsafe = [tarfile.TarInfo('../outside'), tarfile.TarInfo('/absolute'), tarfile.TarInfo('.github/workflow')]
+            for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE):
+                link = tarfile.TarInfo('index.html')
+                link.type, link.linkname = kind, '../outside'
+                unsafe.append(link)
+            for number, member in enumerate(unsafe):
+                with self.subTest(member=member.name, kind=member.type):
+                    with tarfile.open(archive, 'w') as site:
+                        site.addfile(member, BytesIO())
+                    with self.assertRaises(ValueError):
+                        unpack(archive, root / f'rejected-{number}')
+            self.assertFalse((root / 'outside').exists())
 
 
 if __name__ == '__main__':

@@ -24,14 +24,15 @@ class ListingMetadata(Metadata):
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
         values = dict(attrs)
-        if 'data-article-listing' in values:
+        listing = 'data-article-listing' in values
+        if listing:
             self.listings += 1
-        inside = 'data-article-listing' in values or any('data-article-listing' in a for _, a in self.stack)
-        if inside and tag == 'article' and 'entry-card' in values.get('class', '').split():
-            self.cards += 1
-        card = any(t == 'article' and 'entry-card' in a.get('class', '').split() for t, a in self.stack)
-        if inside and card and tag == 'a' and any(t == 'h2' for t, _ in self.stack):
-            self.anchor = [values.get('href', ''), []]
+        if tag in ('article', 'a') and (listing or any('data-article-listing' in a for _, a in self.stack)):
+            if tag == 'article' and 'entry-card' in values.get('class', '').split():
+                self.cards += 1
+            if tag == 'a' and any(t == 'h2' for t, _ in self.stack) and any(
+                    t == 'article' and 'entry-card' in a.get('class', '').split() for t, a in self.stack):
+                self.anchor = [values.get('href', ''), []]
         if tag not in VOID:
             self.stack.append((tag, values))
 

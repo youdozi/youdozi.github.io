@@ -25,11 +25,21 @@ const topics: [RegExp, number, 'vendor'?][] = [
   [/\b(?:postgresql|mysql|database|databases)\b|데이터베이스/iu, 4],
 ];
 // A shared vendor alone is too broad (e.g. code scanning vs model retirement).
-function signals(entry: Entry) {
+function collectSignals(entry: Entry) {
   const sourceTitles = entry.renewal?.data.editions.en.title ||
     entry.digest?.data.articles.map(article => article.editions.en.title).join(' ') || '';
   const title = [entry.title, sourceTitles, ...entry.tags, ...entry.categories].join(' ');
   return { tags: terms(entry.tags), categories: terms(entry.categories), topics: topics.map(([pattern]) => pattern.test(title)) };
+}
+
+const profiles = new WeakMap<Entry, ReturnType<typeof collectSignals>>();
+function signals(entry: Entry) {
+  let profile = profiles.get(entry);
+  if (!profile) {
+    profile = collectSignals(entry);
+    profiles.set(entry, profile);
+  }
+  return profile;
 }
 
 export function relatedEntries(entry: Entry, all: Entry[], limit = 3): Entry[] {

@@ -110,6 +110,8 @@ jobs:
           python3 -B scripts/ci_artifact.py seal --dist dist --output "$RUNNER_TEMP/site-build-evidence.json"
           echo "tree=$(jq -er .tree "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
           echo "digest=$(jq -er .site_digest "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
+          set -o pipefail
+          tar -cf - -C dist . | gzip -1 > "$RUNNER_TEMP/site-dist.tar.gz"
       - parallel:
           - uses: actions/upload-artifact@v4
             with:
@@ -118,9 +120,9 @@ jobs:
           - uses: actions/upload-artifact@v4
             with:
               name: site-build-output
-              path: dist
-              include-hidden-files: true
-              compression-level: 1
+              path: ${{ runner.temp }}/site-dist.tar.gz
+              compression-level: 0
+              if-no-files-found: error
 
   # Each runner reads the exact bytes eligible for reuse after merge.
   verify:
@@ -158,9 +160,7 @@ jobs:
         env:
           EXPECTED_TREE: ${{ needs.render.outputs.tree }}
           EXPECTED_DIGEST: ${{ needs.render.outputs.digest }}
-        run: |
-          mv -T "$RUNNER_TEMP/checked-site" dist
-          python3 -B scripts/ci_artifact.py verify --dist dist
+        run: python3 -B scripts/ci_artifact.py verify --archive "$RUNNER_TEMP/checked-site/site-dist.tar.gz"
       - name: Check the rendered site
         env:
           GROUP: ${{ matrix.group }}
@@ -275,7 +275,7 @@ jobs:
         continue-on-error: true
         with:
           name: site-build-output
-          path: .indexnow-dist
+          path: ${{ runner.temp }}/indexnow-site
           run-id: ${{ needs.build.outputs.source_run || github.run_id }}
           github-token: ${{ github.token }}
       - name: Restore last acknowledged IndexNow state
@@ -290,7 +290,9 @@ jobs:
         id: indexnow
         if: steps.indexnow_checkout.outcome == 'success' && steps.indexnow_python.outcome == 'success' && steps.indexnow_artifact.outcome == 'success' && steps.indexnow_state.outcome == 'success'
         continue-on-error: true
-        run: python3 -B scripts/indexnow.py --dist .indexnow-dist --submit
+        run: |
+          python3 -B scripts/ci_artifact.py unpack --archive "$RUNNER_TEMP/indexnow-site/site-dist.tar.gz" --dist .indexnow-dist
+          python3 -B scripts/indexnow.py --dist .indexnow-dist --submit
       - name: Save acknowledged IndexNow state
         if: steps.indexnow.outcome == 'success'
         continue-on-error: true

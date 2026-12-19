@@ -12,6 +12,7 @@ import {chromePath} from './browser/chrome.mjs';
 const {values}=parseArgs({options:{url:{type:'string'},width:{type:'string'}}});
 assert.ok(values.width===undefined||['320','1360'].includes(values.width),'Use --width 320 or --width 1360');
 const widths=values.width?[Number(values.width)]:[320,1360];
+const navigation=values.width&&!values.url?{waitUntil:'domcontentloaded'}:undefined;
 let server;
 let base;
 if(values.url){
@@ -50,7 +51,7 @@ try{
             assert.ok(index.length>0);
             const query=index[0].title;
             const url=new URL(`/${lang}/search/`,base);url.searchParams.set('q',query);
-            await page.goto(url.href);
+            await page.goto(url.href,navigation);
             const input=page.locator('#search');
             await page.waitForFunction(()=>document.querySelector('#results a'));
             assert.equal(await input.inputValue(),query);
@@ -59,11 +60,11 @@ try{
             assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),`https://youdozi.github.io/${lang}/search/`);
             assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-            await page.reload();await page.waitForFunction(()=>document.querySelector('#results a'));
+            await page.reload(navigation);await page.waitForFunction(()=>document.querySelector('#results a'));
             assert.deepEqual(await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),links);
             const searchURL=page.url();
-            await page.locator('#results a').first().click();await page.waitForURL(url=>!url.pathname.endsWith('/search/'));
-            await page.goBack();await page.waitForFunction(()=>document.querySelector('#results a'));
+            await page.locator('#results a').first().click();await page.waitForURL(url=>!url.pathname.endsWith('/search/'),navigation);
+            await page.goBack(navigation);await page.waitForFunction(()=>document.querySelector('#results a'));
             assert.equal(page.url(),searchURL);assert.equal(await input.inputValue(),query);
             const historyLength=await page.evaluate(()=>history.length);
             await input.fill('a query that has no matching article 064');

@@ -20,9 +20,9 @@ await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port;
 const samples=['/en/posts/2026-11-02-ai-assisted-attack-defense/','/ko/posts/2026-11-02-ai-assisted-tdd/','/de/posts/2023-09-19-springboot-test-webclient/','/ja/','/hi/posts/2026-11-26-postgres-skip-locked-queue/'];
 let browser;
-async function checkPages(width){
+async function checkPages(width,paths){
   const checks=[];
-  for(const path of samples){
+  for(const path of paths){
     const {context,summary}=await isolatedContext(browser,{viewport:{width,height:800}});
     try{
       const page=await context.newPage(),errors=[];
@@ -83,7 +83,12 @@ async function checkDigestReturn(){
 }
 try{
   browser=await chromium.launch({executablePath:await chromePath(),headless:true});
-  const results=await Promise.allSettled([checkPages(320),checkPages(360),checkDigestReturn()]);
+  const first=samples.slice(0,3),second=samples.slice(3);
+  const results=await Promise.allSettled([
+    checkPages(320,first),checkPages(320,second),
+    checkPages(360,first),checkPages(360,second),
+    checkDigestReturn(),
+  ]);
   const failure=results.find(result=>result.status==='rejected');
   if(failure)throw failure.reason;
   const checks=results.flatMap(result=>result.value);
