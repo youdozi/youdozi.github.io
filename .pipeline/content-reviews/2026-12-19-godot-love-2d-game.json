@@ -1,0 +1,30 @@
+{
+  "article": "2026-12-19-godot-love-2d-game",
+  "reviewedAt": "2026-12-19T17:54:27+09:00",
+  "review": "Official release, tagged license and API review plus self-review of four localized editions.",
+  "officialReleaseUtc": {
+    "godot": "2026-12-10T18:24:22Z",
+    "love": "2023-12-03T13:39:06Z"
+  },
+  "engineLicenses": {
+    "godot": "MIT at 4.8-stable",
+    "love": "zlib (zlib/libpng) at 11.5"
+  },
+  "environment": {
+    "platform": "macOS 27.2.1 (26B131), Apple M2 arm64",
+    "godot": "4.8.stable.official.6b1d9928d",
+    "love": "11.5"
+  },
+  "priorCoverage": {
+    "engineSurvey": "/en/posts/2026-11-02-open-source-game-engines/",
+    "pixelArt": "/en/posts/2026-12-12-ai-pixel-art-game/"
+  },
+  "observed": {
+    "stateChecks": "Both runtimes printed PASS and exited 0 after wall, ordered pickups, finish lock, restart, and boundary checks.",
+    "keyboardChecks": "Native arrow and R events produced 0 → 1 → 2 → 3 → 0 in both windows; temporary state logging showed Godot x=213.3 and LÖVE x=212.0 at the wall in the observed run.",
+    "render": "Both running engines captured their 480 × 288 game surface at 2 / 3 with the same scripted directions."
+  },
+  "limits": [
+    "Single map and desktop. Controller input, frame pacing, packaging, and cross-device performance were not measured."
+  ]
+}
