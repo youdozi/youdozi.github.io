@@ -817,6 +817,62 @@ test('required build fails closed and runs regression checks exactly once per fr
   }
 });
 
+test('Pages packages the verified site and fails if the site is missing', async t => {
+  const { spawnSync } = await import('node:child_process');
+  const { mkdir, mkdtemp, rm, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { jobs } = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8'));
+  const steps = jobs.build.steps;
+  const verify = steps.findIndex(step => step.run?.includes('ci_artifact.py verify'));
+  const pack = steps.findIndex(step => step.name === 'Package the checked site for Pages');
+  const upload = steps.findIndex(step => step.with?.name === 'github-pages');
+  assert.ok(verify >= 0 && verify < pack && upload === pack + 1);
+  for (const step of [steps[verify], steps[pack], steps[upload]]) {
+    assert.equal(step['continue-on-error'], undefined);
+  }
+  assert.equal(steps[verify].if, "steps.find.outputs.reuse == 'true'");
+  assert.equal(steps[pack].if, 'inputs.pages_artifact');
+  assert.equal(steps[upload].if, steps[pack].if);
+  assert.deepEqual(steps[upload].with, {
+    name: 'github-pages',
+    path: '${{ runner.temp }}/artifact.tar',
+    'retention-days': 1,
+    'compression-level': 1,
+    'if-no-files-found': 'error',
+  });
+
+  const gnuTar = spawnSync('tar', ['--version'], { encoding: 'utf8' }).stdout?.includes('GNU tar');
+  await t.test('preserves the Pages archive format', { skip: !gnuTar && 'requires GNU tar' }, async () => {
+    const root = await mkdtemp(join(tmpdir(), 'pages-package-'));
+    try {
+      const options = { cwd: root, env: { ...process.env, RUNNER_TEMP: root }, encoding: 'utf8' };
+      assert.notEqual(spawnSync('bash', ['-ec', steps[pack].run], options).status, 0);
+      await mkdir(join(root, 'dist'));
+      for (const [name, content] of Object.entries({
+        'index.html': '<h1>Checked site</h1>',
+        '.nojekyll': '',
+        'file with spaces.txt': 'verified',
+        '.git': 'excluded',
+        '.github': 'excluded',
+      })) {
+        await writeFile(join(root, 'dist', name), content);
+      }
+      const result = spawnSync('bash', ['-ec', steps[pack].run], options);
+      assert.equal(result.status, 0, result.stderr);
+      const listing = spawnSync('tar', ['-tf', 'artifact.tar'], options);
+      assert.equal(listing.status, 0, listing.stderr);
+      assert.deepEqual(listing.stdout.trim().split('\n').sort(),
+        ['./', './.nojekyll', './file with spaces.txt', './index.html']);
+      const index = spawnSync('tar', ['-xOf', 'artifact.tar', './index.html'], options);
+      assert.equal(index.status, 0, index.stderr);
+      assert.equal(index.stdout, '<h1>Checked site</h1>');
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});
+
 test('parallel PR groups cover the normal build and browser checks on the sealed site', async () => {
   const {jobs} = YAML.parse(await readFile('.github/workflows/site-quality-gates.yml', 'utf8'));
   const fallback = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8')).jobs.build.steps;
