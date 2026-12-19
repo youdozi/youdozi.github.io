@@ -42,7 +42,7 @@ try{
       async function checkEditions(){
         const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
         // Keep remote checks sequential per viewport. Local tabs own separate histories.
-        const tabs=values.url ? 1 : (values.width ? 3 : 2);
+        const tabs=values.url ? 1 : (values.width ? (width===1360 ? 5 : 3) : 2);
         await Promise.all(Array.from({length:tabs},async (_,tab)=>{
           const page=await context.newPage();
           for(const lang of languages.filter((_,i)=>i%tabs===tab)){

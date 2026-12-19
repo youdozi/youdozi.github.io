@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {checkPublishPr} from './check_publish_pr.mjs';
+
+const main = 'a'.repeat(40);
+const head = 'b'.repeat(40);
+const paths = [
+  'src/content/posts/en/2026-12-19-new-post.md',
+  'assets/img/architecture/2026-12-19-new-post-output.png',
+  'assets/img/architecture/2026-12-19-new-post-zh-CN.svg',
+];
+const connection = nodes => ({nodes, pageInfo: {hasNextPage: false}});
+const workflowRun = {databaseId: 123, event: 'pull_request', workflow: {name: 'Site Quality Gates and Pages'}};
+const gate = {
+  __typename: 'CheckRun', name: 'build / build', isRequired: true,
+  status: 'COMPLETED', conclusion: 'SUCCESS', checkSuite: {workflowRun},
+};
+
+function fixture() {
+  const checks = structuredClone([
+    gate,
+    {...gate, name: 'verify (search-desktop)', isRequired: false},
+    {...gate, name: 'deploy', isRequired: false, conclusion: 'SKIPPED'},
+  ]);
+  return {
+    ref: {target: {oid: main}},
+    pullRequest: {
+      state: 'OPEN', isDraft: false, baseRefName: 'main', baseRefOid: main, headRefOid: head,
+      mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', reviewDecision: 'APPROVED',
+      potentialMergeCommit: {parents: {nodes: [{oid: main}, {oid: head}]}},
+      files: connection(paths.map(path => ({path, changeType: 'ADDED'}))),
+      reviewThreads: connection([{isResolved: true}]),
+      commits: {nodes: [{commit: {oid: head, statusCheckRollup: {state: 'SUCCESS', contexts: connection(checks)}}}]},
+    },
+  };
+}
+
+test('accepts the approved additions and completed checks on the expected HEAD', () => {
+  assert.deepEqual(checkPublishPr(fixture(), head, paths), {head, main, files: 3, checks: 3, runId: 123, errors: []});
+});
+
+for (const [description, change, error] of [
+  ['changed HEAD', pr => { pr.headRefOid = 'c'.repeat(40); }, /CI commit differs/],
+  ['stale CI', (pr, commit) => { commit.oid = main; }, /CI commit differs/],
+  ['advanced main', (pr, commit, checks, repo) => { repo.ref.target.oid = head; }, /current main/],
+  ['conflicts', pr => { pr.mergeable = 'CONFLICTING'; pr.mergeStateStatus = 'DIRTY'; }, /DIRTY/],
+  ['changes requested', pr => { pr.reviewDecision = 'CHANGES_REQUESTED'; }, /CHANGES_REQUESTED/],
+  ['unresolved thread', pr => { pr.reviewThreads.nodes[0].isResolved = false; }, /Unresolved threads/],
+  ['incomplete file listing', pr => { pr.files.pageInfo.hasNextPage = true; }, /Changed files/],
+  ['unexpected path', pr => { pr.files.nodes[1].path = '.github/workflows/new.yml'; }, /Changed files/],
+  ['existing file change', pr => { pr.files.nodes[1].changeType = 'MODIFIED'; }, /Changed files/],
+  ['missing required check', (pr, commit, checks) => { checks.shift(); }, /protected site gate/],
+  ['incomplete check listing', (pr, commit) => { commit.statusCheckRollup.contexts.pageInfo.hasNextPage = true; }, /check listing/],
+  ['failed optional check', (pr, commit, checks) => { checks[1].conclusion = 'FAILURE'; }, /search-desktop.*FAILURE/],
+  ['pending optional check', (pr, commit, checks) => { checks[1].status = 'IN_PROGRESS'; checks[1].conclusion = null; }, /search-desktop.*IN_PROGRESS/],
+  ['skipped optional browser check', (pr, commit, checks) => { checks[1].conclusion = 'SKIPPED'; }, /search-desktop.*SKIPPED/],
+]) {
+  test(`reports ${description}`, () => {
+    const repo = fixture();
+    const pr = repo.pullRequest;
+    const commit = pr.commits.nodes[0].commit;
+    change(pr, commit, commit.statusCheckRollup.contexts.nodes, repo);
+    assert.match(checkPublishPr(repo, head, paths).errors.join('\n'), error);
+  });
+}
