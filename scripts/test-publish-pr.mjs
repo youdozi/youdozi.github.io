@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtemp, rm, symlink} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import test from 'node:test';
 import {checkPublishPr} from './check_publish_pr.mjs';
+
+test('CLI reports usage when invoked through a symlink from home', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'publish-pr-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const script = join(dir, 'check.mjs');
+  await symlink(new URL('./check_publish_pr.mjs', import.meta.url), script);
+  const result = spawnSync(process.execPath, [script], {cwd: dir, encoding: 'utf8'});
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Usage:/);
+});
 
 const main = 'a'.repeat(40);
 const head = 'b'.repeat(40);

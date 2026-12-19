@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {execFileSync} from 'node:child_process';
+import {existsSync, realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 const repository = 'youdozi.github.io';
@@ -89,7 +90,7 @@ export function checkPublishPr(repo, head, paths, {prepare = false} = {}) {
   return result;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && existsSync(process.argv[1]) && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
   try {
     const prepare = process.argv[2] === '--prepare';
     const [number, head, ...paths] = process.argv.slice(prepare ? 3 : 2);
