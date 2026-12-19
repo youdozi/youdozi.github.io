@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 480 322" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">比较 Docker 镜像的 SBOM</title>
+  <desc id="description">为两个本地 Docker 镜像分别生成 CycloneDX JSON 文件，再比较软件包的名称和版本组合。仅在旧清单中出现的组合标为移除，仅在新清单中出现的组合标为新增。</desc>
+  <rect width="480" height="322" rx="18" fill="#eff6ff"/>
+  <g stroke="#64748b" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M40 58v82m-6-6 6 6 6-6M40 159v82m-6-6 6 6 6-6"/>
+  </g>
+  <g fill="#1d4ed8">
+    <circle cx="40" cy="51" r="7"/>
+    <circle cx="40" cy="152" r="7"/>
+    <circle cx="40" cy="253" r="7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0f172a">
+    <g font-size="23" font-weight="700">
+      <text x="66" y="59">两个本地镜像</text>
+      <text x="66" y="160">用 Trivy 生成 SBOM</text>
+      <text x="66" y="261">比较名称与版本组合</text>
+    </g>
+    <g font-size="20" fill="#334155">
+      <text x="66" y="87">sbom-demo 1.0.0 和 2.0.0</text>
+      <text x="66" y="188">每个镜像生成一份 CycloneDX JSON</text>
+      <text x="66" y="288">仅在旧清单中 → 移除</text>
+      <text x="66" y="312">仅在新清单中 → 新增</text>
+    </g>
+  </g>
+</svg>
