@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" viewBox="0 0 640 688" width="640" height="688" role="img" aria-labelledby="title">
+  <title id="title">プロファイル設定がSpringに届くまで</title>
+  <rect width="640" height="688" rx="18" fill="#f7f9fd"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#16243c">
+    <text x="320" y="47" font-size="29" font-weight="700">プロファイル設定がSpringに届くまで</text>
+    <rect x="25" y="69" width="590" height="86" rx="12" fill="#eceff5" stroke="#8493aa"/>
+    <text x="320" y="103" font-family="monospace" font-size="26">./gradlew bootRun -D…</text>
+    <text x="320" y="136" font-size="25" fill="#46546b">GradleのJVMにのみ設定</text>
+    <rect x="25" y="173" width="590" height="244" rx="12" fill="#e8f2ff" stroke="#397ad1"/>
+    <text x="320" y="211" font-size="27" font-weight="700">Springが受け取る入力の優先順位</text>
+    <text x="320" y="257" font-size="25">アプリ引数 · --args</text>
+    <text x="320" y="286" font-size="27" fill="#245ba3">&gt;</text>
+    <text x="320" y="321" font-size="25">アプリJVMのプロパティ · systemProperty</text>
+    <text x="320" y="350" font-size="27" fill="#245ba3">&gt;</text>
+    <text x="320" y="386" font-size="23">環境変数 · SPRING_PROFILES_ACTIVE</text>
+    <path d="M320 417v25m-7-7 7 7 7-7" fill="none" stroke="#397ad1" stroke-width="3"/>
+    <rect x="122" y="446" width="396" height="61" rx="30" fill="#254c80"/>
+    <text x="320" y="485" font-size="29" font-weight="700" fill="#fff">localが選ばれたか？</text>
+    <path d="M320 507v23H168v45m-7-7 7 7 7-7M320 530h152v45m-7-7 7 7 7-7" fill="none" stroke="#397ad1" stroke-width="3"/>
+    <text x="122" y="560" font-size="24">はい</text>
+    <text x="519" y="560" font-size="24">いいえ</text>
+    <rect x="25" y="580" width="286" height="83" rx="12" fill="#e3f5ef" stroke="#23846a"/>
+    <rect x="329" y="580" width="286" height="83" rx="12" fill="#eceff5" stroke="#8493aa"/>
+    <text x="168" y="613" font-size="25" font-weight="700">専用ファイルを適用</text>
+    <text x="472" y="613" font-size="25" font-weight="700">基本値を使用</text>
+    <text x="168" y="645" font-family="monospace" font-size="25">label=local</text>
+    <text x="472" y="645" font-family="monospace" font-size="25">label=base</text>
+  </g>
+</svg>
