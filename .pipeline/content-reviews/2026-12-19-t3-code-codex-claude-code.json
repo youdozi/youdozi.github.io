@@ -1,0 +1,37 @@
+{
+  "article": "2026-12-19-t3-code-codex-claude-code",
+  "reviewedAt": "2026-12-19T12:07:58+09:00",
+  "review": "Official release and documentation review plus self-review of the four editions",
+  "officialReleaseUtc": {
+    "t3": "2026-12-12T12:02:00Z",
+    "codex": "2026-12-17T22:51:58Z",
+    "claude": "2026-12-18T20:34:55Z"
+  },
+  "t3ProviderDocsRevisionUtc": {
+    "codex": "2026-12-10T00:34:37Z",
+    "claude": "2026-12-10T01:20:29Z"
+  },
+  "environment": {
+    "platform": "macOS arm64",
+    "t3": "0.1.16",
+    "codexCli": "0.177.4",
+    "claudeCode": "2.1.353",
+    "jdk": "21.0.1",
+    "maven": "3.9.12",
+    "springBoot": "3.5.16",
+    "sampleBase": "a520b47c6a1154bbeda9415975d2cee984ef8463"
+  },
+  "observed": {
+    "t3Codex": "Existing CLI login, gpt-6.2-sol, completed thread, two changed files, two passing tests",
+    "codexCliReadOnly": "Same model, fee 5 at total 50, clean worktree",
+    "t3Claude": "Detected executable, Not authenticated, thread start returned provider disabled",
+    "claudeCli": "loggedIn=false; authMethod=none",
+    "manualStatus": "Two new files, two passing tests including the baseline fee test",
+    "baseline": "One passing fee test, clean original checkout",
+    "diagnostics": "Restricted PATH lookup exit 1; wrong worktree comparison exit 1; read-only sandbox write denied"
+  },
+  "limits": [
+    "Claude had no model turn. T3-managed ChatGPT sign-in, desktop, remote execution and other operating systems were reviewed from documentation where applicable.",
+    "No account changes, extra billing or dual-provider comparison."
+  ]
+}

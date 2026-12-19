@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 343" width="420" height="343" xml:lang="zh-CN">
+  <title>在 T3 Code 中连接 Codex 和 Claude Code：从配置到故障排查</title>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#475569"/></marker></defs>
+  <rect width="420" height="343" rx="12" fill="#f2f5fa"/>
+  <path d="M210 73V99 M210 83H409V169H210V175 M30 134H12V252H210 M210 239V267" stroke="#475569" stroke-width="2.5" fill="none"/>
+  <path d="M210 90V99 M210 169V175 M210 252V267" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="30" y="12" width="360" height="61" rx="10" fill="#213e69" />
+  <text x="210" y="37" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="19">检查执行环境中的提供方</text>
+  <text x="210" y="59" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="17">认证 · 可执行文件路径</text>
+  <rect x="30" y="103" width="360" height="61" rx="10" fill="#146453" />
+  <text x="210" y="128" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="19">提供方已就绪</text>
+  <text x="210" y="150" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="17">选择模型 · 启动 T3 会话</text>
+  <rect x="30" y="178" width="360" height="61" rx="10" fill="#884624" />
+  <text x="210" y="203" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="19">提供方未就绪</text>
+  <text x="210" y="225" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="17">记录阻塞原因 · 手动复现</text>
+  <rect x="30" y="270" width="360" height="61" rx="10" fill="#213e69" />
+  <text x="210" y="295" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="19">同一提交的不同 worktree</text>
+  <text x="210" y="317" fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="17">核对变更文件与测试</text>
+</svg>
