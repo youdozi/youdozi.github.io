@@ -110,16 +110,17 @@ jobs:
           python3 -B scripts/ci_artifact.py seal --dist dist --output "$RUNNER_TEMP/site-build-evidence.json"
           echo "tree=$(jq -er .tree "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
           echo "digest=$(jq -er .site_digest "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-build-evidence
-          path: ${{ runner.temp }}/site-build-evidence.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site-build-output
-          path: dist
-          include-hidden-files: true
-          compression-level: 1
+      - parallel:
+          - uses: actions/upload-artifact@v4
+            with:
+              name: site-build-evidence
+              path: ${{ runner.temp }}/site-build-evidence.json
+          - uses: actions/upload-artifact@v4
+            with:
+              name: site-build-output
+              path: dist
+              include-hidden-files: true
+              compression-level: 1
 
   # Each runner reads the exact bytes eligible for reuse after merge.
   verify:
@@ -129,8 +130,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [links, metadata, content, archives, search-mobile, search-desktop, reader, language, language-mobile, language-desktop]
+        group: [links, metadata, content, archives, audits, search-mobile, search-desktop, reader, language, language-mobile, language-desktop, language-manual-mobile, language-manual-desktop]
+    env:
+      BROWSER_CHECK: ${{ contains(fromJSON('["search-mobile","search-desktop","reader","language","language-mobile","language-desktop","language-manual-mobile","language-manual-desktop"]'), matrix.group) }}
     steps:
+      # Keep the downloaded files outside the checkout while Git prepares it.
+      - uses: actions/download-artifact@v4
+        id: download_site
+        background: true
+        with:
+          name: site-build-output
+          path: ${{ runner.temp }}/checked-site
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
@@ -138,20 +148,19 @@ jobs:
         with:
           python-version: '3.11'
       - uses: actions/setup-node@v4
-        if: contains(fromJSON('["search-mobile","search-desktop","reader","language","language-mobile","language-desktop"]'), matrix.group)
+        if: env.BROWSER_CHECK == 'true'
         with:
           node-version-file: .nvmrc
       - run: node scripts/install-browser-checks.mjs
-        if: contains(fromJSON('["search-mobile","search-desktop","reader","language","language-mobile","language-desktop"]'), matrix.group)
-      - uses: actions/download-artifact@v4
-        with:
-          name: site-build-output
-          path: dist
+        if: env.BROWSER_CHECK == 'true'
+      - wait: download_site
       - name: Verify the rendered site digest
         env:
           EXPECTED_TREE: ${{ needs.render.outputs.tree }}
           EXPECTED_DIGEST: ${{ needs.render.outputs.digest }}
-        run: python3 -B scripts/ci_artifact.py verify --dist dist
+        run: |
+          mv -T "$RUNNER_TEMP/checked-site" dist
+          python3 -B scripts/ci_artifact.py verify --dist dist
       - name: Check the rendered site
         env:
           GROUP: ${{ matrix.group }}
@@ -170,9 +179,10 @@ jobs:
               python3 -B scripts/check_technical_preview.py --published &
               translations=$!
               python3 -B scripts/build_example_archives.py --check-dist dist
-              python3 -B scripts/indexnow.py
-              python3 -B scripts/content_maintenance.py
               wait "$translations"
+              ;;
+            audits)
+              python3 -B scripts/check_dist_parallel.py scripts/indexnow.py scripts/content_maintenance.py
               ;;
             search-mobile)
               node scripts/check_search_navigation.mjs --width 320
@@ -188,10 +198,16 @@ jobs:
               node scripts/check_analytics_preference.mjs
               ;;
             language-mobile)
-              node scripts/check_language_preference.mjs --width 320
+              node scripts/check_language_preference.mjs --width 320 --group automatic
               ;;
             language-desktop)
-              node scripts/check_language_preference.mjs --width 1360
+              node scripts/check_language_preference.mjs --width 1360 --group automatic
+              ;;
+            language-manual-mobile)
+              node scripts/check_language_preference.mjs --width 320 --group manual
+              ;;
+            language-manual-desktop)
+              node scripts/check_language_preference.mjs --width 1360 --group manual
               ;;
             *) exit 1 ;;
           esac
