@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 640 688" width="640" height="688" role="img" aria-labelledby="title">
+  <title id="title">How the profile setting reaches Spring</title>
+  <rect width="640" height="688" rx="18" fill="#f7f9fd"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#16243c">
+    <text x="320" y="47" font-size="29" font-weight="700">How the profile setting reaches Spring</text>
+    <rect x="25" y="69" width="590" height="86" rx="12" fill="#eceff5" stroke="#8493aa"/>
+    <text x="320" y="103" font-family="monospace" font-size="26">./gradlew bootRun -D…</text>
+    <text x="320" y="136" font-size="25" fill="#46546b">Stays in the Gradle JVM</text>
+    <rect x="25" y="173" width="590" height="244" rx="12" fill="#e8f2ff" stroke="#397ad1"/>
+    <text x="320" y="211" font-size="27" font-weight="700">Precedence of inputs Spring receives</text>
+    <text x="320" y="257" font-size="25">App argument · --args</text>
+    <text x="320" y="286" font-size="27" fill="#245ba3">&gt;</text>
+    <text x="320" y="321" font-size="25">App JVM property · systemProperty</text>
+    <text x="320" y="350" font-size="27" fill="#245ba3">&gt;</text>
+    <text x="320" y="386" font-size="23">Environment variable · SPRING_PROFILES_ACTIVE</text>
+    <path d="M320 417v25m-7-7 7 7 7-7" fill="none" stroke="#397ad1" stroke-width="3"/>
+    <rect x="122" y="446" width="396" height="61" rx="30" fill="#254c80"/>
+    <text x="320" y="485" font-size="29" font-weight="700" fill="#fff">Did Spring select local?</text>
+    <path d="M320 507v23H168v45m-7-7 7 7 7-7M320 530h152v45m-7-7 7 7 7-7" fill="none" stroke="#397ad1" stroke-width="3"/>
+    <text x="122" y="560" font-size="24">Yes</text>
+    <text x="519" y="560" font-size="24">No</text>
+    <rect x="25" y="580" width="286" height="83" rx="12" fill="#e3f5ef" stroke="#23846a"/>
+    <rect x="329" y="580" width="286" height="83" rx="12" fill="#eceff5" stroke="#8493aa"/>
+    <text x="168" y="613" font-size="25" font-weight="700">Load the local file</text>
+    <text x="472" y="613" font-size="25" font-weight="700">Use the base value</text>
+    <text x="168" y="645" font-family="monospace" font-size="25">label=local</text>
+    <text x="472" y="645" font-family="monospace" font-size="25">label=base</text>
+  </g>
+</svg>
