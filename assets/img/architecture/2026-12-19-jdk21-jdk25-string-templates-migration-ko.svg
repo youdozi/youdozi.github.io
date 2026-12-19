@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 480 394" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">STR 이관 실습</title>
+  <desc id="description">같은 STR 소스를 JDK 21과 25에서 컴파일한다. JDK 21은 미리보기를 켜서 실행하고, JDK 25의 컴파일 오류를 확인한 뒤 문자열 연결로 교체한다. 두 JDK의 새 출력을 원래 출력과 비교한다.</desc>
+  <rect width="480" height="394" rx="18" fill="#eff6ff"/>
+  <g stroke="#64748b" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M44 77v34m-5-5 5 5 5-5M44 166v63m-5-5 5 5 5-5M44 284v58m-5-5 5 5 5-5"/>
+  </g>
+  <g fill="#1d4ed8">
+    <circle cx="44" cy="58" r="8"/>
+    <circle cx="44" cy="142" r="8"/>
+    <circle cx="44" cy="260" r="8"/>
+    <circle cx="44" cy="365" r="8"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0f172a" font-size="24">
+    <text x="74" y="66" font-weight="700">같은 STR 소스</text>
+    <text x="74" y="139" font-weight="700">JDK 21 · preview 켜기</text>
+    <text x="74" y="171" fill="#334155">실행해 기준 출력 저장</text>
+    <text x="74" y="257" font-weight="700">JDK 25 · 옵션 유무 비교</text>
+    <text x="74" y="289" fill="#334155">컴파일 오류 확인</text>
+    <text x="74" y="352" font-weight="700">문자열 연결로 교체</text>
+    <text x="74" y="381" fill="#334155" font-size="23">JDK 21·25 표준 출력 비교</text>
+  </g>
+</svg>
