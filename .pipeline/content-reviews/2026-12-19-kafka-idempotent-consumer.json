@@ -1,0 +1,16 @@
+{
+  "article": "2026-12-19-kafka-idempotent-consumer",
+  "reviewedAt": "2026-12-19",
+  "review": "Checked the four editions against the Apache Kafka 4.2 producer configuration, producer and consumer APIs, and delivery semantics. Each edition links to its existing Kafka event streaming introduction.",
+  "releaseBaseline": "260b9baa8dcf561558893a4a43d9381f06c918b7",
+  "limits": [
+    "The exercise uses real SQLite transactions and separate Python processes on arm64 macOS, with Python 3.13.0 and SQLite 3.45.3.",
+    "The local offset file models the committed position for one record. No Kafka broker, client, or external API was exercised."
+  ],
+  "localVerification": [
+    "Executed the embedded Python in each edition and matched all six output lines. Replay without the event-ID constraint incremented the order twice (6 units); replay with the constraint incremented it once (3 units). The injected DB error left 0 units, 0 event-ID rows and next offset 7; retry committed 3 units and 1 ID row, then advanced to 8.",
+    "The Astro static build, new post descriptions, linked resources, SEO metadata, HTML discovery and article image checks passed.",
+    "Isolated Chrome at 320 and 390 CSS pixels with JavaScript disabled verified the four posts, language menus, canonical and hreflang links, and localized SVGs including their text bounds.",
+    "Each locale feed and the sitemap included its article URL once. The four existing Kafka guides returned HTTPS 200."
+  ]
+}
