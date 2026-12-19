@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="336" viewBox="0 0 400 336" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Git worktree: Fix “branch is already checked out” and keep your edits</title>
+  <desc id="desc">After Git refuses a duplicate checkout, find the existing branch path and check each status. Resume its edits or create a new branch from the same commit and check both worktrees.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52687a"/></marker>
+  </defs>
+  <rect width="400" height="336" rx="15" fill="#f5f8fa"/>
+  <g fill="none" stroke="#52687a" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M200 65V88"/>
+    <path d="M200 158V181H103V203"/>
+    <path d="M200 158V181H297V203"/>
+  </g>
+  <g stroke="#9baeba" stroke-width="1.3">
+    <rect x="16" y="17" width="368" height="48" rx="9" fill="#fff0dc"/>
+    <rect x="16" y="91" width="368" height="67" rx="9" fill="#fff"/>
+    <rect x="16" y="206" width="174" height="106" rx="9" fill="#e6efff"/>
+    <rect x="210" y="206" width="174" height="106" rx="9" fill="#e6f4ea"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#182b38" text-anchor="middle">
+    <text x="200" y="47" font-weight="700">Git refuses duplicate checkout</text>
+    <text x="200" y="118" font-weight="700">Find the path in the list</text>
+    <text x="200" y="141">Check status at each path</text>
+    <text x="103" y="244" font-weight="700">Resume the edits</text>
+    <text x="103" y="273">Read diffs and note</text>
+    <text x="297" y="234" font-weight="700">Start separate work</text>
+    <text x="297" y="262">New branch and path</text>
+    <text x="297" y="287">Check both statuses</text>
+  </g>
+</svg>
