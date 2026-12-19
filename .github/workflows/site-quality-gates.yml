@@ -122,6 +122,8 @@ jobs:
             with:
               name: site-build-output
               path: ${{ runner.temp }}/site-dist.tar.zst
+              # A failed verify job can reuse the successful render for up to 30 days.
+              retention-days: 32
               compression-level: 0
               if-no-files-found: error
 
