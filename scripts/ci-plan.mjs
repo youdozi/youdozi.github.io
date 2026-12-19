@@ -1,7 +1,9 @@
-import {readFileSync, appendFileSync} from 'node:fs';
+import {readFileSync, appendFileSync, statSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import sax from 'sax';
+import {markdownToMdast} from 'satteri';
 import YAML from 'yaml';
 
 const workflow = YAML.parse(readFileSync('.github/workflows/site-checks.yml', 'utf8'));
@@ -13,6 +15,8 @@ const keys = text => [...text.matchAll(/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/g)].map(mat
 const articlePath = /^src\/content\/posts\/([^/]+)\/([^/]+)\.md$/;
 const diagramPath = new RegExp(`^assets/img/architecture/[a-z0-9-]+-(${languages.join('|')})\\.svg$`);
 const diagramImage = /^ {0,3}!\[([^\]\r\n]+)\]\(\/(assets\/img\/architecture\/[a-zA-Z0-9-]+\.svg)\)[ \t]*$/;
+const screenshotPath = /^assets\/img\/architecture\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
+const screenshotImage = /^ {0,3}!\[([^\]\r\n]+)\]\(\/(assets\/img\/architecture\/[a-z0-9-]+\.png)\)[ \t]*$/;
 const fences = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)\r?\n([\s\S]*?)^ {0,3}\1[ \t]*$/gm;
 
 export function inventory() {
@@ -164,6 +168,59 @@ function newArticleDiagramOwner(file, articles, snippets) {
   }
 }
 
+function newArticleScreenshots(files, articles) {
+  try {
+    const source = new Map([...articles.keys()].map(path => [path, readFileSync(path, 'utf8')]));
+    const tracked = execFileSync('git', ['ls-tree', '-r', '--name-only', '-z', 'HEAD'], {encoding: 'utf8'}).split('\0');
+    for (const file of files) {
+      const name = file.split('/').at(-1);
+      const paths = tracked.filter(path => path.split('/').at(-1).toLowerCase() === name);
+      if (paths.length !== 1 || paths[0] !== file || statSync(file).size > 8 * 1024 * 1024) return false;
+      // Look for URL encoding and numeric HTML entities as well as literal
+      // filenames, including in front matter and outside the changed posts.
+      const pattern = [...name].map(char => {
+        const code = char.charCodeAt(0);
+        const hex = code.toString(16);
+        const literal = char === '.' ? '[.]|&period;|\\\\[.]' : char === '-' ? '-|\\\\-' : char;
+        return `(${literal}|%${hex}|&#0*${code};?|&#x0*${hex};?)`;
+      }).join('');
+      const refs = execFileSync('git', ['grep', '-l', '-z', '-i', '-E', '-e', pattern, 'HEAD'],
+        {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).split('\0').filter(Boolean);
+      const mention = new RegExp(pattern, 'gi');
+      for (const ref of refs) {
+        const raw = source.get(ref.slice('HEAD:'.length));
+        if (!raw || [...raw.matchAll(mention)].length !== 1 ||
+            !raw.split(/\r?\n/).some(line => {
+              const image = line.match(screenshotImage);
+              return image?.[2] === file && image[1].trim();
+            })) return false;
+        const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+        const direct = markdownToMdast(body).children.some(block => {
+          if (block.type !== 'paragraph' || block.children.length !== 1) return false;
+          const [image] = block.children;
+          return image.type === 'image' && image.url === `/${file}` && image.alt?.trim();
+        });
+        if (!direct) return false;
+      }
+    }
+    // Use Astro's lockfile-pinned image decoder. Reading only IHDR would admit
+    // a truncated or mislabeled screenshot. An unavailable decoder fails closed.
+    execFileSync(process.execPath, ['--input-type=module', '-e', `
+      import sharp from 'sharp';
+      for (const file of process.argv.slice(1)) {
+        const image = sharp(file, {failOn: 'warning', limitInputPixels: 16_000_000});
+        const metadata = await image.metadata();
+        if (metadata.format !== 'png' || metadata.pages > 1) process.exit(1);
+        await image.raw().toBuffer();
+      }
+    `, ...files.map(file => resolve(file))], {cwd: fileURLToPath(new URL('..', import.meta.url)),
+      stdio: 'ignore', timeout: 10_000});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function plan(changes, checks = inventory()) {
   const siteOnly = new Set(JSON.parse(readFileSync('content/ci/site-only-files.json', 'utf8')));
   const all = steps.map(step => step.id).filter(id => id?.startsWith('runtime_') || id?.startsWith('example_') || id === 'boot_gradle');
@@ -173,6 +230,7 @@ export function plan(changes, checks = inventory()) {
     status === 'A' && mode === '100644' && diagramPath.test(file) && !siteOnly.has(file)).map(({file}) => file));
   const newArticles = new Map();
   const newDiagrams = [];
+  const newScreenshots = [];
   const reviewFiles = [];
   const snippets = new Map();
   const localizedAdditions = new Set();
@@ -231,8 +289,9 @@ export function plan(changes, checks = inventory()) {
     if (/^assets\//.test(file)) {
       const matches = checks.filter(check => check.source.includes(file.split('/').at(-1)));
       if (!matches.length && !siteOnly.has(file)) {
-        if (status !== 'A' || !diagramPath.test(file)) return full(`Shared or unregistered asset changed: ${file}`);
-        newDiagrams.push(file);
+        if (status === 'A' && diagramPath.test(file)) newDiagrams.push(file);
+        else if (status === 'A' && screenshotPath.test(file)) newScreenshots.push(file);
+        else return full(`Shared or unregistered asset changed: ${file}`);
       }
       for (const check of matches) for (const id of [check.id, ...check.dependencies]) selected.add(id);
       continue;
@@ -257,6 +316,16 @@ export function plan(changes, checks = inventory()) {
       if (localizedTopics.has(key) && JSON.parse(readFileSync(file, 'utf8')).article === key) continue;
     } catch { /* An unreadable record cannot be associated with this topic. */ }
     return full(`Unassociated article review record: ${file}`);
+  }
+  if (newScreenshots.length) {
+    const topics = new Set([...newArticles.keys()].map(file => file.match(articlePath)[2]));
+    const scoped = new Set([...newArticles.keys(), ...newDiagrams, ...newScreenshots, ...reviewFiles.map(([file]) => file)]);
+    const [topic] = topics;
+    if (topics.size !== 1 || changes.some(({file}) => !scoped.has(file)) ||
+        newScreenshots.some(file => !file.startsWith(`assets/img/architecture/${topic}-`)) ||
+        !newArticleScreenshots(newScreenshots, newArticles)) {
+      return full('PNG additions could not be confined to a single new article and its editions');
+    }
   }
   const staticExamples = [...snippets].filter(([, code]) => code !== null).map(([key]) => key);
   return {steps: [...selected], previews, newsPreview, full: false, staticExamples, reason: 'Only affected example runtimes; all site checks remain enabled'};

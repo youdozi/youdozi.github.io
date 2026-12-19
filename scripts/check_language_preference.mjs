@@ -65,16 +65,21 @@ try{
   const untranslated=[...english].find(path=>korean.has(path)&&!hindi.has(path));
   assert.ok(untranslated,'Missing English/Korean article for the unavailable Hindi edition check');
   async function detection(width){
-    for(const [locale,expected] of [['en-GB','en'],['ko-KR','ko'],['zh-CN','zh-CN'],['ja-JP','ja'],['de-AT','de'],['fr-CA','fr'],['ru-RU','ru'],['es-419','es'],['hi-IN','hi'],['pt-BR','en'],['zh-TW','en']]){
-      await run(`browser-${locale}-${width}`,{locale,viewport:{width,height:950}},async page=>{
-        await root(page,expected,'?from=language-test#main');
-        assert.equal(new URL(page.url()).searchParams.get('from'),'language-test');assert.equal(new URL(page.url()).hash,'#main');
-        assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),null,'detection must not overwrite manual preferences');
-        await page.locator('.language-menu summary').click();
-        assert.equal(await page.locator('.language-menu a[data-language-choice]').count(),languages.length);
-        assert.equal(await page.locator('.language-menu a[aria-current=page]').getAttribute('data-language-choice'),expected);
-        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-      });
+    const locales=[['en-GB','en'],['ko-KR','ko'],['zh-CN','zh-CN'],['ja-JP','ja'],['de-AT','de'],['fr-CA','fr'],['ru-RU','ru'],['es-419','es'],['hi-IN','hi'],['pt-BR','en'],['zh-TW','en']];
+    const detect=([locale,expected])=>run(`browser-${locale}-${width}`,{locale,viewport:{width,height:950}},async page=>{
+      await root(page,expected,'?from=language-test#main');
+      assert.equal(new URL(page.url()).searchParams.get('from'),'language-test');assert.equal(new URL(page.url()).hash,'#main');
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),null,'detection must not overwrite manual preferences');
+      await page.locator('.language-menu summary').click();
+      assert.equal(await page.locator('.language-menu a[data-language-choice]').count(),languages.length);
+      assert.equal(await page.locator('.language-menu a[aria-current=page]').getAttribute('data-language-choice'),expected);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    });
+    const batch=values.width && !values.url ? 3 : 1;
+    for(let i=0;i<locales.length;i+=batch){
+      const results=await Promise.allSettled(locales.slice(i,i+batch).map(detect));
+      const failure=results.find(result=>result.status==='rejected');
+      if(failure)throw failure.reason;
     }
   }
   function manual(width){
