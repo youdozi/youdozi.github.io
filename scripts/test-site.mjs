@@ -862,6 +862,14 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
     assert.ok(commands.includes(`  language-manual-${device})\n    node scripts/check_language_preference.mjs --width ${width} --group manual\n`));
   }
   assert.ok(commands.includes('check_technical_preview.py --published'));
+  for (const [group, checks] of [
+    ['content', ['check_listing_metadata.py', 'check_learning_paths.py']],
+    ['article-content', ['check_reader_content.py', 'check_article_images.py']],
+  ]) {
+    const command = scriptsByGroup[groups.indexOf(group)];
+    assert.deepEqual(command.match(/scripts\/check_[\w]+\.py/g),
+      ['scripts/check_dist_parallel.py', ...checks.map(path => `scripts/${path}`)]);
+  }
   const {spawnSync} = await import('node:child_process');
   for (const fail of ['check_technical_preview','build_example_archives','none']) {
     const script = 'python3(){ [[ "$*" != *"$FAIL"* ]]; }\n' + commands;
