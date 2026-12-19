@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640" xml:lang="ja">
+  <title>既定ストアで PKIX エラー、専用ストアで成功、localhost で名前不一致、IP に戻すと復旧。 パスを修正して復旧し、既定ストアで PKIX エラーが再発</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="8" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#475569"/></marker></defs>
+  <rect width="400" height="640" rx="12" fill="#f2f5fa"/>
+  <g fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M200 72v16"/>
+    <path d="M200 152v16"/>
+    <path d="M200 232v16"/>
+    <path d="M200 312v16"/>
+    <path d="M200 392v16"/>
+    <path d="M200 472v16"/>
+    <path d="M200 552v16"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#fff">
+    <rect x="20" y="10" width="360" height="62" rx="9" fill="#213e69"/>
+    <text x="200" y="35" font-size="19" font-weight="650">ループバック HTTPS を起動</text>
+    <text x="200" y="58" font-size="18">一時証明書 · SAN 127.0.0.1</text>
+    <rect x="20" y="90" width="360" height="62" rx="9" fill="#963f32"/>
+    <text x="200" y="115" font-size="19" font-weight="650">既定ストア · 127.0.0.1</text>
+    <text x="200" y="138" font-size="18">PKIX path building failed</text>
+    <rect x="20" y="170" width="360" height="62" rx="9" fill="#146453"/>
+    <text x="200" y="195" font-size="19" font-weight="650">専用ストア · 127.0.0.1</text>
+    <text x="200" y="218" font-size="18">200 OK</text>
+    <rect x="20" y="250" width="360" height="62" rx="9" fill="#963f32"/>
+    <text x="200" y="275" font-size="19" font-weight="650">専用ストア · localhost</text>
+    <text x="200" y="298" font-size="18">ホスト名の不一致</text>
+    <rect x="20" y="330" width="360" height="62" rx="9" fill="#146453"/>
+    <text x="200" y="355" font-size="19" font-weight="650">専用ストア · 127.0.0.1 に戻す</text>
+    <text x="200" y="378" font-size="18">200 OK</text>
+    <rect x="20" y="410" width="360" height="62" rx="9" fill="#963f32"/>
+    <text x="200" y="435" font-size="19" font-weight="650">ストアのパスが不正</text>
+    <text x="200" y="458" font-size="18">problem accessing trust store</text>
+    <rect x="20" y="490" width="360" height="62" rx="9" fill="#146453"/>
+    <text x="200" y="515" font-size="19" font-weight="650">正しいストアパス · 127.0.0.1</text>
+    <text x="200" y="538" font-size="18">200 OK</text>
+    <rect x="20" y="570" width="360" height="62" rx="9" fill="#963f32"/>
+    <text x="200" y="595" font-size="19" font-weight="650">既定ストア · 127.0.0.1 で再試行</text>
+    <text x="200" y="618" font-size="18">PKIX path building failed</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+{
+  "article": "2026-12-19-java-ssl-truststore-lab",
+  "reviewedAt": "2026-12-19T17:57:11+09:00",
+  "review": "Official JDK 21 documentation checks, loopback lab execution and self-review of four editions.",
+  "publicationState": "Publication candidate prepared after confirmed public verification of the four game-engine editions in PR #394.",
+  "officialDocumentation": {
+    "product": "Oracle Java SE 21",
+    "developerGuideEdition": "March 2026",
+    "checkedOn": "2026-12-19",
+    "sources": [
+      "https://docs.oracle.com/en/java/javase/21/security/",
+      "https://docs.oracle.com/en/java/javase/21/security/java-secure-socket-extension-jsse-reference-guide.html",
+      "https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html",
+      "https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpsServer.html"
+    ]
+  },
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "java": "Azul Zulu 21.0.1+12-LTS",
+    "openssl": "4.1.0",
+    "checkedOn": "2026-12-19"
+  },
+  "observed": [
+    "Fresh client JVM, default JSSE trust and 127.0.0.1: SSLHandshakeException, PKIX path building failed",
+    "Dedicated PKCS12 truststore and 127.0.0.1: HTTP 200 OK",
+    "Same truststore and localhost: SSLHandshakeException, No name matching localhost found",
+    "Same truststore, restored 127.0.0.1: HTTP 200 OK",
+    "Explicit nonexistent store path: KeyManagementException, problem accessing trust store",
+    "Restored store path: HTTP 200 OK",
+    "Fresh client JVM with no dedicated store: PKIX path building failed again"
+  ],
+  "japaneseReference": "https://support.atlassian.com/ja/atlassian-knowledge-base/kb/unable-to-connect-to-ssl-services-due-to-pkix-path-building-failed-error/",
+  "limits": [
+    "A single self-signed server certificate was generated locally. Production intermediate and validity diagnostics were reviewed from documentation.",
+    "Japanese troubleshooting terminology cross-checked against Japanese support material. Bing rank or index status could not be verified from the result surface."
+  ],
+  "localVerification": {
+    "examples": "Compared the four fenced examples and outputs byte-for-byte across all editions, then reran the extracted Java and Bash blocks and matched all seven client output lines.",
+    "siteBuild": "npm run build passed on Node.js 24.13.0. IndexNow ran in preview mode.",
+    "mobileAndDiscovery": "All four rendered editions passed isolated Chrome checks at 320 and 390 CSS pixels with JavaScript disabled, including localized SVG geometry, canonical, hreflang, metadata and local links. Each edition appeared once in its RSS feed and sitemap.",
+    "relatedPublicLinks": "The four locale URLs for the eMudhra article returned HTTP 200 over HTTPS."
+  },
+  "releaseBaseline": "a3ee3a156651a55f7639568b9bfdac55fa9fb1b6"
+}
