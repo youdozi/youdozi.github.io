@@ -1,5 +1,9 @@
 import copy
 from io import BytesIO
+import os
+import shutil
+import subprocess
+import sys
 import tarfile
 import tempfile
 from pathlib import Path
@@ -51,6 +55,14 @@ class ArtifactTest(unittest.TestCase):
                    {'artifacts': [{'name': 'site-build-output', 'expired': False}]}]):
             self.assertEqual(find('owner/blog', 'merged', 'tree'), {'reuse': 'false'})
 
+    def test_successful_run_for_another_head_cannot_supply_artifacts(self):
+        pr = {'merged_at': 'now', 'merge_commit_sha': 'merged',
+              'head': {'sha': 'head', 'repo': {'full_name': 'owner/blog'}},
+              'base': {'ref': 'main', 'repo': {'full_name': 'owner/blog'}}}
+        with patch('ci_artifact.api', side_effect=[[pr], {'workflow_runs': [{'id': 123, 'head_sha': 'old'}]}]) as requests:
+            self.assertEqual(find('owner/blog', 'merged', 'tree'), {'reuse': 'false'})
+            self.assertEqual(requests.call_count, 2)
+
     def test_file_names_hidden_files_and_bytes_are_bound_and_symlinks_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); (root / 'index.html').write_text('checked')
@@ -89,6 +101,48 @@ class ArtifactTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         unpack(archive, root / f'rejected-{number}')
             self.assertFalse((root / 'outside').exists())
+
+    @unittest.skipUnless(shutil.which('zstd'), 'requires zstd on PATH')
+    def test_checked_archive_rejects_missing_changed_or_corrupt_files_and_other_trees(self):
+        script = Path(__file__).resolve().with_name('ci_artifact.py')
+        tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original = root / 'original'
+            original.mkdir()
+            (original / 'index.html').write_text('checked')
+            image = original / 'unregistered.png'
+            image.write_bytes(b'\x89PNG\x00')
+            expected = site_digest(original)
+            archive = root / 'site-dist.tar.zst'
+
+            def pack():
+                raw_tar = root / 'site.tar'
+                with tarfile.open(raw_tar, 'w') as site:
+                    site.add(original, arcname='.')
+                subprocess.run(['zstd', '-qf', '--long=27', str(raw_tar), '-o', str(archive)], check=True)
+
+            def verify(label, expected_tree=tree):
+                return subprocess.run(
+                    [sys.executable, '-B', script, 'verify', '--artifact-dir', root, '--dist', root / label],
+                    env={**os.environ, 'EXPECTED_TREE': expected_tree, 'EXPECTED_DIGEST': expected},
+                    capture_output=True,
+                )
+
+            self.assertNotEqual(verify('absent-archive').returncode, 0)
+            pack()
+            valid = verify('valid')
+            self.assertEqual(valid.returncode, 0, valid.stderr)
+            self.assertEqual((root / 'valid' / image.name).read_bytes(), image.read_bytes())
+            self.assertIn(b'source tree changed', verify('other-tree', 'wrong').stderr)
+            archive.write_bytes(archive.read_bytes()[:-1])
+            self.assertNotEqual(verify('truncated').returncode, 0)
+            image.write_bytes(b'\x89PNG\x01')
+            pack()
+            self.assertIn(b'site files changed', verify('changed').stderr)
+            image.unlink()
+            pack()
+            self.assertIn(b'site files changed', verify('missing-file').stderr)
 
 
 if __name__ == '__main__':

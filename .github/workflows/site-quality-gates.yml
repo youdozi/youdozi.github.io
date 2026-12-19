@@ -111,7 +111,7 @@ jobs:
           echo "tree=$(jq -er .tree "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
           echo "digest=$(jq -er .site_digest "$RUNNER_TEMP/site-build-evidence.json")" >> "$GITHUB_OUTPUT"
           set -o pipefail
-          tar -cf - -C dist . | gzip -1 > "$RUNNER_TEMP/site-dist.tar.gz"
+          tar -cf - -C dist . | zstd -q -3 --long=27 -o "$RUNNER_TEMP/site-dist.tar.zst"
       - parallel:
           - uses: actions/upload-artifact@v4
             with:
@@ -120,7 +120,7 @@ jobs:
           - uses: actions/upload-artifact@v4
             with:
               name: site-build-output
-              path: ${{ runner.temp }}/site-dist.tar.gz
+              path: ${{ runner.temp }}/site-dist.tar.zst
               compression-level: 0
               if-no-files-found: error
 
@@ -160,7 +160,7 @@ jobs:
         env:
           EXPECTED_TREE: ${{ needs.render.outputs.tree }}
           EXPECTED_DIGEST: ${{ needs.render.outputs.digest }}
-        run: python3 -B scripts/ci_artifact.py verify --archive "$RUNNER_TEMP/checked-site/site-dist.tar.gz"
+        run: python3 -B scripts/ci_artifact.py verify --artifact-dir "$RUNNER_TEMP/checked-site"
       - name: Check the rendered site
         env:
           GROUP: ${{ matrix.group }}
@@ -291,7 +291,7 @@ jobs:
         if: steps.indexnow_checkout.outcome == 'success' && steps.indexnow_python.outcome == 'success' && steps.indexnow_artifact.outcome == 'success' && steps.indexnow_state.outcome == 'success'
         continue-on-error: true
         run: |
-          python3 -B scripts/ci_artifact.py unpack --archive "$RUNNER_TEMP/indexnow-site/site-dist.tar.gz" --dist .indexnow-dist
+          python3 -B scripts/ci_artifact.py unpack --artifact-dir "$RUNNER_TEMP/indexnow-site" --dist .indexnow-dist
           python3 -B scripts/indexnow.py --dist .indexnow-dist --submit
       - name: Save acknowledged IndexNow state
         if: steps.indexnow.outcome == 'success'
