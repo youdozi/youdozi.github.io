@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 480 394" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">Migrating STR</title>
+  <desc id="description">Compile the same STR source on JDK 21 and 25. Enable preview and run it on JDK 21. After checking the JDK 25 compile error, switch to string concatenation and compare the new output on both JDKs with the original.</desc>
+  <rect width="480" height="394" rx="18" fill="#eff6ff"/>
+  <g stroke="#64748b" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M44 77v34m-5-5 5 5 5-5M44 166v63m-5-5 5 5 5-5M44 284v58m-5-5 5 5 5-5"/>
+  </g>
+  <g fill="#1d4ed8">
+    <circle cx="44" cy="58" r="8"/>
+    <circle cx="44" cy="142" r="8"/>
+    <circle cx="44" cy="260" r="8"/>
+    <circle cx="44" cy="365" r="8"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0f172a" font-size="24">
+    <text x="74" y="66" font-weight="700">Same STR source</text>
+    <text x="74" y="139" font-weight="700">JDK 21 · Preview on</text>
+    <text x="74" y="171" fill="#334155">Run and save the baseline</text>
+    <text x="74" y="257" font-weight="700">JDK 25 · Preview on and off</text>
+    <text x="74" y="289" fill="#334155">Check the compile error</text>
+    <text x="74" y="352" font-weight="700">Use string concatenation</text>
+    <text x="74" y="381" fill="#334155" font-size="23">Compare stdout on 21 and 25</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 480 394" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">迁移 STR</title>
+  <desc id="description">用 JDK 21 和 25 编译同一份 STR 源码。在 JDK 21 上启用预览并运行，在 JDK 25 上确认编译错误后改用字符串拼接，最后将两个 JDK 的新输出与原输出比较。</desc>
+  <rect width="480" height="394" rx="18" fill="#eff6ff"/>
+  <g stroke="#64748b" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M44 77v34m-5-5 5 5 5-5M44 166v63m-5-5 5 5 5-5M44 284v58m-5-5 5 5 5-5"/>
+  </g>
+  <g fill="#1d4ed8">
+    <circle cx="44" cy="58" r="8"/>
+    <circle cx="44" cy="142" r="8"/>
+    <circle cx="44" cy="260" r="8"/>
+    <circle cx="44" cy="365" r="8"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0f172a" font-size="24">
+    <text x="74" y="66" font-weight="700">同一份 STR 源码</text>
+    <text x="74" y="139" font-weight="700">JDK 21 · 启用预览</text>
+    <text x="74" y="171" fill="#334155">运行并保存基准输出</text>
+    <text x="74" y="257" font-weight="700">JDK 25 · 开关预览选项</text>
+    <text x="74" y="289" fill="#334155">确认编译错误</text>
+    <text x="74" y="352" font-weight="700">改用字符串拼接</text>
+    <text x="74" y="381" fill="#334155" font-size="23">比较两个 JDK 的标准输出</text>
+  </g>
+</svg>
