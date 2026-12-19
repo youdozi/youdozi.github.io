@@ -20,10 +20,9 @@ await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port;
 const samples=['/en/posts/2026-11-02-ai-assisted-attack-defense/','/ko/posts/2026-11-02-ai-assisted-tdd/','/de/posts/2023-09-19-springboot-test-webclient/','/ja/','/hi/posts/2026-11-26-postgres-skip-locked-queue/'];
 let browser;
-const checks=[];
-try{
-  browser=await chromium.launch({executablePath:await chromePath(),headless:true});
-  for(const width of [320,360])for(const path of samples){
+async function checkPages(width){
+  const checks=[];
+  for(const path of samples){
     const {context,summary}=await isolatedContext(browser,{viewport:{width,height:800}});
     try{
       const page=await context.newPage(),errors=[];
@@ -61,6 +60,9 @@ try{
       checks.push({path,width,...result,isolation:summary()});
     }finally{await context.close();}
   }
+  return checks;
+}
+async function checkDigestReturn(){
   const digestList='/ko/digest/page/3/';
   const width=320;
   const {context,summary}=await isolatedContext(browser,{viewport:{width,height:800},hasTouch:true,isMobile:true});
@@ -76,7 +78,14 @@ try{
     assert.equal(await backLink.getAttribute('href'),digestList,'digest article returns to the list page it was opened from');
     await backLink.tap();
     await page.waitForURL(base+digestList);
-    checks.push({path:digestList,width,isolation:summary()});
+    return [{path:digestList,width,isolation:summary()}];
   }finally{await context.close();}
+}
+try{
+  browser=await chromium.launch({executablePath:await chromePath(),headless:true});
+  const results=await Promise.allSettled([checkPages(320),checkPages(360),checkDigestReturn()]);
+  const failure=results.find(result=>result.status==='rejected');
+  if(failure)throw failure.reason;
+  const checks=results.flatMap(result=>result.value);
   console.log(JSON.stringify({scope:'Local mobile reading regression and synthetic resource budget; no field Core Web Vitals or complete WCAG conformance claim',checks},null,2));
 }finally{if(browser)await browser.close();await new Promise(done=>server.close(done));}

@@ -780,8 +780,9 @@ test('required build fails closed and runs regression checks exactly once per fr
   assert.equal(jobs.required.if, 'always()');
   for (const name of prJobs) {
     assert.equal(jobs[name].if, "github.event_name == 'pull_request'");
-    assert.equal(jobs[name].steps[0].with.ref, jobs.build.with.ref);
-    assert.ok(jobs[name].steps.every(step => !step['continue-on-error']));
+    const checkout = jobs[name].steps.find(step => step.uses?.startsWith('actions/checkout'));
+    assert.equal(checkout.with.ref, jobs.build.with.ref);
+    assert.ok(jobs[name].steps.flatMap(step => step.parallel ?? [step]).every(step => !step['continue-on-error']));
   }
   const local = JSON.parse(await readFile('package.json', 'utf8')).scripts;
   assert.ok(local.check.startsWith('npm run check:digests &&'));
@@ -822,14 +823,21 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const scripts = JSON.parse(await readFile('package.json','utf8')).scripts;
   const render = jobs.render.steps;
   assert.ok(render.some(step => step.run === 'node scripts/prepare-public.mjs && node_modules/.bin/astro build'));
-  assert.deepEqual(render.filter(step => step.uses?.startsWith('actions/upload-artifact')).map(step => step.with.name),
+  assert.deepEqual(render.flatMap(step => step.parallel ?? [step])
+    .filter(step => step.uses?.startsWith('actions/upload-artifact')).map(step => step.with.name),
     ['site-build-evidence','site-build-output']);
   assert.equal(jobs.verify.needs, 'render');
   const steps = jobs.verify.steps;
   const download = steps.findIndex(step => step.uses?.startsWith('actions/download-artifact'));
   assert.equal(steps[download].with.name, 'site-build-output');
+  assert.equal(steps[download].background, true);
+  assert.equal(steps[download].with.path, '${{ runner.temp }}/checked-site');
+  assert.equal(steps[download]['continue-on-error'], undefined);
+  const checkout = steps.findIndex(step => step.uses?.startsWith('actions/checkout'));
+  const wait = steps.findIndex(step => step.wait === steps[download].id);
   const verify = steps.findIndex(step => step.run?.includes('ci_artifact.py verify'));
-  assert.ok(download < verify && verify < steps.length-1);
+  assert.ok(download < checkout && checkout < wait && wait < verify && verify < steps.length-1);
+  assert.match(steps[verify].run, /mv -T "\$RUNNER_TEMP\/checked-site" dist/);
   assert.deepEqual(steps[verify].env, {EXPECTED_TREE:'${{ needs.render.outputs.tree }}', EXPECTED_DIGEST:'${{ needs.render.outputs.digest }}'});
   const commands = steps.at(-1).run;
   const casePattern = /^  ([\w-]+)\)$/gm;
@@ -837,24 +845,33 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   assert.deepEqual(jobs.verify.strategy.matrix.group, groups);
   const browserInstall = 'node scripts/install-browser-checks.mjs';
   assert.equal(steps.filter(step => step.run === browserInstall).length, 1);
+  const nodeGroups = JSON.parse(jobs.verify.env.BROWSER_CHECK.match(/contains\(fromJSON\('(.+)'\), matrix.group\)/)[1]);
+  const scriptsByGroup = commands.split(/^  [\w-]+\)$/m).slice(1);
+  assert.deepEqual(nodeGroups, groups.filter((_, i) => scriptsByGroup[i].includes('.mjs')));
   for (const step of steps.filter(step => step.uses?.startsWith('actions/setup-node') || step.run === browserInstall)) {
-    const nodeGroups = JSON.parse(step.if.match(/^contains\(fromJSON\('(.+)'\), matrix.group\)$/)[1]);
-    const scriptsByGroup = commands.split(/^  [\w-]+\)$/m).slice(1);
-    assert.deepEqual(nodeGroups, groups.filter((_, i) => scriptsByGroup[i].includes('.mjs')));
+    assert.equal(step.if, "env.BROWSER_CHECK == 'true'");
   }
   assert.ok(groups.length && commands.includes('*) exit 1'));
   const browser = fallback.find(step => step.run?.includes('check_search_navigation.mjs'));
   const files = text => [...new Set(text.match(/scripts\/[\w-]+\.(?:py|mjs)/g))]
     .filter(path => !path.endsWith('check_dist_parallel.py')).sort();
   assert.deepEqual(files(commands), files([scripts.build.split('astro build && ')[1],scripts['audit:content'],browser.run].join(' ')));
-  for (const [group, script] of [['search', 'check_search_navigation'], ['language', 'check_language_preference']]) {
-    for (const [device, width] of [['mobile', 320], ['desktop', 1360]]) {
-      assert.ok(commands.includes(`  ${group}-${device})\n    node scripts/${script}.mjs --width ${width}\n`));
-    }
+  for (const [device, width] of [['mobile', 320], ['desktop', 1360]]) {
+    assert.ok(commands.includes(`  search-${device})\n    node scripts/check_search_navigation.mjs --width ${width}\n`));
+    assert.ok(commands.includes(`  language-${device})\n    node scripts/check_language_preference.mjs --width ${width} --group automatic\n`));
+    assert.ok(commands.includes(`  language-manual-${device})\n    node scripts/check_language_preference.mjs --width ${width} --group manual\n`));
   }
   assert.ok(commands.includes('check_technical_preview.py --published'));
+  for (const [group, checks] of [
+    ['content', ['check_listing_metadata.py', 'check_learning_paths.py']],
+    ['article-content', ['check_reader_content.py', 'check_article_images.py']],
+  ]) {
+    const command = scriptsByGroup[groups.indexOf(group)];
+    assert.deepEqual(command.match(/scripts\/check_[\w]+\.py/g),
+      ['scripts/check_dist_parallel.py', ...checks.map(path => `scripts/${path}`)]);
+  }
   const {spawnSync} = await import('node:child_process');
-  for (const fail of ['check_technical_preview','build_example_archives','indexnow','content_maintenance','none']) {
+  for (const fail of ['check_technical_preview','build_example_archives','none']) {
     const script = 'python3(){ [[ "$*" != *"$FAIL"* ]]; }\n' + commands;
     const result = spawnSync('bash', ['-ec', script], {env:{...process.env, GROUP:'archives', FAIL:fail}});
     assert.equal(result.status === 0, fail === 'none', fail);

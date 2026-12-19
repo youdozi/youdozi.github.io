@@ -39,90 +39,102 @@ try{
   await Promise.all(widths.map(async width=>{
     const {context,summary}=await isolatedContext(browser,{viewport:{width,height:900}});
     try{
-      const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
-      // Keep remote checks sequential per viewport. Local tabs own separate histories.
-      const tabs=values.url ? 1 : (values.width ? 3 : 2);
-      await Promise.all(Array.from({length:tabs},async (_,tab)=>{
+      async function checkEditions(){
+        const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
+        // Keep remote checks sequential per viewport. Local tabs own separate histories.
+        const tabs=values.url ? 1 : (values.width ? 3 : 2);
+        await Promise.all(Array.from({length:tabs},async (_,tab)=>{
+          const page=await context.newPage();
+          for(const lang of languages.filter((_,i)=>i%tabs===tab)){
+            const index=await (await context.request.get(`${base}/${lang}/search-index.json`)).json();
+            assert.ok(index.length>0);
+            const query=index[0].title;
+            const url=new URL(`/${lang}/search/`,base);url.searchParams.set('q',query);
+            await page.goto(url.href);
+            const input=page.locator('#search');
+            await page.waitForFunction(()=>document.querySelector('#results a'));
+            assert.equal(await input.inputValue(),query);
+            const links=await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+            assert.ok(links.includes(index[0].url));
+            assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),`https://youdozi.github.io/${lang}/search/`);
+            assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+            await page.reload();await page.waitForFunction(()=>document.querySelector('#results a'));
+            assert.deepEqual(await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),links);
+            const searchURL=page.url();
+            await page.locator('#results a').first().click();await page.waitForURL(url=>!url.pathname.endsWith('/search/'));
+            await page.goBack();await page.waitForFunction(()=>document.querySelector('#results a'));
+            assert.equal(page.url(),searchURL);assert.equal(await input.inputValue(),query);
+            const historyLength=await page.evaluate(()=>history.length);
+            await input.fill('a query that has no matching article 064');
+            await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='a query that has no matching article 064'&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+            assert.equal(await page.locator('#results a').count(),0);
+            assert.ok((await page.locator('#status').textContent()).trim());
+            assert.equal(await page.evaluate(()=>history.length),historyLength);
+            await input.fill('');
+            await page.waitForFunction(()=>!new URL(location.href).searchParams.has('q'));
+            assert.equal(await page.locator('#results a').count(),0);
+            assert.equal(await page.locator('#status').textContent(),'');
+            checks.push({lang,width,restored:true,shared:true,back:true,clear:true});
+          }
+          await page.close();
+        }));
+        assert.equal(checks.filter(check=>check.width===width).length,languages.length);
+      }
+      async function checkSearchBehavior(){
         const page=await context.newPage();
-        for(const lang of languages.filter((_,i)=>i%tabs===tab)){
-          const index=await (await context.request.get(`${base}/${lang}/search-index.json`)).json();
-          assert.ok(index.length>0);
-          const query=index[0].title;
-          const url=new URL(`/${lang}/search/`,base);url.searchParams.set('q',query);
-          await page.goto(url.href);
-          const input=page.locator('#search');
-          await page.waitForFunction(()=>document.querySelector('#results a'));
-          assert.equal(await input.inputValue(),query);
-          const links=await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
-          assert.ok(links.includes(index[0].url));
-          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),`https://youdozi.github.io/${lang}/search/`);
-          assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
-          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-          await page.reload();await page.waitForFunction(()=>document.querySelector('#results a'));
-          assert.deepEqual(await page.locator('#results a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),links);
-          const searchURL=page.url();
-          await page.locator('#results a').first().click();await page.waitForURL(url=>!url.pathname.endsWith('/search/'));
-          await page.goBack();await page.waitForFunction(()=>document.querySelector('#results a'));
-          assert.equal(page.url(),searchURL);assert.equal(await input.inputValue(),query);
-          const historyLength=await page.evaluate(()=>history.length);
-          await input.fill('a query that has no matching article 064');
-          await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='a query that has no matching article 064'&&document.querySelector('#results').getAttribute('aria-busy')==='false');
-          assert.equal(await page.locator('#results a').count(),0);
-          assert.ok((await page.locator('#status').textContent()).trim());
-          assert.equal(await page.evaluate(()=>history.length),historyLength);
-          await input.fill('');
-          await page.waitForFunction(()=>!new URL(location.href).searchParams.has('q'));
-          assert.equal(await page.locator('#results a').count(),0);
-          assert.equal(await page.locator('#status').textContent(),'');
-          checks.push({lang,width,restored:true,shared:true,back:true,clear:true});
-        }
-        await page.close();
-      }));
-      assert.equal(checks.filter(check=>check.width===width).length,languages.length);
-      const page=await context.newPage();
 
-      // Real network failure, retry, and late-response cancellation in a separate page.
-      let attempts=0;
-      await page.route('**/en/search-index.json',async route=>{
-        if(++attempts===1)await route.fulfill({status:503,body:'unavailable'});
-        else await route.continue();
-      });
-      await page.goto(`${base}/en/search/?q=WebClient`);
-      await page.locator('#search-retry').waitFor({state:'visible'});
-      await page.locator('#search-retry').click();
-      await page.waitForFunction(()=>document.querySelector('#results a'));
-      assert.equal(attempts,2);
-      await page.unroute('**/en/search-index.json');
+        // Real network failure, retry, and late-response cancellation in a separate page.
+        let attempts=0;
+        await page.route('**/en/search-index.json',async route=>{
+          if(++attempts===1)await route.fulfill({status:503,body:'unavailable'});
+          else await route.continue();
+        });
+        await page.goto(`${base}/en/search/?q=WebClient`);
+        await page.locator('#search-retry').waitFor({state:'visible'});
+        await page.locator('#search-retry').click();
+        await page.waitForFunction(()=>document.querySelector('#results a'));
+        assert.equal(attempts,2);
+        await page.unroute('**/en/search-index.json');
 
-      // Composition events are synthetic; this checks event handling, not an OS IME.
-      const input=page.locator('#search');
-      await input.evaluate(input=>{
-        input.dispatchEvent(new CompositionEvent('compositionstart'));
-        input.value='한';input.dispatchEvent(new InputEvent('input',{isComposing:true}));
-      });
-      assert.equal(new URL(page.url()).searchParams.get('q'),'WebClient');
-      await input.evaluate(input=>{
-        input.value='한글';input.dispatchEvent(new CompositionEvent('compositionend'));
-      });
-      await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='한글');
-      await page.evaluate(()=>{history.pushState(null,'','?q=WebClient');dispatchEvent(new PopStateEvent('popstate'));});
-      await page.waitForFunction(()=>document.querySelector('#search').value==='WebClient'&&document.querySelector('#results a'));
+        // Composition events are synthetic; this checks event handling, not an OS IME.
+        const input=page.locator('#search');
+        await input.evaluate(input=>{
+          input.dispatchEvent(new CompositionEvent('compositionstart'));
+          input.value='한';input.dispatchEvent(new InputEvent('input',{isComposing:true}));
+        });
+        assert.equal(new URL(page.url()).searchParams.get('q'),'WebClient');
+        await input.evaluate(input=>{
+          input.value='한글';input.dispatchEvent(new CompositionEvent('compositionend'));
+        });
+        await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='한글');
+        await page.evaluate(()=>{history.pushState(null,'','?q=WebClient');dispatchEvent(new PopStateEvent('popstate'));});
+        await page.waitForFunction(()=>document.querySelector('#search').value==='WebClient'&&document.querySelector('#results a'));
 
-      const payload='<img src=x onerror="window.searchInjected=true">';
-      await input.fill(payload);
-      await page.waitForFunction(query=>new URL(location.href).searchParams.get('q')===query,payload);
-      assert.equal(await page.evaluate(()=>window.searchInjected),undefined);
-      assert.equal(await page.locator('#results img').count(),0);
+        const payload='<img src=x onerror="window.searchInjected=true">';
+        await input.fill(payload);
+        await page.waitForFunction(query=>new URL(location.href).searchParams.get('q')===query,payload);
+        assert.equal(await page.evaluate(()=>window.searchInjected),undefined);
+        assert.equal(await page.locator('#results img').count(),0);
 
-      await page.route('**/en/search-index.json',async route=>{
-        await new Promise(done=>setTimeout(done,400));await route.continue();
-      });
-      await page.goto(`${base}/en/search/?q=WebClient`);
-      await page.locator('#search').fill('');
-      await page.waitForTimeout(650);
-      assert.equal(await page.locator('#results a').count(),0);
-      assert.equal(await page.locator('#status').textContent(),'');
-      assert.equal(await page.locator('#results').getAttribute('aria-busy'),'false');
+        await page.route('**/en/search-index.json',async route=>{
+          await new Promise(done=>setTimeout(done,400));await route.continue();
+        });
+        await page.goto(`${base}/en/search/?q=WebClient`);
+        await page.locator('#search').fill('');
+        await page.waitForTimeout(650);
+        assert.equal(await page.locator('#results a').count(),0);
+        assert.equal(await page.locator('#status').textContent(),'');
+        assert.equal(await page.locator('#results').getAttribute('aria-busy'),'false');
+      }
+      if(values.width&&!values.url){
+        const results=await Promise.allSettled([checkEditions(),checkSearchBehavior()]);
+        const failure=results.find(result=>result.status==='rejected');
+        if(failure)throw failure.reason;
+      }else{
+        await checkEditions();
+        await checkSearchBehavior();
+      }
       console.log(JSON.stringify({width,editions:checks.filter(check=>check.width===width).length,retry:true,compositionEvents:true,popstate:true,literalQuery:true,staleResponse:true,isolation:summary()}));
     }finally{await context.close();}
   }));

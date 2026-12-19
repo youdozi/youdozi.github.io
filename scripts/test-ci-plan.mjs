@@ -195,7 +195,41 @@ test('existing unregistered code edits stay on the full path', () => {
   assert.equal(plan([prose, 'src/content/posts/ko/2026-12-12-deleted.md']).full, true);
 });
 
-test('new ordinary posts and static diagrams use Git additions and preserve other checks', () => {
+const publications = [
+  [392, 'f81c55ba7d2513fe6b2979016dba7084bc078c6d', 'b0ed14c507fe8b94889f573f6419e55b7caa723b', '2026-12-18-orca-herdr-parallel-development', 9],
+  [393, '07efbd58257ec9a1aeaed27628224983821b29ba', '6dc349c8acabf9afb3e2dd6cbe092d337cd749b0', '2026-12-19-t3-code-codex-claude-code', 9],
+  [394, '805670eff993c7355747fa2422bffeb113facab3', '9129a1487d9d78f50dd2fd9ea776355ac192aa2c', '2026-12-19-godot-love-2d-game', 11],
+];
+test('publication PRs #392, #393 and #394 retain their scopes on their exact Git trees',
+  {skip: process.env.CI_PLAN_REPLAY === '1' ? false : 'Fetch the historical PR heads and set CI_PLAN_REPLAY=1'}, () => {
+    const root = process.cwd();
+    const checkout = mkdtempSync(join(tmpdir(), 'ci-plan-publications-'));
+    const git = (...args) => execFileSync('git', args, {stdio: ['ignore', 'pipe', 'pipe']});
+    let registered = false;
+    try {
+      git('worktree', 'add', '--detach', '--no-checkout', checkout);
+      registered = true;
+      process.chdir(checkout);
+      for (const [number, base, head, article, count] of publications) {
+        git('checkout', '--detach', head);
+        const changes = changesSince(base);
+        const result = planChanges(changes, checks);
+        assert.equal(result.full, false, `#${number}: ${result.reason}`);
+        assert.equal(changes.length, count);
+        assert.equal(changes.filter(({file}) => file.endsWith('.png')).length, number === 394 ? 2 : 0);
+        assert.deepEqual(result.steps, []);
+        assert.deepEqual(result.staticExamples, [article]);
+        assert.equal(result.previews, false);
+        assert.equal(result.newsPreview, false);
+      }
+    } finally {
+      process.chdir(root);
+      if (registered) git('worktree', 'remove', checkout);
+      rmSync(checkout, {recursive: true, force: true});
+    }
+  });
+
+test('new ordinary posts, static diagrams and screenshots use Git additions and preserve other checks', () => {
   const original = process.cwd();
   const fixture = mkdtempSync(join(tmpdir(), 'ci-post-diagrams-'));
   const git = (...args) => execFileSync('git', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
@@ -291,9 +325,55 @@ test('new ordinary posts and static diagrams use Git additions and preserve othe
     assert.ok(mixedWith('src/content/posts/unknown/2026-12-15-ordinary-guide.md', 'A').full);
     const review = `.pipeline/content-reviews/${key}.json`;
     write(review, JSON.stringify({article: key}));
-    commit();
+    const reviewed = commit();
     assert.deepEqual(planChanges(changesSince(base), checks), selected);
     assert.ok(planChanges(changesSince(multilingual), checks).full);
+    const screenshot = slug => `assets/img/architecture/${key}-${slug}.png`;
+    const images = [screenshot('godot'), screenshot('love')];
+    const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4z8AAAAMBAQCc479ZAAAAAElFTkSuQmCC', 'base64');
+    const withScreenshots = lang => sample(lang) + images.map(file => `\n![Capture](/${file})\n`).join('');
+    for (const lang of ['en', 'ko', ...localized]) write(post(lang), withScreenshots(lang));
+    for (const file of images) write(file, pixel);
+    const illustrated = commit();
+    assert.deepEqual(planChanges(changesSince(base), checks), selected);
+    assert.ok(planChanges(changesSince(reviewed), checks).full, 'post edits cannot claim a screenshot');
+    for (const [file, contents] of [
+      [screenshot('orphan'), pixel],
+      [images[0], pixel.subarray(0, 42)],
+      [images[0], svg('ko')],
+      ['assets/img/shared.png', pixel],
+      ['src/layouts/Base.astro', '<main>changed</main>'],
+      ['.pipeline/technical-translations/batch/manifest.json', '{}'],
+      [post('ko'), withScreenshots('ko').replace(`![Capture](/${images[0]})`, `\`\`\`text\n![Capture](/${images[0]})\n\`\`\``)],
+      [post('ja'), withScreenshots('ja').replace(`/${images[0]}`, `/wrong/${images[0]}`)],
+      [post('fr'), withScreenshots('fr').replace(`![Capture](/${images[0]})`, `<img src="/${images[0]}">`)],
+      [post('en'), withScreenshots('en') + `\n[File](/${images[0]})\n`],
+      ['src/content/posts/en/2026-12-16-second-post.md',
+        prose('en').replaceAll(key, '2026-12-16-second-post') + `\n![Shared](/${images[1]})\n`],
+    ]) {
+      write(file, contents);
+      commit();
+      assert.ok(planChanges(changesSince(base), checks).full, file);
+      git('reset', '--hard', illustrated);
+    }
+    for (const update of [
+      () => rmSync(images[0]),
+      () => renameSync(images[0], screenshot('moved')),
+      () => { rmSync(images[0]); symlinkSync(images[1].split('/').at(-1), images[0]); },
+    ]) {
+      update();
+      commit();
+      assert.ok(planChanges(changesSince(illustrated), checks).full);
+      git('reset', '--hard', illustrated);
+    }
+    // A previously committed URL can begin working when the new file appears.
+    git('reset', '--hard', base);
+    write('src/layouts/Base.astro', `<img src="/${images[0].replace('/2026', '/%32026')}"/>`);
+    const sharedBase = commit();
+    git('checkout', illustrated, '--', 'src/content', 'assets/img/architecture', review);
+    commit();
+    assert.ok(planChanges(changesSince(sharedBase), checks).full);
+    git('reset', '--hard', reviewed);
     write(review, JSON.stringify({article: 'another-topic'}));
     commit();
     assert.ok(planChanges(changesSince(base), checks).full);

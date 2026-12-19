@@ -9,8 +9,10 @@ import {chromium} from 'playwright-core';
 import {isolatedContext} from './browser/isolated-context.mjs';
 import {chromePath} from './browser/chrome.mjs';
 
-const {values}=parseArgs({options:{url:{type:'string'},width:{type:'string'}}});
+const {values}=parseArgs({options:{url:{type:'string'},width:{type:'string'},group:{type:'string'}}});
 assert.ok(values.width===undefined||['320','1360'].includes(values.width),'Use --width 320 or --width 1360');
+assert.ok(values.group===undefined||(values.width&&!values.url&&['manual','automatic'].includes(values.group)),
+  'Use --group manual or --group automatic with a local single-width check');
 const widths=values.width?[Number(values.width)]:[320,1360];
 const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
 const key='youdozi.language';
@@ -65,16 +67,21 @@ try{
   const untranslated=[...english].find(path=>korean.has(path)&&!hindi.has(path));
   assert.ok(untranslated,'Missing English/Korean article for the unavailable Hindi edition check');
   async function detection(width){
-    for(const [locale,expected] of [['en-GB','en'],['ko-KR','ko'],['zh-CN','zh-CN'],['ja-JP','ja'],['de-AT','de'],['fr-CA','fr'],['ru-RU','ru'],['es-419','es'],['hi-IN','hi'],['pt-BR','en'],['zh-TW','en']]){
-      await run(`browser-${locale}-${width}`,{locale,viewport:{width,height:950}},async page=>{
-        await root(page,expected,'?from=language-test#main');
-        assert.equal(new URL(page.url()).searchParams.get('from'),'language-test');assert.equal(new URL(page.url()).hash,'#main');
-        assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),null,'detection must not overwrite manual preferences');
-        await page.locator('.language-menu summary').click();
-        assert.equal(await page.locator('.language-menu a[data-language-choice]').count(),languages.length);
-        assert.equal(await page.locator('.language-menu a[aria-current=page]').getAttribute('data-language-choice'),expected);
-        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-      });
+    const locales=[['en-GB','en'],['ko-KR','ko'],['zh-CN','zh-CN'],['ja-JP','ja'],['de-AT','de'],['fr-CA','fr'],['ru-RU','ru'],['es-419','es'],['hi-IN','hi'],['pt-BR','en'],['zh-TW','en']];
+    const detect=([locale,expected])=>run(`browser-${locale}-${width}`,{locale,viewport:{width,height:950}},async page=>{
+      await root(page,expected,'?from=language-test#main');
+      assert.equal(new URL(page.url()).searchParams.get('from'),'language-test');assert.equal(new URL(page.url()).hash,'#main');
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),null,'detection must not overwrite manual preferences');
+      await page.locator('.language-menu summary').click();
+      assert.equal(await page.locator('.language-menu a[data-language-choice]').count(),languages.length);
+      assert.equal(await page.locator('.language-menu a[aria-current=page]').getAttribute('data-language-choice'),expected);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    });
+    const batch=values.width && !values.url ? 3 : 1;
+    for(let i=0;i<locales.length;i+=batch){
+      const results=await Promise.allSettled(locales.slice(i,i+batch).map(detect));
+      const failure=results.find(result=>result.status==='rejected');
+      if(failure)throw failure.reason;
     }
   }
   function manual(width){
@@ -145,12 +152,7 @@ try{
       }
     });
   }
-  await Promise.all(widths.map(async width=>{
-    // Single-width CI jobs have a dedicated browser. Each group owns its storage.
-    if(values.width && !values.url) await Promise.all([detection(width),manual(width),digest(width)]);
-    else {await detection(width);await manual(width);await digest(width);}
-  }));
-  if(widths.includes(320)){
+  async function fallbacks(){
     await run('priority-and-saved-validation',{locale:'en-US'},async page=>{
       await root(page,'fr');
       await page.evaluate(key=>localStorage.setItem(key,'../../review'),key);
@@ -175,6 +177,16 @@ try{
       await page.locator('a[data-language-choice=ko]').click();await page.waitForURL(url=>url.pathname==='/ko/');
     });
   }
+  await Promise.all(widths.map(async width=>{
+    if(values.group==='manual') await manual(width);
+    else if(values.group==='automatic'){
+      const results=await Promise.allSettled([detection(width),digest(width),...(width===320?[fallbacks()]:[])]);
+      const failure=results.find(result=>result.status==='rejected');
+      if(failure)throw failure.reason;
+    }else if(values.width&&!values.url) await Promise.all([detection(width),manual(width),digest(width)]);
+    else {await detection(width);await manual(width);await digest(width);}
+  }));
+  if(values.group===undefined&&widths.includes(320))await fallbacks();
 }finally{
   if(browser)await browser.close();if(server)await new Promise(done=>server.close(done));
 }
