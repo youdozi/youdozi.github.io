@@ -9,6 +9,7 @@ import stat
 import subprocess
 import tarfile
 import tempfile
+import time
 from zipfile import ZipFile
 
 WORKFLOW = '.github/workflows/site-quality-gates.yml'
@@ -35,7 +36,7 @@ def site_digest(root):
     return hashlib.sha256(json.dumps(rows, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
 
 
-def unpack(archive, root):
+def extract_site(stream, root):
     def site_member(member, _directory):
         if not (member.isfile() or member.isdir()):
             raise ValueError('Site archive must contain only files and directories')
@@ -46,8 +47,24 @@ def unpack(archive, root):
                               mode=0o755 if member.isdir() else 0o644)
 
     root.mkdir()
-    with tarfile.open(archive, mode='r|*') as site:
+    with tarfile.open(fileobj=stream, mode='r|*') as site:
         site.extractall(root, filter=site_member)
+
+
+def unpack(archive, root):
+    if archive.suffix != '.zst':
+        with archive.open('rb') as stream:
+            extract_site(stream, root)
+        return
+
+    with subprocess.Popen(['zstd', '-dc', '--', str(archive)], stdout=subprocess.PIPE) as decoder:
+        with decoder.stdout as stream:
+            extract_site(stream, root)
+            # Check the entire compressed stream even if tar stopped at its end marker.
+            while stream.read(1024 * 1024):
+                pass
+        if decoder.wait():
+            raise ValueError('Could not decompress checked site archive')
 
 
 def api(path):
@@ -115,7 +132,14 @@ def main():
     parser.add_argument('--dist', type=Path, default=Path('dist'))
     parser.add_argument('--output', type=Path)
     parser.add_argument('--archive', type=Path)
+    parser.add_argument('--artifact-dir', type=Path)
     args = parser.parse_args()
+    if args.artifact_dir:
+        candidates = [args.artifact_dir / name for name in ('site-dist.tar.zst', 'site-dist.tar.gz')]
+        archives = [archive for archive in candidates if archive.is_file()]
+        if args.archive or len(archives) != 1:
+            parser.error('--artifact-dir must contain exactly one checked site archive')
+        args.archive = archives[0]
     if args.command == 'unpack':
         if not args.archive:
             parser.error('unpack requires --archive')
@@ -128,10 +152,16 @@ def main():
                  'commit': git('rev-parse', 'HEAD'), 'tree': tree, 'site_digest': site_digest(args.dist)}
         args.output.write_text(json.dumps(proof) + '\n')
     elif args.command == 'verify':
+        if tree != os.environ['EXPECTED_TREE']:
+            raise SystemExit('Checked site source tree changed; refusing deployment')
         if args.archive:
+            start = time.perf_counter()
             unpack(args.archive, args.dist)
-        if tree != os.environ['EXPECTED_TREE'] or site_digest(args.dist) != os.environ['EXPECTED_DIGEST']:
-            raise SystemExit('Checked site files or source tree changed; refusing deployment')
+            print(f'Extracted checked site in {time.perf_counter() - start:.2f}s')
+        start = time.perf_counter()
+        if site_digest(args.dist) != os.environ['EXPECTED_DIGEST']:
+            raise SystemExit('Checked site files changed; refusing deployment')
+        print(f'Checked site file digest in {time.perf_counter() - start:.2f}s')
         print('Verified checked site files and exact merged source tree')
     else:
         try:

@@ -837,7 +837,7 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   const wait = steps.findIndex(step => step.wait === steps[download].id);
   const verify = steps.findIndex(step => step.run?.includes('ci_artifact.py verify'));
   assert.ok(download < checkout && checkout < wait && wait < verify && verify < steps.length-1);
-  assert.match(steps[verify].run, /--archive "\$RUNNER_TEMP\/checked-site\/site-dist\.tar\.gz"/);
+  assert.match(steps[verify].run, /--archive "\$RUNNER_TEMP\/checked-site\/site-dist\.tar\.zst"/);
   assert.deepEqual(steps[verify].env, {EXPECTED_TREE:'${{ needs.render.outputs.tree }}', EXPECTED_DIGEST:'${{ needs.render.outputs.digest }}'});
   const commands = steps.at(-1).run;
   const casePattern = /^  ([\w-]+)\)$/gm;
