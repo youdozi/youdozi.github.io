@@ -146,12 +146,14 @@ jobs:
         with:
           name: site-build-output
           path: ${{ runner.temp }}/checked-site
+      - uses: actions/setup-python@v5
+        id: setup_verify_python
+        background: true
+        with:
+          python-version: '3.11'
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
       - uses: actions/setup-node@v4
         if: env.BROWSER_CHECK == 'true'
         with:
@@ -161,6 +163,7 @@ jobs:
         id: install_browser
         background: true
       - wait: download_site
+      - wait: setup_verify_python
       - name: Verify the rendered site digest
         env:
           EXPECTED_TREE: ${{ needs.render.outputs.tree }}

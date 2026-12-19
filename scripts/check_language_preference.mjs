@@ -14,6 +14,7 @@ assert.ok(values.width===undefined||['320','1360'].includes(values.width),'Use -
 assert.ok(values.group===undefined||(values.width&&!values.url&&['manual','automatic'].includes(values.group)),
   'Use --group manual or --group automatic with a local single-width check');
 const widths=values.width?[Number(values.width)]:[320,1360];
+const navigation=values.group?{waitUntil:'domcontentloaded'}:undefined;
 const languages=['en','ko','zh-CN','ja','de','fr','ru','es','hi'];
 const key='youdozi.language';
 let server,base;
@@ -47,8 +48,8 @@ async function run(name,options,body,init){
   }finally{await context.close();}
 }
 async function root(page,language,suffix=''){
-  await page.goto(base+'/'+suffix);
-  await page.waitForURL(url=>url.pathname===`/${language}/`);
+  await page.goto(base+'/'+suffix,navigation);
+  await page.waitForURL(url=>url.pathname===`/${language}/`,navigation);
   assert.equal(await page.locator('html').getAttribute('lang'),language);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),`https://youdozi.github.io/${language}/`);
 }
@@ -155,10 +156,10 @@ try{
   function digest(width){
     return run(`digest-listing-choices-${width}`,{viewport:{width,height:950},hasTouch:width===320},async page=>{
       const first='/ko/digest/';
-      assert.equal((await page.goto(base+first)).status(),200);
+      assert.equal((await page.goto(base+first,navigation)).status(),200);
       const editions=await page.locator('link[hreflang]:not([hreflang="x-default"])').evaluateAll(links=>links.map(link=>link.hreflang));
       for(const [source,language] of [[first,'en'],[first+'page/2/','en'],[first+'page/3/','de'],[first+'page/3/','ja'],[first+'page/2/','zh-CN'],['/en/digest/page/2/','ko']]){
-        assert.equal((await page.goto(base+source)).status(),200,source);
+        assert.equal((await page.goto(base+source,navigation)).status(),200,source);
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io'+source);
         if(source.includes('/page/'))assert.equal(await page.locator('link[hreflang]').count(),0,'page slices are not alternate editions');
         assert.equal(await page.locator('.language-menu a[aria-current=page]').getAttribute('href'),source);
@@ -170,7 +171,7 @@ try{
         const response=page.waitForResponse(response=>new URL(response.url()).pathname===destination&&response.request().isNavigationRequest());
         await choose(page,language);
         assert.equal((await response).status(),200,destination);
-        await page.waitForURL(url=>url.pathname===destination);
+        await page.waitForURL(url=>url.pathname===destination,navigation);
         assert.equal(await page.locator('html').getAttribute('lang'),language);
         assert.ok(await page.locator('[data-article-listing] .entry-card').count(),destination);
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://youdozi.github.io'+destination);
