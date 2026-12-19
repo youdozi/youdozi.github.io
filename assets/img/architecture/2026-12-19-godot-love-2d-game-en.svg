@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420" xml:lang="en">
+  <title>Godot vs. LÖVE for 2D games — build Beacon Courier in both</title>
+  <rect width="360" height="420" rx="12" fill="#0c1526"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l7 4-7 4Z" fill="#99c6d4"/></marker></defs>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="17" y="16" width="326" height="52" rx="7" fill="#162b43" stroke="#46728a"/>
+    <text x="180" y="37" font-size="16" font-weight="700" fill="#76e8cd">Read input</text>
+    <text x="180" y="56" font-size="13" fill="#e2edf4">Arrow keys or R</text>
+    <path d="M180 73v20" stroke="#99c6d4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="17" y="100" width="326" height="52" rx="7" fill="#162b43" stroke="#46728a"/>
+    <text x="180" y="121" font-size="16" font-weight="700" fill="#76e8cd">Check round state</text>
+    <text x="180" y="140" font-size="13" fill="#e2edf4">R resets · 3 / 3 keeps position</text>
+    <path d="M180 157v20" stroke="#99c6d4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="17" y="184" width="326" height="52" rx="7" fill="#162b43" stroke="#46728a"/>
+    <text x="180" y="205" font-size="16" font-weight="700" fill="#76e8cd">If the round continues</text>
+    <text x="180" y="224" font-size="13" fill="#e2edf4">Try X, then Y inside the field</text>
+    <path d="M180 241v20" stroke="#99c6d4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="17" y="268" width="326" height="52" rx="7" fill="#162b43" stroke="#46728a"/>
+    <text x="180" y="289" font-size="16" font-weight="700" fill="#76e8cd">Test the active beacon</text>
+    <text x="180" y="308" font-size="13" fill="#e2edf4">Overlap adds 1 and advances the target</text>
+    <path d="M180 325v20" stroke="#99c6d4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="17" y="352" width="326" height="52" rx="7" fill="#162b43" stroke="#46728a"/>
+    <text x="180" y="373" font-size="16" font-weight="700" fill="#76e8cd">Draw the new state</text>
+    <text x="180" y="392" font-size="13" fill="#e2edf4">Position, beacon and score</text>
+  </g>
+  <path d="M344 126h8v252h-8" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+</svg>
