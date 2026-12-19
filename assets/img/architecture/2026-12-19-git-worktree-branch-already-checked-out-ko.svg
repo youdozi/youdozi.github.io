@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="336" viewBox="0 0 400 336" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">Git worktree 브랜치가 이미 체크아웃됐을 때 미커밋 변경 보존하기</title>
+  <desc id="desc">이미 체크아웃된 브랜치의 경로와 상태를 확인한 뒤 기존 변경을 이어 가거나, 같은 커밋에서 새 브랜치를 만들고 두 작업 트리의 상태를 확인한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52687a"/></marker>
+  </defs>
+  <rect width="400" height="336" rx="15" fill="#f5f8fa"/>
+  <g fill="none" stroke="#52687a" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M200 65V88"/>
+    <path d="M200 158V181H103V203"/>
+    <path d="M200 158V181H297V203"/>
+  </g>
+  <g stroke="#9baeba" stroke-width="1.3">
+    <rect x="16" y="17" width="368" height="48" rx="9" fill="#fff0dc"/>
+    <rect x="16" y="91" width="368" height="67" rx="9" fill="#fff"/>
+    <rect x="16" y="206" width="174" height="106" rx="9" fill="#e6efff"/>
+    <rect x="210" y="206" width="174" height="106" rx="9" fill="#e6f4ea"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#182b38" text-anchor="middle">
+    <text x="200" y="47" font-weight="700">브랜치 중복 체크아웃 거부</text>
+    <text x="200" y="118" font-weight="700">목록에서 경로 찾기</text>
+    <text x="200" y="141">경로별 상태 확인</text>
+    <text x="103" y="244" font-weight="700">기존 작업 재개</text>
+    <text x="103" y="273">diff와 메모 확인</text>
+    <text x="297" y="234" font-weight="700">별도 작업 시작</text>
+    <text x="297" y="262">새 브랜치와 경로</text>
+    <text x="297" y="287">두 경로의 상태 확인</text>
+  </g>
+</svg>
