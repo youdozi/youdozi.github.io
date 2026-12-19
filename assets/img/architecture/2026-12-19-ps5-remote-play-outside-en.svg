@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="352" height="382" viewBox="0 0 352 382" role="img" aria-labelledby="title">
+  <title id="title">Flowchart for Remote Play that works at home but fails away, leading through a rest-mode retry and two outside networks to the appropriate support contact</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#526881"/>
+    </marker>
+  </defs>
+  <rect width="352" height="382" rx="14" fill="#f2f6fc"/>
+  <g fill="none" stroke="#526881" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M176 56V77"/>
+    <path d="M136 116V130H80V172"/>
+    <path d="M216 116V130H252V172"/>
+    <path d="M228 215V231H87V278"/>
+    <path d="M274 215V278"/>
+  </g>
+  <rect x="55" y="18" width="242" height="38" rx="8" fill="#ffffff" stroke="#8095ae"/>
+  <rect x="55" y="78" width="242" height="38" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="173" width="144" height="42" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="162" y="173" width="182" height="42" rx="8" fill="#dcebf9" stroke="#8095ae"/>
+  <rect x="8" y="279" width="159" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <rect x="177" y="279" width="167" height="72" rx="8" fill="#fff2dc" stroke="#8095ae"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#162f49">
+    <text x="176" y="42">Home works · Away fails</text>
+    <text x="176" y="102">Connect from rest mode?</text>
+    <text x="101" y="153">Fails</text>
+    <text x="274" y="153">Works</text>
+    <text x="80" y="199">Check the PS5 at home</text>
+    <text x="253" y="199">Try two outside networks</text>
+    <text x="87" y="259">One fails</text>
+    <text x="303" y="259">Both fail</text>
+    <text x="87" y="320">Ask network provider</text>
+    <text x="260" y="320">Record and ask for help</text>
+  </g>
+</svg>
