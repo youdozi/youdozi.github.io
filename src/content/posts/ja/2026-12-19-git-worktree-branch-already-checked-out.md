@@ -26,7 +26,7 @@
 ---
 `git worktree add` が `already checked out at` で失敗したら、エラーに出たパスで対象ブランチを探します。**未コミットの変更を引き継ぐなら、その作業ツリーを開き直します。別の作業を始めるなら、必要なコミットから新しい名前でブランチを作ります。** 作業ツリーはブランチ参照を共有し、それぞれに作業ディレクトリとインデックスがあります。[Git 2.42.0のworktreeドキュメント](https://git-scm.com/docs/git-worktree/2.42.0)
 
-[Orca Worktree入門（英語）](/en/posts/2026-11-12-orca-worktree-guide/)では作業スペースの開き方と確認方法を、[Spring Bootの並行作業の実習](/ja/posts/2026-12-17-orca-worktree-spring-boot/)では開いてある二つの作業ツリーでアプリのポートが競合したときの対処を扱います。今回のエラーはアプリの起動前に、Gitが同じブランチの重複チェックアウトを拒否したときに発生します。
+[Orca Worktree入門](/ja/posts/2026-11-12-orca-worktree-guide/)では作業スペースの開き方と確認方法を、[Spring Bootの並行作業の実習](/ja/posts/2026-12-17-orca-worktree-spring-boot/)では開いてある二つの作業ツリーでアプリのポートが競合したときの対処を扱います。今回のエラーはアプリの起動前に、Gitが同じブランチの重複チェックアウトを拒否したときに発生します。
 
 ![重複チェックアウトが拒否されたら、既存ブランチのパスを探して各パスの状態を確認する。変更を引き継ぐか、同じコミットから新しいブランチを作って両方の状態を確認する。](/assets/img/architecture/2026-12-19-git-worktree-branch-already-checked-out-ja.svg)
 
