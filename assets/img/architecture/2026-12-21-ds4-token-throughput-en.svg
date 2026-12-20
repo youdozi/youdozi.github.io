@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="474" viewBox="0 0 660 474">
+<rect width="660" height="474" rx="24" fill="#13243c"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="28" fill="#fff">
+<text x="330" y="55">Applying the final rate throughout</text>
+<text x="330" y="112" fill="#ffc88a">65,536 ÷ 398.50 = 164.46 s</text>
+<path d="M44 150H616" stroke="#61708a" stroke-width="2"/>
+<text x="330" y="205">Divide each token count by its rate</text>
+<text x="330" y="260">2,048 ÷ 790.18 ≈ 2.59 s</text>
+<text x="330" y="303">⋮</text>
+<text x="330" y="347">2,048 ÷ 398.50 ≈ 5.14 s</text>
+<rect x="22" y="375" width="616" height="73" rx="15" fill="#22465e"/>
+<text x="330" y="422" fill="#85f6df" font-weight="700">Sum of 32 intervals · 127.19 s</text></g></svg>
