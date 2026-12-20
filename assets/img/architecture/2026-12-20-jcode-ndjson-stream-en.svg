@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="506" viewBox="0 0 680 506">
+<rect width="680" height="506" rx="24" fill="#12243a"/>
+<g font-family="sans-serif" text-anchor="middle" font-size="28" fill="#eef6ff">
+<text x="340" y="56">Read a line and check ev</text>
+<text x="170" y="118" fill="#ffc895">tool_done</text><text x="510" y="118" fill="#74efd0">token_usage</text>
+<path d="M170 135v32m340 -32v32M510 235v32" stroke="#a4bbcc" stroke-width="4"/>
+<text x="170" y="208">Skip tool text</text><text x="510" y="208">Check both keys</text>
+<rect x="20" y="267" width="640" height="140" rx="15" fill="#244562"/>
+<text x="340" y="320">legacy · input / output</text>
+<text x="340" y="371">named · input_tokens / output_tokens</text>
+<text x="340" y="468" fill="#74efd0">✓ input = 10   ·   output = 3</text></g></svg>
