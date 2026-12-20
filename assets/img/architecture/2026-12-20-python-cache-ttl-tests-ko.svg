@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="397" viewBox="0 0 360 397" role="img" aria-labelledby="title">
+  <title id="title">put이 값과 현재 시각에 TTL을 더한 만료 시각을 저장한다. get은 키가 없으면 None을 반환한다. 키가 있고 현재 시각이 만료 시각 이상이면 항목을 삭제하고 None을 반환한다. 그 전에는 값을 반환한다.</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526884"/></marker></defs>
+  <rect width="360" height="397" rx="16" fill="#f5f8fc"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif">
+    <rect x="18" y="16" width="324" height="80" rx="10" fill="#e3eefb" stroke="#a4b5c8"/>
+    <text x="180" y="39" font-size="15" fill="#153a6b">put(key, value, ttl_ns)</text>
+    <text x="180" y="61" font-size="16" fill="#17273b">값과 만료 시각을 저장</text>
+    <text x="180" y="81" font-size="14" fill="#17273b">만료 시각 = 시계 값 + TTL</text>
+    <rect x="20" y="125" width="320" height="65" rx="10" fill="#e3eefb" stroke="#a4b5c8"/>
+    <text x="180" y="149" font-size="15" fill="#153a6b">get(key)</text>
+    <text x="180" y="172" font-size="16" fill="#17273b">키가 저장돼 있는가?</text>
+    <rect x="18" y="236" width="138" height="47" rx="10" fill="#fff" stroke="#a4b5c8"/>
+    <text x="87" y="265" font-size="15" fill="#17273b">None 반환</text>
+    <rect x="172" y="236" width="170" height="47" rx="10" fill="#fff3da" stroke="#a4b5c8"/>
+    <text x="257" y="265" font-size="14" fill="#17273b">시계 값 ≥ 만료 시각?</text>
+    <rect x="111" y="339" width="130" height="49" rx="10" fill="#fff" stroke="#a4b5c8"/>
+    <text x="176" y="359" font-size="14" fill="#17273b">항목 삭제</text>
+    <text x="176" y="378" font-size="14" fill="#17273b">None 반환</text>
+    <rect x="251" y="339" width="97" height="49" rx="10" fill="#eef7ef" stroke="#a4b5c8"/>
+    <text x="299.5" y="369" font-size="14" fill="#17273b">값 반환</text>
+    <g fill="none" stroke="#526884" stroke-width="1.7" marker-end="url(#arrow)">
+      <path d="M180 96V122"/>
+      <path d="M180 190V201H87V233"/>
+      <path d="M180 190V201H257V233"/>
+      <path d="M257 283V298H176V335"/>
+      <path d="M257 283V298H300V335"/>
+    </g>
+    <rect x="53" y="210" width="68" height="17" fill="#f5f8fc"/>
+    <text x="87" y="224" font-size="13" fill="#17273b">키 없음</text>
+    <rect x="223" y="210" width="68" height="17" fill="#f5f8fc"/>
+    <text x="257" y="224" font-size="13" fill="#17273b">키 있음</text>
+    <rect x="142" y="310" width="68" height="17" fill="#f5f8fc"/>
+    <text x="176" y="324" font-size="13" fill="#17273b">예</text>
+    <rect x="266" y="310" width="68" height="17" fill="#f5f8fc"/>
+    <text x="300" y="324" font-size="13" fill="#17273b">아니요</text>
+  </g>
+</svg>
