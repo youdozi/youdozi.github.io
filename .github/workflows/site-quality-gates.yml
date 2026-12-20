@@ -276,7 +276,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          reporting_interval: 2500
+          reporting_interval: 1000
       - uses: actions/checkout@v4
         id: indexnow_checkout
         continue-on-error: true

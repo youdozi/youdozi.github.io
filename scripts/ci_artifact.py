@@ -1,5 +1,6 @@
 """Promote only checked site files from a successful same-repository PR run."""
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
@@ -34,16 +35,23 @@ def site_digest(root):
             rows.append([relative.as_posix(), hashlib.sha256(path.read_bytes()).hexdigest()])
     if not rows or not (root / 'index.html').is_file():
         raise ValueError('Site artifact is empty or lacks index.html')
+    return rows_digest(rows)
+
+
+def rows_digest(rows):
     return hashlib.sha256(json.dumps(rows, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
+
+
+def checked_member(member):
+    if member.type not in (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE) or member.sparse is not None:
+        raise ValueError('Site archive must contain only files and directories')
+    if member.name.startswith('/') or any(part in ('..', '.git', '.github') for part in member.name.split('/')):
+        raise ValueError(f'Unexpected path in site archive: {member.name}')
 
 
 def extract_site(stream, root):
     def site_member(member, _directory):
-        if not (member.isfile() or member.isdir()):
-            raise ValueError('Site archive must contain only files and directories')
-        if member.name.startswith('/') or any(part in ('..', '.git', '.github') for part in member.name.split('/')):
-            raise ValueError(f'Unexpected path in site archive: {member.name}')
-        # The destination is new and no member can introduce filesystem links.
+        checked_member(member)
         return member.replace(uid=None, gid=None, uname=None, gname=None,
                               mode=0o755 if member.isdir() else 0o644)
 
@@ -52,20 +60,70 @@ def extract_site(stream, root):
         site.extractall(root, filter=site_member)
 
 
-def unpack(archive, root):
+@contextmanager
+def decoded(archive):
     if archive.suffix != '.zst':
         with archive.open('rb') as stream:
-            extract_site(stream, root)
+            yield stream
         return
 
     with subprocess.Popen(['zstd', '-dc', '--', str(archive)], stdout=subprocess.PIPE) as decoder:
         with decoder.stdout as stream:
-            extract_site(stream, root)
+            yield stream
             # Check the entire compressed stream even if tar stopped at its end marker.
             while stream.read(1024 * 1024):
                 pass
         if decoder.wait():
             raise ValueError('Could not decompress checked site archive')
+
+
+def unpack(archive, root):
+    with decoded(archive) as stream:
+        extract_site(stream, root)
+
+
+class HashingReader:
+    def __init__(self, stream):
+        self.stream = stream
+        self.digest = hashlib.sha256()
+
+    def read(self, size):
+        chunk = self.stream.read(size)
+        self.digest.update(chunk)
+        return chunk
+
+
+def package_pages(archive, output, expected):
+    # Rebuild headers so no untrusted link, mode or extended metadata reaches Pages.
+    files = {}
+    directories = set()
+    with tempfile.NamedTemporaryFile(dir=output.parent) as temp:
+        with decoded(archive) as stream, tarfile.open(fileobj=stream, mode='r|*', bufsize=65536) as source, \
+                tarfile.open(fileobj=temp, mode='w', format=tarfile.GNU_FORMAT) as pages:
+            for member in source:
+                checked_member(member)
+                path = Path(member.name)
+                if path in files or path in directories or not member.name or '\\' in member.name:
+                    raise ValueError(f'Invalid or duplicate site path: {path}')
+                entry = tarfile.TarInfo('.' if path == Path('.') else './' + path.as_posix())
+                if member.isdir():
+                    directories.add(path)
+                    entry.type, entry.mode = tarfile.DIRTYPE, 0o755
+                    pages.addfile(entry)
+                    continue
+                entry.size = member.size
+                with source.extractfile(member) as data:
+                    reader = HashingReader(data)
+                    pages.addfile(entry, reader)
+                    files[path] = reader.digest.hexdigest()
+        if Path('.') in files or any(parent in files for path in files.keys() | directories for parent in path.parents):
+            raise ValueError('Conflicting paths in checked archive')
+        # Same component ordering as sorted(Path.rglob(...)) in site_digest.
+        rows = [[path.as_posix(), files[path]] for path in sorted(files)]
+        if Path('index.html') not in files or rows_digest(rows) != expected:
+            raise ValueError('Checked site files changed; refusing deployment')
+        temp.flush()
+        os.link(temp.name, output)
 
 
 def api(path):
@@ -139,6 +197,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--archive', type=Path)
     parser.add_argument('--artifact-dir', type=Path)
+    parser.add_argument('--pages-tar', type=Path)
     args = parser.parse_args()
     if args.artifact_dir:
         candidates = [args.artifact_dir / name for name in ('site-dist.tar.zst', 'site-dist.tar.gz')]
@@ -160,6 +219,12 @@ def main():
     elif args.command == 'verify':
         if tree != os.environ['EXPECTED_TREE']:
             raise SystemExit('Checked site source tree changed; refusing deployment')
+        if args.pages_tar:
+            if not args.archive:
+                parser.error('--pages-tar requires a checked archive')
+            package_pages(args.archive, args.pages_tar, os.environ['EXPECTED_DIGEST'])
+            print('Verified and packaged checked site for the exact merged source tree')
+            return
         if args.archive:
             start = time.perf_counter()
             unpack(args.archive, args.dist)
