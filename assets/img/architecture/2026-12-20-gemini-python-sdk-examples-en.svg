@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="306" viewBox="0 0 360 306" role="img" aria-labelledby="title" xml:lang="en">
+  <title id="title">Classifying Gemini Python calls</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#42647a"/>
+    </marker>
+  </defs>
+  <rect width="360" height="306" rx="16" fill="#f1f6f9"/>
+  <g fill="#fff" stroke="#8ca4b3">
+    <rect x="40" y="16" width="280" height="38" rx="8"/>
+    <rect x="40" y="78" width="280" height="42" rx="8"/>
+    <rect x="40" y="144" width="280" height="38" rx="8"/>
+    <rect x="14" y="237" width="219" height="52" rx="8"/>
+    <rect x="246" y="237" width="100" height="52" rx="8"/>
+  </g>
+  <g fill="none" stroke="#42647a" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M180 54v22"/>
+    <path d="M180 120v22"/>
+    <path d="M124 182v53"/>
+    <path d="M296 182v53"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172f3f" font-size="15">
+    <text x="180" y="40">Python source</text>
+    <text x="180" y="104">Match import, constructor, and call</text>
+    <text x="180" y="169">Matching categories</text>
+    <text x="124" y="213" font-size="12" stroke="#f1f6f9" stroke-width="8" paint-order="stroke">One</text>
+    <text x="296" y="213" font-size="12" stroke="#f1f6f9" stroke-width="8" paint-order="stroke">Zero or several</text>
+    <text x="124" y="259">Matching category</text>
+    <text x="124" y="277" font-size="12">legacy / models / interactions</text>
+    <text x="296" y="269">unknown</text>
+  </g>
+</svg>
