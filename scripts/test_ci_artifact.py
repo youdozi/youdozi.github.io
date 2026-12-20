@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from ci_artifact import find, read_proof
+from ci_artifact import find, read_proof, package_pages
 from ci_artifact import eligible_pr, valid_evidence, site_digest, unpack
 
 
@@ -105,6 +105,18 @@ class ArtifactTest(unittest.TestCase):
             unpack(archive, root / 'restored')
             self.assertEqual(site_digest(original), site_digest(root / 'restored'))
 
+            pages = root / 'artifact.tar'
+            package_pages(archive, pages, site_digest(original))
+            unpack(pages, root / 'published')
+            self.assertEqual(site_digest(original), site_digest(root / 'published'))
+            pages.unlink()
+            with tarfile.open(archive, 'w') as site:
+                site.add(original, arcname='.')
+                site.add(original / 'index.html', arcname='index.html')
+            with self.assertRaisesRegex(ValueError, 'duplicate'):
+                package_pages(archive, pages, site_digest(original))
+            self.assertFalse(pages.exists())
+
             unsafe = [tarfile.TarInfo('../outside'), tarfile.TarInfo('/absolute'), tarfile.TarInfo('.github/workflow')]
             for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE):
                 link = tarfile.TarInfo('index.html')
@@ -116,6 +128,9 @@ class ArtifactTest(unittest.TestCase):
                         site.addfile(member, BytesIO())
                     with self.assertRaises(ValueError):
                         unpack(archive, root / f'rejected-{number}')
+                    with self.assertRaisesRegex(ValueError, 'Unexpected path|only files'):
+                        package_pages(archive, pages, site_digest(original))
+                    self.assertFalse(pages.exists())
             self.assertFalse((root / 'outside').exists())
 
     @unittest.skipUnless(shutil.which('zstd'), 'requires zstd on PATH')
@@ -138,9 +153,10 @@ class ArtifactTest(unittest.TestCase):
                     site.add(original, arcname='.')
                 subprocess.run(['zstd', '-qf', '--long=27', str(raw_tar), '-o', str(archive)], check=True)
 
-            def verify(label, expected_tree=tree):
+            def verify(label, expected_tree=tree, pages=False):
                 return subprocess.run(
-                    [sys.executable, '-B', script, 'verify', '--artifact-dir', root, '--dist', root / label],
+                    [sys.executable, '-B', script, 'verify', '--artifact-dir', root, '--dist', root / label]
+                    + (['--pages-tar', root / 'artifact.tar'] if pages else []),
                     env={**os.environ, 'EXPECTED_TREE': expected_tree, 'EXPECTED_DIGEST': expected},
                     capture_output=True,
                 )
@@ -151,11 +167,24 @@ class ArtifactTest(unittest.TestCase):
             self.assertEqual(valid.returncode, 0, valid.stderr)
             self.assertEqual((root / 'valid' / image.name).read_bytes(), image.read_bytes())
             self.assertIn(b'source tree changed', verify('other-tree', 'wrong').stderr)
+            output = root / 'artifact.tar'
+            self.assertNotEqual(verify('other', 'wrong', True).returncode, 0)
+            self.assertFalse(output.exists())
+            packaged = verify('unused', pages=True)
+            self.assertEqual(packaged.returncode, 0, packaged.stderr)
+            self.assertFalse((root / 'unused').exists())
+            unpack(output, root / 'pages')
+            self.assertEqual(site_digest(root / 'pages'), expected)
+            output.unlink()
             archive.write_bytes(archive.read_bytes()[:-1])
+            self.assertNotEqual(verify('broken', pages=True).returncode, 0)
+            self.assertFalse(output.exists())
             self.assertNotEqual(verify('truncated').returncode, 0)
             image.write_bytes(b'\x89PNG\x01')
             pack()
             self.assertIn(b'site files changed', verify('changed').stderr)
+            self.assertIn(b'site files changed', verify('tampered', pages=True).stderr)
+            self.assertFalse(output.exists())
             image.unlink()
             pack()
             self.assertIn(b'site files changed', verify('missing-file').stderr)

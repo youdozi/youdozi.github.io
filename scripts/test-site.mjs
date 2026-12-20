@@ -832,8 +832,17 @@ test('Pages packages the verified site and fails if the site is missing', async 
     assert.equal(step['continue-on-error'], undefined);
   }
   assert.equal(steps[verify].if, "steps.find.outputs.reuse == 'true'");
-  assert.equal(steps[pack].if, 'inputs.pages_artifact');
-  assert.equal(steps[upload].if, steps[pack].if);
+  assert.ok(steps[verify].run.includes('--pages-tar "$RUNNER_TEMP/artifact.tar"'));
+  assert.equal(steps[pack].if, "inputs.pages_artifact && steps.find.outputs.reuse != 'true'");
+  assert.equal(steps[upload].if, 'inputs.pages_artifact');
+  const push = "inputs.pages_artifact && github.event_name == 'push'";
+  assert.equal(steps[0].with['sparse-checkout'], "${{ " + push + " && '/scripts/ci_artifact.py' || '' }}");
+  assert.equal(steps[0].with['sparse-checkout-cone-mode'], false);
+  assert.equal(steps.find(s => s.id === 'find').if, push);
+  const restore = steps.findIndex(s => s.run === 'git sparse-checkout disable');
+  assert.ok(verify < restore && restore < steps.findIndex(s => s.uses?.startsWith('actions/setup-node')));
+  assert.equal(steps[restore].if, push + " && steps.find.outputs.reuse != 'true'");
+  assert.equal(steps[restore]['continue-on-error'], undefined);
   assert.deepEqual(steps[upload].with, {
     name: 'github-pages',
     path: '${{ runner.temp }}/artifact.tar',
