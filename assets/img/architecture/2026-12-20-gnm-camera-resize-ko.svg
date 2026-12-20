@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="474" viewBox="0 0 660 474">
+<rect width="660" height="474" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="28" fill="#fff">
+<text x="330" y="52">원본의 주점 비교</text>
+<text x="170" y="114" fill="#6de8ca">WH (800, 600)</text><text x="490" y="114" fill="#ffc290">HW (600, 800)</text>
+<text x="330" y="169">f = 866.03 px</text>
+<text x="170" y="218">(400, 300)</text><text x="490" y="218">(300, 400)</text>
+<path d="M170 236v35m320 -35v35" stroke="#abc" stroke-width="3"/>
+<rect x="26" y="269" width="608" height="62" rx="14" fill="#244562"/>
+<text x="330" y="310">시작점 (200, 100)을 빼고 ½로 축소</text>
+<text x="330" y="382">잘라낸 화면의 주점</text>
+<text x="170" y="438" fill="#6de8ca">(100, 100)</text><text x="490" y="438" fill="#ffc290">(50, 150)</text></g></svg>
