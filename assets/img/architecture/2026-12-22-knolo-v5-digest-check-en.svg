@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="492" viewBox="0 0 700 492">
+<rect width="700" height="492" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="52" font-size="26" font-weight="700">Knolo V5 Container Verification (1,848B)</text>
+<g fill="#254968">
+<rect x="28" y="78" width="144" height="74" rx="14"/>
+<rect x="188" y="78" width="236" height="74" rx="14"/>
+<rect x="440" y="78" width="232" height="74" rx="14"/>
+</g>
+<text x="100" y="110" font-size="20">Header 16B</text>
+<text x="100" y="136" font-size="16" fill="#bec9dc">KNLOV5\0\0</text>
+<text x="306" y="110" font-size="20">Superblocks A / B</text>
+<text x="306" y="136" font-size="16" fill="#85f6df">sb[0] gen=1 active · sb[1] 0</text>
+<text x="556" y="110" font-size="20">3 Segments</text>
+<text x="556" y="136" font-size="16" fill="#bec9dc">kind 1 · 2 · 3 (off 971)</text>
+<text x="350" y="204" font-size="22">SHA-256 with domain prefix + NUL (\0)</text>
+<text x="350" y="246" font-size="24" font-family="monospace"><tspan fill="#85f6df" font-weight="700">"knolo:&lt;domain&gt;:v1\0"</tspan><tspan fill="#bec9dc"> + payload</tspan></text>
+<text x="350" y="282" font-size="18" fill="#ffb4a2">Plain sha256(payload) → mismatches every check (False)</text>
+<path d="M56 312H644" stroke="#587589" stroke-width="2"/>
+<text x="350" y="354" font-size="22">Same 829B commit payload checked under two domains</text>
+<g fill="#1c3954">
+<rect x="36" y="376" width="302" height="84" rx="14"/>
+<rect x="362" y="376" width="302" height="84" rx="14"/>
+</g>
+<text x="187" y="410" font-size="18" font-family="monospace" fill="#85f6df">knolo:segment:v1\0</text>
+<text x="187" y="440" font-size="17">Matches segment header digest</text>
+<text x="513" y="410" font-size="18" font-family="monospace" fill="#85f6df">knolo:commit:v1\0</text>
+<text x="513" y="440" font-size="17">Matches sb[0] commitDigest</text>
+</g>
+</svg>
