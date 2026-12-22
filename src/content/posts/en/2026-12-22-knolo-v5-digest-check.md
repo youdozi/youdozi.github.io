@@ -15,7 +15,7 @@
     "verification"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-22T17:10:00+09:00",
+  "publishedAt": "2026-12-22T17:00:00+09:00",
   "reviewedAt": "2026-12-22",
   "reviewStatus": "source-audited",
   "reviewScope": "Verified superblock, segment and commit digests plus five failure cases on Knolo’s 1,848-byte V5 fixture with Python 3.13.0.",

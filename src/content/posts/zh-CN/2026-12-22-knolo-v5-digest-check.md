@@ -15,7 +15,7 @@
     "verification"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-22T17:10:00+09:00",
+  "publishedAt": "2026-12-22T17:00:00+09:00",
   "reviewedAt": "2026-12-22",
   "reviewStatus": "source-audited",
   "reviewScope": "在 Python 3.13.0 中核对 Knolo V5 公开样本（1,848 字节）的超级块、段、提交摘要及 5 项失败边界。",

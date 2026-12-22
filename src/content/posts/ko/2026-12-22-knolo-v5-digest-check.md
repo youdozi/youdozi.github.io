@@ -15,7 +15,7 @@
     "verification"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-22T17:10:00+09:00",
+  "publishedAt": "2026-12-22T17:00:00+09:00",
   "reviewedAt": "2026-12-22",
   "reviewStatus": "source-audited",
   "reviewScope": "Python 3.13.0으로 Knolo V5 공개 픽스처(1,848바이트)의 슈퍼블록·세그먼트·커밋 다이제스트와 5가지 실패 경계를 확인했습니다.",
