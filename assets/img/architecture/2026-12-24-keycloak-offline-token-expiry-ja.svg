@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="790" viewBox="0 0 700 790">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="790" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="24" font-weight="700">offline token の更新要求をサーバーが処理する順序</text>
+<rect x="30" y="80" width="360" height="60" rx="14" fill="#254968"/>
+<text x="210" y="116" font-size="19" font-weight="700">refresh_token リクエスト</text>
+<path d="M210 140V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="190" width="360" height="110" rx="14" fill="#1c3954"/>
+<text x="210" y="226" font-size="19" font-weight="700">トークンに exp があり、</text>
+<text x="210" y="251" font-size="19" font-weight="700">その時刻を過ぎているか</text>
+<text x="210" y="276" font-size="15" fill="#dbe4f2">26.7.5 の既定値では exp がなく通過</text>
+<path d="M390 245H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="235" font-size="16" fill="#85f6df">はい</text>
+<rect x="460" y="190" width="210" height="110" rx="14" fill="#7a2f3b"/>
+<text x="565" y="238.5" font-size="19" font-weight="700">invalid_grant</text>
+<text x="565" y="263.5" font-size="15" fill="#dbe4f2">Token is not active</text>
+<path d="M210 300V346" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="330" font-size="16" fill="#85f6df">いいえ</text>
+<rect x="30" y="350" width="360" height="110" rx="14" fill="#1c3954"/>
+<text x="210" y="386" font-size="19" font-weight="700">セッションが残っていて</text>
+<text x="210" y="411" font-size="19" font-weight="700">アイドル制限内か</text>
+<text x="210" y="436" font-size="15" fill="#dbe4f2">最後の更新 + Offline Session Idle</text>
+<path d="M390 405H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="395" font-size="16" fill="#85f6df">いいえ</text>
+<rect x="460" y="350" width="210" height="110" rx="14" fill="#7a2f3b"/>
+<text x="565" y="386" font-size="19" font-weight="700">invalid_grant</text>
+<text x="565" y="411" font-size="15" fill="#dbe4f2">Offline user session</text>
+<text x="565" y="436" font-size="15" fill="#dbe4f2">not found</text>
+<path d="M210 460V506" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="490" font-size="16" fill="#85f6df">はい</text>
+<rect x="30" y="510" width="360" height="84" rx="14" fill="#1f6b5a"/>
+<text x="210" y="545.5" font-size="19" font-weight="700">新しいトークンを発行</text>
+<text x="210" y="570.5" font-size="15" fill="#dbe4f2">セッションのアイドル時間を数え直す</text>
+<path d="M185 594V640" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M210 594V617H515V640" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="644" width="310" height="100" rx="14" fill="#6b5a1f"/>
+<text x="185" y="675" font-size="19" font-weight="700">26.7.5 の応答</text>
+<text x="185" y="700" font-size="15" fill="#dbe4f2">refresh_expires_in: 0</text>
+<text x="185" y="725" font-size="15" fill="#dbe4f2">exp なし</text>
+<rect x="360" y="644" width="310" height="100" rx="14" fill="#254968"/>
+<text x="515" y="675" font-size="19" font-weight="700">26.8.4 の応答</text>
+<text x="515" y="700" font-size="15" fill="#dbe4f2">refresh_expires_in: 30</text>
+<text x="515" y="725" font-size="15" fill="#dbe4f2">exp = 発行時刻 + 30 秒</text>
+<text x="350" y="770" font-size="15" fill="#dbe4f2">Offline Session Idle 30 秒、Max Limited オフの場合</text>
+</g>
+</svg>
