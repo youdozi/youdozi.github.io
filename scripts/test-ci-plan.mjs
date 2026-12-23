@@ -468,3 +468,104 @@ test('new ordinary posts, static diagrams and screenshots use Git additions and 
     rmSync(fixture, {recursive: true, force: true});
   }
 });
+
+// Plans one new four-language article whose code blocks are given per language.
+function planEditions(blocksFor) {
+  const original = process.cwd();
+  const fixture = mkdtempSync(join(tmpdir(), 'ci-edition-blocks-'));
+  const git = (...args) => execFileSync('git', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
+  const write = (path, content) => {
+    mkdirSync(dirname(path), {recursive: true});
+    writeFileSync(path, content);
+  };
+  const commit = () => {
+    git('add', '-A');
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false',
+      '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'Test fixture');
+    return git('rev-parse', 'HEAD');
+  };
+  const key = '2026-12-23-translated-blocks';
+  try {
+    process.chdir(fixture);
+    git('init', '-q');
+    write('content/ci/site-only-files.json', '[]');
+    const base = commit();
+    for (const lang of ['ko', 'en', 'ja', 'zh-CN']) {
+      const image = `assets/img/architecture/${key}-${lang}.svg`;
+      write(image, `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${lang}" viewBox="0 0 32 24"><title>Flow</title></svg>`);
+      write(`src/content/posts/${lang}/${key}.md`, `---
+kind: post
+language: ${lang}
+translationKey: ${key}
+routeSlug: ${key}
+reviewStatus: source-audited
+reviewedAt: "2026-12-23"
+reviewScope: Local references
+reviewSources: [https://example.invalid]
+---
+
+![Flow](/${image})
+
+${blocksFor(lang).map(([tag, code]) => `\`\`\`${tag}\n${code}\n\`\`\``).join('\n\n')}
+`);
+    }
+    commit();
+    return planChanges(changesSince(base), checks);
+  } finally {
+    process.chdir(original);
+    rmSync(fixture, {recursive: true, force: true});
+  }
+}
+const command = ['sh', 'npm run dev'];
+const guidance = {
+  ko: '- `npm run dev`가 실패하면 `--force`를 붙이지 않는다.',
+  en: '- Do not add `--force` when `npm run dev` fails.',
+  ja: '- `npm run dev` が失敗しても `--force` を付けない。',
+  'zh-CN': '- `npm run dev` 失败时不要加 `--force`。',
+};
+const only = (lang, changed, usual) => current => current === lang ? changed : usual(current);
+const expectFull = (blocksFor, reason) => {
+  const result = planEditions(blocksFor);
+  assert.equal(result.full, true, JSON.stringify(result));
+  assert.equal(result.steps.filter(id => id.startsWith('example_')).length, checks.length);
+  assert.match(result.reason, reason);
+};
+const differentExamples = /^Different examples across editions/;
+const differentLayout = /^Different code block layout across editions/;
+
+test('translated md and markdown prose does not select the complete suite', () => {
+  for (const tag of ['md', 'markdown']) {
+    const result = planEditions(lang => [command, [tag, guidance[lang]], ['text', `output ${lang}`]]);
+    assert.equal(result.full, false, result.reason);
+    assert.deepEqual(result.steps, []);
+    assert.deepEqual(result.staticExamples, ['2026-12-23-translated-blocks']);
+  }
+});
+
+test('commands, front matter and HTML inside md blocks must match across editions', () => {
+  const usual = lang => [command, ['md', guidance[lang]]];
+  expectFull(only('ja', [command, ['md', guidance.ja.replace('--force', '--forced')]], usual), differentExamples);
+  expectFull(lang => [command, ['md', `---\ndescription: ${lang}\n---\n`]], differentExamples);
+  expectFull(lang => [command, ['md', `<p>${lang}</p>`]], differentExamples);
+  expectFull(lang => [command, ['md', `Run:\n\n    npm run ${lang}`]], differentExamples);
+});
+
+test('different runnable, configuration or unknown blocks still select the complete suite', () => {
+  for (const tag of ['sh', 'bash', 'java', 'python', 'json', 'yaml', 'toml', 'diff', 'mdx', 'MD', 'txt', 'unknown']) {
+    expectFull(only('en', [[tag, 'value 2']], () => [[tag, 'value 1']]), differentExamples);
+  }
+});
+
+test('blocks without a language tag still select the complete suite', () => {
+  expectFull(lang => [command, ['', guidance[lang]]], /^(?:No registered runtime|Unverified localized edition)/);
+});
+
+test('missing, reordered or retagged display blocks still select the complete suite', () => {
+  for (const tag of ['md', 'text']) {
+    const usual = lang => [command, [tag, guidance[lang]]];
+    expectFull(only('ja', [command], usual), differentLayout);
+    expectFull(only('ja', [command, [tag, guidance.ja], [tag, guidance.ja]], usual), differentLayout);
+    expectFull(only('ja', [[tag, guidance.ja], command], usual), differentLayout);
+    expectFull(only('ja', [command, [tag === 'md' ? 'text' : 'md', guidance.ja]], usual), differentLayout);
+  }
+});

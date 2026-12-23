@@ -51,16 +51,34 @@ export function inventory() {
   return checks;
 }
 
+// Prose inside md/markdown blocks may be translated. Commands, identifiers and
+// raw HTML in it must still match, so only the wording can differ by edition.
+// Front matter is configuration, and every other tag stays an exact comparison.
+function comparableSnippet(tag, code) {
+  const text = code.replaceAll('\r\n', '\n');
+  if (!['md', 'markdown'].includes(tag) || /^\s*(?:---|\+\+\+)/.test(text)) return [tag, text];
+  const literals = [];
+  const visit = node => {
+    if (['inlineCode', 'code', 'html'].includes(node.type)) literals.push(node.value);
+    node.children?.forEach(visit);
+  };
+  visit(markdownToMdast(text));
+  // Translation may change word order, but not the set of literals.
+  return [tag, literals.sort()];
+}
+
 // Registered examples are selected before this path. Markdown snippets have
 // no runner of their own and must never be treated as CI shell commands.
-function reviewedSnippets(body, language, addedDiagrams, examples, localized) {
+function reviewedSnippets(body, language, addedDiagrams, examples, layout, localized) {
   if (/<(?:pre|code)\b/im.test(body)) return false;
   for (const [, , info, code] of body.matchAll(fences)) {
     const tag = info.trim();
     if (!code.trim() || /^\s*(?:```|~~~)/m.test(code)) return false;
+    layout.push(tag);
+    // Display text is not compared by content, only by its place in the layout.
     if (tag === 'text') continue;
     if (/^[a-z][a-z0-9_+.-]*$/i.test(tag) && !/^(powershell|pwsh)$/i.test(tag)) {
-      examples.push([tag, code.replaceAll('\r\n', '\n')]);
+      examples.push(comparableSnippet(tag, code));
       continue;
     }
     // A display-only Windows socket lookup has no repository example to execute.
@@ -80,7 +98,7 @@ function reviewedSnippets(body, language, addedDiagrams, examples, localized) {
   })) return prose;
 }
 
-function auditedProse(file, key, language, addedDiagrams, examples, localized) {
+function auditedProse(file, key, language, addedDiagrams, examples, layout, localized) {
   if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(key)) return false;
   try {
     const source = readFileSync(file, 'utf8');
@@ -98,7 +116,7 @@ function auditedProse(file, key, language, addedDiagrams, examples, localized) {
         Array.isArray(meta.reviewSources) && meta.reviewSources.length &&
         meta.reviewSources.every(url => typeof url === 'string' && /^https?:\/\/\S+$/.test(url))) {
       if (!hasCode) return body;
-      const prose = reviewedSnippets(body, language, addedDiagrams, examples, localized);
+      const prose = reviewedSnippets(body, language, addedDiagrams, examples, layout, localized);
       if (examples.some(([tag]) => tag !== 'powershell') && meta.routeSlug !== key) return false;
       return prose;
     }
@@ -233,6 +251,7 @@ export function plan(changes, checks = inventory()) {
   const newScreenshots = [];
   const reviewFiles = [];
   const snippets = new Map();
+  const layouts = new Map();
   const localizedAdditions = new Set();
   for (const {file, status} of changes) {
     const article = file.match(articlePath);
@@ -262,8 +281,9 @@ export function plan(changes, checks = inventory()) {
       const dailyDigest = /^src\/content\/posts\/(?:ko|en)\/digest-\d{4}-\d{2}-\d{2}\.md$/.test(file);
       const localizedEdition = article && translationLanguages.includes(article[1]);
       const examples = [];
+      const layout = [];
       const prose = article && !matches.length && auditedProse(file, key, article[1],
-        status === 'A' ? addedDiagrams : undefined, examples, localizedAdditions.has(key));
+        status === 'A' ? addedDiagrams : undefined, examples, layout, localizedAdditions.has(key));
       if (localizedEdition && !matches.length && (status !== 'A' || !prose)) {
         return full(`Unverified localized edition: ${file}`);
       }
@@ -273,6 +293,12 @@ export function plan(changes, checks = inventory()) {
       if (status === 'A' && prose) {
         newArticles.set(file, prose);
         if (localizedEdition) localizedTopics.add(key);
+        // A bilingual post with only display blocks has no example to align.
+        if (localizedAdditions.has(key) || examples.length) {
+          const order = layout.join('\n');
+          if (layouts.has(key) && layouts.get(key) !== order) return full(`Different code block layout across editions: ${key}`);
+          layouts.set(key, order);
+        }
         const signature = examples.length ? JSON.stringify(examples) : null;
         if (snippets.has(key) && snippets.get(key) !== signature) return full(`Different examples across editions: ${key}`);
         snippets.set(key, signature);
