@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="914" viewBox="0 0 700 914">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="914" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">失敗したメッセージが DLQ に届くまで</text>
+<rect x="30" y="80" width="360" height="60" rx="14" fill="#254968"/>
+<text x="210" y="116" font-size="19" font-weight="700">REJECT、または配信回数が上限に到達</text>
+<rect x="30" y="190" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="233.5" font-size="19" font-weight="700">share.version ≥ 2 で、グループに</text>
+<text x="210" y="258.5" font-size="19" font-weight="700">DLQ トピック名がある？</text>
+<rect x="460" y="190" width="190" height="100" rx="14" fill="#6b5a1f"/>
+<text x="555" y="233.5" font-size="19" font-weight="700">DLQ は 0 件</text>
+<text x="555" y="258.5" font-size="16" fill="#dbe4f2">ERROR ログなし</text>
+<path d="M390 240H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="230" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M210 140V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="340" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="383.5" font-size="19" font-weight="700">DLQ トピックの設定は正しい？</text>
+<text x="210" y="408.5" font-size="16" fill="#dbe4f2">接頭辞・存在・group.enable</text>
+<rect x="460" y="340" width="190" height="100" rx="14" fill="#7a2f3b"/>
+<text x="555" y="371" font-size="19" font-weight="700">DLQ は 0 件</text>
+<text x="555" y="396" font-size="16" fill="#dbe4f2">ERROR ログあり</text>
+<text x="555" y="421" font-size="16" fill="#dbe4f2">失敗メトリクスなし</text>
+<path d="M390 390H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="380" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M210 290V336" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="320" font-size="16" fill="#85f6df">はい</text>
+<rect x="30" y="490" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="533.5" font-size="19" font-weight="700">DLQ トピックに書き込む</text>
+<text x="210" y="558.5" font-size="16" fill="#dbe4f2">成功した？</text>
+<rect x="460" y="490" width="190" height="100" rx="14" fill="#7a2f3b"/>
+<text x="555" y="521" font-size="19" font-weight="700">DLQ は 0 件</text>
+<text x="555" y="546" font-size="16" fill="#dbe4f2">ERROR ログあり</text>
+<text x="555" y="571" font-size="16" fill="#dbe4f2">失敗メトリクスが増加</text>
+<path d="M390 540H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="530" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M210 440V486" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="470" font-size="16" fill="#85f6df">はい</text>
+<rect x="30" y="640" width="360" height="84" rx="14" fill="#1f6b5a"/>
+<text x="210" y="675.5" font-size="19" font-weight="700">DLQ にレコード 1 件</text>
+<text x="210" y="700.5" font-size="16" fill="#dbe4f2">既定はヘッダーのみ、キーと値は null</text>
+<path d="M210 590V636" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="620" font-size="16" fill="#85f6df">はい</text>
+<path d="M210 724V770" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M650 240H676V540M650 390H676M650 540H676V745H555" stroke="#85f6df" stroke-width="3" fill="none"/>
+<path d="M555 745V770" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="774" width="640" height="110" rx="14" fill="#254968"/>
+<text x="350" y="810" font-size="19" font-weight="700">すべて ARCHIVED</text>
+<text x="350" y="835" font-size="16" fill="#dbe4f2">同じグループには再配信されない</text>
+<text x="350" y="860" font-size="16" fill="#dbe4f2">元のメッセージは保持期間中トピックに残る</text>
+</g>
+</svg>

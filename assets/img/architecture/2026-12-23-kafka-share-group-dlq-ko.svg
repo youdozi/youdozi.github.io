@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="914" viewBox="0 0 700 914">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="914" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">실패한 메시지가 DLQ로 가는 길</text>
+<rect x="30" y="80" width="360" height="60" rx="14" fill="#254968"/>
+<text x="210" y="116" font-size="19" font-weight="700">REJECT 또는 전달 횟수 한도 도달</text>
+<rect x="30" y="190" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="233.5" font-size="19" font-weight="700">share.version ≥ 2이고</text>
+<text x="210" y="258.5" font-size="19" font-weight="700">그룹에 DLQ 토픽 이름이 있나?</text>
+<rect x="460" y="190" width="190" height="100" rx="14" fill="#6b5a1f"/>
+<text x="555" y="233.5" font-size="19" font-weight="700">DLQ 0건</text>
+<text x="555" y="258.5" font-size="16" fill="#dbe4f2">ERROR 로그 없음</text>
+<path d="M390 240H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="230" font-size="16" fill="#85f6df">아니요</text>
+<path d="M210 140V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="340" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="383.5" font-size="19" font-weight="700">DLQ 토픽 설정이 올바른가?</text>
+<text x="210" y="408.5" font-size="16" fill="#dbe4f2">접두사 · 존재 여부 · group.enable</text>
+<rect x="460" y="340" width="190" height="100" rx="14" fill="#7a2f3b"/>
+<text x="555" y="371" font-size="19" font-weight="700">DLQ 0건</text>
+<text x="555" y="396" font-size="16" fill="#dbe4f2">ERROR 로그 있음</text>
+<text x="555" y="421" font-size="16" fill="#dbe4f2">실패 지표 없음</text>
+<path d="M390 390H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="380" font-size="16" fill="#85f6df">아니요</text>
+<path d="M210 290V336" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="320" font-size="16" fill="#85f6df">예</text>
+<rect x="30" y="490" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="533.5" font-size="19" font-weight="700">DLQ 토픽에 쓰기</text>
+<text x="210" y="558.5" font-size="16" fill="#dbe4f2">성공했나?</text>
+<rect x="460" y="490" width="190" height="100" rx="14" fill="#7a2f3b"/>
+<text x="555" y="521" font-size="19" font-weight="700">DLQ 0건</text>
+<text x="555" y="546" font-size="16" fill="#dbe4f2">ERROR 로그 있음</text>
+<text x="555" y="571" font-size="16" fill="#dbe4f2">실패 지표 증가</text>
+<path d="M390 540H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="530" font-size="16" fill="#85f6df">아니요</text>
+<path d="M210 440V486" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="470" font-size="16" fill="#85f6df">예</text>
+<rect x="30" y="640" width="360" height="84" rx="14" fill="#1f6b5a"/>
+<text x="210" y="675.5" font-size="19" font-weight="700">DLQ에 레코드 1건</text>
+<text x="210" y="700.5" font-size="16" fill="#dbe4f2">기본값은 헤더만, 키·값은 null</text>
+<path d="M210 590V636" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="620" font-size="16" fill="#85f6df">예</text>
+<path d="M210 724V770" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M650 240H676V540M650 390H676M650 540H676V745H555" stroke="#85f6df" stroke-width="3" fill="none"/>
+<path d="M555 745V770" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="774" width="640" height="110" rx="14" fill="#254968"/>
+<text x="350" y="810" font-size="19" font-weight="700">모두 ARCHIVED</text>
+<text x="350" y="835" font-size="16" fill="#dbe4f2">같은 그룹에 다시 전달되지 않음</text>
+<text x="350" y="860" font-size="16" fill="#dbe4f2">원본은 보존 기간 동안 토픽에 남음</text>
+</g>
+</svg>

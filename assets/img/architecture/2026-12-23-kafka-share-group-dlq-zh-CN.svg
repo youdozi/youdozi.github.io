@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="914" viewBox="0 0 700 914">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="914" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">失败消息进入 DLQ 的路径</text>
+<rect x="30" y="80" width="360" height="60" rx="14" fill="#254968"/>
+<text x="210" y="116" font-size="19" font-weight="700">REJECT，或投递次数达到上限</text>
+<rect x="30" y="190" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="233.5" font-size="19" font-weight="700">share.version ≥ 2，且</text>
+<text x="210" y="258.5" font-size="19" font-weight="700">组设置了 DLQ 主题名？</text>
+<rect x="460" y="190" width="190" height="100" rx="14" fill="#6b5a1f"/>
+<text x="555" y="233.5" font-size="19" font-weight="700">DLQ 0 条</text>
+<text x="555" y="258.5" font-size="16" fill="#dbe4f2">没有 ERROR 日志</text>
+<path d="M390 240H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="230" font-size="16" fill="#85f6df">否</text>
+<path d="M210 140V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="340" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="383.5" font-size="19" font-weight="700">DLQ 主题配置正确？</text>
+<text x="210" y="408.5" font-size="16" fill="#dbe4f2">前缀 · 是否存在 · group.enable</text>
+<rect x="460" y="340" width="190" height="100" rx="14" fill="#7a2f3b"/>
+<text x="555" y="371" font-size="19" font-weight="700">DLQ 0 条</text>
+<text x="555" y="396" font-size="16" fill="#dbe4f2">有 ERROR 日志</text>
+<text x="555" y="421" font-size="16" fill="#dbe4f2">没有失败指标</text>
+<path d="M390 390H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="380" font-size="16" fill="#85f6df">否</text>
+<path d="M210 290V336" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="320" font-size="16" fill="#85f6df">是</text>
+<rect x="30" y="490" width="360" height="100" rx="14" fill="#1c3954"/>
+<text x="210" y="533.5" font-size="19" font-weight="700">写入 DLQ 主题</text>
+<text x="210" y="558.5" font-size="16" fill="#dbe4f2">成功了吗？</text>
+<rect x="460" y="490" width="190" height="100" rx="14" fill="#7a2f3b"/>
+<text x="555" y="521" font-size="19" font-weight="700">DLQ 0 条</text>
+<text x="555" y="546" font-size="16" fill="#dbe4f2">有 ERROR 日志</text>
+<text x="555" y="571" font-size="16" fill="#dbe4f2">失败指标增加</text>
+<path d="M390 540H456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="423" y="530" font-size="16" fill="#85f6df">否</text>
+<path d="M210 440V486" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="470" font-size="16" fill="#85f6df">是</text>
+<rect x="30" y="640" width="360" height="84" rx="14" fill="#1f6b5a"/>
+<text x="210" y="675.5" font-size="19" font-weight="700">DLQ 中有 1 条记录</text>
+<text x="210" y="700.5" font-size="16" fill="#dbe4f2">默认只有头信息，键和值为 null</text>
+<path d="M210 590V636" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="620" font-size="16" fill="#85f6df">是</text>
+<path d="M210 724V770" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M650 240H676V540M650 390H676M650 540H676V745H555" stroke="#85f6df" stroke-width="3" fill="none"/>
+<path d="M555 745V770" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="774" width="640" height="110" rx="14" fill="#254968"/>
+<text x="350" y="810" font-size="19" font-weight="700">最终都是 ARCHIVED</text>
+<text x="350" y="835" font-size="16" fill="#dbe4f2">不再投递给同一组</text>
+<text x="350" y="860" font-size="16" fill="#dbe4f2">原始消息在保留期内仍留在主题中</text>
+</g>
+</svg>
