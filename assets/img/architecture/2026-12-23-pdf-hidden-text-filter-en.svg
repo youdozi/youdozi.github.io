@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="670" viewBox="0 0 700 670">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="670" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">How PDF text reaches the output</text>
+<rect x="30" y="80" width="350" height="80" rx="14" fill="#1c3954"/>
+<text x="205" y="114" font-size="20" font-weight="700">PDF text</text>
+<text x="205" y="141" font-size="16" fill="#dbe4f2">Read position, size, color, layer</text>
+<path d="M205 160V196" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="200" width="350" height="80" rx="14" fill="#254968"/>
+<text x="205" y="234" font-size="20" font-weight="700">Default filters</text>
+<text x="205" y="261" font-size="16" fill="#dbe4f2">Off-page, tiny, or on a hidden layer?</text>
+<rect x="470" y="200" width="205" height="80" rx="14" fill="#7a2f3b"/>
+<text x="572" y="234" font-size="20" font-weight="700">Removed</text>
+<text x="572" y="261" font-size="16" fill="#dbe4f2">On by default</text>
+<path d="M380 240H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="230" font-size="16" fill="#85f6df">Yes</text>
+<path d="M205 280V316" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="305" font-size="16" fill="#85f6df">No</text>
+<rect x="30" y="320" width="350" height="80" rx="14" fill="#1c3954"/>
+<text x="205" y="354" font-size="20" font-weight="700">--filter-hidden-text</text>
+<text x="205" y="381" font-size="16" fill="#dbe4f2">Is it set to on?</text>
+<rect x="470" y="320" width="205" height="80" rx="14" fill="#6b5a1f"/>
+<text x="572" y="354" font-size="20" font-weight="700">Output as is</text>
+<text x="572" y="381" font-size="16" fill="#dbe4f2">White text stays</text>
+<path d="M380 360H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="350" font-size="16" fill="#85f6df">No</text>
+<path d="M205 400V436" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="425" font-size="16" fill="#85f6df">Yes</text>
+<rect x="30" y="440" width="350" height="80" rx="14" fill="#254968"/>
+<text x="205" y="474" font-size="20" font-weight="700">Render page, get contrast</text>
+<text x="205" y="501" font-size="16" fill="#dbe4f2">Is it below 1.2?</text>
+<rect x="470" y="440" width="205" height="80" rx="14" fill="#7a2f3b"/>
+<text x="572" y="474" font-size="20" font-weight="700">Removed</text>
+<text x="572" y="501" font-size="16" fill="#dbe4f2">May hit normal text</text>
+<path d="M380 480H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="470" font-size="16" fill="#85f6df">Yes</text>
+<path d="M205 520V556" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="545" font-size="16" fill="#85f6df">No</text>
+<rect x="30" y="560" width="350" height="80" rx="14" fill="#1f6b5a"/>
+<text x="205" y="594" font-size="20" font-weight="700">Output</text>
+<text x="205" y="621" font-size="16" fill="#dbe4f2">Save remaining text as JSON or text</text>
+</g>
+</svg>
