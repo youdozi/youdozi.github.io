@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="600" viewBox="0 0 700 600">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="600" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" fill="#fff" font-weight="700">After the cancel request</text>
+<text x="185" y="96" font-size="18" fill="#ffd9a0">API operation record</text>
+<text x="515" y="96" font-size="18" fill="#ffd9a0">Actual process</text>
+<rect x="40" y="112" width="290" height="80" rx="14" fill="#1c3954"/>
+<text x="185" y="159" font-size="19" font-weight="700">status: running</text>
+<rect x="370" y="112" width="290" height="80" rx="14" fill="#1c3954"/>
+<text x="515" y="146" font-size="19" font-weight="700">job.sh running</text>
+<text x="515" y="173" font-size="16" fill="#dbe4f2">Child of the shared bash</text>
+<path d="M185 192V258" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M515 192V258" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="258" y="231" font-size="16" fill="#85f6df">DELETE → 200</text>
+<rect x="40" y="262" width="290" height="80" rx="14" fill="#1f6b5a"/>
+<text x="185" y="296" font-size="19" font-weight="700">status: cancelled</text>
+<text x="185" y="323" font-size="16" fill="#dbe4f2">completed_at is set too</text>
+<rect x="370" y="262" width="290" height="80" rx="14" fill="#7a2f3b"/>
+<text x="515" y="296" font-size="19" font-weight="700">job.sh keeps running</text>
+<text x="515" y="323" font-size="16" fill="#dbe4f2">It receives no signal</text>
+<path d="M185 342V388" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M515 342V388" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="392" width="290" height="80" rx="14" fill="#254968"/>
+<text x="185" y="426" font-size="19" font-weight="700">Same job, retried</text>
+<text x="185" y="453" font-size="16" fill="#dbe4f2">Accepted as a new job</text>
+<rect x="370" y="392" width="290" height="80" rx="14" fill="#1c3954"/>
+<text x="515" y="426" font-size="19" font-weight="700">First job: done</text>
+<text x="515" y="453" font-size="16" fill="#dbe4f2">Retry waits in the shell</text>
+<path d="M330 432H366" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M515 472V498" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="370" y="502" width="290" height="76" rx="14" fill="#7a2f3b"/>
+<text x="515" y="534" font-size="19" font-weight="700">Retry: done</text>
+<text x="515" y="561" font-size="16" fill="#dbe4f2">The job completed twice</text>
+</g>
+</svg>

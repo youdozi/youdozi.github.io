@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="690" viewBox="0 0 700 690">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="690" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" fill="#fff" font-weight="700">終了を確認するキャンセル</text>
+<rect x="40" y="80" width="340" height="60" rx="14" fill="#1c3954"/>
+<text x="210" y="117" font-size="19" font-weight="700">タスクのキャンセル</text>
+<rect x="40" y="180" width="340" height="60" rx="14" fill="#1c3954"/>
+<text x="210" y="217" font-size="19" font-weight="700">グループに SIGTERM</text>
+<rect x="40" y="280" width="340" height="70" rx="14" fill="#254968"/>
+<text x="210" y="322" font-size="19" font-weight="700">1 秒以内に全部終了？</text>
+<rect x="40" y="410" width="340" height="60" rx="14" fill="#1c3954"/>
+<text x="210" y="447" font-size="19" font-weight="700">グループに SIGKILL</text>
+<rect x="40" y="510" width="340" height="70" rx="14" fill="#254968"/>
+<text x="210" y="552" font-size="19" font-weight="700">5 秒以内に全部終了？</text>
+<rect x="40" y="606" width="340" height="70" rx="14" fill="#7a2f3b"/>
+<text x="210" y="635" font-size="18" font-weight="700">RuntimeError</text>
+<text x="210" y="662" font-size="16" fill="#dbe4f2">リトライしない</text>
+<rect x="470" y="380" width="200" height="90" rx="14" fill="#1f6b5a"/>
+<text x="570" y="419" font-size="19" font-weight="700">キャンセル完了</text>
+<text x="570" y="446" font-size="16" fill="#dbe4f2">グループ終了を確認済み</text>
+<path d="M210 140V176" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M210 240V276" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M210 350V406" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M210 470V506" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M210 580V602" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M380 315H570V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M380 545H570V474" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="475" y="305" font-size="16" fill="#85f6df">はい</text>
+<text x="475" y="535" font-size="16" fill="#85f6df">はい</text>
+<text x="255" y="384" font-size="16" fill="#85f6df">いいえ</text>
+<text x="255" y="598" font-size="16" fill="#85f6df">いいえ</text>
+</g>
+</svg>
