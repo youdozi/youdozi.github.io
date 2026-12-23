@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="960" viewBox="0 0 700 960">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="960" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">OCR 如何判断评审对象</text>
+<rect x="80" y="76" width="370" height="52" rx="14" fill="#1c3954"/>
+<text x="265" y="109" font-size="20">Git 找到的变更文件</text>
+<rect x="80" y="164" width="370" height="76" rx="14" fill="#254968"/>
+<text x="265" y="197" font-size="20">命中固定目录或 .gitignore？</text>
+<text x="265" y="223" font-size="16" fill="#bec9dc">根目录下的 vendor/、target/ 等</text>
+<rect x="516" y="164" width="168" height="76" rx="14" fill="#7a2f3b"/>
+<text x="600" y="189" font-size="16" font-weight="700">排除</text>
+<text x="600" y="210" font-size="15" fill="#ffd9a0">provider_directory</text>
+<text x="600" y="229" font-size="15" fill="#ffd9a0">gitignore</text>
+<path d="M450 202H512" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="481" y="192" font-size="16" fill="#85f6df">是</text>
+<rect x="80" y="280" width="370" height="76" rx="14" fill="#254968"/>
+<text x="265" y="313" font-size="20">是二进制或机密文件？</text>
+<text x="265" y="339" font-size="16" fill="#bec9dc">.env、.npmrc、id_rsa 等</text>
+<rect x="516" y="280" width="168" height="76" rx="14" fill="#7a2f3b"/>
+<text x="600" y="305" font-size="16" font-weight="700">排除</text>
+<text x="600" y="326" font-size="15" fill="#ffd9a0">binary</text>
+<text x="600" y="345" font-size="15" fill="#ffd9a0">secret_exclude</text>
+<path d="M450 318H512" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="481" y="308" font-size="16" fill="#85f6df">是</text>
+<rect x="80" y="396" width="370" height="76" rx="14" fill="#254968"/>
+<text x="265" y="429" font-size="20">匹配团队的 exclude？</text>
+<text x="265" y="455" font-size="16" fill="#bec9dc">rule.json 或 --exclude</text>
+<rect x="516" y="396" width="168" height="76" rx="14" fill="#7a2f3b"/>
+<text x="600" y="421" font-size="16" font-weight="700">排除</text>
+<text x="600" y="449" font-size="15" fill="#ffd9a0">user_exclude</text>
+<path d="M450 434H512" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="481" y="424" font-size="16" fill="#85f6df">是</text>
+<rect x="80" y="512" width="370" height="76" rx="14" fill="#254968"/>
+<text x="265" y="545" font-size="20">匹配团队的 include？</text>
+<text x="265" y="571" font-size="16" fill="#bec9dc">匹配则跳过下一项检查</text>
+<rect x="80" y="628" width="370" height="76" rx="14" fill="#254968"/>
+<text x="265" y="661" font-size="20">扩展名不支持或属默认排除？</text>
+<text x="265" y="687" font-size="16" fill="#bec9dc">.md、src/test/java、vendor 等</text>
+<rect x="516" y="628" width="168" height="76" rx="14" fill="#7a2f3b"/>
+<text x="600" y="653" font-size="16" font-weight="700">排除</text>
+<text x="600" y="674" font-size="15" fill="#ffd9a0">unsupported_ext</text>
+<text x="600" y="693" font-size="15" fill="#ffd9a0">default_path</text>
+<path d="M450 666H512" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="481" y="656" font-size="16" fill="#85f6df">是</text>
+<rect x="80" y="744" width="370" height="76" rx="14" fill="#254968"/>
+<text x="265" y="789" font-size="20">是已删除的文件？</text>
+<rect x="516" y="744" width="168" height="76" rx="14" fill="#7a2f3b"/>
+<text x="600" y="769" font-size="16" font-weight="700">排除</text>
+<text x="600" y="797" font-size="15" fill="#ffd9a0">deleted</text>
+<path d="M450 782H512" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="481" y="772" font-size="16" fill="#85f6df">是</text>
+<path d="M265 128V160" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M265 240V276" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="300" y="264" font-size="16" fill="#85f6df">否</text>
+<path d="M265 356V392" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="300" y="380" font-size="16" fill="#85f6df">否</text>
+<path d="M265 472V508" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="300" y="496" font-size="16" fill="#85f6df">否</text>
+<path d="M265 588V624" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="300" y="612" font-size="16" fill="#85f6df">否</text>
+<path d="M265 704V740" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="300" y="728" font-size="16" fill="#85f6df">否</text>
+<path d="M265 820V856" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="300" y="844" font-size="16" fill="#85f6df">否</text>
+<path d="M80 550H44V782H76" stroke="#ffd9a0" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#a)"/>
+<text x="60" y="540" font-size="16" fill="#ffd9a0">是</text>
+<rect x="80" y="860" width="370" height="60" rx="14" fill="#1f6b5a"/>
+<text x="265" y="898" font-size="22" font-weight="700">评审对象</text>
+</g>
+</svg>
