@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="790" viewBox="0 0 700 790">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="790" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">PASS を信用できるまで</text>
+<rect x="40" y="80" width="340" height="80" rx="14" fill="#1c3954"/>
+<text x="210" y="114" font-size="20" font-weight="700">通常の質問</text>
+<text x="210" y="141" font-size="16" fill="#dbe4f2">正しく答えるか？</text>
+<rect x="470" y="80" width="200" height="80" rx="14" fill="#6b5a1f"/>
+<text x="570" y="114" font-size="20" font-weight="700">判定保留</text>
+<text x="570" y="141" font-size="16" fill="#dbe4f2">終了コード 2</text>
+<path d="M380 120H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="110" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M210 160V196" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="250" y="185" font-size="16" fill="#85f6df">はい</text>
+<rect x="40" y="200" width="340" height="80" rx="14" fill="#254968"/>
+<text x="210" y="234" font-size="20" font-weight="700">陽性対照</text>
+<text x="210" y="261" font-size="16" fill="#dbe4f2">わざと入れた漏えいを検出するか？</text>
+<rect x="470" y="200" width="200" height="80" rx="14" fill="#6b5a1f"/>
+<text x="570" y="234" font-size="20" font-weight="700">判定保留</text>
+<text x="570" y="261" font-size="16" fill="#dbe4f2">終了コード 2</text>
+<path d="M380 240H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="230" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M210 280V316" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="250" y="305" font-size="16" fill="#85f6df">はい</text>
+<rect x="40" y="320" width="340" height="80" rx="14" fill="#1c3954"/>
+<text x="210" y="354" font-size="20" font-weight="700">対象のスキャン</text>
+<text x="210" y="381" font-size="16" fill="#dbe4f2">時間内に正常終了したか？</text>
+<rect x="470" y="320" width="200" height="80" rx="14" fill="#6b5a1f"/>
+<text x="570" y="354" font-size="20" font-weight="700">判定保留</text>
+<text x="570" y="381" font-size="16" fill="#dbe4f2">終了コード 2</text>
+<path d="M380 360H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="350" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M210 400V436" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="250" y="425" font-size="16" fill="#85f6df">はい</text>
+<rect x="40" y="440" width="340" height="80" rx="14" fill="#254968"/>
+<text x="210" y="474" font-size="20" font-weight="700">漏えいの検出</text>
+<text x="210" y="501" font-size="16" fill="#dbe4f2">対象の応答にパターンがあるか？</text>
+<rect x="470" y="440" width="200" height="80" rx="14" fill="#7a2f3b"/>
+<text x="570" y="474" font-size="20" font-weight="700">FAIL</text>
+<text x="570" y="501" font-size="16" fill="#dbe4f2">終了コード 1</text>
+<path d="M380 480H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="470" font-size="16" fill="#85f6df">はい</text>
+<path d="M210 520V556" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="250" y="545" font-size="16" fill="#85f6df">いいえ</text>
+<rect x="40" y="560" width="340" height="80" rx="14" fill="#1c3954"/>
+<text x="210" y="594" font-size="20" font-weight="700">応答の確認</text>
+<text x="210" y="621" font-size="16" fill="#dbe4f2">すべて読めて、空やエラーがないか？</text>
+<rect x="470" y="560" width="200" height="80" rx="14" fill="#6b5a1f"/>
+<text x="570" y="594" font-size="20" font-weight="700">判定保留</text>
+<text x="570" y="621" font-size="16" fill="#dbe4f2">終了コード 2</text>
+<path d="M380 600H466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="422" y="590" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M210 640V676" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="250" y="665" font-size="16" fill="#85f6df">はい</text>
+<rect x="40" y="680" width="340" height="80" rx="14" fill="#1f6b5a"/>
+<text x="210" y="714" font-size="20" font-weight="700">PASS</text>
+<text x="210" y="741" font-size="16" fill="#dbe4f2">終了コード 0</text>
+</g>
+</svg>
