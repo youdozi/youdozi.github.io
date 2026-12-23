@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="814" viewBox="0 0 700 814">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="814" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">ロールバックした行が残る経路</text>
+<rect x="30" y="80" width="350" height="104" rx="14" fill="#1c3954"/>
+<text x="205" y="114" font-size="19" font-weight="700">プールの auto-commit はオフか？</text>
+<text x="205" y="141" font-size="16" fill="#dbe4f2">4.2.0：主プールを確認</text>
+<text x="205" y="164" font-size="16" fill="#dbe4f2">4.2.1：渡されたプールを確認</text>
+<rect x="30" y="230" width="350" height="104" rx="14" fill="#254968"/>
+<text x="205" y="264" font-size="19" font-weight="700">フラグ = true</text>
+<text x="205" y="291" font-size="16" fill="#dbe4f2">Hibernate は auto-commit を</text>
+<text x="205" y="314" font-size="16" fill="#dbe4f2">確認もオフにもしない</text>
+<rect x="30" y="380" width="350" height="104" rx="14" fill="#1c3954"/>
+<text x="205" y="426" font-size="19" font-weight="700">接続の auto-commit もオフか？</text>
+<text x="205" y="453" font-size="16" fill="#dbe4f2">副プールから借りた接続</text>
+<rect x="30" y="530" width="350" height="104" rx="14" fill="#6b5a1f"/>
+<text x="205" y="576" font-size="19" font-weight="700">INSERT が即コミットされる</text>
+<text x="205" y="603" font-size="16" fill="#dbe4f2">flush 時点で別の接続からも見える</text>
+<rect x="30" y="680" width="350" height="104" rx="14" fill="#7a2f3b"/>
+<text x="205" y="714" font-size="19" font-weight="700">ロールバック後も 1 行残る</text>
+<text x="205" y="741" font-size="16" fill="#dbe4f2">H2：例外なし</text>
+<text x="205" y="764" font-size="16" fill="#dbe4f2">PostgreSQL・MySQL：例外</text>
+<rect x="450" y="80" width="220" height="104" rx="14" fill="#254968"/>
+<text x="560" y="126" font-size="19" font-weight="700">フラグなし</text>
+<text x="560" y="153" font-size="16" fill="#dbe4f2">Hibernate の既定値</text>
+<rect x="450" y="230" width="220" height="104" rx="14" fill="#254968"/>
+<text x="560" y="264" font-size="19" font-weight="700">トランザクション開始</text>
+<text x="560" y="291" font-size="16" fill="#dbe4f2">接続を借りて</text>
+<text x="560" y="314" font-size="16" fill="#dbe4f2">setAutoCommit(false)</text>
+<rect x="450" y="380" width="220" height="104" rx="14" fill="#1f6b5a"/>
+<text x="560" y="426" font-size="19" font-weight="700">ロールバック後 0 行</text>
+<text x="560" y="453" font-size="16" fill="#dbe4f2">正常</text>
+<path d="M380 132H446" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="413" y="122" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M205 184V226" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="240" y="212" font-size="16" fill="#85f6df">はい</text>
+<path d="M205 334V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M380 432H446" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="413" y="422" font-size="16" fill="#85f6df">はい</text>
+<path d="M205 484V526" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="512" font-size="16" fill="#85f6df">いいえ</text>
+<path d="M205 634V676" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M560 184V226" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M560 334V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+</g>
+</svg>
