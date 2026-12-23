@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="540" viewBox="0 0 700 540">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="540" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">决定页码的两条路径</text>
+<rect x="190" y="80" width="320" height="80" rx="14" fill="#1c3954"/>
+<text x="350" y="113.5" font-size="19" font-weight="700">GET /items</text>
+<text x="350" y="138.5" font-size="16" fill="#dbe4f2">请求中有 page 吗？</text>
+<rect x="30" y="220" width="310" height="104" rx="14" fill="#254968"/>
+<text x="185" y="253" font-size="19" font-weight="700">@PageableDefault.page</text>
+<text x="185" y="278" font-size="16" fill="#dbe4f2">生成的值直接作为索引</text>
+<text x="185" y="303" font-size="16" fill="#dbe4f2">不受 one-indexed 设置影响</text>
+<rect x="360" y="220" width="310" height="104" rx="14" fill="#254968"/>
+<text x="515" y="253" font-size="19" font-weight="700">one-indexed-parameters</text>
+<text x="515" y="278" font-size="16" fill="#dbe4f2">用于解释请求值的</text>
+<text x="515" y="303" font-size="16" fill="#dbe4f2">Spring 设置</text>
+<path d="M270 160V188H185V216" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M430 160V188H515V216" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="225" y="180" font-size="16" fill="#85f6df">没有</text>
+<text x="475" y="180" font-size="16" fill="#85f6df">?page=1</text>
+<path d="M105 324V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="380" width="150" height="120" rx="14" fill="#7a2f3b"/>
+<text x="105" y="421" font-size="19" font-weight="700">page = 1</text>
+<text x="105" y="446" font-size="16" fill="#dbe4f2">索引 1</text>
+<text x="105" y="471" font-size="16" fill="#dbe4f2">第二页</text>
+<path d="M265 324V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="190" y="380" width="150" height="120" rx="14" fill="#1f6b5a"/>
+<text x="265" y="421" font-size="19" font-weight="700">page = 0</text>
+<text x="265" y="446" font-size="16" fill="#dbe4f2">索引 0</text>
+<text x="265" y="471" font-size="16" fill="#dbe4f2">第一页</text>
+<path d="M435 324V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="360" y="380" width="150" height="120" rx="14" fill="#1f6b5a"/>
+<text x="435" y="421" font-size="19" font-weight="700">开启 (true)</text>
+<text x="435" y="446" font-size="16" fill="#dbe4f2">1 − 1 = 0</text>
+<text x="435" y="471" font-size="16" fill="#dbe4f2">第一页</text>
+<path d="M595 324V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="520" y="380" width="150" height="120" rx="14" fill="#7a2f3b"/>
+<text x="595" y="421" font-size="19" font-weight="700">关闭 (false)</text>
+<text x="595" y="446" font-size="16" fill="#dbe4f2">索引 1</text>
+<text x="595" y="471" font-size="16" fill="#dbe4f2">第二页</text>
+</g>
+</svg>
