@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="814" viewBox="0 0 700 814">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="814" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">How a rolled-back row survives</text>
+<rect x="30" y="80" width="350" height="104" rx="14" fill="#1c3954"/>
+<text x="205" y="114" font-size="19" font-weight="700">Is the pool&#x27;s auto-commit off?</text>
+<text x="205" y="141" font-size="16" fill="#dbe4f2">4.2.0 checks the primary pool</text>
+<text x="205" y="164" font-size="16" fill="#dbe4f2">4.2.1 checks the pool it was given</text>
+<rect x="30" y="230" width="350" height="104" rx="14" fill="#254968"/>
+<text x="205" y="264" font-size="19" font-weight="700">Flag = true</text>
+<text x="205" y="291" font-size="16" fill="#dbe4f2">Hibernate neither checks</text>
+<text x="205" y="314" font-size="16" fill="#dbe4f2">nor turns off auto-commit</text>
+<rect x="30" y="380" width="350" height="104" rx="14" fill="#1c3954"/>
+<text x="205" y="426" font-size="19" font-weight="700">Is auto-commit off here too?</text>
+<text x="205" y="453" font-size="16" fill="#dbe4f2">Connection from the secondary pool</text>
+<rect x="30" y="530" width="350" height="104" rx="14" fill="#6b5a1f"/>
+<text x="205" y="576" font-size="19" font-weight="700">INSERT commits at once</text>
+<text x="205" y="603" font-size="16" fill="#dbe4f2">Other connections see it after the flush</text>
+<rect x="30" y="680" width="350" height="104" rx="14" fill="#7a2f3b"/>
+<text x="205" y="714" font-size="19" font-weight="700">1 row left after rollback</text>
+<text x="205" y="741" font-size="16" fill="#dbe4f2">H2: no exception</text>
+<text x="205" y="764" font-size="16" fill="#dbe4f2">PostgreSQL, MySQL: exception</text>
+<rect x="450" y="80" width="220" height="104" rx="14" fill="#254968"/>
+<text x="560" y="126" font-size="19" font-weight="700">No flag</text>
+<text x="560" y="153" font-size="16" fill="#dbe4f2">Hibernate default</text>
+<rect x="450" y="230" width="220" height="104" rx="14" fill="#254968"/>
+<text x="560" y="264" font-size="19" font-weight="700">Transaction begins</text>
+<text x="560" y="291" font-size="16" fill="#dbe4f2">Borrow a connection,</text>
+<text x="560" y="314" font-size="16" fill="#dbe4f2">setAutoCommit(false)</text>
+<rect x="450" y="380" width="220" height="104" rx="14" fill="#1f6b5a"/>
+<text x="560" y="426" font-size="19" font-weight="700">0 rows after rollback</text>
+<text x="560" y="453" font-size="16" fill="#dbe4f2">Correct</text>
+<path d="M380 132H446" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="413" y="122" font-size="16" fill="#85f6df">No</text>
+<path d="M205 184V226" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="240" y="212" font-size="16" fill="#85f6df">Yes</text>
+<path d="M205 334V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M380 432H446" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="413" y="422" font-size="16" fill="#85f6df">Yes</text>
+<path d="M205 484V526" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="245" y="512" font-size="16" fill="#85f6df">No</text>
+<path d="M205 634V676" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M560 184V226" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M560 334V376" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+</g>
+</svg>
