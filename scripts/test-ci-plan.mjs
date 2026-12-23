@@ -470,7 +470,7 @@ test('new ordinary posts, static diagrams and screenshots use Git additions and 
 });
 
 // Plans one new four-language article whose code blocks are given per language.
-function planEditions(blocksFor) {
+function planEditions(blocksFor, {flow = image => `![Flow](${image})`, screenshot} = {}) {
   const original = process.cwd();
   const fixture = mkdtempSync(join(tmpdir(), 'ci-edition-blocks-'));
   const git = (...args) => execFileSync('git', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
@@ -490,6 +490,8 @@ function planEditions(blocksFor) {
     git('init', '-q');
     write('content/ci/site-only-files.json', '[]');
     const base = commit();
+    const capture = `assets/img/architecture/${key}-terminal.png`;
+    if (screenshot) write(capture, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4z8AAAAMBAQCc479ZAAAAAElFTkSuQmCC', 'base64'));
     for (const lang of ['ko', 'en', 'ja', 'zh-CN']) {
       const image = `assets/img/architecture/${key}-${lang}.svg`;
       write(image, `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${lang}" viewBox="0 0 32 24"><title>Flow</title></svg>`);
@@ -504,7 +506,9 @@ reviewScope: Local references
 reviewSources: [https://example.invalid]
 ---
 
-![Flow](/${image})
+${flow(`/${image}`, lang)}
+
+${screenshot?.(`/${capture}`, lang) ?? ''}
 
 ${blocksFor(lang).map(([tag, code]) => `\`\`\`${tag}\n${code}\n\`\`\``).join('\n\n')}
 `);
@@ -569,3 +573,51 @@ test('missing, reordered or retagged display blocks still select the complete su
     expectFull(only('ja', [command, [tag === 'md' ? 'text' : 'md', guidance.ja]], usual), differentLayout);
   }
 });
+
+const usualBlocks = () => [command];
+// Each entry turns an image path into one Markdown line of the article.
+const imageKinds = [
+  ['SVG', /^(?:Unverified localized edition|Shared or unregistered asset changed|Missing source edition)/,
+    line => ({flow: line})],
+  ['PNG', /^PNG additions could not be confined/, line => ({screenshot: line})],
+];
+for (const [kind, reason, options] of imageKinds) {
+  test(`${kind} alt text may contain balanced or escaped brackets`, () => {
+    for (const alt of ['domain is True for sb[0], all segments and commit', '[sb[0]]', 'nested a[b[0]]',
+      'escaped \\[0\\]', 'escaped closing \\] only', 'escaped opening \\[ only', 'code `sb[0]` value']) {
+      const result = planEditions(usualBlocks, options(path => `![${alt}](${path})`));
+      assert.equal(result.full, false, `${alt}: ${result.reason}`);
+      assert.deepEqual(result.steps, []);
+    }
+  });
+
+  test(`${kind} lines that are not exactly one plain local image select the complete suite`, () => {
+    for (const line of [
+      path => `![open [ bracket](${path})`,
+      path => `![close ] bracket](${path})`,
+      path => `![crossed ][ brackets](${path})`,
+      path => `![escaped end \\](${path})`,
+      path => `![ ](${path})`,
+      path => `![first](/assets/img/other.png) ![second [0]](${path})`,
+      path => `![first [0]](${path}) ![second](/assets/img/other.png)`,
+      path => `![first](https://example.invalid/a.png) ![second](${path})`,
+      path => `[link](https://example.invalid) ![second [0]](${path})`,
+      path => `![outer [link](https://example.invalid) text](${path})`,
+      path => `![outer ![inner](/assets/img/other.png) text](${path})`,
+      path => `![outer <img src="https://example.invalid/a.png"> [0]](${path})`,
+      path => `![outer <https://example.invalid> [0]](${path})`,
+      path => `![value [0]](https://example.invalid${path})`,
+      path => `<img alt="value [0]" src="${path}">`,
+      path => `<p>![value [0]](${path})</p>`,
+      path => `[![value [0]](${path})](https://example.invalid)`,
+      path => `![value [0]](${path} "title")`,
+    ]) {
+      const result = planEditions(usualBlocks, options((path, lang) => lang === 'ja' ? line(path) : `![Flow](${path})`));
+      assert.equal(result.full, true, line('/PATH'));
+      assert.match(result.reason, reason, line('/PATH'));
+    }
+    const foreign = planEditions(usualBlocks, options(path => `![value [0]](${path.replace('2026-12-23', '2026-12-22')})`));
+    assert.equal(foreign.full, true, 'image of another article');
+    assert.match(foreign.reason, reason);
+  });
+}
