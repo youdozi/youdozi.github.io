@@ -16,6 +16,7 @@
   ],
   "kind": "post",
   "publishedAt": "2026-12-23T17:04:14+09:00",
+  "updatedAt": "2026-12-23T17:43:13+09:00",
   "reviewedAt": "2026-12-23",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1（Apple M2）、Java 21.0.1、Kafka 4.4.0（Scala 2.13）の単一 KRaft ブローカーで実行しました。複数ブローカー、認証・権限、負荷のある環境、Spring Kafka は試していません。",
@@ -27,7 +28,9 @@
     "https://github.com/apache/kafka/blob/4.4.0/core/src/main/java/kafka/server/share/SharePartition.java",
     "https://github.com/apache/kafka/blob/4.4.0/server/src/main/java/org/apache/kafka/server/share/dlq/ShareGroupDLQStateManager.java",
     "https://github.com/apache/kafka/pull/23659",
-    "https://docs.spring.io/spring-kafka/reference/kafka/kafka-queues.html"
+    "https://docs.spring.io/spring-kafka/reference/kafka/kafka-queues.html",
+    "https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html",
+    "https://github.com/openjdk/jdk21u/blob/jdk-21.0.1-ga/src/jdk.management.agent/share/classes/sun/management/jmxremote/LocalRMIServerSocketFactory.java"
   ]
 }
 ---
@@ -107,6 +110,10 @@ until kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:39092 >/dev/null
 done
 kafka-features.sh --bootstrap-server 127.0.0.1:39092 describe | grep share.version
 ```
+
+**この JMX 設定は、使い捨ての検証環境でだけ使ってください。** 認証と TLS を無効にしているため、本番環境に持ち込んではいけません。[JDK のドキュメント](https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html)も、このような設定は安全ではないと警告しています。また、39094 番を `127.0.0.1` だけで開いても、JVM はローカル管理用にランダムなポートをもう 1 つ開き、このポートはすべてのネットワークインターフェースで待ち受けます。[JDK 21 のソース](https://github.com/openjdk/jdk21u/blob/jdk-21.0.1-ga/src/jdk.management.agent/share/classes/sun/management/jmxremote/LocalRMIServerSocketFactory.java)には、ほかのマシンからの接続を切断するコードがありますが、実際に別のマシンから試してはいません。信頼できるネットワークでだけ実行し、メトリクスを確認したらブローカーを停止してください。
+
+メトリクスを見る必要がなければ、`start.sh` の `export KAFKA_JMX_OPTS=...` 全体を `export KAFKA_JMX_OPTS=" "` に置き換えてください。引用符の中の空白は必要です。この部分を削除したり空の値にしたりすると、Kafka が既定の JMX オプションを追加し、ランダムなポートがまた開きます。置き換えると JMX のポートは開かず、メトリクスを読むコマンド以外の手順はそのまま動作しました。
 
 ```sh
 chmod +x start.sh && ./start.sh

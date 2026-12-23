@@ -16,6 +16,7 @@
   ],
   "kind": "post",
   "publishedAt": "2026-12-23T17:04:14+09:00",
+  "updatedAt": "2026-12-23T17:43:13+09:00",
   "reviewedAt": "2026-12-23",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1(Apple M2), Java 21.0.1, Kafka 4.4.0(Scala 2.13)의 단일 KRaft 브로커에서 실행했습니다. 다중 브로커, 인증·권한, 부하 환경과 Spring Kafka는 시험하지 않았습니다.",
@@ -27,7 +28,9 @@
     "https://github.com/apache/kafka/blob/4.4.0/core/src/main/java/kafka/server/share/SharePartition.java",
     "https://github.com/apache/kafka/blob/4.4.0/server/src/main/java/org/apache/kafka/server/share/dlq/ShareGroupDLQStateManager.java",
     "https://github.com/apache/kafka/pull/23659",
-    "https://docs.spring.io/spring-kafka/reference/kafka/kafka-queues.html"
+    "https://docs.spring.io/spring-kafka/reference/kafka/kafka-queues.html",
+    "https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html",
+    "https://github.com/openjdk/jdk21u/blob/jdk-21.0.1-ga/src/jdk.management.agent/share/classes/sun/management/jmxremote/LocalRMIServerSocketFactory.java"
   ]
 }
 ---
@@ -107,6 +110,10 @@ until kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:39092 >/dev/null
 done
 kafka-features.sh --bootstrap-server 127.0.0.1:39092 describe | grep share.version
 ```
+
+**JMX 설정은 이 일회용 실습에만 쓰세요.** 인증과 TLS를 껐으므로 운영 환경에 옮기면 안 됩니다. [JDK 문서](https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html)도 이런 설정이 안전하지 않다고 경고합니다. 또 39094번을 `127.0.0.1`에만 열어도 JVM이 로컬 관리용으로 임의의 포트 하나를 더 열고, 이 포트는 모든 네트워크 인터페이스에서 대기합니다. [JDK 21 소스](https://github.com/openjdk/jdk21u/blob/jdk-21.0.1-ga/src/jdk.management.agent/share/classes/sun/management/jmxremote/LocalRMIServerSocketFactory.java)에는 다른 컴퓨터에서 온 연결을 끊는 코드가 있지만, 실제로 다른 컴퓨터에서 시험하지는 않았습니다. 신뢰할 수 있는 네트워크에서만 실행하고, 지표를 확인했으면 브로커를 종료하세요.
+
+지표를 볼 필요가 없다면 `start.sh`의 `export KAFKA_JMX_OPTS=...` 전체를 `export KAFKA_JMX_OPTS=" "`로 바꾸세요. 따옴표 안의 공백이 필요합니다. 줄을 지우거나 빈 값으로 두면 Kafka가 기본 JMX 옵션을 넣어 임의의 포트가 다시 열립니다. 이렇게 바꾸면 JMX 포트가 열리지 않았고, 지표를 읽는 명령을 뺀 나머지 실습은 그대로 동작했습니다.
 
 ```sh
 chmod +x start.sh && ./start.sh
