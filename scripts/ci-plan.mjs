@@ -14,10 +14,28 @@ const languages = [...baseLanguages, ...translationLanguages];
 const keys = text => [...text.matchAll(/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/g)].map(match => match[0]);
 const articlePath = /^src\/content\/posts\/([^/]+)\/([^/]+)\.md$/;
 const diagramPath = new RegExp(`^assets/img/architecture/[a-z0-9-]+-(${languages.join('|')})\\.svg$`);
-const diagramImage = /^ {0,3}!\[([^\]\r\n]+)\]\(\/(assets\/img\/architecture\/[a-zA-Z0-9-]+\.svg)\)[ \t]*$/;
+const diagramImage = /^ {0,3}!\[(.+)\]\(\/(assets\/img\/architecture\/[a-zA-Z0-9-]+\.svg)\)[ \t]*$/;
 const screenshotPath = /^assets\/img\/architecture\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
-const screenshotImage = /^ {0,3}!\[([^\]\r\n]+)\]\(\/(assets\/img\/architecture\/[a-z0-9-]+\.png)\)[ \t]*$/;
+const screenshotImage = /^ {0,3}!\[(.+)\]\(\/(assets\/img\/architecture\/[a-z0-9-]+\.png)\)[ \t]*$/;
 const fences = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)\r?\n([\s\S]*?)^ {0,3}\1[ \t]*$/gm;
+
+const plainAlt = new Set(['root', 'paragraph', 'text', 'inlineCode', 'emphasis', 'strong', 'delete']);
+
+// The patterns above fix the path. The Markdown parser then decides whether the
+// line is exactly one image, so balanced or escaped brackets work in alt text.
+function imageLine(line, pattern) {
+  const match = line.match(pattern);
+  if (!match) return;
+  const [, alt, path] = match;
+  const [block, ...blocks] = markdownToMdast(line).children;
+  const [image, ...siblings] = block?.children ?? [];
+  if (blocks.length || block?.type !== 'paragraph' || siblings.length || image?.type !== 'image' ||
+      image.url !== `/${path}` || !image.alt?.trim()) return;
+  // Alt text flattens nested links, images and HTML, so look at its source.
+  const plain = node => plainAlt.has(node.type) && (node.children ?? []).every(plain);
+  if (/[[\]]/.test(alt) && !plain(markdownToMdast(`Alt ${alt}`))) return;
+  return {path};
+}
 
 export function inventory() {
   let java, gradle, ruby, yaml, jdk21, preserved21;
@@ -93,8 +111,8 @@ function reviewedSnippets(body, language, addedDiagrams, examples, layout, local
   if (/^\s*(?:```|~~~)/m.test(prose)) return false;
   if (examples.some(([tag]) => tag !== 'powershell')) return prose.trim() ? prose : false;
   if (prose.split(/\r?\n/).some(line => {
-    const image = line.match(diagramImage);
-    return image && image[2].endsWith(`-${language}.svg`) && addedDiagrams.has(image[2]);
+    const image = imageLine(line, diagramImage);
+    return image && image.path.endsWith(`-${language}.svg`) && addedDiagrams.has(image.path);
   })) return prose;
 }
 
@@ -166,10 +184,7 @@ function newArticleDiagramOwner(file, articles, snippets) {
   const language = file.match(diagramPath)?.[1];
   if (!language) return false;
   const owners = [...articles].filter(([path, body]) => path.startsWith(`src/content/posts/${language}/`) &&
-    body.split(/\r?\n/).some(line => {
-      const image = line.match(diagramImage);
-      return image?.[2] === file && image[1].trim();
-    }));
+    body.split(/\r?\n/).some(line => imageLine(line, diagramImage)?.path === file));
   if (owners.length !== 1) return false;
   try {
     // With a reviewed example, the unique owner and locale suffix identify
@@ -208,10 +223,7 @@ function newArticleScreenshots(files, articles) {
       for (const ref of refs) {
         const raw = source.get(ref.slice('HEAD:'.length));
         if (!raw || [...raw.matchAll(mention)].length !== 1 ||
-            !raw.split(/\r?\n/).some(line => {
-              const image = line.match(screenshotImage);
-              return image?.[2] === file && image[1].trim();
-            })) return false;
+            !raw.split(/\r?\n/).some(line => imageLine(line, screenshotImage)?.path === file)) return false;
         const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
         const direct = markdownToMdast(body).children.some(block => {
           if (block.type !== 'paragraph' || block.children.length !== 1) return false;
