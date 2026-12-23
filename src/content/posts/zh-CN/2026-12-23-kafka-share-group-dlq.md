@@ -16,6 +16,7 @@
   ],
   "kind": "post",
   "publishedAt": "2026-12-23T17:04:14+09:00",
+  "updatedAt": "2026-12-23T17:43:13+09:00",
   "reviewedAt": "2026-12-23",
   "reviewStatus": "source-audited",
   "reviewScope": "在 macOS 27.2.1（Apple M2）、Java 21.0.1、Kafka 4.4.0（Scala 2.13）的单个 KRaft broker 上运行。未测试多 broker、认证与权限、有负载的环境以及 Spring Kafka。",
@@ -27,7 +28,9 @@
     "https://github.com/apache/kafka/blob/4.4.0/core/src/main/java/kafka/server/share/SharePartition.java",
     "https://github.com/apache/kafka/blob/4.4.0/server/src/main/java/org/apache/kafka/server/share/dlq/ShareGroupDLQStateManager.java",
     "https://github.com/apache/kafka/pull/23659",
-    "https://docs.spring.io/spring-kafka/reference/kafka/kafka-queues.html"
+    "https://docs.spring.io/spring-kafka/reference/kafka/kafka-queues.html",
+    "https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html",
+    "https://github.com/openjdk/jdk21u/blob/jdk-21.0.1-ga/src/jdk.management.agent/share/classes/sun/management/jmxremote/LocalRMIServerSocketFactory.java"
   ]
 }
 ---
@@ -107,6 +110,10 @@ until kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:39092 >/dev/null
 done
 kafka-features.sh --bootstrap-server 127.0.0.1:39092 describe | grep share.version
 ```
+
+**这些 JMX 配置只能用于这个一次性实验。** 它们关闭了认证和 TLS，不要搬到生产环境。[JDK 文档](https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html)也警告说这样的配置不安全。另外，即使 39094 端口只绑定在 `127.0.0.1` 上，JVM 还会为本地管理再打开一个随机端口，并在所有网络接口上监听。[JDK 21 源码](https://github.com/openjdk/jdk21u/blob/jdk-21.0.1-ga/src/jdk.management.agent/share/classes/sun/management/jmxremote/LocalRMIServerSocketFactory.java)中有断开其他机器连接的代码，但我没有从另一台机器实际测试。请只在可信的网络中运行，查看完指标后就停止 broker。
+
+如果不需要查看指标，请把 `start.sh` 中的整条 `export KAFKA_JMX_OPTS=...` 语句换成 `export KAFKA_JMX_OPTS=" "`。引号中的空格不能省略：如果删除这条语句或留空，Kafka 会加上默认的 JMX 选项，随机端口又会打开。这样替换后，没有打开任何 JMX 端口，除读取指标的命令外，其余实验步骤都照常运行。
 
 ```sh
 chmod +x start.sh && ./start.sh
