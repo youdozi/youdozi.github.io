@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="600" viewBox="0 0 700 600">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="600" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" fill="#fff" font-weight="700">发出取消请求之后</text>
+<text x="185" y="96" font-size="18" fill="#ffd9a0">API 的操作记录</text>
+<text x="515" y="96" font-size="18" fill="#ffd9a0">实际进程</text>
+<rect x="40" y="112" width="290" height="80" rx="14" fill="#1c3954"/>
+<text x="185" y="159" font-size="19" font-weight="700">status: running</text>
+<rect x="370" y="112" width="290" height="80" rx="14" fill="#1c3954"/>
+<text x="515" y="146" font-size="19" font-weight="700">job.sh 运行中</text>
+<text x="515" y="173" font-size="16" fill="#dbe4f2">共享 bash 的子进程</text>
+<path d="M185 192V258" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M515 192V258" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="258" y="231" font-size="16" fill="#85f6df">DELETE → 200</text>
+<rect x="40" y="262" width="290" height="80" rx="14" fill="#1f6b5a"/>
+<text x="185" y="296" font-size="19" font-weight="700">status: cancelled</text>
+<text x="185" y="323" font-size="16" fill="#dbe4f2">completed_at 也已写入</text>
+<rect x="370" y="262" width="290" height="80" rx="14" fill="#7a2f3b"/>
+<text x="515" y="296" font-size="19" font-weight="700">job.sh 继续运行</text>
+<text x="515" y="323" font-size="16" fill="#dbe4f2">没有收到任何信号</text>
+<path d="M185 342V388" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M515 342V388" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="392" width="290" height="80" rx="14" fill="#254968"/>
+<text x="185" y="426" font-size="19" font-weight="700">重试同一任务</text>
+<text x="185" y="453" font-size="16" fill="#dbe4f2">作为新操作受理</text>
+<rect x="370" y="392" width="290" height="80" rx="14" fill="#1c3954"/>
+<text x="515" y="426" font-size="19" font-weight="700">前一个任务 done</text>
+<text x="515" y="453" font-size="16" fill="#dbe4f2">重试在 shell 中排队</text>
+<path d="M330 432H366" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M515 472V498" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="370" y="502" width="290" height="76" rx="14" fill="#7a2f3b"/>
+<text x="515" y="534" font-size="19" font-weight="700">重试也 done</text>
+<text x="515" y="561" font-size="16" fill="#dbe4f2">同一任务完成了两次</text>
+</g>
+</svg>
