@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="690" viewBox="0 0 700 690">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="690" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="24" font-weight="700">第二个 cookie 的添加方式决定结果</text>
+<rect x="170" y="80" width="360" height="74" rx="14" fill="#254968"/>
+<text x="350" y="112" font-size="18" font-weight="700">POST /login</text>
+<text x="350" y="138" font-size="16" fill="#dbe4f2">登录请求</text>
+<path d="M350 154V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="170" y="190" width="360" height="74" rx="14" fill="#254968"/>
+<text x="350" y="222" font-size="18" font-weight="700">setCookie() 添加 session</text>
+<text x="350" y="248" font-size="16" fill="#dbe4f2">已准备的 cookie：[session]</text>
+<path d="M350 264V296" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="170" y="300" width="360" height="74" rx="14" fill="#1c3954"/>
+<text x="350" y="332" font-size="18" font-weight="700">如何添加 theme？</text>
+<text x="350" y="358" font-size="16" fill="#dbe4f2">要追加到登录响应的 cookie</text>
+<path d="M260 374V400H170V456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M440 374V400H510V408" stroke="#85f6df" stroke-width="3" fill="none"/>
+<path d="M510 438V456" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="90" y="426" font-size="16" fill="#85f6df">第三个参数</text>
+<rect x="20" y="460" width="300" height="74" rx="14" fill="#254968"/>
+<text x="170" y="492" font-size="18" font-weight="700">替换已有的 Set-Cookie</text>
+<text x="170" y="518" font-size="16" fill="#dbe4f2">cookie：[theme]</text>
+<rect x="360" y="460" width="300" height="74" rx="14" fill="#254968"/>
+<text x="510" y="492" font-size="18" font-weight="700">追加为新的一行</text>
+<text x="510" y="518" font-size="16" fill="#dbe4f2">cookie：[session, theme]</text>
+<path d="M170 534V576" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M510 534V576" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="580" width="300" height="74" rx="14" fill="#7a2f3b"/>
+<text x="170" y="612" font-size="18" font-weight="700">响应中没有 session</text>
+<text x="170" y="638" font-size="16" fill="#dbe4f2">状态码仍为 200</text>
+<rect x="360" y="580" width="300" height="74" rx="14" fill="#1f6b5a"/>
+<text x="510" y="612" font-size="18" font-weight="700">两个 cookie 都发出</text>
+<text x="510" y="638" font-size="16" fill="#dbe4f2">两行 Set-Cookie</text>
+<text x="510" y="426" font-size="16" fill="#85f6df">setCookie() 或 append</text>
+</g>
+</svg>
