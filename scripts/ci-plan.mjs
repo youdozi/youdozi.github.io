@@ -1,10 +1,11 @@
 import {readFileSync, appendFileSync, statSync} from 'node:fs';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import sax from 'sax';
 import {markdownToMdast} from 'satteri';
 import YAML from 'yaml';
+import {readerMarkdown} from '../src/lib/reader-markdown.ts';
 
 const workflow = YAML.parse(readFileSync('.github/workflows/site-checks.yml', 'utf8'));
 const steps = workflow.jobs.build.steps;
@@ -143,6 +144,63 @@ function auditedProse(file, key, language, addedDiagrams, examples, layout, loca
   }
 }
 
+// Fields a wording edit may touch. Every other field must keep its base value.
+const wordingFields = new Set(['title', 'description', 'updatedAt', 'reviewedAt', 'reviewScope', 'reviewSources']);
+const proseNodes = new Set(('root paragraph text heading emphasis strong delete link image list listItem ' +
+  'table tableRow tableCell blockquote thematicBreak break inlineCode').split(' '));
+const codeElement = /<\/?(?:pre|code|samp|kbd|tt|script|style|textarea|xmp|listing|plaintext|template)\b/i;
+
+// Everything in an article that is not prose, in order: each code block with its
+// complete source lines (fence, tag, options and nesting) and all raw HTML.
+// Markup that cannot be told apart from code reliably throws.
+function codeInputs(bytes) {
+  const source = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(bytes);
+  const parts = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!parts || source.includes('\r')) throw new Error('unsupported article format');
+  const meta = Object.entries(YAML.parse(parts[1])).filter(([field]) => !wordingFields.has(field));
+  const lines = parts[2].split('\n');
+  const code = [];
+  const visit = node => {
+    if (node.type === 'code') {
+      const {start, end} = node.position;
+      code.push([node.lang, node.meta, node.value, ...lines.slice(start.line - 1, end.line)]);
+      lines.fill('', start.line - 1, end.line);
+    } else if (node.type === 'html') {
+      if (codeElement.test(node.value)) throw new Error('code inside raw HTML');
+      code.push(['html', node.value]);
+    } else if (!proseNodes.has(node.type) || (node.type === 'inlineCode' && node.position.start.line !== node.position.end.line)) {
+      throw new Error(`unsupported Markdown: ${node.type}`);
+    }
+    node.children?.forEach(visit);
+  };
+  visit(markdownToMdast(parts[2]));
+  if (lines.some(line => /^(?: {4}| {0,3}\t)|`{3}|~{3}|\{%/.test(line))) throw new Error('possible code outside a code block');
+  // The site drops some sections by their heading, so rewording one can hide or reveal code.
+  const published = node => ['code', 'html'].includes(node.type)
+    ? [[node.type, node.lang, node.meta, node.value]] : (node.children ?? []).flatMap(published);
+  code.push(['published', ...published(markdownToMdast(readerMarkdown(parts[2])))]);
+  return {meta: JSON.stringify(meta), code: JSON.stringify(code)};
+}
+
+// Returns why an edited article needs the complete suite, or nothing when it
+// differs from the base only in wording and no example runner reads it.
+function beyondWording(file, key, base, anyMeta) {
+  if (!base) return 'no base revision to compare';
+  try {
+    const before = codeInputs(execFileSync('git', ['show', `${base}:${file}`], {stdio: ['ignore', 'pipe', 'ignore']}));
+    const after = codeInputs(readFileSync(file));
+    if (before.code !== after.code) return 'code blocks or raw HTML changed';
+    if (!anyMeta && before.meta !== after.meta) return 'front matter other than wording changed';
+    // inventory() reads only the runner named in the workflow. Also find articles
+    // read through an imported module or whose name its key pattern cannot match.
+    const {status} = spawnSync('git', ['grep', '-q', '-F', '-e', key, 'HEAD', '--',
+      'scripts/*.py', '.pipeline/drafts/*.py', ':!scripts/test_*'], {stdio: 'ignore'});
+    if (status !== 1) return 'an example runner may read this article';
+  } catch (error) {
+    return `comparison failed: ${error.message.split('\n')[0]}`;
+  }
+}
+
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const staticElements = new Set('svg title desc defs marker g path rect circle ellipse line polyline polygon text tspan'.split(' '));
 const staticAttributes = new Set(('id role aria-labelledby aria-describedby viewBox width height x y x1 y1 x2 y2 ' +
@@ -251,7 +309,7 @@ function newArticleScreenshots(files, articles) {
   }
 }
 
-export function plan(changes, checks = inventory()) {
+export function plan(changes, checks = inventory(), base) {
   const siteOnly = new Set(JSON.parse(readFileSync('content/ci/site-only-files.json', 'utf8')));
   const all = steps.map(step => step.id).filter(id => id?.startsWith('runtime_') || id?.startsWith('example_') || id === 'boot_gradle');
   const full = reason => ({steps: all, previews: true, newsPreview: true, full: true, reason});
@@ -270,6 +328,8 @@ export function plan(changes, checks = inventory()) {
     if (status === 'A' && article && translationLanguages.includes(article[1])) localizedAdditions.add(article[2]);
   }
   const localizedTopics = new Set();
+  const wordingEdits = [];
+  const registryChanged = changes.some(({file}) => file === 'content/ci/site-only-files.json');
   const selected = new Set();
   let previews = false;
   let newsPreview = false;
@@ -296,7 +356,16 @@ export function plan(changes, checks = inventory()) {
       const layout = [];
       const prose = article && !matches.length && auditedProse(file, key, article[1],
         status === 'A' ? addedDiagrams : undefined, examples, layout, localizedAdditions.has(key));
-      if (localizedEdition && !matches.length && (status !== 'A' || !prose)) {
+      // Site-only articles and daily digests have their own rule below.
+      if (status === 'M' && article && !matches.length && !dailyDigest && !siteOnly.has(file)) {
+        // Source editions without any code could already change their other front matter.
+        const anyMeta = Boolean(prose) && !localizedEdition;
+        const problem = registryChanged ? 'the site-only registry changed too' : beyondWording(file, key, base, anyMeta);
+        if (problem) return full(`${localizedEdition ? `Unverified localized edition: ${file}` : `No registered runtime for ${key}`} (${problem})`);
+        wordingEdits.push(file);
+        continue;
+      }
+      if (localizedEdition && !matches.length && !prose) {
         return full(`Unverified localized edition: ${file}`);
       }
       if (!matches.length && !dailyDigest && !siteOnly.has(file) && !prose) {
@@ -349,6 +418,10 @@ export function plan(changes, checks = inventory()) {
       return full(`Missing source edition or localized diagram: ${key}`);
     }
   }
+  // An added edition must match the published ones, which only new articles are compared for.
+  const added = [...newArticles.keys()].map(file => file.match(articlePath)[2]);
+  const extended = wordingEdits.find(file => added.includes(file.match(articlePath)[2]));
+  if (extended) return full(`Edition added next to a wording edit: ${extended}`);
   for (const [file, key] of reviewFiles) {
     try {
       if (localizedTopics.has(key) && JSON.parse(readFileSync(file, 'utf8')).article === key) continue;
@@ -366,7 +439,8 @@ export function plan(changes, checks = inventory()) {
     }
   }
   const staticExamples = [...snippets].filter(([, code]) => code !== null).map(([key]) => key);
-  return {steps: [...selected], previews, newsPreview, full: false, staticExamples, reason: 'Only affected example runtimes; all site checks remain enabled'};
+  return {steps: [...selected], previews, newsPreview, full: false, staticExamples, wordingEdits,
+    reason: 'Only affected example runtimes; all site checks remain enabled'};
 }
 
 export function changesSince(base) {
@@ -393,8 +467,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       changes = changesSince(base);
     } catch { /* An incomplete diff must select the complete suite. */ }
   }
-  const result = plan(changes);
+  const checks = inventory();
+  const result = plan(changes, checks, base);
   console.log(JSON.stringify(result, null, 2));
+  const selected = checks.filter(({id}) => result.steps.includes(id)).length;
+  console.log(`Example checks: ${selected} selected, ${checks.length - selected} skipped of ${checks.length}. ${result.reason}`);
+  if (result.wordingEdits?.length) console.log(`Code blocks, raw HTML and other example inputs match ${base}:\n  ${result.wordingEdits.join('\n  ')}`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT,
     `steps=${JSON.stringify(result.steps)}\npreviews=${result.previews}\nnews_preview=${result.newsPreview}\n`);
 }

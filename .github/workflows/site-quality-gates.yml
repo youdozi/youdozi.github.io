@@ -135,9 +135,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [links, metadata, content, article-content, archives, audits, search-mobile, search-mobile-2, search-desktop, search-desktop-2, reader, language, language-mobile, language-desktop, language-manual-mobile, language-manual-desktop]
-    env:
-      BROWSER_CHECK: ${{ contains(fromJSON('["search-mobile","search-mobile-2","search-desktop","search-desktop-2","reader","language","language-mobile","language-desktop","language-manual-mobile","language-manual-desktop"]'), matrix.group) }}
+        # Two groups share a runner so that fewer jobs wait for a free one.
+        pair:
+          - metadata language
+          - links language-desktop
+          - content search-mobile-2
+          - archives search-mobile
+          - article-content language-manual-desktop
+          - audits reader
+          - search-desktop language-manual-mobile
+          - search-desktop-2 language-mobile
     steps:
       # Keep the downloaded files outside the checkout while Git prepares it.
       - uses: actions/download-artifact@v4
@@ -155,11 +162,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
-        if: env.BROWSER_CHECK == 'true'
         with:
           node-version-file: .nvmrc
       - run: node scripts/install-browser-checks.mjs
-        if: env.BROWSER_CHECK == 'true'
         id: install_browser
         background: true
       - wait: download_site
@@ -172,9 +177,10 @@ jobs:
       - wait: install_browser
       - name: Check the rendered site
         env:
-          GROUP: ${{ matrix.group }}
+          PAIR: ${{ matrix.pair }}
         run: |
-          case "$GROUP" in
+          check() {
+          case "$1" in
             links)
               python3 -B scripts/check_dist_parallel.py scripts/check_site.py scripts/check_migration.py
               ;;
@@ -229,6 +235,18 @@ jobs:
               ;;
             *) exit 1 ;;
           esac
+          }
+          pids=()
+          for group in $PAIR; do
+            (set -e; check "$group") &
+            pids+=("$!")
+          done
+          status=0
+          [ "${#pids[@]}" -gt 0 ] || status=1
+          for pid in "${pids[@]}"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
 
   # Keep the protected check "build / build" even when an upstream job fails.
   required:

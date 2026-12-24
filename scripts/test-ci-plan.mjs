@@ -189,8 +189,10 @@ test('daily editions skip unrelated runtimes without hiding mixed changes', () =
 test('existing unregistered code edits stay on the full path', () => {
   const prose = 'src/content/posts/ko/2026-12-12-meta-muse-korea-launch.md';
   const example = 'src/content/posts/ko/2026-12-12-atlas-code-visualization.md';
-  assert.equal(plan([prose]).full, false);
-  assert.deepEqual(plan([prose]).steps, []);
+  const unchanged = planChanges([{file: prose, status: 'M', mode: '100644'}], checks, 'HEAD');
+  assert.equal(unchanged.full, false, unchanged.reason);
+  assert.deepEqual(unchanged.steps, []);
+  assert.equal(plan([prose]).full, true, 'an edit needs its base revision');
   assert.equal(plan([prose, example]).full, true);
   assert.equal(plan([prose, 'src/content/posts/ko/2026-12-12-deleted.md']).full, true);
 });
@@ -621,3 +623,249 @@ for (const [kind, reason, options] of imageKinds) {
     assert.match(foreign.reason, reason);
   });
 }
+
+// Commits a published four-language article, applies one edit and plans it.
+const editedKey = '2026-12-23-published-guide';
+const editedPost = lang => `src/content/posts/${lang}/${editedKey}.md`;
+const publishedPost = (lang, extra = '') => `---
+${JSON.stringify({language: lang, translationKey: editedKey, routeSlug: editedKey, title: `Title ${lang}`, kind: 'post',
+    description: 'Before', publishedAt: '2026-12-23T09:00:00+09:00', tags: ['kafka'], reviewStatus: 'source-audited',
+    reviewSources: ['https://example.invalid/a']}, null, 2)}
+---
+
+Intro with \`LAG\` and a [link](https://example.invalid).
+
+\`\`\`sh
+./start.sh --port 1
+\`\`\`
+
+- Step
+
+  \`\`\`java title="A.java"
+  int qty = 100;
+  \`\`\`
+
+> ~~~~yaml
+> nested: |
+>   \`\`\`
+> ~~~~
+
+Paragraph.
+
+    indented --flag
+
+<div>note</div>
+${extra}`;
+const editLanguages = ['ko', 'en', 'ja', 'zh-CN'];
+function withPublished(run, extra) {
+  const original = process.cwd();
+  const fixture = mkdtempSync(join(tmpdir(), 'ci-published-edit-'));
+  const git = (...args) => execFileSync('git', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
+  const write = (path, content) => {
+    mkdirSync(dirname(path), {recursive: true});
+    writeFileSync(path, content);
+  };
+  const commit = () => {
+    git('add', '-A');
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false',
+      '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'Test fixture');
+    return git('rev-parse', 'HEAD');
+  };
+  try {
+    process.chdir(fixture);
+    git('init', '-q');
+    write('content/ci/site-only-files.json', '[]');
+    write('package-lock.json', '{}');
+    for (const lang of editLanguages) write(editedPost(lang), publishedPost(lang, extra));
+    const base = commit();
+    // Plans the edit against `from`, then restores the published state.
+    const planEdit = (edit, from = base) => {
+      edit();
+      commit();
+      const result = planChanges(changesSince(base), checks, from);
+      git('reset', '-q', '--hard', base);
+      return result;
+    };
+    run({planEdit, write, git, commit, base});
+  } finally {
+    process.chdir(original);
+    rmSync(fixture, {recursive: true, force: true});
+  }
+}
+// The size and fields of the edit that ran every example in PR #439.
+const reword = text => text.replace('"Before"', '"After"')
+  .replace('"reviewSources": [', '"updatedAt": "2026-12-23T10:00:00+09:00",\n  "reviewSources": [\n    "https://example.invalid/b",')
+  .replace('- Step', '**Use this only in a lab.** Replace `export OPTS=...` with `export OPTS=" "`.\n\n- Step reworded');
+const expectSkipped = (result, label) => {
+  assert.equal(result.full, false, `${label}: ${result.reason}`);
+  assert.deepEqual(result.steps, [], label);
+  assert.equal(result.previews, false, label);
+};
+const expectComplete = (result, label, reason) => {
+  assert.equal(result.full, true, label);
+  assert.equal(result.steps.filter(id => id.startsWith('example_')).length, checks.length, label);
+  assert.equal(result.previews && result.newsPreview, true, label);
+  if (reason) assert.match(result.reason, reason, label);
+};
+
+test('wording edits to published articles skip unrelated examples in every language', () => {
+  withPublished(({planEdit, write}) => {
+    const all = planEdit(() => editLanguages.forEach(lang => write(editedPost(lang), reword(publishedPost(lang)))));
+    expectSkipped(all, 'four editions');
+    assert.deepEqual(new Set(all.wordingEdits), new Set(editLanguages.map(editedPost)));
+    for (const lang of editLanguages) {
+      expectSkipped(planEdit(() => write(editedPost(lang), reword(publishedPost(lang)))), lang);
+    }
+  });
+});
+
+test('any code, layout or front matter change to a published article runs the complete suite', () => {
+  const block = '```sh\n./start.sh --port 1\n```\n';
+  const edits = {
+    'one character': text => text.replace('--port 1', '--port 2'),
+    'code and wording': text => reword(text).replace('--port 1', '--port 2'),
+    'trailing space in code': text => text.replace('--port 1', '--port 1 '),
+    'added block': text => `${text}\n${block}`,
+    'removed block': text => text.replace(block, ''),
+    'removed all code': text => text.slice(0, text.indexOf('```sh')),
+    'reordered blocks': text => `${text.replace(`${block}\n`, '')}\n${block}`,
+    'language tag': text => text.replace('```sh', '```bash'),
+    'fence marker': text => text.replace(block, block.replaceAll('```', '~~~')),
+    'removed language tag': text => text.replace('```sh', '```'),
+    'block options': text => text.replace('title="A.java"', 'title="B.java"'),
+    'code in a list': text => text.replace('qty = 100', 'qty = 101'),
+    'indentation in a list': text => text.replace('  int qty', '    int qty'),
+    'nested fence': text => text.replace('>   ```', '>   ~~~'),
+    'code in a quote': text => text.replace('nested: |', 'nested: >'),
+    'indented code': text => text.replace('--flag', '--flags'),
+    'indented code turned into prose': text => text.replace('    indented', 'indented'),
+    'unclosed fence': text => `${text}\n\`\`\`sh\nrm x\n`,
+    'fence marker in prose': text => text.replace('Paragraph.', 'Paragraph ```rm x``` end.'),
+    'raw HTML': text => text.replace('<div>note', '<div class="x">note'),
+    'inline HTML code': text => text.replace('Paragraph.', 'Paragraph <code>rm x</code>.'),
+    'Liquid block': text => text.replace('Paragraph.', '{% highlight sh %}'),
+    'indented line in a paragraph': text => text.replace('Paragraph.', 'Paragraph\n    rm x'),
+    'line endings': text => text.replaceAll('\n', '\r\n'),
+    'footnote': text => `${text}\nNote[^1].\n\n[^1]: Detail\n`,
+    'tab-indented line': text => text.replace('Paragraph.', 'Paragraph\n\trm x'),
+    'tilde fence marker in prose': text => text.replace('Paragraph.', 'Paragraph ~~~ end.'),
+    'inline code over two lines': text => text.replace('Paragraph.', 'Paragraph `rm\nx`.'),
+    'heading that hides its section': text => text.replace('Intro with', '## 활용 가이드\n\nIntro with'),
+    'heading that hides raw HTML': text => text.replace('<div>', '## 활용 가이드\n\n<div>'),
+    'tags': text => text.replace('"kafka"', '"spring"'),
+    'review status': text => text.replace('source-audited', 'revised'),
+    'publication date': text => text.replace('T09:00', 'T10:00'),
+    'route': text => text.replace(`"routeSlug": "${editedKey}`, '"routeSlug": "other'),
+    'translation key': text => text.replace(`"translationKey": "${editedKey}`, '"translationKey": "other'),
+    'language': text => text.replace(/"language": "[^"]+"/, '"language": "fr"'),
+    'kind': text => text.replace('"kind": "post"', '"kind": "digest"'),
+    'broken front matter': text => text.replace('---\n{', '---\n{{'),
+    'missing front matter': text => text.replace('---\n', ''),
+  };
+  withPublished(({write, base}) => {
+    // Comparing needs only the base commit and the edited file.
+    const planFile = (lang, changed, from = base) => {
+      write(editedPost(lang), changed);
+      const result = planChanges([{file: editedPost(lang), status: 'M', mode: '100644'}], checks, from);
+      write(editedPost(lang), publishedPost(lang));
+      return result;
+    };
+    for (const [name, edit] of Object.entries(edits)) {
+      for (const lang of ['ko', 'ja']) {
+        const changed = edit(publishedPost(lang));
+        assert.notEqual(changed, publishedPost(lang), name);
+        expectComplete(planFile(lang, changed), `${name} (${lang})`, /^(?:No registered runtime|Unverified localized edition)/);
+      }
+    }
+    // Code that was already ambiguous cannot be declared unchanged.
+    expectComplete(planFile('ko', Buffer.concat([Buffer.from(publishedPost('ko')), Buffer.from([0xff])])),
+      'invalid UTF-8', /comparison failed/);
+  });
+  withPublished(({planEdit, write}) => {
+    expectComplete(planEdit(() => write(editedPost('ko'), publishedPost('ko', '\nRun <code>rm a</code>.\n').replace('rm a', 'rm b'))),
+      'code in existing inline HTML', /code inside raw HTML/);
+  }, '\nRun <code>rm a</code>.\n');
+  // Two blocks with the same text: the headings decide which language is shown.
+  const swapped = (first, second) => `\n## ${first}\n\n\`\`\`sh\nrun x\n\`\`\`\n\n## ${second}\n\n\`\`\`bat\nrun x\n\`\`\`\n`;
+  withPublished(({planEdit, write}) => {
+    expectComplete(planEdit(() => write(editedPost('ko'), publishedPost('ko', swapped('활용 가이드', 'Run')))),
+      'heading swaps the shown block', /code blocks or raw HTML changed/);
+  }, swapped('Run', '활용 가이드'));
+  // A post without code keeps its wider front matter rule in the source languages only.
+  const plain = (lang, tag) => publishedPost(lang).split('```sh')[0].replace('"kafka"', `"${tag}"`);
+  withPublished(({write, git, commit}) => {
+    for (const lang of ['ko', 'ja']) write(editedPost(lang), plain(lang, 'kafka'));
+    const base = commit();
+    for (const lang of ['ko', 'ja']) write(editedPost(lang), plain(lang, 'spring'));
+    const planned = lang => planChanges([{file: editedPost(lang), status: 'M', mode: '100644'}], checks, base);
+    expectSkipped(planned('ko'), 'tag of a source edition without code');
+    expectComplete(planned('ja'), 'tag of a localized edition without code', /front matter other than wording/);
+    git('checkout', '-q', '--', '.');
+  });
+});
+
+test('wording edits run the complete suite when other example inputs or the base are uncertain', () => {
+  withPublished(({planEdit, write, base}) => {
+    const wording = () => write(editedPost('ko'), reword(publishedPost('ko')));
+    expectComplete(planEdit(wording, null), 'no base', /no base revision/);
+    expectComplete(planEdit(wording, '1'.repeat(40)), 'unknown base', /comparison failed/);
+    assert.equal(planChanges(undefined, checks, base).full, true);
+    for (const file of ['content/ci/site-only-files.json', 'scripts/check_cache_example.py', 'scripts/ci-plan.mjs',
+      'package.json', 'package-lock.json', '.nvmrc', '.github/workflows/site-checks.yml',
+      'content/examples/downloads.json', '.pipeline/drafts/2026-12-23-new/check.py']) {
+      expectComplete(planEdit(() => { wording(); write(file, '["changed"]'); }), file);
+    }
+    expectComplete(planEdit(() => renameSync(editedPost('ko'), editedPost('ko').replace('guide', 'manual'))), 'rename');
+    expectComplete(planEdit(() => rmSync(editedPost('ko'))), 'deletion');
+    expectComplete(planEdit(() => { rmSync(editedPost('ko')); symlinkSync(`../en/${editedKey}.md`, editedPost('ko')); }), 'symlink');
+    expectComplete(planEdit(() => {
+      wording();
+      write(editedPost('en'), publishedPost('en').replace('--port 1', '--port 2'));
+    }), 'wording in one edition, code in another');
+    const added = publishedPost('de').replace('--port 1', '--port 2');
+    expectComplete(planEdit(() => { wording(); write(editedPost('de'), added); }), 'edition added with a wording edit');
+    const registered = planEdit(() => {
+      wording();
+      write('src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md', '# Registered');
+    });
+    assert.deepEqual(registered.steps, [mvc.id, ...mvc.dependencies]);
+    assert.deepEqual(registered.wordingEdits, [editedPost('ko')]);
+  });
+});
+
+test('wording edits keep registered runners and find articles read through an imported module', () => {
+  const edit = key => planChanges([{file: `src/content/posts/ko/${key}.md`, status: 'M', mode: '100644'}], checks, 'HEAD');
+  // Runners compare whole articles with their drafts, so wording is their input too.
+  assert.deepEqual(edit('2026-11-09-spring-mvc-webclient-execution').steps, [mvc.id, ...mvc.dependencies]);
+  for (const key of ['2023-09-09-springboot3-querydsl', '2021-07-23-app-diagrams.net']) {
+    expectComplete(edit(key), key, /an example runner may read this article/);
+  }
+});
+
+test('the command passes the base revision and writes the selection for the workflow', () => {
+  const script = join(process.cwd(), 'scripts/ci-plan.mjs');
+  const sources = ['.github/workflows/site-checks.yml', 'package.json', 'src/lib/locales.json'];
+  const runners = execFileSync('git', ['ls-files', '-z', '--', 'scripts/*.py', '.pipeline/drafts/*.py'], {encoding: 'utf8'}).split('\0').filter(Boolean);
+  const files = [...sources, ...runners].map(path => [path, readFileSync(path)]);
+  withPublished(({write, commit}) => {
+    for (const [path, contents] of files) write(path, contents);
+    const base = commit();
+    const run = CI_BASE => {
+      rmSync('.git/plan-output', {force: true});
+      const log = execFileSync(process.execPath, [script], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+        env: {...process.env, CI_BASE, GITHUB_OUTPUT: '.git/plan-output'}});
+      return {log, output: readFileSync('.git/plan-output', 'utf8')};
+    };
+    write(editedPost('ko'), reword(publishedPost('ko')));
+    commit();
+    const skipped = run(base);
+    assert.equal(skipped.output, 'steps=[]\npreviews=false\nnews_preview=false\n');
+    assert.match(skipped.log, new RegExp(`Example checks: 0 selected, ${checks.length} skipped of ${checks.length}\\.`));
+    assert.ok(skipped.log.includes(`match ${base}:\n  ${editedPost('ko')}`));
+    for (const missing of ['', '0'.repeat(40), '1'.repeat(40)]) {
+      const complete = run(missing);
+      assert.match(complete.output, /previews=true\nnews_preview=true\n$/, missing);
+      assert.match(complete.log, new RegExp(`Example checks: ${checks.length} selected, 0 skipped`), missing);
+    }
+  });
+});
