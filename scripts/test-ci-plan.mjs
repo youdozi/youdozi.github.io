@@ -751,6 +751,7 @@ test('any code, layout or front matter change to a published article runs the co
     'tilde fence marker in prose': text => text.replace('Paragraph.', 'Paragraph ~~~ end.'),
     'inline code over two lines': text => text.replace('Paragraph.', 'Paragraph `rm\nx`.'),
     'heading that hides its section': text => text.replace('Intro with', '## 활용 가이드\n\nIntro with'),
+    'heading that hides raw HTML': text => text.replace('<div>', '## 활용 가이드\n\n<div>'),
     'tags': text => text.replace('"kafka"', '"spring"'),
     'review status': text => text.replace('source-audited', 'revised'),
     'publication date': text => text.replace('T09:00', 'T10:00'),
@@ -784,6 +785,12 @@ test('any code, layout or front matter change to a published article runs the co
     expectComplete(planEdit(() => write(editedPost('ko'), publishedPost('ko', '\nRun <code>rm a</code>.\n').replace('rm a', 'rm b'))),
       'code in existing inline HTML', /code inside raw HTML/);
   }, '\nRun <code>rm a</code>.\n');
+  // Two blocks with the same text: the headings decide which language is shown.
+  const swapped = (first, second) => `\n## ${first}\n\n\`\`\`sh\nrun x\n\`\`\`\n\n## ${second}\n\n\`\`\`bat\nrun x\n\`\`\`\n`;
+  withPublished(({planEdit, write}) => {
+    expectComplete(planEdit(() => write(editedPost('ko'), publishedPost('ko', swapped('활용 가이드', 'Run')))),
+      'heading swaps the shown block', /code blocks or raw HTML changed/);
+  }, swapped('Run', '활용 가이드'));
   // A post without code keeps its wider front matter rule in the source languages only.
   const plain = (lang, tag) => publishedPost(lang).split('```sh')[0].replace('"kafka"', `"${tag}"`);
   withPublished(({write, git, commit}) => {

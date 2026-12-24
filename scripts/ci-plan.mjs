@@ -176,7 +176,8 @@ function codeInputs(bytes) {
   visit(markdownToMdast(parts[2]));
   if (lines.some(line => /^(?: {4}| {0,3}\t)|`{3}|~{3}|\{%/.test(line))) throw new Error('possible code outside a code block');
   // The site drops some sections by their heading, so rewording one can hide or reveal code.
-  const published = node => node.type === 'code' ? [node.value] : (node.children ?? []).flatMap(published);
+  const published = node => ['code', 'html'].includes(node.type)
+    ? [[node.type, node.lang, node.meta, node.value]] : (node.children ?? []).flatMap(published);
   code.push(['published', ...published(markdownToMdast(readerMarkdown(parts[2])))]);
   return {meta: JSON.stringify(meta), code: JSON.stringify(code)};
 }
