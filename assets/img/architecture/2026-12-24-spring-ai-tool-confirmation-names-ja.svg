@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="650" viewBox="0 0 700 650">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="650" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">承認リストが deleteFile だけの場合</text>
+<rect x="30" y="80" width="300" height="74" rx="14" fill="#254968"/>
+<text x="180" y="112" font-size="18" font-weight="700">main サーバー</text>
+<text x="180" y="138" font-size="16" fill="#dbe4f2">deleteFile</text>
+<rect x="370" y="80" width="300" height="74" rx="14" fill="#254968"/>
+<text x="520" y="112" font-size="18" font-weight="700">backup サーバー</text>
+<text x="520" y="138" font-size="16" fill="#dbe4f2">deleteFile</text>
+<path d="M180 154V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M520 154V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="190" width="640" height="74" rx="14" fill="#1c3954"/>
+<text x="350" y="222" font-size="18" font-weight="700">名前生成器</text>
+<text x="350" y="248" font-size="16" fill="#dbe4f2">重複した名前に alt_1_ を付ける</text>
+<path d="M180 264V296" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M520 264V296" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="300" width="300" height="74" rx="14" fill="#254968"/>
+<text x="180" y="332" font-size="18" font-weight="700">deleteFile</text>
+<text x="180" y="358" font-size="16" fill="#dbe4f2">モデルから見える名前</text>
+<rect x="370" y="300" width="300" height="74" rx="14" fill="#254968"/>
+<text x="520" y="332" font-size="18" font-weight="700">alt_1_deleteFile</text>
+<text x="520" y="358" font-size="16" fill="#dbe4f2">モデルから見える名前</text>
+<path d="M180 374V406" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M520 374V406" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="410" width="640" height="74" rx="14" fill="#1c3954"/>
+<text x="350" y="442" font-size="18" font-weight="700">呼び出した名前がリストにあるか?</text>
+<text x="350" y="468" font-size="16" fill="#dbe4f2">spring.ai.tools.confirmation.tools=deleteFile</text>
+<path d="M180 484V546" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M520 484V546" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="225" y="520" font-size="16" fill="#85f6df">はい</text>
+<text x="565" y="520" font-size="16" fill="#85f6df">いいえ</text>
+<rect x="30" y="550" width="300" height="74" rx="14" fill="#1f6b5a"/>
+<text x="180" y="582" font-size="18" font-weight="700">承認待ち</text>
+<text x="180" y="608" font-size="16" fill="#dbe4f2">実行されない</text>
+<rect x="370" y="550" width="300" height="74" rx="14" fill="#7a2f3b"/>
+<text x="520" y="582" font-size="18" font-weight="700">すぐに実行</text>
+<text x="520" y="608" font-size="16" fill="#dbe4f2">承認なし</text>
+</g>
+</svg>
