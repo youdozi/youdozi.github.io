@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="860" viewBox="0 0 700 860">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="860" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="48" font-size="24" font-weight="700" fill="#fff">How one request gets null as the name</text>
+<text x="180" y="92" font-size="18" fill="#85f6df">Request A's thread</text>
+<text x="520" y="92" font-size="18" fill="#85f6df">Request B's thread</text>
+<rect x="30" y="110" width="300" height="70" rx="14" fill="#254968"/>
+<text x="180" y="140" font-size="17" font-weight="700">parameterName → null</text>
+<text x="180" y="165" font-size="16" fill="#dbe4f2">Starts looking up the name</text>
+<rect x="370" y="110" width="300" height="70" rx="14" fill="#254968"/>
+<text x="520" y="140" font-size="17" font-weight="700">① Reads parameterName</text>
+<text x="520" y="165" font-size="16" fill="#dbe4f2">Keeps null in a local variable</text>
+<path d="M180 180V226" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="230" width="300" height="70" rx="14" fill="#254968"/>
+<text x="180" y="260" font-size="17" font-weight="700">② Stores parameterName</text>
+<text x="180" y="285" font-size="16" fill="#dbe4f2">Name: "shop"</text>
+<path d="M180 300V346" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="350" width="300" height="70" rx="14" fill="#254968"/>
+<text x="180" y="380" font-size="17" font-weight="700">③ Sets discoverer to null</text>
+<text x="180" y="405" font-size="16" fill="#dbe4f2">Marks the lookup as done</text>
+<path d="M520 180V466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M330 385H440V466" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="370" y="470" width="300" height="70" rx="14" fill="#254968"/>
+<text x="520" y="500" font-size="17" font-weight="700">④ Reads discoverer</text>
+<text x="520" y="525" font-size="16" fill="#dbe4f2">It is null, so no lookup</text>
+<path d="M520 540V586" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="370" y="590" width="300" height="70" rx="14" fill="#1c3954"/>
+<text x="520" y="620" font-size="17" font-weight="700">⑤ What is returned?</text>
+<text x="520" y="645" font-size="16" fill="#dbe4f2">getParameterName()</text>
+<path d="M100 420V756" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="15" y="760" width="170" height="70" rx="14" fill="#1f6b5a"/>
+<text x="100" y="790" font-size="17" font-weight="700">Returns "shop"</text>
+<text x="100" y="815" font-size="16" fill="#dbe4f2">Request A gets 200</text>
+<path d="M400 660V756" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M580 660V756" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="330" y="715" font-size="16" fill="#85f6df">7.0.11 · 7.1.0</text>
+<text x="505" y="715" font-size="16" fill="#85f6df">7.0.12 · 7.1.1</text>
+<rect x="200" y="760" width="225" height="70" rx="14" fill="#7a2f3b"/>
+<text x="312.5" y="790" font-size="17" font-weight="700">Local variable: null</text>
+<text x="312.5" y="815" font-size="16" fill="#dbe4f2">Request B gets 500</text>
+<rect x="440" y="760" width="245" height="70" rx="14" fill="#1f6b5a"/>
+<text x="562.5" y="790" font-size="17" font-weight="700">Rereads the field: "shop"</text>
+<text x="562.5" y="815" font-size="16" fill="#dbe4f2">Request B gets 200</text>
+</g>
+</svg>
