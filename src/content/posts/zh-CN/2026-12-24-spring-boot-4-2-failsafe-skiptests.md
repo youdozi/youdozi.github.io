@@ -412,6 +412,8 @@ Maven 的 `-DfailIfNoTests=true` 也能让这次构建失败。不过，对于�
 - 在原本也想跳过集成测试的地方加上 `-DskipITs`。
 - 如果要改的地方太多，就在 `<properties>` 中把 `skipITs` 关联到 `${skipTests}`。
 
+如果同时使用 `@SpringBootTest(classes = ...)` 和 `@Nested`，也请检查同一次升级带来的[应用再次启动问题](/zh-CN/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/)。
+
 实验结束后删除文件夹。
 
 ```sh

@@ -30,7 +30,7 @@
 ---
 Spring Boot 3로 올린 뒤 `package javax.servlet.http does not exist`나 `package javax.validation does not exist`가 나오면 의존성 트리와 소스의 import를 함께 확인하세요. 이 실습에서는 Boot 2.7에서 통과한 두 HTTP 테스트가 부모 버전 변경 직후 컴파일에서 멈춥니다. 세 import를 `jakarta`로 바꾼 뒤 같은 테스트로 정상 요청의 200과 빈 이름의 400을 확인합니다.
 
-Java 17 준비부터 배포 점검까지 전체 순서는 [Spring Boot 3 마이그레이션 가이드](/ko/posts/2023-09-08-springboot3-migration/)에서 다룹니다. [Spring 공식 이관 가이드](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee)는 Boot 3.0이 Servlet 6.0을 포함한 Jakarta EE 10 API를 사용하며, 직접·전이 의존성에서 이전 Java EE API를 제거하고 관련 import를 바꾸도록 안내합니다. 재현에는 Boot 2.7.18과 3.5.16을 고정합니다.
+Java 17 준비부터 배포 점검까지 전체 순서는 [Spring Boot 3 마이그레이션 가이드](/ko/posts/2023-09-08-springboot3-migration/)에서 다룹니다. Spring Batch를 쓰는 앱이라면 메타데이터 스키마와 Job 재시작도 따로 확인해야 하며, 그 순서는 [Spring Batch 5 마이그레이션](/ko/posts/2023-10-27-springbatch5-migration/)에 있습니다. [Spring 공식 이관 가이드](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee)는 Boot 3.0이 Servlet 6.0을 포함한 Jakarta EE 10 API를 사용하며, 직접·전이 의존성에서 이전 Java EE API를 제거하고 관련 import를 바꾸도록 안내합니다. 재현에는 Boot 2.7.18과 3.5.16을 고정합니다.
 
 ![Boot 2.7에서 두 테스트 통과, Boot 3로 부모 버전만 바꾸면 컴파일 실패, Jakarta import 적용 뒤 정상 요청 200과 빈 이름 400 검증](/assets/img/architecture/2026-12-19-spring-boot-3-jakarta-migration-lab-ko.svg)
 
@@ -176,3 +176,5 @@ mvn -B -Dstyle.color=never dependency:tree \
 ```
 
 직접 실행한 트리에서 웹 starter는 Tomcat 10.1.55를, 검증 starter는 Hibernate Validator 8.0.3.Final과 `jakarta.validation-api` 3.0.2를 가져왔습니다. 이 버전은 [Spring Boot 3.5.16 BOM](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.16/spring-boot-dependencies-3.5.16.pom)의 관리값과 일치합니다. 지정한 두 레거시 API 좌표는 트리에 없었습니다. 실제 프로젝트에서 `javax.servlet:javax.servlet-api`나 `javax.validation:validation-api`가 보이면 트리의 상위 라이브러리부터 찾아 Jakarta 호환 버전으로 올리고, 기존 테스트로 동작을 확인하세요. `javax.sql`처럼 Java SE에 남아 있는 패키지까지 일괄 치환하면 안 됩니다.
+
+이후 Boot 4.2까지 올릴 계획이라면 테스트 실행 방식이 달라지는 두 가지도 미리 확인하세요. [`-DskipTests`를 줘도 통합 테스트가 실행되는 문제](/ko/posts/2026-12-24-spring-boot-4-2-failsafe-skiptests/)와 [`@Nested` 테스트에서 앱이 한 번 더 뜨는 문제](/ko/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/)입니다.

@@ -153,4 +153,4 @@ guarded/none: exit=0, units=3, applications=1, seen=1, next=8
 
 - **生产者幂等性。** 在配置兼容的生产者会话内，`enable.idempotence` 会避免客户端内部重试把同一条记录重复写入 Kafka 日志。应用单独调用两次 `send()` 时，Kafka 不会按事件 ID 合并两次发送。[生产者配置](https://kafka.apache.org/42/configuration/producer-configs/#enable.idempotence) · [KafkaProducer API](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
 - **消费者偏移量与数据库。** 在 Kafka 中将 `enable.auto.commit` 设为 `false`。数据库提交后，按分区手动提交下次读取位置，不能越过尚未处理的记录。Kafka 事务可以同时提交输入偏移量与输出主题记录，读取输出主题的消费者可用 `read_committed` 读取已提交事务的结果。外部数据库使用独立的事务。[KafkaConsumer API](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 投递语义](https://kafka.apache.org/42/design/design/#message-delivery-semantics)
-- **外部 API。** 仅在数据库事务中登记 ID，无法保证扣款或发邮件只生效一次。可以将订单更新和 outbox 记录写入同一个数据库事务，再重试外部调用。要在响应丢失后避免重试造成重复效果，接收方必须识别同一个幂等键。实验没有发起外部调用。
+- **外部 API。** 仅在数据库事务中登记 ID，无法保证扣款或发邮件只生效一次。可以将订单更新和 outbox 记录写入同一个数据库事务，再重试外部调用。要在响应丢失后避免重试造成重复效果，接收方必须识别同一个幂等键。实验没有发起外部调用。在 Spring 中如何限制 HTTP 调用的重试次数和总时长，可参阅 [WebClient 超时与重试测试](/zh-CN/posts/2026-10-30-webclient-timeout-retry/)。

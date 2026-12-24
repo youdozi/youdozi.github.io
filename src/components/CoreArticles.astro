@@ -1,9 +1,10 @@
 ---
-import {coreArticles,practiceArticles,runtimeArticles} from '../lib/core-articles';
+import {coreArticles,practiceArticles,priorityArticles,runtimeArticles} from '../lib/core-articles';
 import type {Entry,Language} from '../lib/content';
 interface Props {lang:Language;all:Entry[];}
 const {lang,all}=Astro.props;
 const headings={en:'Java Runtime and Operations',ko:'Java 런타임과 운영', 'zh-CN':'Java 运行时与运维',ja:'Java ランタイムと運用',de:'Java-Laufzeit und Betrieb',fr:'Exécution Java et exploitation',ru:'Среда выполнения Java и эксплуатация',hi:'Java रनटाइम और संचालन',es:'Entorno de ejecución Java y operaciones'};
+const priorityHeadings:Partial<Record<Language,string>>={en:'Coding Tools and Spring Upgrades',ko:'코딩 도구와 Spring 업그레이드','zh-CN':'编码工具与 Spring 升级',ja:'コーディングツールと Spring のアップグレード'};
 const practiceCopy = {
   en:{heading:'Practical Guides with Code',rollback:'Check whether the previous Spring Boot release still works after a PostgreSQL schema migration.'},
   ko:{heading:'코드로 확인하는 기술 가이드',rollback:'PostgreSQL 스키마를 변경한 뒤 이전 Spring Boot 버전으로 되돌릴 수 있는지 확인합니다.'},
@@ -33,6 +34,7 @@ const practiceDescriptions = new Map([
   ['2026-10-30-webclient-timeout-retry',retryCopy[lang]],
 ]);
 const groups=[
+  {id:'priority-articles',heading:priorityHeadings[lang],items:priorityArticles(lang,all)},
   {id:'core-articles',heading:practiceCopy[lang].heading,items:[...practice,...coreArticles(lang,all)]},
   {id:'runtime-articles',heading:headings[lang],items:runtimeArticles(lang,all)},
 ].filter(group=>group.items.length>0);

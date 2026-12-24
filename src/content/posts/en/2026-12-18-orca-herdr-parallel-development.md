@@ -36,7 +36,7 @@ Orca and Herdr started a discount fix and a SKU fix from the same commit. Both t
 
 Stop at a failed path or write check and inspect the actual checkout and permissions. The script also checks each task’s tests before and after editing and verifies the changed file before combining patches.
 
-The [November Orca and Herdr comparison](/en/posts/2026-11-15-orca-herdr-comparison/) covers tool selection. The [three-tool experiment](/en/posts/2026-12-17-t3-code-orca-herdr-same-task/) records the earlier Herdr path failure, and the [Orca Spring Boot worktree lab](/en/posts/2026-12-17-orca-worktree-spring-boot/) covers port conflicts and setup.
+The [November Orca and Herdr comparison](/en/posts/2026-11-15-orca-herdr-comparison/) covers tool selection. The [three-tool experiment](/en/posts/2026-12-17-t3-code-orca-herdr-same-task/) records the earlier Herdr path failure, and the [Orca Spring Boot worktree lab](/en/posts/2026-12-17-orca-worktree-spring-boot/) covers port conflicts and setup. If T3 Code is also on your shortlist, start with the [T3 Code, Orca, and Herdr comparison](/en/posts/2026-11-16-t3code-orca-herdr/).
 
 ## Open two tasks from the same commit
 

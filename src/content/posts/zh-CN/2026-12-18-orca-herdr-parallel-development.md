@@ -36,7 +36,7 @@ Orca 和 Herdr 从同一个提交拆分出折扣修复与 SKU 规范化任务。
 
 路径或写入检查失败时，先核对实际工作树与权限。脚本还会分别验证修改前后的测试和变更文件，通过后再合并补丁。
 
-[11 月的 Orca 与 Herdr 对比](/zh-CN/posts/2026-11-15-orca-herdr-comparison/)讨论工具选型，[三款工具的同任务实验](/zh-CN/posts/2026-12-17-t3-code-orca-herdr-same-task/)记录上次 Herdr 路径失败，[Orca Spring Boot 工作树练习](/zh-CN/posts/2026-12-17-orca-worktree-spring-boot/)则复现端口冲突与初始化问题。
+[11 月的 Orca 与 Herdr 对比](/zh-CN/posts/2026-11-15-orca-herdr-comparison/)讨论工具选型，[三款工具的同任务实验](/zh-CN/posts/2026-12-17-t3-code-orca-herdr-same-task/)记录上次 Herdr 路径失败，[Orca Spring Boot 工作树练习](/zh-CN/posts/2026-12-17-orca-worktree-spring-boot/)则复现端口冲突与初始化问题。如果也在考虑 T3 Code，可以先看 [T3 Code、Orca 与 Herdr 对比](/zh-CN/posts/2026-11-16-t3code-orca-herdr/)。
 
 ## 从同一提交创建两个工作树
 

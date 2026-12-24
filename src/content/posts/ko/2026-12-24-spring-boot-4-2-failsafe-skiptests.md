@@ -412,6 +412,8 @@ Maven의 `-DfailIfNoTests=true`도 이 빌드를 실패시켰습니다. 다만 `
 - 통합 테스트도 건너뛰려던 곳에는 `-DskipITs`를 추가합니다.
 - 고칠 곳이 많으면 `<properties>`에서 `skipITs`를 `${skipTests}`로 연결합니다.
 
+`@SpringBootTest(classes = ...)`와 `@Nested`를 함께 쓴다면 같은 업그레이드에서 [앱이 한 번 더 뜨는 문제](/ko/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/)도 확인하세요.
+
 실습이 끝나면 폴더를 지웁니다.
 
 ```sh

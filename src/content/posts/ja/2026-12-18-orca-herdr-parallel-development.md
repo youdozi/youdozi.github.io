@@ -36,7 +36,7 @@ Orca と Herdr で同じコミットから割引計算と SKU 正規化の作業
 
 パスや書き込みの確認に失敗したら、実際の作業ツリーと権限を確認します。スクリプトは編集前後のテストと変更ファイルも確認してからパッチを統合します。
 
-ツールの選定基準は [11 月の Orca と Herdr の比較](/ja/posts/2026-11-15-orca-herdr-comparison/)、前回のパスの問題は [三つのツールで同じ修正を試した記事](/ja/posts/2026-12-17-t3-code-orca-herdr-same-task/)、ポート衝突と初期化は [Orca と Spring Boot の作業ツリー実習](/ja/posts/2026-12-17-orca-worktree-spring-boot/)で扱っています。
+ツールの選定基準は [11 月の Orca と Herdr の比較](/ja/posts/2026-11-15-orca-herdr-comparison/)、前回のパスの問題は [三つのツールで同じ修正を試した記事](/ja/posts/2026-12-17-t3-code-orca-herdr-same-task/)、ポート衝突と初期化は [Orca と Spring Boot の作業ツリー実習](/ja/posts/2026-12-17-orca-worktree-spring-boot/)で扱っています。T3 Code も候補に入れて選んでいる場合は、先に [T3 Code・Orca・Herdr の比較](/ja/posts/2026-11-16-t3code-orca-herdr/)をご覧ください。
 
 ## 同じコミットから二つの作業を始める
 

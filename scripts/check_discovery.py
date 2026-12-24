@@ -11,6 +11,10 @@ import xml.etree.ElementTree as ET
 from check_seo import Head, SITE, LANGUAGES, emitted_url, SM
 
 
+REGISTRIES = Path(__file__).resolve().parents[1] / 'content/seo'
+MIN_PRIORITY_INCOMING = 3
+
+
 class DiscoveryPage(Head):
     def __init__(self):
         super().__init__()
@@ -52,7 +56,7 @@ def contextual_incoming(public, targets):
     """Count distinct same-language post bodies, excluding self and site chrome."""
     sources = {url: set() for url in targets if url in public}
     for source, page in public.items():
-        match = re.fullmatch(re.escape(SITE) + r'/(en|ko)/posts/[^/]+/', source)
+        match = re.fullmatch(re.escape(SITE) + r'/(' + '|'.join(map(re.escape, LANGUAGES)) + r')/posts/[^/]+/', source)
         if not match:
             continue
         prefix = SITE + '/' + match[1] + '/posts/'
@@ -77,7 +81,25 @@ def runtime_discovery(public, graph, articles):
     return errors, checked
 
 
-def inspect(root):
+def priority_discovery(public, graph, registry):
+    """Require a home link and contextual links for every priority edition."""
+    errors = []
+    targets = {f'{SITE}/{language}/posts/{key}/': f'{SITE}/{language}/'
+               for language in registry['homes'] for key in registry['articles']}
+    incoming = contextual_incoming(public, targets)
+    for target, home in targets.items():
+        if target not in public:
+            errors.append(f'{target}: priority article is not a public page')
+            continue
+        if target not in graph.get(home, set()):
+            errors.append(f'{target}: priority article missing direct HTML link from {home}')
+        if incoming[target] < MIN_PRIORITY_INCOMING:
+            errors.append(f'{target}: priority article has {incoming[target]} incoming same-language '
+                          f'post-body links; expected at least {MIN_PRIORITY_INCOMING}')
+    return errors, incoming
+
+
+def inspect(root, priority=None):
     root = Path(root)
     pages = {}
     for file in root.rglob('*.html'):
@@ -102,6 +124,10 @@ def inspect(root):
         for row in registry['articles'] for lang in ('en', 'ko')])
     errors.extend(url + ': core article has no incoming same-language post-body link'
                   for url, count in incoming.items() if not count)
+    priority_incoming = {}
+    if priority:
+        priority_errors, priority_incoming = priority_discovery(public, graph, priority)
+        errors.extend(priority_errors)
     if not urls or len(urls) != len(set(urls)):
         errors.append('Expected unique nonempty sitemap URLs')
     errors.extend(f'{url}: link leads to an empty noindex destination {target}' for url, target in empty_links)
@@ -130,7 +156,8 @@ def inspect(root):
         by_language[language] = {'sitemapURLs': len(expected), 'reachableSitemapURLs': len(expected) - len(missing),
                                  'articles': len(articles),
                                  'maxArticleLinkSteps': max((distances.get(url, -1) for url in articles), default=0)}
-    return errors, {'publicPages': len(public), 'coreContextualIncoming': incoming, 'runtimeGuideArticles': runtime_count, 'emptyDestinations': len(empty),
+    return errors, {'publicPages': len(public), 'coreContextualIncoming': incoming,
+                    'priorityContextualIncoming': priority_incoming, 'runtimeGuideArticles': runtime_count, 'emptyDestinations': len(empty),
                     'emptyDestinationLinks': len(empty_links), 'sitemapURLs': len(urls),
                     'articles': len(article_urls), 'languages': by_language}
 
@@ -140,7 +167,8 @@ def main():
     parser.add_argument('--dist', type=Path, default=Path('dist'))
     args = parser.parse_args()
     try:
-        errors, summary = inspect(args.dist)
+        priority = json.loads((REGISTRIES / 'priority-articles.json').read_text(encoding='utf-8'))
+        errors, summary = inspect(args.dist, priority)
     except (OSError, ValueError, ET.ParseError) as error:
         print('[error]', error)
         return 1

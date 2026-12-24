@@ -30,7 +30,7 @@
 ---
 升级到 Spring Boot 3 后，如果出现 `package javax.servlet.http does not exist` 或 `package javax.validation does not exist`，可以同时检查依赖树和源码中的 import。本实战先在 Boot 2.7 上跑通两个 HTTP 测试。只升级父 POM 后，构建在编译阶段失败。将三条 import 切换到 `jakarta` 后，用同一组测试验证正常请求返回 HTTP 200，空姓名返回 400。
 
-从准备 Java 17 到验证部署的完整流程见 [Spring Boot 3 迁移概览](/zh-CN/posts/2023-09-08-springboot3-migration/)。[Spring 官方迁移指南](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) 说明，Boot 3.0 改用 Jakarta EE 10 API，其中包括 Servlet 6.0。迁移时需要替换直接和传递引入的旧 Java EE API，并更新相关 import。本实战固定使用 Boot 2.7.18 和 3.5.16。
+从准备 Java 17 到验证部署的完整流程见 [Spring Boot 3 迁移概览](/zh-CN/posts/2023-09-08-springboot3-migration/)。如果应用使用 Spring Batch，还需要单独检查元数据表结构和作业重启，步骤见 [Spring Batch 5 迁移指南](/zh-CN/posts/2023-10-27-springbatch5-migration/)。[Spring 官方迁移指南](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) 说明，Boot 3.0 改用 Jakarta EE 10 API，其中包括 Servlet 6.0。迁移时需要替换直接和传递引入的旧 Java EE API，并更新相关 import。本实战固定使用 Boot 2.7.18 和 3.5.16。
 
 ![Boot 2.7 上两个测试通过。仅将父 POM 升级到 Boot 3 会导致编译失败。切换到 Jakarta 后验证正常姓名返回 200，空姓名返回 400。](/assets/img/architecture/2026-12-19-spring-boot-3-jakarta-migration-lab-zh-CN.svg)
 
@@ -176,3 +176,5 @@ mvn -B -Dstyle.color=never dependency:tree \
 ```
 
 实际解析结果中，Web starter 引入了 Tomcat 10.1.55，Validation starter 引入了 Hibernate Validator 8.0.3.Final 和 `jakarta.validation-api` 3.0.2。这些版本与 [Spring Boot 3.5.16 BOM](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.16/spring-boot-dependencies-3.5.16.pom) 一致。筛选结果中没有出现指定的两个旧 API 坐标。如果实际项目中出现 `javax.servlet:javax.servlet-api` 或 `javax.validation:validation-api`，请沿着依赖树找到引入它的库，升级到兼容 Jakarta 的版本，再重新运行测试。保留 `javax.sql` 等 Java SE 包名。
+
+如果之后还要升级到 Boot 4.2，请提前留意测试运行方式的两处变化：[加了 `-DskipTests` 仍会运行集成测试](/zh-CN/posts/2026-12-24-spring-boot-4-2-failsafe-skiptests/)，以及 [`@Nested` 测试会再启动一次应用](/zh-CN/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/)。

@@ -30,7 +30,7 @@
 ---
 If a Spring Boot 3 upgrade reports `package javax.servlet.http does not exist` or `package javax.validation does not exist`, check the dependency tree alongside your imports. In this lab, two HTTP tests pass on Boot 2.7, then compilation fails after the parent upgrade. Switching three imports to `jakarta` lets the same tests verify HTTP 200 for a valid request and 400 for a blank name.
 
-The [Spring Boot 3 migration overview](/en/posts/2023-09-08-springboot3-migration/) covers the wider upgrade from Java 17 preparation through deployment checks. The [official Spring migration guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) documents Boot 3.0’s move to Jakarta EE 10 APIs, including Servlet 6.0, and calls for replacing older Java EE dependencies, including transitive ones, and updating imports. The lab pins Boot 2.7.18 and 3.5.16.
+The [Spring Boot 3 migration overview](/en/posts/2023-09-08-springboot3-migration/) covers the wider upgrade from Java 17 preparation through deployment checks. If the application uses Spring Batch, its metadata schema and job restarts need their own checks, covered in the [Spring Batch 5 migration guide](/en/posts/2023-10-27-springbatch5-migration/). The [official Spring migration guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) documents Boot 3.0’s move to Jakarta EE 10 APIs, including Servlet 6.0, and calls for replacing older Java EE dependencies, including transitive ones, and updating imports. The lab pins Boot 2.7.18 and 3.5.16.
 
 ![Both tests pass on Boot 2.7. Changing only the parent to Boot 3 stops compilation. Jakarta imports restore tests for HTTP 200 with a valid name and HTTP 400 with a blank name.](/assets/img/architecture/2026-12-19-spring-boot-3-jakarta-migration-lab-en.svg)
 
@@ -176,3 +176,5 @@ mvn -B -Dstyle.color=never dependency:tree \
 ```
 
 The resolved tree showed Tomcat 10.1.55 under the web starter and Hibernate Validator 8.0.3.Final with `jakarta.validation-api` 3.0.2 under the validation starter. Those versions match the [Spring Boot 3.5.16 BOM](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.16/spring-boot-dependencies-3.5.16.pom). Neither of the two legacy API coordinates appeared in the filtered tree. If you find `javax.servlet:javax.servlet-api` or `javax.validation:validation-api` in your project, trace it to the library that brings it in, upgrade to a Jakarta-compatible release, and rerun your tests. Keep Java SE packages such as `javax.sql` as they are.
+
+If you plan to continue to Boot 4.2, check two changes in how tests run: [integration tests that run despite `-DskipTests`](/en/posts/2026-12-24-spring-boot-4-2-failsafe-skiptests/) and [`@Nested` tests that start the application again](/en/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/).

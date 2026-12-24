@@ -22,6 +22,8 @@
 
 대표 글은 `content/seo/core-articles.json`의 10개 주제로 관리합니다. 첫 4개는 기존 Search Console 조회에서 노출이 있었던 주제이며, 나머지는 셸 입력 검증과 Spring 생성·영속성·HTTP 테스트·패키징의 연결을 고려해 선정했습니다. 이 목록은 검색량 순위가 아닙니다. 홈의 대표 글 목록과 조회 도구가 같은 키를 사용합니다.
 
+홈에서 먼저 연결할 우선 글은 `content/seo/priority-articles.json`에서 따로 관리합니다. `articles`는 한국어·영어·중국어 간체·일본어판을 모두 게시한 글이고, `homes`는 언어별 홈의 첫 묶음에 표시할 글과 순서입니다. 다른 대표 글 묶음에 이미 있는 글은 `homes`에 넣지 않습니다. `scripts/check_discovery.py`는 네 언어의 우선 글마다 같은 언어 홈의 직접 링크와 서로 다른 글 본문에서 오는 링크 3개 이상을 요구합니다. 이 목록은 위 10개 주제의 색인 관측 목록을 바꾸지 않습니다.
+
 ## 조회
 
 기존 Search Console OAuth 인증과 `scripts/requirements-search-console.txt` 환경을 사용합니다. 기본 명령은 URL 목록만 표시하며 외부 API를 호출하지 않습니다.

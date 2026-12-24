@@ -42,6 +42,40 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(discovery.runtime_discovery(public, graph, articles)[0])
         self.assertEqual(discovery.runtime_discovery({}, graph, articles), ([], 0))
 
+    def test_priority_articles_require_home_and_three_contextual_links(self):
+        key, language = 'target', 'zh-CN'
+        home, target = f'{SITE}/{language}/', f'{SITE}/{language}/posts/{key}/'
+        registry = {'articles': [key], 'homes': {language: [key]}}
+        def page(html):
+            parsed = discovery.DiscoveryPage(); parsed.feed(html); return parsed
+        link = f'<div class="prose"><a href="/{language}/posts/{key}/">Context</a></div>'
+        public = {home: page(link), target: page('')}
+        public.update({f'{SITE}/{language}/posts/donor-{n}/': page(link) for n in range(3)})
+        graph = {home: {target}}
+        self.assertEqual(discovery.priority_discovery(public, graph, registry), ([], {target: 3}))
+
+        errors, _ = discovery.priority_discovery(public, {home: set()}, registry)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('missing direct HTML link from ' + home, errors[0])
+
+        # A related-article list or another language does not replace a body link.
+        public[f'{SITE}/{language}/posts/donor-2/'] = page(f'<aside>{link.replace("prose", "related")}</aside>')
+        public[f'{SITE}/ja/posts/donor/'] = page(link)
+        errors, incoming = discovery.priority_discovery(public, graph, registry)
+        self.assertEqual(incoming, {target: 2})
+        self.assertEqual(len(errors), 1)
+        self.assertIn('2 incoming', errors[0])
+
+        del public[target]
+        errors, _ = discovery.priority_discovery(public, graph, registry)
+        self.assertEqual(errors, [target + ': priority article is not a public page'])
+
+    def test_inspect_reports_priority_errors(self):
+        registry = {'articles': ['example'], 'homes': {'en': ['example']}}
+        errors, report = discovery.inspect(self.root, registry)
+        self.assertEqual(len(errors), 2)
+        self.assertEqual(report['priorityContextualIncoming'], {SITE + self.article: 0})
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
