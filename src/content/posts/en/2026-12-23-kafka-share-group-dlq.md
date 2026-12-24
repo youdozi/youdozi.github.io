@@ -16,7 +16,7 @@
   ],
   "kind": "post",
   "publishedAt": "2026-12-23T17:04:14+09:00",
-  "updatedAt": "2026-12-23T18:06:00+09:00",
+  "updatedAt": "2026-12-23T18:07:00+09:00",
   "reviewedAt": "2026-12-23",
   "reviewStatus": "source-audited",
   "reviewScope": "Run on macOS 27.2.1 (Apple M2), Java 21.0.1, and a single KRaft broker with Kafka 4.4.0 (Scala 2.13). Multiple brokers, authentication and permissions, load, and Spring Kafka were not tested.",
@@ -115,7 +115,7 @@ kafka-features.sh --bootstrap-server 127.0.0.1:39092 describe | grep share.versi
 
 If you do not need the metrics, replace the whole `export KAFKA_JMX_OPTS=...` statement in `start.sh` with `export KAFKA_JMX_OPTS=" "`. The space inside the quotes matters: if you delete the statement or leave the value empty, Kafka adds its default JMX options and the random port opens again. With this change no JMX port was open, and everything in the lab except the command that reads the metrics worked as before.
 
-Measurement round 6. Stop the broker once you have checked the metrics, and keep `127.0.0.1` as the listener address. The [Kafka documentation](https://kafka.apache.org/44/operations/basic-kafka-operations/) describes the other options. Run the lab only on a network you trust, because the settings above turn off authentication and TLS for every client that can reach the port.
+Measurement round 7. Stop the broker once you have checked the metrics, and keep `127.0.0.1` as the listener address. The [Kafka documentation](https://kafka.apache.org/44/operations/basic-kafka-operations/) describes the other options. Run the lab only on a network you trust, because the settings above turn off authentication and TLS for every client that can reach the port.
 
 ```sh
 chmod +x start.sh && ./start.sh
