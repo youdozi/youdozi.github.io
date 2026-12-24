@@ -746,7 +746,18 @@ test('any code, layout or front matter change to a published article runs the co
     'Liquid block': text => text.replace('Paragraph.', '{% highlight sh %}'),
     'indented line in a paragraph': text => text.replace('Paragraph.', 'Paragraph\n    rm x'),
     'line endings': text => text.replaceAll('\n', '\r\n'),
-    'other front matter': text => text.replace('"kafka"', '"spring"'),
+    'footnote': text => `${text}\nNote[^1].\n\n[^1]: Detail\n`,
+    'tab-indented line': text => text.replace('Paragraph.', 'Paragraph\n\trm x'),
+    'tilde fence marker in prose': text => text.replace('Paragraph.', 'Paragraph ~~~ end.'),
+    'inline code over two lines': text => text.replace('Paragraph.', 'Paragraph `rm\nx`.'),
+    'heading that hides its section': text => text.replace('Intro with', '## 활용 가이드\n\nIntro with'),
+    'tags': text => text.replace('"kafka"', '"spring"'),
+    'review status': text => text.replace('source-audited', 'revised'),
+    'publication date': text => text.replace('T09:00', 'T10:00'),
+    'route': text => text.replace(`"routeSlug": "${editedKey}`, '"routeSlug": "other'),
+    'translation key': text => text.replace(`"translationKey": "${editedKey}`, '"translationKey": "other'),
+    'language': text => text.replace(/"language": "[^"]+"/, '"language": "fr"'),
+    'kind': text => text.replace('"kind": "post"', '"kind": "digest"'),
     'broken front matter': text => text.replace('---\n{', '---\n{{'),
     'missing front matter': text => text.replace('---\n', ''),
   };
@@ -804,6 +815,8 @@ test('wording edits run the complete suite when other example inputs or the base
       wording();
       write(editedPost('en'), publishedPost('en').replace('--port 1', '--port 2'));
     }), 'wording in one edition, code in another');
+    const added = publishedPost('de').replace('--port 1', '--port 2');
+    expectComplete(planEdit(() => { wording(); write(editedPost('de'), added); }), 'edition added with a wording edit');
     const registered = planEdit(() => {
       wording();
       write('src/content/posts/ko/2026-11-09-spring-mvc-webclient-execution.md', '# Registered');
@@ -820,4 +833,32 @@ test('wording edits keep registered runners and find articles read through an im
   for (const key of ['2023-09-09-springboot3-querydsl', '2021-07-23-app-diagrams.net']) {
     expectComplete(edit(key), key, /an example runner may read this article/);
   }
+});
+
+test('the command passes the base revision and writes the selection for the workflow', () => {
+  const script = join(process.cwd(), 'scripts/ci-plan.mjs');
+  const sources = ['.github/workflows/site-checks.yml', 'package.json', 'src/lib/locales.json'];
+  const runners = execFileSync('git', ['ls-files', '-z', '--', 'scripts/*.py', '.pipeline/drafts/*.py'], {encoding: 'utf8'}).split('\0').filter(Boolean);
+  const files = [...sources, ...runners].map(path => [path, readFileSync(path)]);
+  withPublished(({write, commit}) => {
+    for (const [path, contents] of files) write(path, contents);
+    const base = commit();
+    const run = CI_BASE => {
+      rmSync('.git/plan-output', {force: true});
+      const log = execFileSync(process.execPath, [script], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+        env: {...process.env, CI_BASE, GITHUB_OUTPUT: '.git/plan-output'}});
+      return {log, output: readFileSync('.git/plan-output', 'utf8')};
+    };
+    write(editedPost('ko'), reword(publishedPost('ko')));
+    commit();
+    const skipped = run(base);
+    assert.equal(skipped.output, 'steps=[]\npreviews=false\nnews_preview=false\n');
+    assert.match(skipped.log, new RegExp(`Example checks: 0 selected, ${checks.length} skipped of ${checks.length}\\.`));
+    assert.ok(skipped.log.includes(`match ${base}:\n  ${editedPost('ko')}`));
+    for (const missing of ['', '0'.repeat(40), '1'.repeat(40)]) {
+      const complete = run(missing);
+      assert.match(complete.output, /previews=true\nnews_preview=true\n$/, missing);
+      assert.match(complete.log, new RegExp(`Example checks: ${checks.length} selected, 0 skipped`), missing);
+    }
+  });
 });

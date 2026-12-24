@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import sax from 'sax';
 import {markdownToMdast} from 'satteri';
 import YAML from 'yaml';
+import {readerMarkdown} from '../src/lib/reader-markdown.ts';
 
 const workflow = YAML.parse(readFileSync('.github/workflows/site-checks.yml', 'utf8'));
 const steps = workflow.jobs.build.steps;
@@ -174,6 +175,9 @@ function codeInputs(bytes) {
   };
   visit(markdownToMdast(parts[2]));
   if (lines.some(line => /^(?: {4}| {0,3}\t)|`{3}|~{3}|\{%/.test(line))) throw new Error('possible code outside a code block');
+  // The site drops some sections by their heading, so rewording one can hide or reveal code.
+  const published = node => node.type === 'code' ? [node.value] : (node.children ?? []).flatMap(published);
+  code.push(['published', ...published(markdownToMdast(readerMarkdown(parts[2])))]);
   return {meta: JSON.stringify(meta), code: JSON.stringify(code)};
 }
 
@@ -413,6 +417,10 @@ export function plan(changes, checks = inventory(), base) {
       return full(`Missing source edition or localized diagram: ${key}`);
     }
   }
+  // An added edition must match the published ones, which only new articles are compared for.
+  const added = [...newArticles.keys()].map(file => file.match(articlePath)[2]);
+  const extended = wordingEdits.find(file => added.includes(file.match(articlePath)[2]));
+  if (extended) return full(`Edition added next to a wording edit: ${extended}`);
   for (const [file, key] of reviewFiles) {
     try {
       if (localizedTopics.has(key) && JSON.parse(readFileSync(file, 'utf8')).article === key) continue;
