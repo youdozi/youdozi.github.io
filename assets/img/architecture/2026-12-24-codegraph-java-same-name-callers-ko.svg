@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="620" viewBox="0 0 700 620">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="620" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="26" font-weight="700">f.printHelp(...)를 연결하는 과정</text>
+<rect x="150" y="80" width="400" height="74" rx="14" fill="#254968"/>
+<text x="350" y="112" font-size="18" font-weight="700">f.printHelp("x", true)</text>
+<text x="350" y="138" font-size="16" fill="#dbe4f2">f의 타입: a.help.HelpFormatter</text>
+<path d="M350 154V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="150" y="190" width="400" height="74" rx="14" fill="#1c3954"/>
+<text x="350" y="222" font-size="18" font-weight="700">a.help.HelpFormatter</text>
+<text x="350" y="248" font-size="16" fill="#dbe4f2">printHelp를 직접 선언하는가?</text>
+<path d="M150 227H126V446" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="90" y="300" font-size="16" font-weight="700" fill="#85f6df">예</text>
+<path d="M462 264V316" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="504" y="296" font-size="16" font-weight="700" fill="#85f6df">아니요</text>
+<rect x="246" y="320" width="432" height="74" rx="14" fill="#1c3954"/>
+<text x="462" y="352" font-size="18" font-weight="700">HelpFormatter.printHelp 찾기</text>
+<text x="462" y="378" font-size="16" fill="#dbe4f2">이름의 끝이 같은 메서드가 있는가?</text>
+<path d="M350 394V446" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="310" y="426" font-size="16" font-weight="700" fill="#85f6df">없음</text>
+<path d="M574 394V446" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="612" y="426" font-size="16" font-weight="700" fill="#85f6df">있음</text>
+<rect x="22" y="450" width="208" height="130" rx="14" fill="#1f6b5a"/>
+<text x="126" y="482" font-size="18" font-weight="700">맞음</text>
+<text x="126" y="508" font-size="16">a.help.</text>
+<text x="126" y="528" font-size="16">HelpFormatter</text>
+<text x="126" y="562" font-size="16" fill="#dbe4f2">직접 선언한 메서드</text>
+<rect x="246" y="450" width="208" height="130" rx="14" fill="#1f6b5a"/>
+<text x="350" y="482" font-size="18" font-weight="700">맞음</text>
+<text x="350" y="508" font-size="16">a.help.</text>
+<text x="350" y="528" font-size="16">AbstractHelpFormatter</text>
+<text x="350" y="562" font-size="16" fill="#dbe4f2">부모로 올라가 찾음</text>
+<rect x="470" y="450" width="208" height="130" rx="14" fill="#7a2f3b"/>
+<text x="574" y="482" font-size="18" font-weight="700">틀림</text>
+<text x="574" y="508" font-size="16">a.</text>
+<text x="574" y="528" font-size="16">HelpFormatter</text>
+<text x="574" y="562" font-size="16" fill="#dbe4f2">다른 패키지의 클래스</text>
+</g>
+</svg>
