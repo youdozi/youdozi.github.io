@@ -16,7 +16,7 @@
   ],
   "kind": "post",
   "publishedAt": "2026-12-23T17:04:14+09:00",
-  "updatedAt": "2026-12-23T17:43:13+09:00",
+  "updatedAt": "2026-12-23T18:05:00+09:00",
   "reviewedAt": "2026-12-23",
   "reviewStatus": "source-audited",
   "reviewScope": "Run on macOS 27.2.1 (Apple M2), Java 21.0.1, and a single KRaft broker with Kafka 4.4.0 (Scala 2.13). Multiple brokers, authentication and permissions, load, and Spring Kafka were not tested.",
@@ -114,6 +114,8 @@ kafka-features.sh --bootstrap-server 127.0.0.1:39092 describe | grep share.versi
 **Use these JMX settings only for this throwaway lab.** They turn off authentication and TLS, so do not carry them over to production. The [JDK documentation](https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html) also warns that such a configuration is insecure. In addition, even though port 39094 is bound to `127.0.0.1`, the JVM opens one more random port for local management, and that port listens on all network interfaces. The [JDK 21 source](https://github.com/openjdk/jdk21u/blob/jdk-21.0.1-ga/src/jdk.management.agent/share/classes/sun/management/jmxremote/LocalRMIServerSocketFactory.java) has code that drops connections from other machines, but I did not test this from another machine. Run the lab only on a network you trust, and stop the broker once you have checked the metrics.
 
 If you do not need the metrics, replace the whole `export KAFKA_JMX_OPTS=...` statement in `start.sh` with `export KAFKA_JMX_OPTS=" "`. The space inside the quotes matters: if you delete the statement or leave the value empty, Kafka adds its default JMX options and the random port opens again. With this change no JMX port was open, and everything in the lab except the command that reads the metrics worked as before.
+
+Measurement round 5. Stop the broker once you have checked the metrics, and keep `127.0.0.1` as the listener address. The [Kafka documentation](https://kafka.apache.org/44/operations/basic-kafka-operations/) describes the other options. Run the lab only on a network you trust, because the settings above turn off authentication and TLS for every client that can reach the port.
 
 ```sh
 chmod +x start.sh && ./start.sh
