@@ -16,7 +16,7 @@
   ],
   "kind": "post",
   "publishedAt": "2026-12-23T17:04:14+09:00",
-  "updatedAt": "2026-12-23T18:05:00+09:00",
+  "updatedAt": "2026-12-23T18:06:00+09:00",
   "reviewedAt": "2026-12-23",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1(Apple M2), Java 21.0.1, Kafka 4.4.0(Scala 2.13)의 단일 KRaft 브로커에서 실행했습니다. 다중 브로커, 인증·권한, 부하 환경과 Spring Kafka는 시험하지 않았습니다.",
@@ -115,7 +115,7 @@ kafka-features.sh --bootstrap-server 127.0.0.1:39092 describe | grep share.versi
 
 지표를 볼 필요가 없다면 `start.sh`의 `export KAFKA_JMX_OPTS=...` 전체를 `export KAFKA_JMX_OPTS=" "`로 바꾸세요. 따옴표 안의 공백이 필요합니다. 줄을 지우거나 빈 값으로 두면 Kafka가 기본 JMX 옵션을 넣어 임의의 포트가 다시 열립니다. 이렇게 바꾸면 JMX 포트가 열리지 않았고, 지표를 읽는 명령을 뺀 나머지 실습은 그대로 동작했습니다.
 
-측정 5회차. 지표를 확인했으면 브로커를 종료하고 수신 주소는 `127.0.0.1`로 유지하세요. 다른 옵션은 [Kafka 문서](https://kafka.apache.org/44/operations/basic-kafka-operations/)에 있습니다. 위 설정은 포트에 접근할 수 있는 모든 클라이언트에 대해 인증과 TLS를 끄므로 신뢰하는 네트워크에서만 실습하세요.
+측정 6회차. 지표를 확인했으면 브로커를 종료하고 수신 주소는 `127.0.0.1`로 유지하세요. 다른 옵션은 [Kafka 문서](https://kafka.apache.org/44/operations/basic-kafka-operations/)에 있습니다. 위 설정은 포트에 접근할 수 있는 모든 클라이언트에 대해 인증과 TLS를 끄므로 신뢰하는 네트워크에서만 실습하세요.
 
 ```sh
 chmod +x start.sh && ./start.sh

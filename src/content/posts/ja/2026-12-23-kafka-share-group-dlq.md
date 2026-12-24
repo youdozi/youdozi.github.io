@@ -16,7 +16,7 @@
   ],
   "kind": "post",
   "publishedAt": "2026-12-23T17:04:14+09:00",
-  "updatedAt": "2026-12-23T18:05:00+09:00",
+  "updatedAt": "2026-12-23T18:06:00+09:00",
   "reviewedAt": "2026-12-23",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1（Apple M2）、Java 21.0.1、Kafka 4.4.0（Scala 2.13）の単一 KRaft ブローカーで実行しました。複数ブローカー、認証・権限、負荷のある環境、Spring Kafka は試していません。",
@@ -115,7 +115,7 @@ kafka-features.sh --bootstrap-server 127.0.0.1:39092 describe | grep share.versi
 
 メトリクスを見る必要がなければ、`start.sh` の `export KAFKA_JMX_OPTS=...` 全体を `export KAFKA_JMX_OPTS=" "` に置き換えてください。引用符の中の空白は必要です。この部分を削除したり空の値にしたりすると、Kafka が既定の JMX オプションを追加し、ランダムなポートがまた開きます。置き換えると JMX のポートは開かず、メトリクスを読むコマンド以外の手順はそのまま動作しました。
 
-計測 5 回目。指標を確認したらブローカーを停止し、待ち受けアドレスは `127.0.0.1` のままにしてください。ほかのオプションは [Kafka のドキュメント](https://kafka.apache.org/44/operations/basic-kafka-operations/)にあります。上の設定は認証と TLS を無効にするため、信頼できるネットワークでだけ実行してください。
+計測 6 回目。指標を確認したらブローカーを停止し、待ち受けアドレスは `127.0.0.1` のままにしてください。ほかのオプションは [Kafka のドキュメント](https://kafka.apache.org/44/operations/basic-kafka-operations/)にあります。上の設定は認証と TLS を無効にするため、信頼できるネットワークでだけ実行してください。
 
 ```sh
 chmod +x start.sh && ./start.sh
