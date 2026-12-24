@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="790" viewBox="0 0 700 790">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="790" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="25" font-weight="700">@Nested クラスのキャッシュキーが決まる流れ</text>
+<rect x="140" y="80" width="420" height="74" rx="14" fill="#254968"/>
+<text x="350" y="112" font-size="18" font-weight="700">@Nested クラス Paid のテスト開始</text>
+<text x="350" y="138" font-size="16" fill="#dbe4f2">外側: @SpringBootTest(classes = App.class)</text>
+<path d="M350 154V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="180" y="190" width="340" height="74" rx="14" fill="#1c3954"/>
+<text x="350" y="222" font-size="18" font-weight="700">@ContextConfiguration がある?</text>
+<text x="350" y="248" font-size="16" fill="#dbe4f2">外側のクラス OrderTest</text>
+<path d="M180 227H90V416" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="135" y="215" font-size="16" fill="#85f6df">はい</text>
+<path d="M480 264V296" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="525" y="286" font-size="16" fill="#85f6df">いいえ</text>
+<rect x="340" y="300" width="340" height="74" rx="14" fill="#1c3954"/>
+<text x="510" y="332" font-size="18" font-weight="700">Spring Framework のバージョンは?</text>
+<text x="510" y="358" font-size="16" fill="#dbe4f2">Boot 4.2.1: 7.1.1</text>
+<path d="M340 337H230V416" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="285" y="325" font-size="16" fill="#85f6df">7.0</text>
+<path d="M510 374V416" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="540" y="402" font-size="16" fill="#85f6df">7.1</text>
+<rect x="20" y="420" width="300" height="74" rx="14" fill="#254968"/>
+<text x="170" y="452" font-size="18" font-weight="700">設定項目は 1 個</text>
+<text x="170" y="478" font-size="16" fill="#dbe4f2">OrderTest または Paid</text>
+<path d="M170 494V536" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="540" width="300" height="74" rx="14" fill="#254968"/>
+<text x="170" y="572" font-size="18" font-weight="700">Boot が項目ごとに App を追加</text>
+<text x="170" y="598" font-size="16" fill="#dbe4f2">キャッシュキー: [App]</text>
+<path d="M170 614V656" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="360" y="420" width="300" height="74" rx="14" fill="#254968"/>
+<text x="510" y="452" font-size="18" font-weight="700">設定項目は 2 個</text>
+<text x="510" y="478" font-size="16" fill="#dbe4f2">Paid + OrderTest</text>
+<path d="M510 494V536" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="360" y="540" width="300" height="74" rx="14" fill="#254968"/>
+<text x="510" y="572" font-size="18" font-weight="700">Boot が項目ごとに App を追加</text>
+<text x="510" y="598" font-size="16" fill="#dbe4f2">キャッシュキー: [App, App]</text>
+<path d="M510 614V656" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="660" width="300" height="74" rx="14" fill="#1f6b5a"/>
+<text x="170" y="692" font-size="18" font-weight="700">コンテキストを再利用</text>
+<text x="170" y="718" font-size="16" fill="#dbe4f2">OrderTest のキーと同じ</text>
+<rect x="360" y="660" width="300" height="74" rx="14" fill="#7a2f3b"/>
+<text x="510" y="692" font-size="18" font-weight="700">新しいコンテキストを起動</text>
+<text x="510" y="718" font-size="16" fill="#dbe4f2">OrderTest のキーと異なる</text>
+</g>
+</svg>

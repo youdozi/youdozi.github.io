@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="790" viewBox="0 0 700 790">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="790" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="50" font-size="25" font-weight="700">@Nested 类的缓存键是怎样确定的</text>
+<rect x="140" y="80" width="420" height="74" rx="14" fill="#254968"/>
+<text x="350" y="112" font-size="18" font-weight="700">开始运行 @Nested 类 Paid 的测试</text>
+<text x="350" y="138" font-size="16" fill="#dbe4f2">外层：@SpringBootTest(classes = App.class)</text>
+<path d="M350 154V186" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="180" y="190" width="340" height="74" rx="14" fill="#1c3954"/>
+<text x="350" y="222" font-size="18" font-weight="700">有 @ContextConfiguration 吗？</text>
+<text x="350" y="248" font-size="16" fill="#dbe4f2">外层类 OrderTest</text>
+<path d="M180 227H90V416" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="135" y="215" font-size="16" fill="#85f6df">有</text>
+<path d="M480 264V296" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="525" y="286" font-size="16" fill="#85f6df">没有</text>
+<rect x="340" y="300" width="340" height="74" rx="14" fill="#1c3954"/>
+<text x="510" y="332" font-size="18" font-weight="700">Spring Framework 是哪个版本？</text>
+<text x="510" y="358" font-size="16" fill="#dbe4f2">Boot 4.2.1：7.1.1</text>
+<path d="M340 337H230V416" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="285" y="325" font-size="16" fill="#85f6df">7.0</text>
+<path d="M510 374V416" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="540" y="402" font-size="16" fill="#85f6df">7.1</text>
+<rect x="20" y="420" width="300" height="74" rx="14" fill="#254968"/>
+<text x="170" y="452" font-size="18" font-weight="700">1 个配置项</text>
+<text x="170" y="478" font-size="16" fill="#dbe4f2">OrderTest 或 Paid</text>
+<path d="M170 494V536" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="540" width="300" height="74" rx="14" fill="#254968"/>
+<text x="170" y="572" font-size="18" font-weight="700">Boot 向每个配置项加入 App</text>
+<text x="170" y="598" font-size="16" fill="#dbe4f2">缓存键： [App]</text>
+<path d="M170 614V656" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="360" y="420" width="300" height="74" rx="14" fill="#254968"/>
+<text x="510" y="452" font-size="18" font-weight="700">2 个配置项</text>
+<text x="510" y="478" font-size="16" fill="#dbe4f2">Paid + OrderTest</text>
+<path d="M510 494V536" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="360" y="540" width="300" height="74" rx="14" fill="#254968"/>
+<text x="510" y="572" font-size="18" font-weight="700">Boot 向每个配置项加入 App</text>
+<text x="510" y="598" font-size="16" fill="#dbe4f2">缓存键： [App, App]</text>
+<path d="M510 614V656" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="660" width="300" height="74" rx="14" fill="#1f6b5a"/>
+<text x="170" y="692" font-size="18" font-weight="700">复用上下文</text>
+<text x="170" y="718" font-size="16" fill="#dbe4f2">与 OrderTest 的键相同</text>
+<rect x="360" y="660" width="300" height="74" rx="14" fill="#7a2f3b"/>
+<text x="510" y="692" font-size="18" font-weight="700">启动新的上下文</text>
+<text x="510" y="718" font-size="16" fill="#dbe4f2">与 OrderTest 的键不同</text>
+</g>
+</svg>
