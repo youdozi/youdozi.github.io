@@ -89,4 +89,4 @@ Run these commands in the final project from the [Initializr](/en/posts/2023-09-
 
 The local example resolves Boot 4.1.2, `spring-core` 7.0.10, and Lombok 1.18.48. Different numbers reflect different projects. `dependencyInsight` shows the selected version and the dependency paths or rules responsible for it, making it useful for investigating conflicts. These values record this example, not future defaults or a universal project combination.
 
-See [Java 17 and Jakarta migration](/en/posts/2023-09-08-springboot3-migration/) for moving to Boot 3, or [IntelliJ and Gradle execution checks](/en/posts/2023-09-10-springboot-intellij-import/) for running locally.
+See [Java 17 and Jakarta migration](/en/posts/2023-09-08-springboot3-migration/) for moving to Boot 3, or [IntelliJ and Gradle execution checks](/en/posts/2023-09-10-springboot-intellij-import/) for running locally. Moving from Boot 4.1 to 4.2 can change how your tests run, so check [`-DskipTests` and integration tests](/en/posts/2026-12-24-spring-boot-4-2-failsafe-skiptests/) and [`@Nested` tests that start the application again](/en/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/).

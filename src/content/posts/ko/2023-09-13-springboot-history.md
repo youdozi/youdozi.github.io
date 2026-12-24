@@ -92,4 +92,4 @@ Gradle에서는 [Boot의 의존성 관리 안내](https://docs.spring.io/spring-
 
 해당 예제의 로컬 해석 결과는 Boot 4.1.2, `spring-core` 7.0.10, Lombok 1.18.48입니다. 숫자가 다른 것은 프로젝트가 서로 다르기 때문입니다. `dependencyInsight`는 최종 선택 버전과 어떤 의존성·규칙으로 선택됐는지 함께 보여주므로 버전 충돌을 조사하는 데 사용할 수 있습니다. 이 숫자는 예제의 실행 기록이며 향후 기본값이나 모든 프로젝트의 조합을 뜻하지 않습니다.
 
-Boot 3로의 전환은 [Java 17과 Jakarta 이관](/ko/posts/2023-09-08-springboot3-migration/)을, 실제 로컬 실행은 [IntelliJ·Gradle 실행 점검](/ko/posts/2023-09-10-springboot-intellij-import/)을 참고할 수 있습니다.
+Boot 3로의 전환은 [Java 17과 Jakarta 이관](/ko/posts/2023-09-08-springboot3-migration/)을, 실제 로컬 실행은 [IntelliJ·Gradle 실행 점검](/ko/posts/2023-09-10-springboot-intellij-import/)을 참고할 수 있습니다. Boot 4.1에서 4.2로 올릴 때는 테스트 실행이 달라질 수 있으므로 [`-DskipTests`와 통합 테스트](/ko/posts/2026-12-24-spring-boot-4-2-failsafe-skiptests/), [`@Nested` 테스트에서 앱이 한 번 더 뜨는 문제](/ko/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/)을 함께 확인하세요.

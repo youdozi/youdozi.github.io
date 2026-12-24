@@ -412,6 +412,8 @@ Maven's `-DfailIfNoTests=true` also failed that build. However, it let a build w
 - Add `-DskipITs` wherever you meant to skip integration tests too.
 - If there are too many places to fix, link `skipITs` to `${skipTests}` in `<properties>`.
 
+If you use `@Nested` with `@SpringBootTest(classes = ...)`, also check for the [application starting again](/en/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/) after the same upgrade.
+
 Delete the folder when you are done.
 
 ```sh

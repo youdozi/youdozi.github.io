@@ -36,7 +36,7 @@ Orca와 Herdr에서 같은 커밋으로 할인 계산과 SKU 정규화 작업을
 
 그림의 검사에서 멈췄다면 실제 경로와 권한을 다시 확인합니다. 스크립트는 각 작업의 전후 테스트와 수정 파일도 검사한 뒤 패치를 합칩니다.
 
-[11월 Orca·Herdr 비교](/ko/posts/2026-11-15-orca-herdr-comparison/)에서는 도구를 고르는 기준을, [같은 결함을 맡긴 세 도구 실험](/ko/posts/2026-12-17-t3-code-orca-herdr-same-task/)에서는 이전 Herdr 경로 실패를 다룹니다. 포트·초기화 문제는 [Orca Spring Boot 작업 트리 실습](/ko/posts/2026-12-17-orca-worktree-spring-boot/)에서 재현합니다.
+[11월 Orca·Herdr 비교](/ko/posts/2026-11-15-orca-herdr-comparison/)에서는 도구를 고르는 기준을, [같은 결함을 맡긴 세 도구 실험](/ko/posts/2026-12-17-t3-code-orca-herdr-same-task/)에서는 이전 Herdr 경로 실패를 다룹니다. 포트·초기화 문제는 [Orca Spring Boot 작업 트리 실습](/ko/posts/2026-12-17-orca-worktree-spring-boot/)에서 재현합니다. T3 Code까지 후보에 넣어 고르는 중이라면 [T3 Code·Orca·Herdr 비교](/ko/posts/2026-11-16-t3code-orca-herdr/)를 먼저 보세요.
 
 ## 같은 커밋에서 작업 두 개 열기
 

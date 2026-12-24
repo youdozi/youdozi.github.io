@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import YAML from 'yaml';
 import registry from '../content/seo/core-articles.json' with {type:'json'};
-import {coreArticles,runtimeArticles} from '../src/lib/core-articles.ts';
+import priority from '../content/seo/priority-articles.json' with {type:'json'};
+import {coreArticles,practiceArticles,priorityArticles,runtimeArticles} from '../src/lib/core-articles.ts';
 
 test('core article registry preserves existing route identities and paired editions',()=>{
   assert.equal(new Set(registry.articles.map(a=>a.key)).size,10);
@@ -45,4 +46,20 @@ test('runtime discovery selects published same-language articles in reading orde
   assert.deepEqual(items,before);
   assert.deepEqual(runtimeArticles(language,[]),[]);
  }
+});
+
+test('each priority home covers every priority article once, in its own order',()=>{
+ assert.ok(priority.articles.length>=10&&priority.articles.length<=12);
+ assert.equal(new Set(priority.articles).size,priority.articles.length);
+ assert.deepEqual(Object.keys(priority.homes),['ko','en','zh-CN','ja']);
+ const keys=[...new Set([...priority.articles,...registry.articles.map(a=>a.key),'2026-11-29-spring-postgres-rollback','2026-11-28-spring-boot-request-validation'])];
+ for(const [language,home] of Object.entries(priority.homes)){
+  const all=keys.map(key=>({translationKey:key,language,kind:'post',publishedAt:new Date('2020-01-01Z')}));
+  assert.deepEqual(priorityArticles(language,all).map(e=>e.translationKey),home);
+  const shown=[...priorityArticles(language,all),...practiceArticles(language,all),...coreArticles(language,all),...runtimeArticles(language,all)].map(e=>e.translationKey);
+  assert.equal(new Set(shown).size,shown.length,`${language} home must not repeat an article`);
+  for(const key of priority.articles)assert.ok(shown.includes(key),`${language} home must feature ${key}`);
+  for(const key of home)assert.ok(priority.articles.includes(key));
+ }
+ for(const language of ['de','fr','ru','hi','es'])assert.deepEqual(priorityArticles(language,keys.map(key=>({translationKey:key,language,kind:'post',publishedAt:new Date('2020-01-01Z')}))),[]);
 });

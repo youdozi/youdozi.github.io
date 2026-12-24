@@ -440,6 +440,12 @@ test('Astro renders paired editions, reciprocal language links, and escapes sour
       for(const counterpart of siteLanguages)assert.ok(article.includes(`hreflang="${counterpart}" href="https://youdozi.github.io/${counterpart}/posts/${guide}/"`));
       for(const related of hostingGuides.filter(key=>key!==guide))assert.ok(article.includes(`href="../${related}/"`)||article.includes(`href="/${lang}/posts/${related}/"`));
     }
+    const priorityRegistry=JSON.parse(await readFile('content/seo/priority-articles.json','utf8'));
+    for(const lang of siteLanguages){
+      const home=await readFile(`dist/${lang}/index.html`,'utf8');
+      const featured=home.match(/<section[^>]*data-guide-articles="priority-articles"[^>]*>[\s\S]*?<\/section>/)?.[0];
+      assert.deepEqual([...(featured??'').matchAll(/href="([^"]+)"/g)].map(m=>m[1]),(priorityRegistry.homes[lang]??[]).map(key=>`/${lang}/posts/${key}/`));
+    }
     const runtimeRegistry=JSON.parse(await readFile('content/seo/runtime-articles.json','utf8'));
     assert.equal(runtimeRegistry.articles.length,6);
     for(const lang of ['en','ko','zh-CN','ja','de','fr','ru','es']){

@@ -30,7 +30,7 @@
 ---
 Spring Boot 3への更新後に `package javax.servlet.http does not exist` や `package javax.validation does not exist` が出たら、依存関係ツリーとソースのimportを確認します。この実習ではBoot 2.7で2件のHTTPテストが通り、親POMのバージョンを変更するとコンパイルで止まります。3件のimportを `jakarta` に切り替えた後、同じテストで正常なリクエストのHTTP 200と空の名前に対する400を確認します。
 
-Java 17の準備からデプロイの確認までの全体像は [Spring Boot 3の移行手順](/ja/posts/2023-09-08-springboot3-migration/) にまとめています。[Spring公式の移行ガイド](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) では、Boot 3.0がServlet 6.0を含むJakarta EE 10 APIに移行し、推移的依存関係も含めて旧Java EE APIを置き換え、importを更新するよう案内しています。実習ではBoot 2.7.18と3.5.16を使います。
+Java 17の準備からデプロイの確認までの全体像は [Spring Boot 3の移行手順](/ja/posts/2023-09-08-springboot3-migration/) にまとめています。Spring Batchを使うアプリでは、メタデータのスキーマとジョブの再実行も別に確認が必要です。手順は [Spring Batch 5の移行ガイド](/ja/posts/2023-10-27-springbatch5-migration/) で説明しています。[Spring公式の移行ガイド](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) では、Boot 3.0がServlet 6.0を含むJakarta EE 10 APIに移行し、推移的依存関係も含めて旧Java EE APIを置き換え、importを更新するよう案内しています。実習ではBoot 2.7.18と3.5.16を使います。
 
 ![Boot 2.7ではテスト2件が成功。親POMをBoot 3に変えるとコンパイルで停止。Jakartaへの切り替え後に正常な名前で200、空の名前で400を確認。](/assets/img/architecture/2026-12-19-spring-boot-3-jakarta-migration-lab-ja.svg)
 
@@ -176,3 +176,5 @@ mvn -B -Dstyle.color=never dependency:tree \
 ```
 
 実際のツリーでは、Web starterがTomcat 10.1.55を、Validation starterがHibernate Validator 8.0.3.Finalと `jakarta.validation-api` 3.0.2を引き込みました。これらのバージョンは [Spring Boot 3.5.16のBOM](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.16/spring-boot-dependencies-3.5.16.pom) と一致します。指定した旧APIの2座標は表示されませんでした。実際のプロジェクトで `javax.servlet:javax.servlet-api` や `javax.validation:validation-api` が出たら、依存元のライブラリを特定し、Jakarta対応版に更新してテストを実行します。`javax.sql` などJava SEに残る名前はそのまま使います。
+
+続けてBoot 4.2まで上げる予定なら、テストの動きが変わる2点も先に確認してください。[`-DskipTests` を付けても統合テストが動く問題](/ja/posts/2026-12-24-spring-boot-4-2-failsafe-skiptests/)と、[`@Nested` テストでアプリがもう一度起動する問題](/ja/posts/2026-12-24-spring-boot-4-2-nested-context-reuse/)です。

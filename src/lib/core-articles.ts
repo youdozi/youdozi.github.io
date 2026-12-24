@@ -1,5 +1,6 @@
 import registry from '../../content/seo/core-articles.json' with {type:'json'};
 import runtimeRegistry from '../../content/seo/runtime-articles.json' with {type:'json'};
+import priorityRegistry from '../../content/seo/priority-articles.json' with {type:'json'};
 import type {Entry,Language} from './content';
 
 function selectArticles(lang:Language,all:Entry[],keys:readonly string[]) {
@@ -17,4 +18,10 @@ export function practiceArticles(lang:Language,all:Entry[]) {
 
 export function runtimeArticles(lang:Language,all:Entry[]) {
   return selectArticles(lang,all,runtimeRegistry.articles.map(({key})=>key));
+}
+
+/** Each home lists the priority guides that its other featured groups do not already show. */
+export function priorityArticles(lang:Language,all:Entry[]) {
+  const homes:Partial<Record<Language,string[]>>=priorityRegistry.homes;
+  return selectArticles(lang,all,homes[lang]??[]);
 }

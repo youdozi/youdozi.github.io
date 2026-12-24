@@ -41,7 +41,7 @@
 
 T3 Code에서 Codex나 Claude Code에 일을 맡기려면 **실행 환경에서 제공자 상태를 먼저 확인하고, 새 스레드에서 제공자·모델·worktree를 함께 고릅니다.** 실습에서는 기존 ChatGPT 로그인으로 Codex가 주문 API를 수정했습니다. Claude Code는 설치됐지만 인증되지 않아 해당 작업을 별도 worktree에서 직접 구현하고 테스트했습니다.
 
-T3 Code를 처음 설치한다면 [GitHub 설치와 첫 프로젝트](/ko/posts/2026-12-17-t3-code-github-first-project/)를, 툴별 터미널 동작을 비교하려면 [T3 Code·Orca·Herdr 동일 과제 비교](/ko/posts/2026-12-17-t3-code-orca-herdr-same-task/)를 참고하세요. 브랜치 초기화와 Spring Boot 포트 분리가 필요하다면 [Orca Worktree 실전](/ko/posts/2026-12-17-orca-worktree-spring-boot/)에서 이어서 확인할 수 있습니다.
+T3 Code를 처음 설치한다면 [GitHub 설치와 첫 프로젝트](/ko/posts/2026-12-17-t3-code-github-first-project/)를, 툴별 터미널 동작을 비교하려면 [T3 Code·Orca·Herdr 동일 과제 비교](/ko/posts/2026-12-17-t3-code-orca-herdr-same-task/)를 참고하세요. 브랜치 초기화와 Spring Boot 포트 분리가 필요하다면 [Orca Worktree 실전](/ko/posts/2026-12-17-orca-worktree-spring-boot/)에서 이어서 확인할 수 있습니다. 연결을 마친 뒤 작은 수정을 맡기고 diff와 테스트로 검토하는 과정은 [T3 Code 작업 흐름](/ko/posts/2026-11-12-t3-code-workflow/)에서 다룹니다.
 
 확인일은 2026년 12월 19일입니다. GitHub의 최신 안정 릴리스 공개 시각(UTC)은 [T3 Code v0.1.16](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16) 12월 12일 12:02, [Codex CLI 0.179.0](https://github.com/openai/codex/releases/tag/rust-v0.179.0) 12월 17일 22:51, [Claude Code 2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353) 12월 18일 20:34입니다. 실측은 macOS arm64에서 T3 Code v0.1.16, 기존 Codex CLI **0.177.4**, 임시 설치한 Claude Code **2.1.353**, JDK 21.0.1과 Maven 3.9.12로 진행했습니다.
 

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "articles": [
+    "2026-11-16-t3code-orca-herdr",
+    "2026-11-15-orca-herdr-comparison",
+    "2026-11-12-orca-worktree-guide",
+    "2026-12-17-orca-worktree-spring-boot",
+    "2026-11-12-t3-code-workflow",
+    "2023-09-19-springboot-test-webclient",
+    "2026-10-30-webclient-timeout-retry",
+    "2023-10-27-springbatch5-migration",
+    "2023-09-08-springboot3-migration",
+    "2023-09-20-jdk-21-release",
+    "2026-12-24-spring-boot-4-2-failsafe-skiptests",
+    "2026-12-24-spring-boot-4-2-nested-context-reuse"
+  ],
+  "homes": {
+    "ko": [
+      "2026-12-24-spring-boot-4-2-failsafe-skiptests",
+      "2026-12-24-spring-boot-4-2-nested-context-reuse",
+      "2026-11-16-t3code-orca-herdr",
+      "2026-11-15-orca-herdr-comparison",
+      "2026-11-12-orca-worktree-guide",
+      "2026-12-17-orca-worktree-spring-boot",
+      "2026-11-12-t3-code-workflow"
+    ],
+    "en": [
+      "2026-12-24-spring-boot-4-2-failsafe-skiptests",
+      "2026-12-24-spring-boot-4-2-nested-context-reuse",
+      "2026-11-16-t3code-orca-herdr",
+      "2026-11-15-orca-herdr-comparison",
+      "2026-11-12-orca-worktree-guide",
+      "2026-12-17-orca-worktree-spring-boot",
+      "2026-11-12-t3-code-workflow"
+    ],
+    "zh-CN": [
+      "2026-11-16-t3code-orca-herdr",
+      "2026-11-15-orca-herdr-comparison",
+      "2026-11-12-orca-worktree-guide",
+      "2026-12-17-orca-worktree-spring-boot",
+      "2026-11-12-t3-code-workflow",
+      "2023-09-08-springboot3-migration",
+      "2023-09-19-springboot-test-webclient",
+      "2023-10-27-springbatch5-migration",
+      "2023-09-20-jdk-21-release",
+      "2026-12-24-spring-boot-4-2-failsafe-skiptests",
+      "2026-12-24-spring-boot-4-2-nested-context-reuse"
+    ],
+    "ja": [
+      "2026-11-12-t3-code-workflow",
+      "2026-11-16-t3code-orca-herdr",
+      "2026-11-15-orca-herdr-comparison",
+      "2026-11-12-orca-worktree-guide",
+      "2026-12-17-orca-worktree-spring-boot",
+      "2023-09-08-springboot3-migration",
+      "2023-09-19-springboot-test-webclient",
+      "2023-10-27-springbatch5-migration",
+      "2023-09-20-jdk-21-release",
+      "2026-12-24-spring-boot-4-2-failsafe-skiptests",
+      "2026-12-24-spring-boot-4-2-nested-context-reuse"
+    ]
+  }
+}

@@ -41,7 +41,7 @@
 
 要在 T3 Code 中运行 Codex 或 Claude Code，**先在实际执行环境中检查提供方状态，再为新会话选择提供方、模型和 worktree。** 本次实操中，Codex 使用已有的 ChatGPT 登录修复了订单 API。Claude Code 已安装，但没有认证，因此我在另一份 worktree 中手动实现并测试了对应任务。
 
-首次安装可参考 [从 GitHub 安装 T3 Code 并打开第一个项目](/zh-CN/posts/2026-12-17-t3-code-github-first-project/)。想比较各工具的终端操作，可阅读 [T3 Code、Orca 和 Herdr 同任务对比](/zh-CN/posts/2026-12-17-t3-code-orca-herdr-same-task/)。有关分支初始化和 Spring Boot 端口分离，请参阅 [Orca worktree 实战](/zh-CN/posts/2026-12-17-orca-worktree-spring-boot/)。
+首次安装可参考 [从 GitHub 安装 T3 Code 并打开第一个项目](/zh-CN/posts/2026-12-17-t3-code-github-first-project/)。想比较各工具的终端操作，可阅读 [T3 Code、Orca 和 Herdr 同任务对比](/zh-CN/posts/2026-12-17-t3-code-orca-herdr-same-task/)。有关分支初始化和 Spring Boot 端口分离，请参阅 [Orca worktree 实战](/zh-CN/posts/2026-12-17-orca-worktree-spring-boot/)。连接完成后，如何交代一个小修改，并通过 diff 和测试进行审查，可参阅 [T3 Code 工作流程](/zh-CN/posts/2026-11-12-t3-code-workflow/)。
 
 核对日期为 2026 年 12 月 19 日。GitHub 最新稳定版及发布时间（UTC）分别为 [T3 Code v0.1.16](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16) 12 月 12 日 12:02、[Codex CLI 0.179.0](https://github.com/openai/codex/releases/tag/rust-v0.179.0) 12 月 17 日 22:51、[Claude Code 2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353) 12 月 18 日 20:34。macOS arm64 实操使用 T3 Code v0.1.16、已有的 Codex CLI **0.177.4**、临时安装的 Claude Code **2.1.353**、JDK 21.0.1 和 Maven 3.9.12。
 
