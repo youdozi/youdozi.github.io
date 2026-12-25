@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm,lstat,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import YAML from 'yaml';
-import {fixturePlan,stageFixtures,withSnapshot,fingerprint,checks,runChecks,checkNewsOutput} from './translation-preview.mjs';
+import {fixturePlan,stageFixtures,withSnapshot,fingerprint,checks,runChecks,checkNewsOutput,checkSnapshot} from './translation-preview.mjs';
 import {runPreviews} from './ci-translation-preview.mjs';
+import {technicalCommands} from './technical-translation-preview.mjs';
 
 const id='a'.repeat(16),key=`es-${id}`;
 const item=()=>({key,status:'awaiting-approval',publicationFile:`src/content/translations/${key}.json`,draft:{language:'es',renewalId:id,state:'draft',edition:{title:'Fixture',claims:['One','Two'],followUp:[]}}});
@@ -133,7 +134,7 @@ test('fixture validation rejects all records before writing and refuses existing
 test('preview commands cannot submit IndexNow or publish and include reader/SEO/discovery gates',()=>{
   const commands=JSON.stringify(checks);
   assert.ok(!/indexnow|--submit|publish|deploy|npm/.test(commands));
-  for(const name of ['check_site.py','check_seo.py','check_migration.py','check_metadata.py','check_listing_metadata.py','check_learning_paths.py','check_discovery.py','check_reader_content.py','check_article_images.py'])assert.ok(commands.includes(name));
+  for(const name of ['check_site.py','check_seo.py','check_migration.py','check_metadata.py','check_listing_metadata.py','check_learning_paths.py','check_discovery.py','check_reader_content.py','check_article_images.py','check_translation_preview.py','build_example_archives.py'])assert.ok(commands.includes(name));
 });
 
 test('CI previews before uploading normal dist and package separates preview from normal build',async()=>{
@@ -223,8 +224,32 @@ test('release titles and claims are compared with the sitemap and search data',a
     await mkdir(join(base,'src/content/renewals'),{recursive:true});await mkdir(join(base,'dist/es'),{recursive:true});
     await writeFile(join(base,`src/content/renewals/${id}.json`),JSON.stringify({slug:'fixture'}));
     await save('One Two');await checkNewsOutput(base,records);
+    // The shared last step runs the commands and this comparison.
+    const ran=[],run=async(tool,args)=>{ran.push(args.at(-1));return {stdout:''};};
+    await checkSnapshot(base,[build,reader('a')],records,{run});assert.deepEqual(ran,['build','scripts/a.py']);
+    await save('One');await assert.rejects(checkSnapshot(base,[build,reader('a')],records,{run}),/claims missing/);
     await save('One');await assert.rejects(checkNewsOutput(base,records),/claims missing/);
     await save('One Two',undefined,'Other');await assert.rejects(checkNewsOutput(base,records),/title or claims/);
     await save('One Two','/es/digest/other/');await assert.rejects(checkNewsOutput(base,records),/sitemap/);
+  }finally{await rm(base,{recursive:true,force:true});}
+});
+test('the technical preview keeps every news check and adds its own for pending editions',async()=>{
+  assert.deepEqual(technicalCommands(0),checks);
+  assert.deepEqual(technicalCommands(2),[...checks,['python3',['-B','scripts/check_technical_preview.py']]]);
+  for(const name of ['translation-preview','technical-translation-preview']){
+    const code=await readFile(new URL(`./${name}.mjs`,import.meta.url),'utf8');
+    assert.equal(code.match(/=await checkSnapshot\(sandbox,(?:checks,plan|technicalCommands\(technical\.length\),news)\.records\)/g)?.length,1,name);
+  }
+});
+test('a preview that cannot run exits with an error and reports no outcome',async()=>{
+  const base=await mkdtemp(join(tmpdir(),'translation-preview-exit-')),output=join(base,'output');
+  try{
+    await writeFile(output,'');
+    // Without Git no snapshot can be made. An unknown base asks for every preview.
+    const result=spawnSync(process.execPath,['scripts/ci-translation-preview.mjs'],{encoding:'utf8',
+      cwd:new URL('..',import.meta.url),env:{...process.env,PATH:base,CI_BASE:'',GITHUB_OUTPUT:output}});
+    assert.equal(result.status,1,result.stderr);
+    assert.match(result.stderr,/git/);
+    assert.equal(await readFile(output,'utf8'),'');
   }finally{await rm(base,{recursive:true,force:true});}
 });

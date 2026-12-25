@@ -288,7 +288,7 @@ jobs:
           RENDER: ${{ needs.render.result }}
           VERIFY: ${{ needs.verify.result }}
           PREVIEW: ${{ needs.preview.result }}
-          # The site job and the preview job each select previews from the same diff.
+          # Each job selects previews from the same diff. Checking more than the site job asked for is fine.
           PREVIEW_NEEDED: ${{ needs.build.outputs.previews }}
           PREVIEW_OUTCOME: ${{ needs.preview.outputs.outcome }}
         run: |
@@ -305,9 +305,9 @@ jobs:
           test "$PREVIEW" = "$expected"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             case "$PREVIEW_NEEDED:$PREVIEW_OUTCOME" in
-              true:checked | false:not-needed) ;;
+              true:checked | false:checked | false:not-needed) ;;
               *)
-                echo "Previews needed: '$PREVIEW_NEEDED', preview job reported: '$PREVIEW_OUTCOME'" >&2
+                echo "Previews needed: '$PREVIEW_NEEDED', preview job reported: '$PREVIEW_OUTCOME'. Re-run all jobs." >&2
                 exit 1
                 ;;
             esac

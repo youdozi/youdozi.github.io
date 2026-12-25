@@ -824,7 +824,7 @@ test('required build fails closed and runs regression checks exactly once per fr
     for (const needed of ['true', 'false', '']) {
       for (const outcome of ['checked', 'not-needed', '']) {
         const result = spawnSync('bash', ['-ec', gate.run], {env:{...env, PREVIEW_NEEDED:needed, PREVIEW_OUTCOME:outcome}});
-        const agreed = ['true:checked', 'false:not-needed'].includes(`${needed}:${outcome}`);
+        const agreed = ['true:checked', 'false:checked', 'false:not-needed'].includes(`${needed}:${outcome}`);
         assert.equal(result.status === 0, event !== 'pull_request' || agreed, `${event} ${needed} ${outcome}`);
       }
     }

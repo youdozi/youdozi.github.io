@@ -96,6 +96,13 @@ export async function runChecks(sandbox,commands,{limit=Math.min(4,availablePara
   return {summaries:[...summaries,...results].flat(),seconds};
 }
 
+/** Both previews finish here, so neither can skip the shared checks or the release comparison. */
+export async function checkSnapshot(sandbox,commands,newsRecords,options){
+  const result=await runChecks(sandbox,commands,options);
+  await checkNewsOutput(sandbox,newsRecords);
+  return result;
+}
+
 export function reportFailure(error){
   console.error(error.message);
   for(const {name,cause} of error.failures??[])console.error(`--- ${name}`,cause.message.split('\n')[0],cause.stdout?.slice(-5000)??'',cause.stderr?.slice(-5000)??'');
@@ -146,13 +153,12 @@ export async function preview(selected=releases,base=root){
     const marker=join(sandbox,'.translation-preview-fixture.json');
     await writeFile(marker,JSON.stringify({...JSON.parse(await readFile(marker,'utf8')),fixtureKeys:plan.records.map(record=>record.path.split('/').at(-1).replace(/\.json$/,''))}));
     // All these scripts read/build locally. Neither the publisher nor npm build is called.
-    const {summaries,seconds}=await runChecks(sandbox,checks);
+    const {summaries,seconds}=await checkSnapshot(sandbox,checks,plan.records);
     const indexes={};
     for(const lang of Object.keys(JSON.parse(await readFile(join(sandbox,'src/lib/locales.json'),'utf8')).locales)){
       indexes[lang]=JSON.parse(await readFile(join(sandbox,`dist/${lang}/search-index.json`),'utf8')).length;
     }
     const sitemap=await readFile(join(sandbox,'dist/sitemap.xml'),'utf8');
-    await checkNewsOutput(sandbox,plan.records);
     return {pendingEditions:plan.records.length,alreadyPublishedInSelectedReleases:plan.alreadyPublished,
       publicTranslationsInPreview:(await readdir(join(sandbox,'src/content/translations'))).filter(name=>name.endsWith('.json')).length,
       previewArticlesByLanguage:indexes,previewArticleCount:Object.values(indexes).reduce((a,b)=>a+b,0),

@@ -3,7 +3,10 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {withSnapshot,root,releases,checks,fixturePlan,stageFixtures,runChecks,checkNewsOutput,reportFailure} from './translation-preview.mjs';
+import {withSnapshot,root,releases,checks,fixturePlan,stageFixtures,checkSnapshot,reportFailure} from './translation-preview.mjs';
+
+/** Every check of the news preview, plus the technical one when technical editions are pending. */
+export const technicalCommands=pending=>[...checks,...(pending===0?[]:[['python3',['-B','scripts/check_technical_preview.py']]])];
 
 export async function previewTechnicalTranslations(base=root){
   const result=await withSnapshot(base,async(sandbox)=>{
@@ -22,9 +25,7 @@ export async function previewTechnicalTranslations(base=root){
     await writeFile(markerPath,JSON.stringify({...marker,technicalFixtureKeys:technical.map(r=>r.key),fixtureKeys:news.records.map(r=>r.path.split('/').at(-1).replace(/\.json$/,''))}));
     await stageTechnicalFixtures(sandbox,base,technical);
     await stageFixtures(sandbox,base,news.records,data=>translationSchema.parse(data));
-    const commands=[...checks,...(technical.length?[['python3',['-B','scripts/check_technical_preview.py']]]:[])];
-    const {summaries,seconds}=await runChecks(sandbox,commands);
-    await checkNewsOutput(sandbox,news.records);
+    const {summaries,seconds}=await checkSnapshot(sandbox,technicalCommands(technical.length),news.records);
     const indexes={};
     for(const lang of Object.keys(JSON.parse(await readFile(join(sandbox,'src/lib/locales.json'),'utf8')).locales))indexes[lang]=JSON.parse(await readFile(join(sandbox,`dist/${lang}/search-index.json`),'utf8')).length;
     const sitemap=await readFile(join(sandbox,'dist/sitemap.xml'),'utf8');
