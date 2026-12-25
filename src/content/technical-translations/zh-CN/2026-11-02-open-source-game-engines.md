@@ -25,20 +25,24 @@
   "manifestPath": ".pipeline/technical-translations/batch-133/manifest.json",
   "manifestSha256": "fec50e048107ba05f609e538fede55fa17be01cf59abb2750c3d8be083b84d3b",
   "publishedAt": "2026-11-02T04:33:37.064Z",
-  "updatedAt": "2026-12-25T03:13:47.000Z",
+  "updatedAt": "2026-12-25T08:02:38Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
     "pullRequest": 133,
     "approvedAt": "2026-11-02T04:33:37.064Z",
     "basis": "User explicitly requested writing and publishing a blog article using the game-engine review writing skill on 2026-11-02, with existing multilingual publication and standing blog PR merge authorization. Human approval denotes user publication authorization, not human/native linguistic review; language reviews are AI."
+  },
+  "correction": {
+    "path": ".pipeline/technical-translations/corrections/zh-CN-2026-11-02-open-source-game-engines.json",
+    "sha256": "c09b76e4f06197cceb716fc832dafcad25706cc41fbc2ed732726fbf62873e99"
   }
 }
 ---
 
 **对于着手制作常规 2D 或 3D 游戏的小团队，Godot 是值得首先考虑的候选引擎。Bevy 适合愿意自行承担更多工具建设工作的 Rust 团队；采用 C# 工作流程的团队值得看看 Stride；能够维护较大规模 3D 内容与构建流水线的团队，则值得评估 O3DE。** 这些只是验证的起点，并非性能排名。
 
-本文面向正在选择游戏引擎的开发者，比较依据是文档。2026年11月2日核查的版本参考为 Godot 4.7.2、Bevy 0.20、Stride 4.4 和 O3DE 26.05。此后包括 Godot 在内的部分引擎又发布了新版本，本文仍按当时核查的版本进行比较，选型前请查看各项目的最新发行说明。下方可运行的示例只测试一个小型 Godot 移动函数，不能据此判断其他引擎的编辑器体验、渲染速度或导出可靠性。
+本文面向正在选择游戏引擎的开发者，比较依据是文档。2026年12月25日核查的版本参考为 Godot 4.8、Bevy 0.20.1、Stride 4.4.5 和 O3DE 26.10。下方可运行的示例只测试一个小型 Godot 移动函数，不能据此判断其他引擎的编辑器体验、渲染速度或导出可靠性。
 
 ## 我们在比较什么？
 
@@ -46,10 +50,10 @@
 
 | 引擎及参考版本 | 开发工作流程 | 决定采用前首先要问的问题 |
 | --- | --- | --- |
-| [Godot 4.7.2](https://godotengine.org/download/archive/) | 场景／节点编辑器配合脚本 | 所选语言能否导出到实际目标平台？ |
+| [Godot 4.8](https://godotengine.org/releases/4.8/) | 场景／节点编辑器配合脚本 | 所选语言能否导出到实际目标平台？ |
 | [Bevy 0.20](https://bevy.org/news/bevy-0-20/) | 以 ECS 为核心的 Rust 系统与组件 | 团队能否维护工具并处理 API 迁移？ |
 | [Stride 4.4](https://www.stride3d.net/blog/announcing-stride-4-4/) | C# 与 Game Studio | 开发机器能否使用编辑器？ |
-| [O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) | 可扩展的 3D 编辑器与组件流水线 | 团队能否完成构建、资源导入并打包一个小场景？ |
+| [O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/) | 可扩展的 3D 编辑器与组件流水线 | 团队能否完成构建、资源导入并打包一个小场景？ |
 
 下文的场景建议是根据这些工作流程推导出的，并非团队分别使用这些引擎发布游戏的经历。
 
@@ -75,9 +79,9 @@ Stride 的 [FAQ](https://www.stride3d.net/faq/)说明，它采用 MIT 许可，�
 
 ### O3DE：先评估流水线，再看演示效果
 
-对于准备自行维护可扩展 3D 流水线的团队，O3DE 值得列入候选名单。其[许可文件](https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt)规定默认采用 Apache 2.0，也可选择 MIT，并列出了另行许可的第三方组件。[下载页面](https://o3de.org/download/)列出了 Windows／Linux 软件包，以及较高的开发机器要求。这些是开发主机要求，不代表游戏导出目标平台的完整列表。
+对于准备自行维护可扩展 3D 流水线的团队，O3DE 值得列入候选名单。其[许可文件](https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt)规定默认采用 Apache 2.0，也可选择 MIT，并列出了另行许可的第三方组件。[下载页面](https://o3de.org/download/)列出了 Windows／Linux 软件包，以及较高的开发机器要求。这些是开发主机要求，不代表游戏导出目标平台的完整列表。
 
-先尝试导入有代表性的资源、构建项目并打包场景。[26.05 发行说明](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/)将新粒子系统标为实验性功能，并不建议用于生产。某项功能出现在发行说明中，并不意味着它自动成为可用于生产的依赖。
+先尝试导入有代表性的资源、构建项目并打包场景。在 26.10 中，粒子系统[仍标为预览功能](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json)，并提示文件格式和数据可能发生变化。某项功能出现在发行说明中，并不意味着它自动成为可用于生产的依赖。
 
 ## “免费”就意味着开源或制作零成本吗？
 
@@ -95,7 +99,7 @@ Stride 的 [FAQ](https://www.stride3d.net/faq/)说明，它采用 MIT 许可，�
 
 图中展示了对 `advance` 的一次调用。下方的测试程序会重复调用并检查结果；它不读取键盘，也不渲染角色。[Vector2 参考文档](https://docs.godotengine.org/en/4.7/classes/class_vector2.html)说明了这些向量运算。这样可以将测试过的行为与编辑器生产力或游戏性能方面的主张区分开来。
 
-标准 Godot 4.7.2 编辑器二进制文件可通过 `godot` 调用时，将 `project.godot` 和 `movement.gd` 保存到同一目录。安装引擎后，运行脚本无需场景、外部资源、软件包或网络访问。
+标准 Godot 4.8 或 4.7.2 编辑器二进制文件可通过 `godot` 调用时，将 `project.godot` 和 `movement.gd` 保存到同一目录。安装引擎后，运行脚本无需场景、外部资源、软件包或网络访问。
 
 `project.godot`：
 
@@ -148,7 +152,7 @@ func _initialize() -> void:
 godot --headless --no-header --path . --script movement.gd --quit-after 1
 ```
 
-该示例已在 macOS 上使用 Godot 4.7.2 本地执行。输出如下：
+该示例已在 macOS 上先后使用 Godot 4.7.2 和 Godot 4.8 本地执行，两次输出均如下：
 
 ```text
 movement cases=9

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "fact-correction",
+  "language": "zh-CN",
+  "translationKey": "2026-11-02-open-source-game-engines",
+  "draftSha256": "52c8c9e5aad10821ab5f6db4db1355767d36131bd6d4613e9fc009fdef550a21",
+  "sourceSha256": "a83f90ac45031156dd23d82e78c770e9d3254849fbf67e9594455bc58c54e153",
+  "correctedAt": "2026-12-25T08:02:38Z",
+  "review": {
+    "reviewedBy": "Claude Opus 5.6 (AI)",
+    "scope": "이 기록에 적은 버전, 링크, 파티클 시스템 상태, 예제 실행 버전만 공식 출처와 대조했습니다. 새 영어 원문 전체와는 대조하지 않았습니다."
+  },
+  "changes": [
+    {
+      "before": "2026年11月2日核查的版本参考为 Godot 4.7.2、Bevy 0.20、Stride 4.4 和 O3DE 26.05。此后包括 Godot 在内的部分引擎又发布了新版本，本文仍按当时核查的版本进行比较，选型前请查看各项目的最新发行说明。",
+      "after": "2026年12月25日核查的版本参考为 Godot 4.8、Bevy 0.20.1、Stride 4.4.5 和 O3DE 26.10。",
+      "removed": [
+        "11",
+        "2",
+        "4.7.2",
+        "0.20",
+        "4.4",
+        "26.05"
+      ],
+      "added": [
+        "12",
+        "25",
+        "4.8",
+        "0.20.1",
+        "4.4.5",
+        "26.10"
+      ],
+      "reason": "네 엔진의 최신 안정 버전으로 갱신",
+      "sources": [
+        "https://godotengine.org/releases/4.8/",
+        "https://github.com/bevyengine/bevy/releases/tag/v0.20.1",
+        "https://github.com/stride3d/stride/releases/tag/releases/4.4.5",
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[Godot 4.7.2](https://godotengine.org/download/archive/)",
+      "after": "[Godot 4.8](https://godotengine.org/releases/4.8/)",
+      "removed": [
+        "https://godotengine.org/download/archive/",
+        "4.7.2"
+      ],
+      "added": [
+        "https://godotengine.org/releases/4.8/",
+        "4.8"
+      ],
+      "reason": "현재 안정 버전은 Godot 4.8",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/)",
+      "after": "[O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/)",
+      "removed": [
+        "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/",
+        "26.05"
+      ],
+      "added": [
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/",
+        "26.10"
+      ],
+      "reason": "O3DE 26.10이 나왔고 26.05 릴리스 노트 링크는 404",
+      "sources": [
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt",
+      "after": "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt",
+      "removed": [
+        "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt"
+      ],
+      "added": [
+        "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt"
+      ],
+      "reason": "라이선스 내용은 같고 링크를 26.10 태그로 변경",
+      "sources": [
+        "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[26.05 发行说明](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/)将新粒子系统标为实验性功能，并不建议用于生产。",
+      "after": "在 26.10 中，粒子系统[仍标为预览功能](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json)，并提示文件格式和数据可能发生变化。",
+      "removed": [
+        "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/",
+        "26.05"
+      ],
+      "added": [
+        "26.10",
+        "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json"
+      ],
+      "reason": "404가 된 링크를 바꾸고 파티클 시스템 상태를 26.10 표기에 맞춤",
+      "sources": [
+        "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json",
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "标准 Godot 4.7.2 编辑器二进制文件",
+      "after": "标准 Godot 4.8 或 4.7.2 编辑器二进制文件",
+      "removed": [],
+      "added": [
+        "4.8"
+      ],
+      "reason": "예제를 두 버전에서 실행해 확인함",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "该示例已在 macOS 上使用 Godot 4.7.2 本地执行。输出如下：",
+      "after": "该示例已在 macOS 上先后使用 Godot 4.7.2 和 Godot 4.8 本地执行，两次输出均如下：",
+      "removed": [],
+      "added": [
+        "4.8"
+      ],
+      "reason": "2026-12-25에 공식 Godot 4.8로 예제를 다시 실행함",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    }
+  ]
+}

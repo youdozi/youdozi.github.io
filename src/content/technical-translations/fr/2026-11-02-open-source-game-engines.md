@@ -25,20 +25,24 @@
   "manifestPath": ".pipeline/technical-translations/batch-133/manifest.json",
   "manifestSha256": "fec50e048107ba05f609e538fede55fa17be01cf59abb2750c3d8be083b84d3b",
   "publishedAt": "2026-11-02T04:33:37.064Z",
-  "updatedAt": "2026-12-25T03:13:47.000Z",
+  "updatedAt": "2026-12-25T08:02:39Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
     "pullRequest": 133,
     "approvedAt": "2026-11-02T04:33:37.064Z",
     "basis": "User explicitly requested writing and publishing a blog article using the game-engine review writing skill on 2026-11-02, with existing multilingual publication and standing blog PR merge authorization. Human approval denotes user publication authorization, not human/native linguistic review; language reviews are AI."
+  },
+  "correction": {
+    "path": ".pipeline/technical-translations/corrections/fr-2026-11-02-open-source-game-engines.json",
+    "sha256": "9c15c13f6f8bb369a3000e3687e7b9a19f9c5659bcf87198bc54da594d38c703"
   }
 }
 ---
 
 **Pour une petite équipe qui commence un jeu généraliste en 2D ou en 3D, Godot constitue un premier candidat utile. Bevy convient à une équipe Rust prête à prendre en charge une plus grande part de son outillage ; Stride mérite un examen pour les workflows C# ; O3DE vaut la peine d’être évalué lorsqu’une équipe peut entretenir une chaîne de production de contenus 3D et de compilation plus importante.** Ce sont des points de départ à valider, pas un classement des performances.
 
-Cette comparaison fondée sur la documentation s’adresse aux développeurs qui choisissent un moteur de jeu. Les versions de référence vérifiées le 2 novembre 2026 sont Godot 4.7.2, Bevy 0.20, Stride 4.4 et O3DE 26.05. Depuis, Godot et d’autres moteurs de cette liste ont publié des versions plus récentes. La comparaison repose toujours sur les versions vérifiées à cette date ; avant de choisir, consultez les notes de version actuelles de chaque projet. L’exemple exécutable ci-dessous ne teste qu’une petite fonction de déplacement dans Godot ; il ne permet pas de conclure sur l’utilisation des éditeurs, la vitesse de rendu ou la fiabilité des exports des autres moteurs.
+Cette comparaison fondée sur la documentation s’adresse aux développeurs qui choisissent un moteur de jeu. Les versions de référence vérifiées le 25 décembre 2026 sont Godot 4.8, Bevy 0.20.1, Stride 4.4.5 et O3DE 26.10. L’exemple exécutable ci-dessous ne teste qu’une petite fonction de déplacement dans Godot ; il ne permet pas de conclure sur l’utilisation des éditeurs, la vitesse de rendu ou la fiabilité des exports des autres moteurs.
 
 ## Que comparons-nous ?
 
@@ -46,10 +50,10 @@ Les quatre projets se présentent comme des moteurs de jeu. Leurs workflows diff
 
 | Moteur et version de référence | Workflow de développement | Première question avant de s’engager |
 | --- | --- | --- |
-| [Godot 4.7.2](https://godotengine.org/download/archive/) | Éditeur de scènes et de nœuds avec scripts | Le langage choisi permet-il l’export vers la cible réelle ? |
+| [Godot 4.8](https://godotengine.org/releases/4.8/) | Éditeur de scènes et de nœuds avec scripts | Le langage choisi permet-il l’export vers la cible réelle ? |
 | [Bevy 0.20](https://bevy.org/news/bevy-0-20/) | Systèmes et composants Rust articulés autour de l’ECS | L’équipe peut-elle maintenir l’outillage et les migrations d’API ? |
 | [Stride 4.4](https://www.stride3d.net/blog/announcing-stride-4-4/) | C# et Game Studio | L’éditeur est-il disponible sur les machines de développement ? |
-| [O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) | Éditeur 3D extensible et chaîne de composants | L’équipe peut-elle compiler, importer des assets et empaqueter une petite scène ? |
+| [O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/) | Éditeur 3D extensible et chaîne de composants | L’équipe peut-elle compiler, importer des assets et empaqueter une petite scène ? |
 
 Les scénarios ci-dessous sont des recommandations déduites de ces workflows. Ils ne relatent pas l’expérience d’une équipe ayant livré un jeu avec chacun de ces moteurs.
 
@@ -75,9 +79,9 @@ La [matrice des plateformes](https://doc.stride3d.net/latest/en/manual/platforms
 
 ### O3DE : évaluer la chaîne de production avant les démonstrations
 
-O3DE mérite de figurer dans la sélection d’une équipe prête à prendre en charge une chaîne de production 3D extensible. Son [fichier de licence](https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt) définit Apache 2.0 par défaut avec une option MIT et identifie des composants tiers distincts. La [page de téléchargement](https://o3de.org/download/) répertorie des paquets Windows/Linux et des exigences importantes pour les machines de développement. Ce sont des exigences relatives aux machines hôtes, pas une liste générale des cibles d’export des jeux.
+O3DE mérite de figurer dans la sélection d’une équipe prête à prendre en charge une chaîne de production 3D extensible. Son [fichier de licence](https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt) définit Apache 2.0 par défaut avec une option MIT et identifie des composants tiers distincts. La [page de téléchargement](https://o3de.org/download/) répertorie des paquets Windows/Linux et des exigences importantes pour les machines de développement. Ce sont des exigences relatives aux machines hôtes, pas une liste générale des cibles d’export des jeux.
 
-Commencez par l’import d’un asset représentatif, la compilation du projet et une scène empaquetée. Les [notes de version 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) qualifient le nouveau système de particules d’expérimental et déconseillent son utilisation en production. Une fonctionnalité mentionnée dans des notes de version ne devient pas automatiquement une dépendance prête pour la production.
+Commencez par l’import d’un asset représentatif, la compilation du projet et une scène empaquetée. Dans la version 26.10, le système de particules est [toujours signalé comme une préversion](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json), avec un avertissement : les formats de fichiers et les données peuvent encore changer. Une fonctionnalité mentionnée dans des notes de version ne devient pas automatiquement une dépendance prête pour la production.
 
 ## « Gratuit » signifie-t-il open source ou production sans frais ?
 
@@ -95,7 +99,7 @@ Voici une partie reproductible : un **test de déplacement Godot sans interface 
 
 Le schéma montre un appel à `advance`. Le programme de test ci-dessous répète les appels et vérifie les résultats ; il ne lit pas le clavier et n’affiche pas de personnage. La [référence de Vector2](https://docs.godotengine.org/en/4.7/classes/class_vector2.html) décrit les opérations vectorielles. Cela sépare le comportement testé des affirmations sur la productivité dans l’éditeur ou les performances du jeu.
 
-Lorsque l’exécutable standard de l’éditeur Godot 4.7.2 est disponible sous le nom `godot`, enregistrez `project.godot` et `movement.gd` dans le même répertoire. Aucune scène, aucun asset externe, aucun paquet ni accès réseau n’est nécessaire pour exécuter le script une fois le moteur installé.
+Lorsque l’exécutable standard de l’éditeur Godot 4.8 ou 4.7.2 est disponible sous le nom `godot`, enregistrez `project.godot` et `movement.gd` dans le même répertoire. Aucune scène, aucun asset externe, aucun paquet ni accès réseau n’est nécessaire pour exécuter le script une fois le moteur installé.
 
 `project.godot`:
 
@@ -148,7 +152,7 @@ Exécutez-le depuis ce répertoire avec l’[interface en ligne de commande de G
 godot --headless --no-header --path . --script movement.gd --quit-after 1
 ```
 
-L’exemple a été exécuté localement sous macOS avec Godot 4.7.2. Sa sortie était :
+L’exemple a été exécuté localement sous macOS avec Godot 4.7.2, puis de nouveau avec Godot 4.8. Dans les deux cas, la sortie était :
 
 ```text
 movement cases=9

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "fact-correction",
+  "language": "hi",
+  "translationKey": "2026-11-02-open-source-game-engines",
+  "draftSha256": "9f229776f005e09cea95f29e54a1df11eba7d52ae7387855eeec0630cf07357d",
+  "sourceSha256": "a83f90ac45031156dd23d82e78c770e9d3254849fbf67e9594455bc58c54e153",
+  "correctedAt": "2026-12-25T08:02:39Z",
+  "review": {
+    "reviewedBy": "Claude Opus 5.6 (AI)",
+    "scope": "이 기록에 적은 버전, 링크, 파티클 시스템 상태, 예제 실행 버전만 공식 출처와 대조했습니다. 새 영어 원문 전체와는 대조하지 않았습니다."
+  },
+  "changes": [
+    {
+      "before": "2026-11-02 को जाँचे गए रिलीज़ संदर्भ Godot 4.7.2, Bevy 0.20, Stride 4.4 और O3DE 26.05 हैं। इसके बाद Godot समेत इनमें से कुछ इंजनों के नए संस्करण आ चुके हैं। यह तुलना उस समय जाँचे गए संस्करणों पर ही आधारित है, इसलिए चुनने से पहले हर प्रोजेक्ट के ताज़ा रिलीज़ नोट्स देखें।",
+      "after": "2026-12-25 को जाँचे गए रिलीज़ संदर्भ Godot 4.8, Bevy 0.20.1, Stride 4.4.5 और O3DE 26.10 हैं।",
+      "removed": [
+        "2026-11-02",
+        "4.7.2",
+        "0.20",
+        "4.4",
+        "26.05"
+      ],
+      "added": [
+        "2026-12-25",
+        "4.8",
+        "0.20.1",
+        "4.4.5",
+        "26.10"
+      ],
+      "reason": "네 엔진의 최신 안정 버전으로 갱신",
+      "sources": [
+        "https://godotengine.org/releases/4.8/",
+        "https://github.com/bevyengine/bevy/releases/tag/v0.20.1",
+        "https://github.com/stride3d/stride/releases/tag/releases/4.4.5",
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[Godot 4.7.2](https://godotengine.org/download/archive/)",
+      "after": "[Godot 4.8](https://godotengine.org/releases/4.8/)",
+      "removed": [
+        "https://godotengine.org/download/archive/",
+        "4.7.2"
+      ],
+      "added": [
+        "https://godotengine.org/releases/4.8/",
+        "4.8"
+      ],
+      "reason": "현재 안정 버전은 Godot 4.8",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/)",
+      "after": "[O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/)",
+      "removed": [
+        "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/",
+        "26.05"
+      ],
+      "added": [
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/",
+        "26.10"
+      ],
+      "reason": "O3DE 26.10이 나왔고 26.05 릴리스 노트 링크는 404",
+      "sources": [
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt",
+      "after": "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt",
+      "removed": [
+        "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt"
+      ],
+      "added": [
+        "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt"
+      ],
+      "reason": "라이선스 내용은 같고 링크를 26.10 태그로 변경",
+      "sources": [
+        "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[26.05 के रिलीज़ नोट्स](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) नई पार्टिकल प्रणाली को प्रयोगात्मक बताते हैं और प्रोडक्शन में इस्तेमाल से बचने को कहते हैं।",
+      "after": "26.10 में भी पार्टिकल प्रणाली [प्रीव्यू के रूप में चिह्नित है](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json) और चेतावनी दी गई है कि फ़ाइल फ़ॉर्मैट और डेटा बदल सकते हैं।",
+      "removed": [
+        "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/",
+        "26.05"
+      ],
+      "added": [
+        "26.10",
+        "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json"
+      ],
+      "reason": "404가 된 링크를 바꾸고 파티클 시스템 상태를 26.10 표기에 맞춤",
+      "sources": [
+        "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json",
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "मानक Godot 4.7.2 एडिटर की बाइनरी `godot`",
+      "after": "मानक Godot 4.8 या 4.7.2 एडिटर की बाइनरी `godot`",
+      "removed": [],
+      "added": [
+        "4.8"
+      ],
+      "reason": "예제를 두 버전에서 실행해 확인함",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "उदाहरण macOS पर Godot 4.7.2 के साथ स्थानीय रूप से चला। इसका आउटपुट था:",
+      "after": "उदाहरण macOS पर Godot 4.7.2 के साथ और फिर Godot 4.8 के साथ स्थानीय रूप से चला। दोनों बार आउटपुट यह था:",
+      "removed": [],
+      "added": [
+        "4.8"
+      ],
+      "reason": "2026-12-25에 공식 Godot 4.8로 예제를 다시 실행함",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    }
+  ]
+}

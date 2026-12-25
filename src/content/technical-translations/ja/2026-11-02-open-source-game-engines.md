@@ -25,20 +25,24 @@
   "manifestPath": ".pipeline/technical-translations/batch-133/manifest.json",
   "manifestSha256": "fec50e048107ba05f609e538fede55fa17be01cf59abb2750c3d8be083b84d3b",
   "publishedAt": "2026-11-02T04:33:37.064Z",
-  "updatedAt": "2026-12-25T03:13:47.000Z",
+  "updatedAt": "2026-12-25T08:02:39Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
     "pullRequest": 133,
     "approvedAt": "2026-11-02T04:33:37.064Z",
     "basis": "User explicitly requested writing and publishing a blog article using the game-engine review writing skill on 2026-11-02, with existing multilingual publication and standing blog PR merge authorization. Human approval denotes user publication authorization, not human/native linguistic review; language reviews are AI."
+  },
+  "correction": {
+    "path": ".pipeline/technical-translations/corrections/ja-2026-11-02-open-source-game-engines.json",
+    "sha256": "f164c4385c70408f09d1a8606834171706361b9ef6931ed5c7f25c48c2ab4aa4"
   }
 }
 ---
 
 **一般的な 2D または 3D ゲームを作り始める小規模チームには、Godot が最初の候補になります。Bevy はツール整備をより多く自分たちで担える Rust チームに向き、C# の制作フローなら Stride を検討する価値があります。O3DE は、規模の大きな 3D コンテンツとビルドのパイプラインを支えられるチームで評価する価値があります。** これらは検証の出発点であり、性能の順位ではありません。
 
-この記事は、ゲームエンジンを選ぶ開発者に向けた、文書に基づく比較です。2026年11月2日に確認したリリースの参照対象は Godot 4.7.2、Bevy 0.20、Stride 4.4、O3DE 26.05 です。その後、Godot をはじめ一部のエンジンは新しいバージョンを公開しています。本文の比較は確認当時のバージョンに基づくため、選ぶ前に各プロジェクトの最新リリースノートも確認してください。以下の実行可能な例でテストするのは、Godot の小さな移動関数だけです。他のエンジンのエディターの使い勝手、描画速度、エクスポートの信頼性を確かめたものではありません。
+この記事は、ゲームエンジンを選ぶ開発者に向けた、文書に基づく比較です。2026年12月25日に確認したリリースの参照対象は Godot 4.8、Bevy 0.20.1、Stride 4.4.5、O3DE 26.10 です。以下の実行可能な例でテストするのは、Godot の小さな移動関数だけです。他のエンジンのエディターの使い勝手、描画速度、エクスポートの信頼性を確かめたものではありません。
 
 ## 何を比較するのか？
 
@@ -46,10 +50,10 @@
 
 | エンジンと参照リリース | 開発フロー | 採用を決める前の最初の問い |
 | --- | --- | --- |
-| [Godot 4.7.2](https://godotengine.org/download/archive/) | シーン／ノードのエディターとスクリプト | 選んだ言語で実際の対象へエクスポートできるか？ |
+| [Godot 4.8](https://godotengine.org/releases/4.8/) | シーン／ノードのエディターとスクリプト | 選んだ言語で実際の対象へエクスポートできるか？ |
 | [Bevy 0.20](https://bevy.org/news/bevy-0-20/) | ECS を中心とした Rust のシステムとコンポーネント | ツールの保守と API の移行をチームが担えるか？ |
 | [Stride 4.4](https://www.stride3d.net/blog/announcing-stride-4-4/) | C# と Game Studio | 開発マシンでエディターを利用できるか？ |
-| [O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) | 拡張可能な 3D エディターとコンポーネントのパイプライン | チームがビルド、アセットのインポート、小さなシーンのパッケージ化を行えるか？ |
+| [O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/) | 拡張可能な 3D エディターとコンポーネントのパイプライン | チームがビルド、アセットのインポート、小さなシーンのパッケージ化を行えるか？ |
 
 以下のシナリオは、これらの制作フローから導いた推奨です。チームが各エンジンでゲームを出荷した体験談ではありません。
 
@@ -75,9 +79,9 @@ Stride の [FAQ](https://www.stride3d.net/faq/)では、MIT ライセンスの�
 
 ### O3DE：見栄えのよいデモより先にパイプラインを評価する
 
-拡張可能な 3D パイプラインを自分たちで維持する準備のあるチームなら、O3DE を候補に入れる価値があります。[ライセンスファイル](https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt)では、標準で Apache 2.0 を指定し、MIT も選択できるとしたうえで、別の条件が適用されるサードパーティー製コンポーネントを示しています。[ダウンロードページ](https://o3de.org/download/)には Windows／Linux のパッケージと、開発マシンに求められる高い要件が掲載されています。これらはホストの要件であり、ゲームのエクスポート先を網羅した一覧ではありません。
+拡張可能な 3D パイプラインを自分たちで維持する準備のあるチームなら、O3DE を候補に入れる価値があります。[ライセンスファイル](https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt)では、標準で Apache 2.0 を指定し、MIT も選択できるとしたうえで、別の条件が適用されるサードパーティー製コンポーネントを示しています。[ダウンロードページ](https://o3de.org/download/)には Windows／Linux のパッケージと、開発マシンに求められる高い要件が掲載されています。これらはホストの要件であり、ゲームのエクスポート先を網羅した一覧ではありません。
 
-代表的なアセットのインポート、プロジェクトのビルド、シーンのパッケージ化から始めてください。[26.05 のリリースノート](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/)では、新しいパーティクルシステムを実験的機能とし、本番での使用を推奨していません。リリースノートに機能が載っていても、本番で依存してよい状態とは限りません。
+代表的なアセットのインポート、プロジェクトのビルド、シーンのパッケージ化から始めてください。26.10 でも、パーティクルシステムは[プレビュー扱いのまま](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json)で、ファイル形式やデータが変わる可能性があると警告されています。リリースノートに機能が載っていても、本番で依存してよい状態とは限りません。
 
 ## 「無料」はオープンソースや制作費ゼロを意味するか？
 
@@ -95,7 +99,7 @@ Stride の [FAQ](https://www.stride3d.net/faq/)では、MIT ライセンスの�
 
 図は `advance` の一回の呼び出しを示しています。以下のテストプログラムは呼び出しを繰り返して結果を確認し、キーボード入力の読み取りやキャラクターの描画は行いません。[Vector2 のリファレンス](https://docs.godotengine.org/en/4.7/classes/class_vector2.html)には、これらのベクトル演算が記載されています。これにより、テストした振る舞いを、エディターの生産性やゲーム性能に関する主張と区別できます。
 
-標準の Godot 4.7.2 エディターの実行ファイルを `godot` として利用できる状態で、`project.godot` と `movement.gd` を同じディレクトリに保存してください。エンジンのインストール後、スクリプトの実行にはシーン、外部アセット、パッケージ、ネットワークアクセスは不要です。
+標準の Godot 4.8 または 4.7.2 エディターの実行ファイルを `godot` として利用できる状態で、`project.godot` と `movement.gd` を同じディレクトリに保存してください。エンジンのインストール後、スクリプトの実行にはシーン、外部アセット、パッケージ、ネットワークアクセスは不要です。
 
 `project.godot`：
 
@@ -148,7 +152,7 @@ func _initialize() -> void:
 godot --headless --no-header --path . --script movement.gd --quit-after 1
 ```
 
-この例は、macOS 上の Godot 4.7.2 でローカル実行しました。出力は次のとおりでした。
+この例は、macOS 上の Godot 4.7.2 と Godot 4.8 でそれぞれローカル実行しました。どちらの出力も次のとおりでした。
 
 ```text
 movement cases=9
