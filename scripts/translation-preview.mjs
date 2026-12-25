@@ -5,7 +5,7 @@ import {promisify} from 'node:util';
 import {parseArgs} from 'node:util';
 import {mkdtemp,mkdir,readFile,readdir,writeFile,rm,symlink,lstat,readlink,realpath} from 'node:fs/promises';
 import {resolve,join,relative,sep} from 'node:path';
-import {tmpdir} from 'node:os';
+import {availableParallelism,tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 
@@ -64,9 +64,62 @@ export async function stageFixtures(sandbox,actualRoot,records,validate){
   for(const record of prepared)await writeFile(record.path,JSON.stringify(record.data,null,2)+'\n',{flag:'wx'});
 }
 
-async function command(command,args,cwd){
-  try{return await exec(command==='node'?process.execPath:command,args,{cwd,timeout:300000,maxBuffer:16*1024*1024});}
-  catch{throw new Error(`Isolated preview step failed: ${command==='node'?(args[0]??'node'):command==='python3'?args.at(-1):command}`);}
+// The commands before this one write dist, in order. All later ones only read the finished site.
+const lastWriter='node_modules/astro/bin/astro.mjs';
+
+/** Build once, then run every read-only check even if another one fails. */
+export async function runChecks(sandbox,commands,{limit=Math.min(4,availableParallelism()),run=exec}={}){
+  const summaries=[],failures=[],seconds={};
+  async function step([tool,args]){
+    const name=args.find(arg=>/\.(?:mjs|py)$/.test(arg))??tool,started=performance.now();
+    try{
+      const {stdout}=await run(tool==='node'?process.execPath:tool,args,{cwd:sandbox,timeout:300000,maxBuffer:16*1024*1024});
+      return stdout.split('\n').filter(line=>line.startsWith('[ok]'));
+    }catch(cause){failures.push({name,cause});return [];}
+    finally{seconds[name]=Number(((performance.now()-started)/1000).toFixed(1));}
+  }
+  const stop=()=>{
+    if(!failures.length)return;
+    const error=new Error(`Isolated preview step failed: ${failures.map(({name})=>name).join(', ')}`);
+    error.failures=failures;
+    throw error;
+  };
+  const split=commands.findIndex(([,args])=>args.includes(lastWriter))+1;
+  if(!split)throw new Error('Preview checks do not include the site build');
+  for(const item of commands.slice(0,split)){summaries.push(await step(item));stop();}
+  const readers=commands.slice(split),results=new Array(readers.length);
+  let next=0;
+  await Promise.all(Array.from({length:Math.max(1,limit)},async()=>{
+    while(next<readers.length){const index=next++;results[index]=await step(readers[index]);}
+  }));
+  stop();
+  return {summaries:[...summaries,...results].flat(),seconds};
+}
+
+/** Both previews finish here, so neither can skip the shared checks or the release comparison. */
+export async function checkSnapshot(sandbox,commands,newsRecords,options){
+  const result=await runChecks(sandbox,commands,options);
+  await checkNewsOutput(sandbox,newsRecords);
+  return result;
+}
+
+export function reportFailure(error){
+  console.error(error.message);
+  for(const {name,cause} of error.failures??[])console.error(`--- ${name}`,cause.message.split('\n')[0],cause.stdout?.slice(-5000)??'',cause.stderr?.slice(-5000)??'');
+  process.exitCode=1;
+}
+
+/** The release title and every claim must reach the sitemap and the search data. */
+export async function checkNewsOutput(sandbox,records){
+  const sitemap=await readFile(join(sandbox,'dist/sitemap.xml'),'utf8'),indexes=new Map();
+  for(const {data:draft} of records){
+    const source=JSON.parse(await readFile(join(sandbox,`src/content/renewals/${draft.renewalId}.json`),'utf8'));
+    const path=`/${draft.language}/digest/${source.slug}/`;
+    if(!sitemap.includes(`https://youdozi.github.io${path}`))throw new Error('Preview edition missing from sitemap');
+    if(!indexes.has(draft.language))indexes.set(draft.language,JSON.parse(await readFile(join(sandbox,`dist/${draft.language}/search-index.json`),'utf8')));
+    const row=indexes.get(draft.language).find(row=>row.url===path);
+    if(!row||row.title!==draft.edition.title||[...draft.edition.claims,...draft.edition.followUp].some(text=>!row.content.includes(text)))throw new Error('Preview title or claims missing from search data');
+  }
 }
 
 export async function withSnapshot(base,work){
@@ -100,28 +153,16 @@ export async function preview(selected=releases,base=root){
     const marker=join(sandbox,'.translation-preview-fixture.json');
     await writeFile(marker,JSON.stringify({...JSON.parse(await readFile(marker,'utf8')),fixtureKeys:plan.records.map(record=>record.path.split('/').at(-1).replace(/\.json$/,''))}));
     // All these scripts read/build locally. Neither the publisher nor npm build is called.
-    const summaries=[];
-    for(const [tool,args] of checks){
-      const {stdout}=await command(tool,args,sandbox);
-      for(const line of stdout.split('\n'))if(line.startsWith('[ok]'))summaries.push(line);
-    }
+    const {summaries,seconds}=await checkSnapshot(sandbox,checks,plan.records);
     const indexes={};
     for(const lang of Object.keys(JSON.parse(await readFile(join(sandbox,'src/lib/locales.json'),'utf8')).locales)){
       indexes[lang]=JSON.parse(await readFile(join(sandbox,`dist/${lang}/search-index.json`),'utf8')).length;
     }
     const sitemap=await readFile(join(sandbox,'dist/sitemap.xml'),'utf8');
-    for(const record of plan.records){
-      const draft=record.data,source=JSON.parse(await readFile(join(sandbox,`src/content/renewals/${draft.renewalId}.json`),'utf8'));
-      const path=`/${draft.language}/digest/${source.slug}/`;
-      if(!sitemap.includes(`https://youdozi.github.io${path}`))throw new Error('Preview edition missing from sitemap');
-      const rows=JSON.parse(await readFile(join(sandbox,`dist/${draft.language}/search-index.json`),'utf8'));
-      const row=rows.find(row=>row.url===path);
-      if(!row||row.title!==draft.edition.title||[...draft.edition.claims,...draft.edition.followUp].some(text=>!row.content.includes(text)))throw new Error('Preview title or claims missing from search data');
-    }
     return {pendingEditions:plan.records.length,alreadyPublishedInSelectedReleases:plan.alreadyPublished,
       publicTranslationsInPreview:(await readdir(join(sandbox,'src/content/translations'))).filter(name=>name.endsWith('.json')).length,
       previewArticlesByLanguage:indexes,previewArticleCount:Object.values(indexes).reduce((a,b)=>a+b,0),
-      previewSitemapURLs:(sitemap.match(/<loc>/g)||[]).length,checks:summaries,
+      previewSitemapURLs:(sitemap.match(/<loc>/g)||[]).length,checks:summaries,seconds,
       realUserApprovalRecorded:false,workingPublicationFilesChanged:false,workingDistChanged:false,
       sourceNote:'Committed snapshot only; fixture timestamps are not real publication dates.'};
   });
@@ -132,4 +173,4 @@ async function main(){
   const {values}=parseArgs({options:{release:{type:'string',multiple:true}}});
   console.log(JSON.stringify(await preview(values.release??releases),null,2));
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(error=>{console.error(error.message);process.exitCode=1;});
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(reportFailure);

@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm,lstat,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {execFileSync} from 'node:child_process';
-import {fixturePlan,stageFixtures,withSnapshot,fingerprint,checks} from './translation-preview.mjs';
+import {execFileSync,spawnSync} from 'node:child_process';
+import YAML from 'yaml';
+import {fixturePlan,stageFixtures,withSnapshot,fingerprint,checks,runChecks,checkNewsOutput,checkSnapshot} from './translation-preview.mjs';
+import {runPreviews} from './ci-translation-preview.mjs';
+import {technicalCommands} from './technical-translation-preview.mjs';
 
 const id='a'.repeat(16),key=`es-${id}`;
 const item=()=>({key,status:'awaiting-approval',publicationFile:`src/content/translations/${key}.json`,draft:{language:'es',renewalId:id,state:'draft',edition:{title:'Fixture',claims:['One','Two'],followUp:[]}}});
@@ -131,18 +134,122 @@ test('fixture validation rejects all records before writing and refuses existing
 test('preview commands cannot submit IndexNow or publish and include reader/SEO/discovery gates',()=>{
   const commands=JSON.stringify(checks);
   assert.ok(!/indexnow|--submit|publish|deploy|npm/.test(commands));
-  for(const name of ['check_site.py','check_seo.py','check_migration.py','check_metadata.py','check_listing_metadata.py','check_learning_paths.py','check_discovery.py','check_reader_content.py','check_article_images.py'])assert.ok(commands.includes(name));
+  for(const name of ['check_site.py','check_seo.py','check_migration.py','check_metadata.py','check_listing_metadata.py','check_learning_paths.py','check_discovery.py','check_reader_content.py','check_article_images.py','check_translation_preview.py','build_example_archives.py'])assert.ok(commands.includes(name));
 });
 
 test('CI previews before uploading normal dist and package separates preview from normal build',async()=>{
   const config=await readFile(new URL('../.github/workflows/site-checks.yml',import.meta.url),'utf8');
-  const preview=config.indexOf('npm run check:translation-preview');
+  const preview=config.indexOf('npm run check:pending-translations');
   assert.ok(preview>config.indexOf('run: npm run build'));
   assert.ok(preview<config.indexOf('uses: actions/upload-artifact'));
   const {scripts}=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
   assert.equal(scripts['check:translation-preview'],'node scripts/translation-preview.mjs');
+  assert.equal(scripts['check:pending-translations'],'node scripts/ci-translation-preview.mjs');
+  const quality=YAML.parse(await readFile(new URL('../.github/workflows/site-quality-gates.yml',import.meta.url),'utf8'));
+  assert.equal(quality.jobs.preview.steps.filter(step=>step.run==='npm run check:pending-translations'&&!step.if).length,1);
   assert.ok(!scripts.build.includes('translation-preview'));
   assert.ok(scripts.build.includes('scripts/check_migration.py'));
   assert.ok(scripts.build.includes('scripts/check_learning_paths.py'));
   assert.ok(scripts.test.includes('scripts/test-translation-preview.mjs'));
+});
+
+const build=['node',['node_modules/astro/bin/astro.mjs','build']],reader=name=>['python3',['-B',`scripts/${name}.py`]];
+test('the site is written in order before any check reads it, and checks then overlap',async()=>{
+  const events=[];let active=0,peak=0;
+  const run=async(tool,args)=>{
+    const name=args.find(arg=>/\.(?:mjs|py)$/.test(arg));
+    events.push(`start ${name}`);active++;peak=Math.max(peak,active);
+    await new Promise(resolve=>setTimeout(resolve,20));
+    active--;events.push(`end ${name}`);
+    return {stdout:`[ok] ${name}\nnoise`};
+  };
+  const commands=[['node',['scripts/prepare-public.mjs']],build,...['a','b','c','d'].map(reader)];
+  const {summaries,seconds}=await runChecks('.',commands,{limit:2,run});
+  assert.deepEqual(events.slice(0,4),['start scripts/prepare-public.mjs','end scripts/prepare-public.mjs',`start ${build[1][0]}`,`end ${build[1][0]}`]);
+  assert.equal(peak,2);
+  // Reported in the listed order, whichever check finishes first.
+  assert.deepEqual(summaries,commands.map(([,args])=>`[ok] ${args.find(arg=>/\.(?:mjs|py)$/.test(arg))}`));
+  assert.equal(Object.keys(seconds).length,commands.length);
+});
+test('one failing check fails the preview after every other check has run',async()=>{
+  const started=[];
+  const run=async(tool,args)=>{
+    started.push(args.at(-1));
+    if(/[ac]\.py$/.test(args.at(-1)))throw Object.assign(new Error('Command failed'),{stderr:'details'});
+    return {stdout:''};
+  };
+  await assert.rejects(runChecks('.',[build,...['a','b','c','d'].map(reader)],{limit:4,run}),error=>{
+    assert.match(error.message,/scripts\/a\.py, scripts\/c\.py/);
+    assert.deepEqual(error.failures.map(({cause})=>cause.stderr),['details','details']);
+    return true;
+  });
+  assert.equal(started.length,5);
+});
+test('a failed build stops before the checks, and a list without a build is refused',async()=>{
+  const started=[];
+  const run=async(tool,args)=>{started.push(args.at(-1));throw new Error('Command failed');};
+  await assert.rejects(runChecks('.',[build,reader('a')],{run}),/astro\.mjs/);
+  assert.deepEqual(started,['build']);
+  await assert.rejects(runChecks('.',[reader('a')],{run}),/do not include the site build/);
+});
+test('previews share one render unless pending technical editions make the snapshots differ',async()=>{
+  const cases=[
+    [{previews:false,newsPreview:false},0,[],'not-needed'],
+    [{previews:true,newsPreview:false},0,['technical'],'checked'],
+    [{previews:true,newsPreview:true},0,['technical'],'checked'],
+    [{previews:true,newsPreview:true},2,['technical','news'],'checked'],
+    [{previews:true,newsPreview:true},undefined,['technical','news'],'checked'],
+    // An incomplete selection runs both.
+    [{},2,['technical','news'],'checked'],
+    [{previews:false,newsPreview:true},2,['technical','news'],'checked'],
+  ];
+  for(const [plan,technicalFixtureEditions,expected,outcome] of cases){
+    const calls=[];
+    const result=await runPreviews(plan,{technical:async()=>{calls.push('technical');return {technicalFixtureEditions};},news:async()=>{calls.push('news');return {};}});
+    assert.deepEqual(calls,expected,JSON.stringify(plan));
+    assert.equal(result.outcome,outcome);
+  }
+  const failure=async()=>{throw new Error('Render failed');};
+  await assert.rejects(runPreviews({previews:true,newsPreview:true},{technical:failure}),/Render failed/);
+  await assert.rejects(runPreviews({previews:true,newsPreview:true},{technical:async()=>({technicalFixtureEditions:1}),news:failure}),/Render failed/);
+});
+test('release titles and claims are compared with the sitemap and search data',async()=>{
+  const base=await mkdtemp(join(tmpdir(),'translation-preview-output-'));
+  const {records}=fixturePlan([report(item())]);
+  const save=async(content,url='/es/digest/fixture/',title='Fixture')=>{
+    await writeFile(join(base,'dist/sitemap.xml'),`<loc>https://youdozi.github.io${url}</loc>`);
+    await writeFile(join(base,'dist/es/search-index.json'),JSON.stringify([{url:'/es/digest/fixture/',title,content}]));
+  };
+  try{
+    await mkdir(join(base,'src/content/renewals'),{recursive:true});await mkdir(join(base,'dist/es'),{recursive:true});
+    await writeFile(join(base,`src/content/renewals/${id}.json`),JSON.stringify({slug:'fixture'}));
+    await save('One Two');await checkNewsOutput(base,records);
+    // The shared last step runs the commands and this comparison.
+    const ran=[],run=async(tool,args)=>{ran.push(args.at(-1));return {stdout:''};};
+    await checkSnapshot(base,[build,reader('a')],records,{run});assert.deepEqual(ran,['build','scripts/a.py']);
+    await save('One');await assert.rejects(checkSnapshot(base,[build,reader('a')],records,{run}),/claims missing/);
+    await save('One');await assert.rejects(checkNewsOutput(base,records),/claims missing/);
+    await save('One Two',undefined,'Other');await assert.rejects(checkNewsOutput(base,records),/title or claims/);
+    await save('One Two','/es/digest/other/');await assert.rejects(checkNewsOutput(base,records),/sitemap/);
+  }finally{await rm(base,{recursive:true,force:true});}
+});
+test('the technical preview keeps every news check and adds its own for pending editions',async()=>{
+  assert.deepEqual(technicalCommands(0),checks);
+  assert.deepEqual(technicalCommands(2),[...checks,['python3',['-B','scripts/check_technical_preview.py']]]);
+  for(const name of ['translation-preview','technical-translation-preview']){
+    const code=await readFile(new URL(`./${name}.mjs`,import.meta.url),'utf8');
+    assert.equal(code.match(/=await checkSnapshot\(sandbox,(?:checks,plan|technicalCommands\(technical\.length\),news)\.records\)/g)?.length,1,name);
+  }
+});
+test('a preview that cannot run exits with an error and reports no outcome',async()=>{
+  const base=await mkdtemp(join(tmpdir(),'translation-preview-exit-')),output=join(base,'output');
+  try{
+    await writeFile(output,'');
+    // Without Git no snapshot can be made. An unknown base asks for every preview.
+    const result=spawnSync(process.execPath,['scripts/ci-translation-preview.mjs'],{encoding:'utf8',
+      cwd:new URL('..',import.meta.url),env:{...process.env,PATH:base,CI_BASE:'',GITHUB_OUTPUT:output}});
+    assert.equal(result.status,1,result.stderr);
+    assert.match(result.stderr,/git/);
+    assert.equal(await readFile(output,'utf8'),'');
+  }finally{await rm(base,{recursive:true,force:true});}
 });
