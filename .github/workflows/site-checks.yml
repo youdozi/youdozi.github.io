@@ -6,6 +6,9 @@ on:
       source_run:
         description: Successful PR run supplying the checked site, if reused
         value: ${{ jobs.build.outputs.source_run }}
+      previews:
+        description: Whether the change needs the pending translation previews
+        value: ${{ jobs.build.outputs.previews }}
     inputs:
       ref:
         required: true
@@ -30,6 +33,7 @@ jobs:
       actions: read
     outputs:
       source_run: ${{ steps.find.outputs.run_id }}
+      previews: ${{ steps.plan.outputs.previews }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -372,12 +376,12 @@ jobs:
           python3 -B scripts/check_dist_parallel.py
           scripts/check_search_navigation.mjs scripts/check_language_preference.mjs
           scripts/check_reader_experience.mjs scripts/check_analytics_preference.mjs
+      # Pull requests run the same command in the separate preview job.
       - name: Render pending translations in a disposable snapshot without publication
-        if: steps.find.outputs.reuse != 'true' && steps.plan.outputs.news_preview == 'true'
-        run: npm run check:translation-preview
-      - name: Render technical and news translations together without publication
-        if: steps.find.outputs.reuse != 'true' && (steps.plan.outputs.previews == 'true')
-        run: npm run check:technical-preview
+        if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
+        env:
+          CI_BASE: ${{ inputs.base }}
+        run: npm run check:pending-translations
       - name: Check the committed translation review packet without writing an artifact
         if: steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'
         run: npm run check:translation-review

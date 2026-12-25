@@ -100,7 +100,7 @@ test('CI checks packets without a persistent artifact and keeps normal build unc
   assert.ok(scripts.test.includes('test-translation-review-packet.mjs'));
   const workflow=await readFile(new URL('../.github/workflows/site-checks.yml',import.meta.url),'utf8');
   const command=workflow.indexOf('run: npm run check:translation-review');
-  assert.ok(command>workflow.indexOf('run: npm run check:translation-preview'));
+  assert.ok(command>workflow.indexOf('run: npm run check:pending-translations'));
   assert.ok(command<workflow.indexOf('uses: actions/upload-artifact'));
   assert.ok(!workflow.slice(command,workflow.indexOf('\n',command)).includes('--output'));
 });

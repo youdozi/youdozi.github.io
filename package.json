@@ -11,6 +11,7 @@
     "check": "npm run check:digests && astro check",
     "build": "npm run check:digests && node scripts/prepare-public.mjs && astro build && node scripts/test-adsense.mjs && python3 -B scripts/check_dist_parallel.py scripts/check_site.py scripts/check_seo.py scripts/check_migration.py scripts/check_metadata.py scripts/check_listing_metadata.py scripts/check_learning_paths.py scripts/check_discovery.py scripts/check_reader_content.py scripts/check_article_images.py && python3 -B scripts/check_technical_preview.py --published && python3 -B scripts/build_example_archives.py --check-dist dist && python3 -B scripts/indexnow.py",
     "check:translation-preview": "node scripts/translation-preview.mjs",
+    "check:pending-translations": "node scripts/ci-translation-preview.mjs",
     "check:translation-review": "node scripts/translation-review-packet.mjs",
     "preview": "astro preview",
     "check:browser-isolation": "node scripts/check_browser_isolation.mjs",

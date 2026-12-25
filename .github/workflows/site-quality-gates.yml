@@ -83,6 +83,31 @@ jobs:
       - name: Check the committed translation review packet without writing an artifact
         run: npm run check:translation-review
 
+  # Pending translations are rendered in a snapshot of their own, so they need no other job.
+  preview:
+    outputs:
+      outcome: ${{ steps.preview.outputs.outcome }}
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - parallel:
+          - uses: actions/setup-node@v4
+            with:
+              node-version-file: .nvmrc
+              cache: npm
+          - uses: actions/setup-python@v5
+            with:
+              python-version: '3.11'
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Render pending translations in a disposable snapshot without publication
+        id: preview
+        env:
+          CI_BASE: ${{ github.event.pull_request.base.sha }}
+        run: npm run check:pending-translations
+
   # PR rendering need not wait for independent example or translation builds.
   render:
     outputs:
@@ -251,7 +276,7 @@ jobs:
   # Keep the protected check "build / build" even when an upstream job fails.
   required:
     name: build / build
-    needs: [build, regression, source, render, verify]
+    needs: [build, regression, source, preview, render, verify]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -262,6 +287,10 @@ jobs:
           SOURCE: ${{ needs.source.result }}
           RENDER: ${{ needs.render.result }}
           VERIFY: ${{ needs.verify.result }}
+          PREVIEW: ${{ needs.preview.result }}
+          # The site job and the preview job each select previews from the same diff.
+          PREVIEW_NEEDED: ${{ needs.build.outputs.previews }}
+          PREVIEW_OUTCOME: ${{ needs.preview.outputs.outcome }}
         run: |
           test "$SITE" = success
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
@@ -273,6 +302,16 @@ jobs:
           test "$SOURCE" = "$expected"
           test "$RENDER" = "$expected"
           test "$VERIFY" = "$expected"
+          test "$PREVIEW" = "$expected"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            case "$PREVIEW_NEEDED:$PREVIEW_OUTCOME" in
+              true:checked | false:not-needed) ;;
+              *)
+                echo "Previews needed: '$PREVIEW_NEEDED', preview job reported: '$PREVIEW_OUTCOME'" >&2
+                exit 1
+                ;;
+            esac
+          fi
 
   deploy:
     needs: build

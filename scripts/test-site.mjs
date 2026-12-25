@@ -781,7 +781,7 @@ test('required build fails closed and runs regression checks exactly once per fr
   const checks = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8'));
   assert.equal(jobs.build.name, 'site');
   assert.equal(jobs.required.name, 'build / build');
-  const prJobs = ['regression', 'source', 'render', 'verify'];
+  const prJobs = ['regression', 'source', 'preview', 'render', 'verify'];
   assert.deepEqual(jobs.required.needs, ['build', ...prJobs]);
   assert.equal(jobs.required.if, 'always()');
   for (const name of prJobs) {
@@ -800,19 +800,19 @@ test('required build fails closed and runs regression checks exactly once per fr
   assert.ok(prepare >= 0 && prepare < sourceCommands.indexOf('npm run check'));
   const fallback = checks.jobs.build.steps;
   const fresh = "steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'";
-  for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check', 'npm run check:translation-review']) {
-    const runs = [...jobs.regression.steps, ...jobs.source.steps].filter(step => step.run === command && !step.if);
+  for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check', 'npm run check:translation-review', 'npm run check:pending-translations']) {
+    const runs = [...jobs.regression.steps, ...jobs.source.steps, ...jobs.preview.steps].filter(step => step.run === command && !step.if);
     assert.equal(runs.length, 1, command);
     assert.equal(fallback.find(step => step.run === command).if, fresh);
   }
   assert.equal(fallback.find(step => step.run === 'npm run build').if, fresh);
   const gate = jobs.required.steps[0];
-  const expected = {SITE:'success', REGRESSION:'success', SOURCE:'success', RENDER:'success', VERIFY:'success'};
-  for (const [key, job] of Object.entries({SITE:'build', REGRESSION:'regression', SOURCE:'source', RENDER:'render', VERIFY:'verify'})) {
+  const expected = {SITE:'success', REGRESSION:'success', SOURCE:'success', RENDER:'success', VERIFY:'success', PREVIEW:'success'};
+  for (const [key, job] of Object.entries({SITE:'build', REGRESSION:'regression', SOURCE:'source', RENDER:'render', VERIFY:'verify', PREVIEW:'preview'})) {
     assert.equal(gate.env[key], '${{ needs.' + job + '.result }}');
   }
   for (const event of ['pull_request', 'push', 'workflow_dispatch']) {
-    const env = {...process.env, GITHUB_EVENT_NAME:event, ...expected};
+    const env = {...process.env, GITHUB_EVENT_NAME:event, ...expected, PREVIEW_NEEDED:'true', PREVIEW_OUTCOME:'checked'};
     if (event !== 'pull_request') for (const job of prJobs) env[job.toUpperCase()] = 'skipped';
     for (const key of Object.keys(expected)) {
       for (const outcome of ['success', 'failure', 'skipped', 'cancelled', '']) {
@@ -820,7 +820,23 @@ test('required build fails closed and runs regression checks exactly once per fr
         assert.equal(result.status === 0, outcome === env[key], `${event} ${key} ${outcome}`);
       }
     }
+    // A successful preview job must also have done what the site job's plan asks for.
+    for (const needed of ['true', 'false', '']) {
+      for (const outcome of ['checked', 'not-needed', '']) {
+        const result = spawnSync('bash', ['-ec', gate.run], {env:{...env, PREVIEW_NEEDED:needed, PREVIEW_OUTCOME:outcome}});
+        const agreed = ['true:checked', 'false:not-needed'].includes(`${needed}:${outcome}`);
+        assert.equal(result.status === 0, event !== 'pull_request' || agreed, `${event} ${needed} ${outcome}`);
+      }
+    }
   }
+  assert.equal(gate.env.PREVIEW_NEEDED, '${{ needs.build.outputs.previews }}');
+  assert.equal(gate.env.PREVIEW_OUTCOME, '${{ needs.preview.outputs.outcome }}');
+  assert.equal(checks.on.workflow_call.outputs.previews.value, '${{ jobs.build.outputs.previews }}');
+  assert.equal(checks.jobs.build.outputs.previews, '${{ steps.plan.outputs.previews }}');
+  const preview = jobs.preview.steps.find(step => step.id === 'preview');
+  assert.equal(jobs.preview.outputs.outcome, '${{ steps.preview.outputs.outcome }}');
+  assert.equal(preview.env.CI_BASE, '${{ github.event.pull_request.base.sha }}');
+  assert.match(jobs.build.with.base, /github\.event\.pull_request\.base\.sha/);
 });
 
 test('Pages packages the verified site and fails if the site is missing', async t => {
