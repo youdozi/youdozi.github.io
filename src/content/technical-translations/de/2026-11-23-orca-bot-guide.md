@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-23-orca-bot-guide",
   "kind": "post",
   "title": "Orca Bot verwenden: Blog-Bot erstellen und Aufgaben und Automationen prüfen",
-  "description": "Erste Aufgabe, Speicher und Arbeit eines Orca Bots prüfen und wiederkehrende Aufgaben einrichten.",
+  "description": "So erstellen Sie einen Orca Bot, geben ihm eine erste Blog-Aufgabe und prüfen das Ergebnis. Danach legen Sie Regeln für spätere Chats fest und lassen wiederkehrende Aufgaben nach Zeitplan oder Ereignis starten.",
   "categories": [
     "util"
   ],
@@ -19,9 +19,9 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-23-orca-bot-guide.md",
   "sourceSha256": "96033cbac131a6cad800f9782a2ad820fcfba2e710c8628bb440b0af0c898e02",
-  "draftSha256": "4366f6fe0c2d123394c1e6f7186449363bc6abfa4d53ce2b7e79f138c36168be",
+  "draftSha256": "4fdc10b826d836c91381ab0ec15f9088ae27b429f649546925755f8b1c2f92e2",
   "manifestPath": ".pipeline/technical-translations/batch-186/manifest.json",
-  "manifestSha256": "dea1602a6cba39d65e40326263edd4383f93360e1169b9dd1cc36b7bda38be95",
+  "manifestSha256": "83f42100db8b2028e4aa8a2c257164a622ba52440673e7c2e63bfe2eaa258cee",
   "publishedAt": "2026-11-23T05:30:14.030Z",
   "updatedAt": "2026-11-23T05:30:14.030Z",
   "approval": {

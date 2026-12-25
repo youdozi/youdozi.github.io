@@ -781,7 +781,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-078/fr/2026-10-30-gitlab2shell-cve-2026-110264.md",
-        "sha256": "34b4d71311aa99d26f094aa2d1f7ba5461ad459b80dae50e80cadbb4f4b4f40c"
+        "sha256": "ee8b85e699bb5b551c077a20d0048c299430520c50560ff4ee19cf3e3dc04229"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-078/fr/2026-10-30-gitlab2shell-cve-2026-110264.diagram.json",

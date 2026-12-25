@@ -4,7 +4,7 @@
   "language": "ja",
   "translationKey": "2026-11-23-orca-bot-guide",
   "title": "Orca Botの使い方：ブログ用Botの作成から作業・自動化の確認まで",
-  "description": "Orca Botに最初の仕事を依頼し、メモリと作業を確認して定期実行を設定します。",
+  "description": "Orca Bot を作成し、短いメモからブログの構成案を作る仕事を任せて結果を確認する手順です。今後のチャットで使うルールとメモリの分け方、時刻やイベントで自動実行する設定、実行履歴の確認方法も紹介します。",
   "sourcePath": "src/content/posts/en/2026-11-23-orca-bot-guide.md",
   "sourceSha256": "96033cbac131a6cad800f9782a2ad820fcfba2e710c8628bb440b0af0c898e02"
 }

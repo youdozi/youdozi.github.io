@@ -53,7 +53,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-186/ja/2026-11-23-orca-bot-guide.md",
-        "sha256": "a89f0ed915c9a868cac0bff72f3104475d52d4758f19c3d5cfbd2e553cc49196"
+        "sha256": "0e8ee57fad52d9e6d16843d637b660279deee99ad844cf31c3d6440a80134da3"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-186/ja/2026-11-23-orca-bot-guide.svg",
@@ -74,7 +74,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-186/de/2026-11-23-orca-bot-guide.md",
-        "sha256": "4366f6fe0c2d123394c1e6f7186449363bc6abfa4d53ce2b7e79f138c36168be"
+        "sha256": "4fdc10b826d836c91381ab0ec15f9088ae27b429f649546925755f8b1c2f92e2"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-186/de/2026-11-23-orca-bot-guide.svg",

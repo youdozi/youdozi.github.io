@@ -1,7 +1,7 @@
 ---
 {
   "title": "Trivy 使用指南：从 Dockerfile 检查到容器镜像扫描与 SBOM",
-  "description": "在拉取请求中扫描源代码和配置，并在部署前扫描最终镜像、生成 SBOM。",
+  "description": "用 Trivy 检查 Dockerfile 配置、扫描容器镜像漏洞，并生成 CycloneDX SBOM。同时说明如何按目标选择扫描器，以及怎样在 CI 中根据 HIGH 和 CRITICAL 结果决定是否部署。",
   "language": "zh-CN",
   "translationKey": "2026-12-01-trivy-security-guide",
   "routeSlug": "2026-12-01-trivy-security-guide",

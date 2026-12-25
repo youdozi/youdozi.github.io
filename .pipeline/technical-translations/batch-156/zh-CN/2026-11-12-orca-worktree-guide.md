@@ -3,7 +3,7 @@ state: "draft"
 language: "zh-CN"
 translationKey: "2026-11-12-orca-worktree-guide"
 title: "使用 Orca：用于代理、测试和审核的工作树工作流程"
-description: "使用 Orca 项目和工作树来隔离编码任务，验证其测试和浏览器输出，并在提交之前检查其差异。"
+description: "在 Orca 中为编码任务使用独立的 Git 工作树，逐步检查任务路径、测试结果和内置浏览器中的页面。提交前再与基准分支比较 diff，确认只改动了预定的文件。"
 sourcePath: "src/content/posts/en/2026-11-12-orca-worktree-guide.md"
 sourceSha256: "4214532491f859b28104e614442c9bc3c33ecc9a00a62567a96d927bc90cffb6"
 ---

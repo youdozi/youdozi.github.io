@@ -1,7 +1,7 @@
 ---
 {
   "title": "Spring Data JPA、MyBatis 和 Spring Data JDBC 对比——修改订单状态会有什么不同？",
-  "description": "以相同的订单取消和后台列表为例，比较三种工具的写入范围、查询方式以及选型前需要验证的事项。",
+  "description": "以取消订单和后台订单列表为例，比较 Spring Data JPA、MyBatis 和 Spring Data JDBC 的默认写入方式与查询写法，并说明选型前应核对哪些实际执行的 SQL。",
   "language": "zh-CN",
   "translationKey": "2026-12-03-jpa-mybatis-jdbc-comparison",
   "routeSlug": "2026-12-03-jpa-mybatis-jdbc-comparison",
