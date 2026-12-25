@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="558" viewBox="0 0 700 558">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="700" height="558" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="350" y="48" font-size="26" font-weight="700">마이그레이션이 실패했을 때</text>
+<text x="350" y="78" font-size="16" fill="#dbe4f2">Quarkus 4.0.2.1 · init-and-exit=true</text>
+<text x="175" y="118" font-size="18" fill="#85f6df">fault-tolerance 없음</text>
+<text x="525" y="118" font-size="18" fill="#85f6df">fault-tolerance 있음</text>
+<rect x="20" y="134" width="310" height="74" rx="14" fill="#254968"/>
+<text x="175" y="166" font-size="18" font-weight="700">1. Flyway 실패</text>
+<text x="175" y="192" font-size="16" fill="#dbe4f2">첫 예외로 기록</text>
+<path d="M175 208V240" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="244" width="310" height="74" rx="14" fill="#1c3954"/>
+<text x="175" y="276" font-size="18" font-weight="700">2. 종료 서비스 · 5초 대기</text>
+<text x="175" y="302" font-size="16" fill="#dbe4f2">정상 종료 신호는 덧붙음</text>
+<path d="M175 318V350" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="354" width="310" height="74" rx="14" fill="#254968"/>
+<text x="175" y="386" font-size="18" font-weight="700">3. 첫 예외로 코드 결정</text>
+<text x="175" y="412" font-size="16" fill="#dbe4f2">FlywayMigrateException</text>
+<path d="M175 428V460" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="464" width="310" height="74" rx="14" fill="#1f6b5a"/>
+<text x="175" y="496" font-size="18" font-weight="700">종료 코드 1</text>
+<text x="175" y="522" font-size="16" fill="#dbe4f2">배포가 멈춘다</text>
+<rect x="370" y="134" width="310" height="74" rx="14" fill="#1c3954"/>
+<text x="525" y="166" font-size="18" font-weight="700">1. 종료 서비스 · 5초 대기</text>
+<text x="525" y="192" font-size="16" fill="#dbe4f2">정상 종료 신호가 첫 예외</text>
+<path d="M525 208V240" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="370" y="244" width="310" height="74" rx="14" fill="#254968"/>
+<text x="525" y="276" font-size="18" font-weight="700">2. Flyway 실패</text>
+<text x="525" y="302" font-size="16" fill="#dbe4f2">실패는 뒤에 덧붙음</text>
+<path d="M525 318V350" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="370" y="354" width="310" height="74" rx="14" fill="#1c3954"/>
+<text x="525" y="386" font-size="18" font-weight="700">3. 첫 예외로 코드 결정</text>
+<text x="525" y="412" font-size="16" fill="#dbe4f2">PreventFurtherStepsException</text>
+<path d="M525 428V460" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="370" y="464" width="310" height="74" rx="14" fill="#7a2f3b"/>
+<text x="525" y="496" font-size="18" font-weight="700">종료 코드 0</text>
+<text x="525" y="522" font-size="16" fill="#dbe4f2">배포가 계속된다</text>
+</g>
+</svg>
