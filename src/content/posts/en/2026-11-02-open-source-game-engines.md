@@ -8,16 +8,16 @@ categories: ["game-development"]
 tags: ["game-engine", "open-source", "godot", "bevy", "stride", "o3de"]
 kind: "post"
 publishedAt: "2026-11-02T04:25:47Z"
-updatedAt: "2026-11-02T04:25:47Z"
-reviewedAt: "2026-11-02"
+updatedAt: "2026-12-25T03:11:03Z"
+reviewedAt: "2026-12-25"
 reviewStatus: "source-audited"
-reviewScope: "Official license/release/platform sources checked; bilingual source comparison; Godot 4.7.2 headless movement example executed locally on macOS. No other engine hands-on, rendering benchmark or target-device export claimed."
-reviewSources: ["https://godotengine.org/download/archive/", "https://godotengine.org/license/", "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html", "https://godotengine.org/consoles/", "https://bevy.org/news/bevy-0-20/", "https://bevy.org/learn/quick-start/introduction/", "https://www.stride3d.net/blog/announcing-stride-4-4/", "https://www.stride3d.net/faq/", "https://doc.stride3d.net/latest/en/manual/platforms/index.html", "https://o3de.org/download/", "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/", "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt", "https://defold.com/open/", "https://docs.godotengine.org/en/4.7/classes/class_vector2.html", "https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html"]
+reviewScope: "Official release, license, platform and console sources rechecked on December 25, 2026 for Godot 4.8, Bevy 0.20.1, Stride 4.4.4, O3DE 26.10 and Defold licensing. The headless movement example was executed locally on macOS with Godot 4.7.2 (November 2) and Godot 4.8 (December 25). No other engine hands-on, rendering benchmark or target-device export claimed."
+reviewSources: ["https://godotengine.org/download/archive/", "https://godotengine.org/releases/4.8/", "https://godotengine.org/license/", "https://docs.godotengine.org/en/stable/about/list_of_features.html", "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html", "https://godotengine.org/consoles/", "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/", "https://bevy.org/", "https://bevy.org/news/bevy-0-20/", "https://github.com/bevyengine/bevy/releases/tag/v0.20.1", "https://bevy.org/learn/quick-start/introduction/", "https://www.stride3d.net/blog/announcing-stride-4-4/", "https://github.com/stride3d/stride/releases/tag/releases/4.4.4", "https://www.stride3d.net/faq/", "https://doc.stride3d.net/latest/en/manual/platforms/index.html", "https://o3de.org/download/", "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/", "https://www.docs.o3de.org/docs/welcome-guide/supported-platforms/", "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json", "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt", "https://defold.com/open/", "https://docs.godotengine.org/en/4.7/classes/class_vector2.html", "https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html"]
 ---
 
 **For a small team starting a general 2D or 3D game, Godot is a useful first candidate. Bevy fits a Rust team willing to own more of its tooling; Stride deserves a look for C# workflows; O3DE is worth evaluating when a team can support a larger 3D content and build pipeline.** These are starting points for validation, not a performance ranking.
 
-This is a document-based comparison for developers choosing a game engine. The release references checked on November 2, 2026 are Godot 4.7.2, Bevy 0.20, Stride 4.4 and O3DE 26.05. The runnable example below tests only a small Godot movement function; it does not establish the other engines’ editor experience, rendering speed or export reliability.
+This is a document-based comparison for developers choosing a game engine. The release references checked on December 25, 2026 are Godot 4.8, Bevy 0.20.1, Stride 4.4.4 and O3DE 26.10. The runnable example below tests only a small Godot movement function; it does not establish the other engines’ editor experience, rendering speed or export reliability.
 
 ## What are we comparing?
 
@@ -25,12 +25,25 @@ All four projects call themselves game engines. Their workflows differ: an integ
 
 | Engine and release reference | Development workflow | First question before committing |
 | --- | --- | --- |
-| [Godot 4.7.2](https://godotengine.org/download/archive/) | Scene/node editor with scripting | Does the chosen language export to the actual target? |
+| [Godot 4.8](https://godotengine.org/releases/4.8/) | Scene/node editor with scripting | Does the chosen language export to the actual target? |
 | [Bevy 0.20](https://bevy.org/news/bevy-0-20/) | Rust systems and components, built around ECS | Can the team maintain tooling and API migrations? |
 | [Stride 4.4](https://www.stride3d.net/blog/announcing-stride-4-4/) | C# and Game Studio | Is the editor available on the development machines? |
-| [O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) | Extensible 3D editor and component pipeline | Can the team build, import assets and package a small scene? |
+| [O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/) | Extensible 3D editor and component pipeline | Can the team build, import assets and package a small scene? |
 
 The scenarios below are recommendations derived from these workflows. They are not accounts of a team shipping a game with each engine.
+
+If the target platform is already fixed, check it first, because it can rule out an engine before workflow matters. The table follows each project’s own platform list.
+
+<div style="overflow-wrap: normal">
+
+| Engine | Listed game targets | Limits to check |
+| --- | --- | --- |
+| [Godot](https://docs.godotengine.org/en/stable/about/list_of_features.html) | Windows, macOS, Linux, Android, iOS, web | C# projects cannot target the web, and C# on Android and iOS is experimental |
+| [Bevy](https://bevy.org/) | Windows, macOS, Linux, web, iOS, Android | Consoles are not on the list |
+| [Stride](https://www.stride3d.net/faq/) | Windows, Linux, macOS, Android, iOS | No web deployment and no official console support |
+| [O3DE](https://www.docs.o3de.org/docs/welcome-guide/supported-platforms/) | Windows, Linux, Android | macOS and iOS targets are experimental; the web is not on the list |
+
+</div>
 
 ## Which engine fits the team’s workflow?
 
@@ -38,7 +51,9 @@ The scenarios below are recommendations derived from these workflows. They are n
 
 Godot is a reasonable baseline when the team wants to edit scenes, attach behavior and iterate in one environment. Its [MIT license](https://godotengine.org/license/) permits proprietary games; distributing the engine still requires the relevant copyright and license notices. Plugins, fonts, music and models have their own terms.
 
-Check the language/platform combination early. The [Godot web export documentation](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) currently says Godot 4 C# projects cannot export to the web. A desktop C# prototype is therefore not evidence of browser delivery. For consoles, [Godot’s porting guidance](https://godotengine.org/consoles/) describes platform approval, official SDKs and private export templates or third-party providers. An open-source engine does not remove that process.
+Check the language/platform combination early. The [Godot web export documentation](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) currently says Godot 4 C# projects cannot export to the web. A desktop C# prototype is therefore not evidence of browser delivery. Godot 4.8 also raised the C# requirement to .NET 10.
+
+For consoles, [Godot’s console page](https://godotengine.org/consoles/) lists ready-made console ports of the engine distributed through the console makers’ portals and companies that do the porting. In December 2026, W4 Games [donated its console porting technology](https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/) to the Godot Foundation, which plans to offer it free of charge, with a rollout expected sometime in 2027. Only developers licensed by the console maker will get access, so an open-source engine still does not remove the approval process.
 
 ### Bevy: choose Rust and tooling ownership together
 
@@ -50,13 +65,13 @@ This makes Bevy interesting for a team that wants systems and components to be c
 
 Stride’s [FAQ](https://www.stride3d.net/faq/) describes MIT licensing and no engine royalties. Its C# workflow can make it a useful candidate for an existing .NET team.
 
-The [platform matrix](https://doc.stride3d.net/latest/en/manual/platforms/index.html) distinguishes development hosts from game targets: Windows has full editor support; Linux and macOS support building/code-only workflows with qualifications, and the editor is not natively available outside Windows. The [4.4 announcement](https://www.stride3d.net/blog/announcing-stride-4-4/) reports improvements to non-Windows builds. Do not turn those improvements into a claim that the same editor workflow is available everywhere.
+The [platform matrix](https://doc.stride3d.net/latest/en/manual/platforms/index.html) distinguishes development hosts from game targets: Windows has full editor support; Linux and macOS support building/code-only workflows with qualifications, and the editor is not natively available outside Windows. Linux users can run it through the Proton compatibility layer. The [4.4 announcement](https://www.stride3d.net/blog/announcing-stride-4-4/) reports improvements to non-Windows builds. Do not turn those improvements into a claim that the same editor workflow is available everywhere.
 
 ### O3DE: evaluate the pipeline before the showcase
 
-O3DE is worth shortlisting for a team prepared to own an extensible 3D pipeline. Its [license file](https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt) specifies Apache 2.0 by default with an MIT option and identifies separate third-party components. The [download page](https://o3de.org/download/) lists Windows/Linux packages and substantial development-machine requirements. Those are host requirements, not a blanket list of game export targets.
+O3DE is worth shortlisting for a team prepared to own an extensible 3D pipeline. Its [license file](https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt) specifies Apache 2.0 by default with an MIT option and identifies separate third-party components. The [download page](https://o3de.org/download/) lists Windows/Linux packages and substantial development-machine requirements. The listed minimum is 16 GB of RAM, plus 40 GB of free disk space with the pre-built installer or 100 GB or more depending on project configuration; 32 GB of RAM is recommended. Those are host requirements, not a blanket list of game export targets.
 
-Start with a representative asset import, project build and packaged scene. The [26.05 release notes](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) mark the new particle system experimental and discourage production use. A feature appearing in release notes does not automatically make it a production-ready dependency.
+Start with a representative asset import, project build and packaged scene. In 26.10 the particle system is [still marked as a preview](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json), with a warning that file formats and data may change. The [26.10 release notes](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/) also call Apple Silicon support experimental. A feature appearing in release notes does not automatically make it a production-ready dependency.
 
 ## Does “free” mean open source or cost-free production?
 
@@ -74,7 +89,7 @@ Here is one reproducible part: a **headless Godot movement check**. It accepts a
 
 The diagram shows one call to `advance`. The test harness below repeats calls and checks results; it does not read a keyboard or render a character. [Vector2’s reference](https://docs.godotengine.org/en/4.7/classes/class_vector2.html) documents the vector operations. This keeps the tested behavior separate from claims about editor productivity or game performance.
 
-With the standard Godot 4.7.2 editor binary available as `godot`, save `project.godot` and `movement.gd` in the same directory. No scene, external asset, package or network access is required to run the script after installing the engine.
+With the standard Godot 4.8 or 4.7.2 editor binary available as `godot`, save `project.godot` and `movement.gd` in the same directory. No scene, external asset, package or network access is required to run the script after installing the engine.
 
 `project.godot`:
 
@@ -127,7 +142,7 @@ Run it from that directory using [Godot’s command-line interface](https://docs
 godot --headless --no-header --path . --script movement.gd --quit-after 1
 ```
 
-The example was executed locally on macOS with Godot 4.7.2. Its output was:
+The example was executed locally on macOS with Godot 4.7.2 and again with Godot 4.8. Both runs printed:
 
 ```text
 movement cases=9

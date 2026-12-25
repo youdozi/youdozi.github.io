@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-25",
+  "scope": {
+    "languages": [
+      "hi"
+    ],
+    "translationKeys": [
+      "2026-11-02-open-source-game-engines"
+    ]
+  },
+  "method": "Rechecked the listed facts against official sources, corrected only the listed statements, then an independent AI review of the changed sentences; its wording findings were applied.",
+  "corrections": [
+    "Newer versions of Godot and other compared engines exist; the comparison remains based on the versions checked on November 2, 2026",
+    "Godot console page: ported versions through console makers' portals, porting companies, and a donated porting technology planned for licensed developers"
+  ],
+  "sources": [
+    "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+    "https://www.docs.o3de.org/docs/release-notes/",
+    "https://godotengine.org/consoles/",
+    "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/"
+  ],
+  "limits": [
+    "The editions still follow their pinned earlier English source; they were not re-translated from or compared as equivalent to the current English revision.",
+    "The name O3DE contains a digit, so the added sentence names only Godot; new version numbers and the platform table in the current English edition are not included.",
+    "The linked O3DE 26.05 release notes address returned 404 on the check date and is unchanged because the pinned source fixes the link.",
+    "No human or native-speaker review."
+  ]
+}

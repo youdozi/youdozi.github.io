@@ -8,16 +8,16 @@ categories: ["game-development"]
 tags: ["game-engine", "open-source", "godot", "bevy", "stride", "o3de"]
 kind: "post"
 publishedAt: "2026-11-02T04:25:47Z"
-updatedAt: "2026-11-02T04:25:47Z"
-reviewedAt: "2026-11-02"
+updatedAt: "2026-12-25T03:11:03Z"
+reviewedAt: "2026-12-25"
 reviewStatus: "source-audited"
-reviewScope: "Official license/release/platform sources checked; bilingual source comparison; Godot 4.7.2 headless movement example executed locally on macOS. No other engine hands-on, rendering benchmark or target-device export claimed."
-reviewSources: ["https://godotengine.org/download/archive/", "https://godotengine.org/license/", "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html", "https://godotengine.org/consoles/", "https://bevy.org/news/bevy-0-20/", "https://bevy.org/learn/quick-start/introduction/", "https://www.stride3d.net/blog/announcing-stride-4-4/", "https://www.stride3d.net/faq/", "https://doc.stride3d.net/latest/en/manual/platforms/index.html", "https://o3de.org/download/", "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/", "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt", "https://defold.com/open/", "https://docs.godotengine.org/en/4.7/classes/class_vector2.html", "https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html"]
+reviewScope: "Official release, license, platform and console sources rechecked on December 25, 2026 for Godot 4.8, Bevy 0.20.1, Stride 4.4.4, O3DE 26.10 and Defold licensing. The headless movement example was executed locally on macOS with Godot 4.7.2 (November 2) and Godot 4.8 (December 25). No other engine hands-on, rendering benchmark or target-device export claimed."
+reviewSources: ["https://godotengine.org/download/archive/", "https://godotengine.org/releases/4.8/", "https://godotengine.org/license/", "https://docs.godotengine.org/en/stable/about/list_of_features.html", "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html", "https://godotengine.org/consoles/", "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/", "https://bevy.org/", "https://bevy.org/news/bevy-0-20/", "https://github.com/bevyengine/bevy/releases/tag/v0.20.1", "https://bevy.org/learn/quick-start/introduction/", "https://www.stride3d.net/blog/announcing-stride-4-4/", "https://github.com/stride3d/stride/releases/tag/releases/4.4.4", "https://www.stride3d.net/faq/", "https://doc.stride3d.net/latest/en/manual/platforms/index.html", "https://o3de.org/download/", "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/", "https://www.docs.o3de.org/docs/welcome-guide/supported-platforms/", "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json", "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt", "https://defold.com/open/", "https://docs.godotengine.org/en/4.7/classes/class_vector2.html", "https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html"]
 ---
 
 **소규모 팀이 일반적인 2D·3D 게임을 시작한다면 Godot을 첫 후보로 검증할 만합니다. Rust와 도구 개발을 함께 맡을 팀이라면 Bevy, C# 작업 흐름이 중요하면 Stride, 큰 3D 콘텐츠·빌드 파이프라인을 운영할 여력이 있다면 O3DE를 검토할 수 있습니다.** 이는 검증을 시작할 후보이며 성능 순위가 아닙니다.
 
-게임 엔진을 고르는 개발자를 위한 문서 기반 비교입니다. 2026년 11월 2일 확인한 릴리스 기준은 Godot 4.7.2, Bevy 0.20, Stride 4.4, O3DE 26.05입니다. 아래 실행 예제는 Godot의 작은 이동 함수만 검사합니다. 다른 엔진의 편집기 사용감·렌더링 속도·내보내기 안정성을 실험한 결과는 아닙니다.
+게임 엔진을 고르는 개발자를 위한 문서 기반 비교입니다. 2026년 12월 25일 확인한 릴리스 기준은 Godot 4.8, Bevy 0.20.1, Stride 4.4.4, O3DE 26.10입니다. 아래 실행 예제는 Godot의 작은 이동 함수만 검사합니다. 다른 엔진의 편집기 사용감·렌더링 속도·내보내기 안정성을 실험한 결과는 아닙니다.
 
 ## 무엇을 같은 기준으로 비교할까?
 
@@ -25,12 +25,25 @@ reviewSources: ["https://godotengine.org/download/archive/", "https://godotengin
 
 | 엔진과 릴리스 기준 | 제작 방식 | 도입 전에 먼저 확인할 질문 |
 | --- | --- | --- |
-| [Godot 4.7.2](https://godotengine.org/download/archive/) | 씬·노드 편집기와 스크립트 | 선택한 언어로 실제 목표 기기에 내보낼 수 있는가? |
+| [Godot 4.8](https://godotengine.org/releases/4.8/) | 씬·노드 편집기와 스크립트 | 선택한 언어로 실제 목표 기기에 내보낼 수 있는가? |
 | [Bevy 0.20](https://bevy.org/news/bevy-0-20/) | ECS 기반 Rust 시스템·컴포넌트 | 도구 구성과 API 마이그레이션을 팀이 감당할 수 있는가? |
 | [Stride 4.4](https://www.stride3d.net/blog/announcing-stride-4-4/) | C#과 Game Studio | 개발 머신에서 필요한 편집기를 쓸 수 있는가? |
-| [O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) | 확장 가능한 3D 편집기·컴포넌트 파이프라인 | 작은 씬의 빌드·자산 가져오기·패키징을 끝낼 수 있는가? |
+| [O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/) | 확장 가능한 3D 편집기·컴포넌트 파이프라인 | 작은 씬의 빌드·자산 가져오기·패키징을 끝낼 수 있는가? |
 
 아래 시나리오는 이 제작 방식에서 도출한 추천입니다. 실제 팀이 네 엔진으로 게임을 출시한 경험담은 아닙니다.
+
+출시할 플랫폼이 이미 정해져 있다면 그것부터 확인하세요. 제작 방식을 따지기 전에 후보에서 빠지는 엔진이 있을 수 있습니다. 아래 표는 각 프로젝트가 공개한 플랫폼 목록을 따릅니다.
+
+<div style="overflow-wrap: normal">
+
+| 엔진 | 공식 목록에 있는 게임 플랫폼 | 확인할 제한 |
+| --- | --- | --- |
+| [Godot](https://docs.godotengine.org/en/stable/about/list_of_features.html) | Windows, macOS, Linux, Android, iOS, 웹 | C# 프로젝트는 웹으로 내보낼 수 없고, Android·iOS용 C#은 실험 단계 |
+| [Bevy](https://bevy.org/) | Windows, macOS, Linux, 웹, iOS, Android | 콘솔은 목록에 없음 |
+| [Stride](https://www.stride3d.net/faq/) | Windows, Linux, macOS, Android, iOS | 웹 배포 미지원, 콘솔 공식 지원 없음 |
+| [O3DE](https://www.docs.o3de.org/docs/welcome-guide/supported-platforms/) | Windows, Linux, Android | macOS·iOS는 실험 단계, 웹은 목록에 없음 |
+
+</div>
 
 ## 팀의 작업 방식에는 어떤 엔진이 맞을까?
 
@@ -38,7 +51,9 @@ reviewSources: ["https://godotengine.org/download/archive/", "https://godotengin
 
 씬을 편집하고 동작을 붙인 뒤 한 환경에서 반복 실행하려는 팀에는 Godot이 합리적인 비교 기준입니다. [MIT 라이선스](https://godotengine.org/license/)는 비공개 소스 게임 제작을 허용하지만, 엔진을 배포할 때는 관련 저작권·라이선스 고지가 필요합니다. 플러그인·폰트·음악·모델의 조건은 별도로 확인해야 합니다.
 
-언어와 플랫폼의 조합을 초기에 확인하세요. 현재 [Godot 웹 내보내기 문서](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)는 Godot 4의 C# 프로젝트를 웹으로 내보낼 수 없다고 명시합니다. 데스크톱 C# 시제품의 실행은 브라우저 배포의 증거가 아닙니다. 콘솔은 [Godot 포팅 안내](https://godotengine.org/consoles/)에 설명된 플랫폼 승인·공식 SDK·비공개 내보내기 템플릿 또는 외부 업체 경로가 필요합니다. 엔진이 오픈소스여도 이 절차가 없어지지는 않습니다.
+언어와 플랫폼의 조합을 초기에 확인하세요. 현재 [Godot 웹 내보내기 문서](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)는 Godot 4의 C# 프로젝트를 웹으로 내보낼 수 없다고 명시합니다. 데스크톱 C# 시제품의 실행은 브라우저 배포의 증거가 아닙니다. Godot 4.8부터는 C# 프로젝트에 .NET 10이 필요합니다.
+
+콘솔은 [Godot 콘솔 안내](https://godotengine.org/consoles/)에서 콘솔 제조사 포털에서 배포되는 콘솔용 Godot 엔진과 게임 포팅 업체를 찾을 수 있습니다. 2026년 12월에는 W4 Games가 [콘솔 포팅 기술을 Godot 재단에 기증](https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/)했습니다. 재단은 이를 무료로 제공할 계획이며 시기는 2027년 중으로 예고했습니다. 콘솔 제조사의 허가를 받은 개발자만 쓸 수 있으므로, 엔진이 오픈소스여도 승인 절차는 그대로 남습니다.
 
 ### Bevy: Rust와 도구 운영 책임을 함께 선택하기
 
@@ -50,13 +65,13 @@ Bevy는 렌더러만 제공하는 라이브러리가 아니라 엔진입니다. 
 
 Stride의 [FAQ](https://www.stride3d.net/faq/)는 MIT 라이선스와 엔진 로열티가 없다는 점을 설명합니다. 기존 .NET 팀이라면 C# 작업 흐름을 활용할 후보가 됩니다.
 
-다만 [플랫폼 표](https://doc.stride3d.net/latest/en/manual/platforms/index.html)는 개발 호스트와 게임의 배포 대상을 구분합니다. Windows는 편집기를 완전 지원하고, Linux·macOS는 조건이 있는 빌드·코드 중심 경로를 지원하며 편집기를 네이티브로 실행할 수는 없습니다. [4.4 발표](https://www.stride3d.net/blog/announcing-stride-4-4/)는 비Windows 빌드 개선을 소개합니다. 이를 모든 OS에서 같은 편집기 작업이 가능하다는 뜻으로 확대하면 안 됩니다.
+다만 [플랫폼 표](https://doc.stride3d.net/latest/en/manual/platforms/index.html)는 개발 호스트와 게임의 배포 대상을 구분합니다. Windows는 편집기를 완전 지원하고, Linux·macOS는 조건이 있는 빌드·코드 중심 경로를 지원하며 편집기를 네이티브로 실행할 수는 없습니다. Linux에서는 호환 계층인 Proton으로 편집기를 실행할 수 있습니다. [4.4 발표](https://www.stride3d.net/blog/announcing-stride-4-4/)는 비Windows 빌드 개선을 소개합니다. 이를 모든 OS에서 같은 편집기 작업이 가능하다는 뜻으로 확대하면 안 됩니다.
 
 ### O3DE: 시연 영상보다 제작 파이프라인을 먼저 확인하기
 
-확장 가능한 3D 파이프라인을 직접 운영할 팀이라면 O3DE를 후보에 넣을 수 있습니다. [라이선스 파일](https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt)은 기본 Apache 2.0과 MIT 선택권을 명시하고 외부 구성 요소의 조건을 별도로 다룹니다. [다운로드 페이지](https://o3de.org/download/)는 Windows·Linux 패키지와 상당한 개발 머신 요구사항을 제시합니다. 이는 호스트 요건이지 게임을 내보낼 모든 플랫폼의 목록은 아닙니다.
+확장 가능한 3D 파이프라인을 직접 운영할 팀이라면 O3DE를 후보에 넣을 수 있습니다. [라이선스 파일](https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt)은 기본 Apache 2.0과 MIT 선택권을 명시하고 외부 구성 요소의 조건을 별도로 다룹니다. [다운로드 페이지](https://o3de.org/download/)는 Windows·Linux 패키지와 상당한 개발 머신 요구사항을 제시합니다. 최소 RAM은 16GB, 권장 RAM은 32GB입니다. 디스크 여유 공간은 사전 빌드된 설치 프로그램을 쓰면 40GB, 프로젝트 구성에 따라서는 100GB 이상 필요합니다. 이는 호스트 요건이지 게임을 내보낼 모든 플랫폼의 목록은 아닙니다.
 
-대표 자산 가져오기, 프로젝트 빌드, 작은 씬의 패키징부터 확인하세요. [26.05 릴리스 노트](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/)는 새 파티클 시스템을 실험 단계로 표시하고 운영 사용을 권하지 않습니다. 릴리스 노트에 실렸다는 이유만으로 제작에 바로 의존해도 되는 기능은 아닙니다.
+대표 자산 가져오기, 프로젝트 빌드, 작은 씬의 패키징부터 확인하세요. 26.10에서도 파티클 시스템은 [미리보기로 표시돼 있고](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json), 파일 형식과 데이터가 바뀔 수 있다는 경고가 붙어 있습니다. [26.10 릴리스 노트](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/)는 Apple Silicon 지원도 실험 단계라고 밝힙니다. 릴리스 노트에 실렸다는 이유만으로 제작에 바로 의존해도 되는 기능은 아닙니다.
 
 ## 무료라면 오픈소스이고 제작비도 들지 않을까?
 
@@ -74,7 +89,7 @@ Stride의 [FAQ](https://www.stride3d.net/faq/)는 MIT 라이선스와 엔진 로
 
 그림은 `advance` 한 번의 호출입니다. 아래 검사 코드는 호출을 반복해 결과를 확인하며 키보드 입력이나 캐릭터 렌더링은 하지 않습니다. 벡터 연산은 [Vector2 문서](https://docs.godotengine.org/en/4.7/classes/class_vector2.html)에 설명돼 있습니다. 이렇게 검사한 동작을 편집기 생산성이나 게임 성능 주장과 분리합니다.
 
-표준 Godot 4.7.2 편집기 바이너리를 `godot`으로 실행할 수 있는 환경에서, 같은 디렉터리에 `project.godot`과 `movement.gd`를 저장합니다. 엔진 설치 후 이 스크립트를 실행할 때는 씬·외부 자산·패키지·네트워크가 필요하지 않습니다.
+표준 Godot 4.8 또는 4.7.2 편집기 바이너리를 `godot`으로 실행할 수 있는 환경에서, 같은 디렉터리에 `project.godot`과 `movement.gd`를 저장합니다. 엔진 설치 후 이 스크립트를 실행할 때는 씬·외부 자산·패키지·네트워크가 필요하지 않습니다.
 
 `project.godot`:
 
@@ -127,7 +142,7 @@ func _initialize() -> void:
 godot --headless --no-header --path . --script movement.gd --quit-after 1
 ```
 
-macOS에서 Godot 4.7.2로 실행했을 때 출력은 다음과 같았습니다.
+macOS에서 Godot 4.7.2로 실행했고, Godot 4.8로도 다시 실행했습니다. 두 번 모두 출력은 다음과 같았습니다.
 
 ```text
 movement cases=9

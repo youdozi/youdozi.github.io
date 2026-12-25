@@ -50,6 +50,10 @@
       {
         "path": ".pipeline/technical-translations/batch-133/reviews/zh-ja-initial.json",
         "sha256": "99714fc6714e2f77427b500acc0752af072ee826023104d696a02ab75daaf65e"
+      },
+      {
+        "path": ".pipeline/technical-translations/batch-133/reviews/fact-corrections-2026-12-25.json",
+        "sha256": "7c60d75d3b9e6cac041d9d3f07da2fb28989953acf825b0728a58aec3b379ce0"
       }
     ]
   },
@@ -64,7 +68,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-133/zh-CN/2026-11-02-open-source-game-engines.md",
-        "sha256": "7f08864044527be22cdbbf6c87bff180cbec39ee90c690b2d7d4996921f0cdc4"
+        "sha256": "52c8c9e5aad10821ab5f6db4db1355767d36131bd6d4613e9fc009fdef550a21"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-133/zh-CN/2026-11-02-open-source-game-engines.diagram.json",
@@ -89,7 +93,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-133/ja/2026-11-02-open-source-game-engines.md",
-        "sha256": "eba865d97b50ac4bddad7945b6868f9088ea786ed384c3e30db4d5f6db2a3908"
+        "sha256": "a9adc9ac88cba67a895381752b6f7c380c1aa1d6ac4a7e806e7c947a20e529b2"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-133/ja/2026-11-02-open-source-game-engines.diagram.json",
@@ -114,7 +118,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-133/de/2026-11-02-open-source-game-engines.md",
-        "sha256": "33b63f852926b16ceafde8e41e6c715f44b52f0411bee16c78d864b0ad4e0425"
+        "sha256": "3850418dfe263722a67dea5e5241392f97e5cc9f72b32dc62f5b8b350780838a"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-133/de/2026-11-02-open-source-game-engines.diagram.json",
@@ -139,7 +143,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-133/fr/2026-11-02-open-source-game-engines.md",
-        "sha256": "2fdff071e3d0d125f2ce33cde75f9afa4de3169bdf3f1f2611b018211a3663cb"
+        "sha256": "34fc650735af6ef400b5b6c8ff543c77b7cf5180003600b83988fc3c53412b19"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-133/fr/2026-11-02-open-source-game-engines.diagram.json",
@@ -164,7 +168,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-133/ru/2026-11-02-open-source-game-engines.md",
-        "sha256": "f365acf9321a60aa3e3b1325523db090069d0ab3490d213df44b3fa21d72eb50"
+        "sha256": "4be546306523ed9047521680894940c1a7dcfe01119e6853867b6165b402e322"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-133/ru/2026-11-02-open-source-game-engines.diagram.json",
@@ -189,7 +193,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-133/es/2026-11-02-open-source-game-engines.md",
-        "sha256": "abb9b113ea2d540aab8e0072c460aab492930072e3b23bf5109e5c06ab3d320d"
+        "sha256": "1ff5ac75c51069680469889823442ee5a4cb29222b43e046896b6601aced5c59"
       },
       "diagramSource": {
         "path": ".pipeline/technical-translations/batch-133/es/2026-11-02-open-source-game-engines.diagram.json",

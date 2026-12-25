@@ -21,11 +21,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-02-open-source-game-engines.md",
   "sourceSha256": "a83f90ac45031156dd23d82e78c770e9d3254849fbf67e9594455bc58c54e153",
-  "draftSha256": "7f08864044527be22cdbbf6c87bff180cbec39ee90c690b2d7d4996921f0cdc4",
+  "draftSha256": "52c8c9e5aad10821ab5f6db4db1355767d36131bd6d4613e9fc009fdef550a21",
   "manifestPath": ".pipeline/technical-translations/batch-133/manifest.json",
-  "manifestSha256": "012f8ab540d4cc0a5cef8d221664572be5fe6cfb38caebd3ef7cfc3c84c954a2",
+  "manifestSha256": "fec50e048107ba05f609e538fede55fa17be01cf59abb2750c3d8be083b84d3b",
   "publishedAt": "2026-11-02T04:33:37.064Z",
-  "updatedAt": "2026-11-02T04:33:37.064Z",
+  "updatedAt": "2026-12-25T03:13:47.000Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -38,7 +38,7 @@
 
 **对于着手制作常规 2D 或 3D 游戏的小团队，Godot 是值得首先考虑的候选引擎。Bevy 适合愿意自行承担更多工具建设工作的 Rust 团队；采用 C# 工作流程的团队值得看看 Stride；能够维护较大规模 3D 内容与构建流水线的团队，则值得评估 O3DE。** 这些只是验证的起点，并非性能排名。
 
-本文面向正在选择游戏引擎的开发者，比较依据是文档。2026年11月2日核查的版本参考为 Godot 4.7.2、Bevy 0.20、Stride 4.4 和 O3DE 26.05。下方可运行的示例只测试一个小型 Godot 移动函数，不能据此判断其他引擎的编辑器体验、渲染速度或导出可靠性。
+本文面向正在选择游戏引擎的开发者，比较依据是文档。2026年11月2日核查的版本参考为 Godot 4.7.2、Bevy 0.20、Stride 4.4 和 O3DE 26.05。此后包括 Godot 在内的部分引擎又发布了新版本，本文仍按当时核查的版本进行比较，选型前请查看各项目的最新发行说明。下方可运行的示例只测试一个小型 Godot 移动函数，不能据此判断其他引擎的编辑器体验、渲染速度或导出可靠性。
 
 ## 我们在比较什么？
 
@@ -59,7 +59,7 @@
 
 如果团队希望在同一个环境中编辑场景、附加行为并迭代，Godot 是合理的基准选项。其 [MIT 许可证](https://godotengine.org/license/)允许制作闭源游戏；分发引擎仍须附带相关的版权与许可声明。插件、字体、音乐和模型各有自己的条款。
 
-尽早检查语言与平台的组合。[Godot 网页导出文档](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)目前指出，Godot 4 的 C# 项目无法导出到网页。因此，桌面 C# 原型不能作为可以交付浏览器版本的证据。对于主机平台，[Godot 的移植指南](https://godotengine.org/consoles/)说明了平台审批、官方 SDK，以及私有导出模板或第三方供应商的要求。开源引擎并不能免去这些流程。
+尽早检查语言与平台的组合。[Godot 网页导出文档](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)目前指出，Godot 4 的 C# 项目无法导出到网页。因此，桌面 C# 原型不能作为可以交付浏览器版本的证据。对于主机平台，[Godot 的主机支持页面](https://godotengine.org/consoles/)列出了通过主机厂商门户提供的 Godot 引擎移植版，以及承接移植的公司。本文首次发布后，Godot 基金会获赠了一套主机移植技术，计划免费提供给已获主机厂商授权的开发者，目前仍在筹备。使用开源引擎，仍然需要通过主机厂商的审批。
 
 ### Bevy：选择 Rust 的同时承担工具建设责任
 
