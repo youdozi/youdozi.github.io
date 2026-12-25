@@ -13,6 +13,8 @@ export const technicalPublicationSchema=z.object({
   sourceSha256:hash,draftSha256:hash,
   manifestPath:z.string().regex(/^\.pipeline\/technical-translations\/batch-[0-9]+\/manifest\.json$/),manifestSha256:hash,
   publishedAt:timestamp,updatedAt:timestamp,
+  // Present only when recorded fact corrections were applied to the approved draft.
+  correction:z.object({path:z.string().regex(/^\.pipeline\/technical-translations\/corrections\/[A-Za-z-]+-\d{4}-\d{2}-\d{2}-[a-z0-9.-]+\.json$/),sha256:hash}).strict().optional(),
   approval:z.object({kind:z.enum(['human','render-fixture']),reviewedBy:z.string().trim().min(1),
     pullRequest:z.number().int().positive(),approvedAt:timestamp,basis:z.string().trim().min(1)}).strict(),
   // Keeps the shared Article renderer's optional hero-image contract explicit.
