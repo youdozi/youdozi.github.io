@@ -8,6 +8,8 @@ import {pathToFileURL} from 'node:url';
 import {parse} from 'yaml';
 import {inspectTechnicalTranslations,inspectAllTechnicalTranslations,registeredManifests,readPinnedEnglishSource} from './check-technical-translations.mjs';
 import {translationLanguages} from '../src/lib/locales.ts';
+import {dayReached} from '../src/lib/technical-correction-schema.ts';
+import {readCorrections,applyCorrection} from './technical-corrections.mjs';
 import {technicalPublicationSchema} from '../src/lib/technical-publication-schema.ts';
 // Astro bundles this server-only module into dist; the build working directory remains the project root.
 export const root=resolve(process.cwd());
@@ -38,16 +40,18 @@ export async function inspectTechnicalBatch(base=root,selectedManifest=manifestP
   if(!(await registeredManifests(base)).includes(selectedManifest))throw new Error('Unregistered technical manifest');
   const summary=await inspectTechnicalTranslations(base,selectedManifest);
   const bytes=await readFile(resolve(base,selectedManifest),'utf8'),manifest=JSON.parse(bytes);
-  return {summary,manifestSha256:sha(bytes),editions:await reviewedEditions(base,selectedManifest,manifest,bytes)};
+  return {summary,manifestSha256:sha(bytes),editions:await reviewedEditions(base,selectedManifest,manifest,bytes,await readCorrections(base))};
 }
-async function reviewedEditions(base,selectedManifest,manifest,bytes){
+async function reviewedEditions(base,selectedManifest,manifest,bytes,corrections){
   const manifestSha256=sha(bytes);
   return inBatches(manifest.editions,async row=>{
     const raw=await readFile(resolve(base,row.draft.path),'utf8');
     if(sha(raw)!==row.draft.sha256)throw new Error('Reviewed draft changed during inspection');
-    const draft=readArticle(raw);
-    const source=readArticle(await readPinnedEnglishSource(base,row.source));
     const {language,translationKey:key}=row;
+    const correction=corrections.get(row.key);
+    if(correction&&correction.record.sourceSha256!==row.source.sha256)throw new Error(`Correction names a different English source: ${row.key}`);
+    const draft=readArticle(correction?applyCorrection(raw,correction.record):raw);
+    const source=readArticle(await readPinnedEnglishSource(base,row.source));
     let body=draft.body.replace(`](${key}.svg)`,`](${assetURL(language,key)})`);
     const additionalDiagrams=(row.additionalVisuals??[]).map(visual=>({path:visual.draft.path,sha256:visual.draft.sha256,url:assetURL(language,key+'-architecture')}));
     for(const visual of additionalDiagrams)body=body.replace(`](${key}-architecture.svg)`,`](${visual.url})`);
@@ -57,14 +61,18 @@ async function reviewedEditions(base,selectedManifest,manifest,bytes){
       data:{schemaVersion:1,state:'approved',language,translationKey:key,routeSlug:source.data.routeSlug,kind:'post',
         title:draft.data.title,description:draft.data.description,categories:source.data.categories??[],tags:source.data.tags??[],
         sourcePath:row.source.path,sourceSha256:row.source.sha256,draftSha256:row.draft.sha256,
-        manifestPath:selectedManifest,manifestSha256}};
+        manifestPath:selectedManifest,manifestSha256,
+        ...(correction?{correction:{path:correction.path,sha256:correction.sha256}}:{})},
+      ...(correction?{correctedAt:correction.record.correctedAt,checkedAt:correction.record.changes.map(change=>change.checkedAt)}:{})};
   });
 }
 export async function inspectTechnicalBatches(base=root){
-  const editions=[];
+  const editions=[],corrections=await readCorrections(base);
   const summary=await inspectAllTechnicalTranslations(base,async (path,manifest,bytes)=>{
-    editions.push(...await reviewedEditions(base,path,manifest,bytes));
+    editions.push(...await reviewedEditions(base,path,manifest,bytes,corrections));
   });
+  const known=new Set(editions.map(edition=>edition.key));
+  for(const key of corrections.keys())if(!known.has(key))throw new Error(`Correction record matches no registered edition: ${key}`);
   return {summary,editions};
 }
 export function publicationPlan(batch,approval,at=new Date().toISOString()){
@@ -80,6 +88,12 @@ export async function validatePublishedEdition(data,body,batch,base=root){
   const edition=batch.editions.find(e=>e.key===`${record.language}-${record.translationKey}`);
   if(!edition)throw new Error('Publication not present in pinned technical batch');
   for(const [field,value] of Object.entries(edition.data))if(!same(record[field],value))throw new Error(`Technical publication differs from reviewed ${field}`);
+  if(record.correction&&!edition.data.correction)throw new Error('Publication names a correction that is not recorded');
+  if(edition.correctedAt){
+    const corrected=new Date(edition.correctedAt);
+    if(corrected<new Date(record.publishedAt)||corrected>new Date(record.updatedAt))throw new Error('Correction must follow publication and be reflected in updatedAt');
+    if(edition.checkedAt.some(day=>!dayReached(day,corrected)))throw new Error('Correction precedes the check of its sources');
+  }
   if(body!==edition.body)throw new Error('Published technical body differs from reviewed draft');
   const source=readArticle(await readPinnedEnglishSource(base,{path:record.sourcePath,sha256:record.sourceSha256})).data;
   if(new Date(record.approval.approvedAt)<new Date(source.updatedAt??source.publishedAt))throw new Error('Approval precedes source revision');
@@ -120,6 +134,8 @@ async function checkPublishedRecords(base,batch){
     if(path!==`src/content/technical-translations/${record.language}/${record.translationKey}.md`)throw new Error('Publication path and identity differ');
     return {path,data:record,body};
   });
+  const published=new Set(records.map(({data})=>`${data.language}-${data.translationKey}`));
+  for(const edition of batch.editions)if(edition.correctedAt&&!published.has(edition.key))throw new Error(`Correction record for an unpublished edition: ${edition.key}`);
   return {approvedEditions:records.length,records,pendingEditions:batch.editions.length-records.length};
 }
 async function writeRecords(base,records){
@@ -142,6 +158,7 @@ export async function prepareApprovedTechnicalBatch(base,approval,expectedManife
   await inspectAllTechnicalTranslations(base);
   const batch=await inspectTechnicalBatch(base,selectedManifest);
   if(expectedManifestSha256!==batch.manifestSha256)throw new Error('Approval must name the exact reviewed manifest hash');
+  if(batch.editions.some(edition=>edition.correctedAt))throw new Error('A new publication must not start with correction records');
   const records=publicationPlan(batch,approval);
   // Validate the entire fixed set before the first write; wx prevents overwriting existing editions.
   for(const record of records){
@@ -150,6 +167,20 @@ export async function prepareApprovedTechnicalBatch(base,approval,expectedManife
     await validatePublishedEdition(record.data,record.body,batch,base);
   }
   return writeRecords(base,records);
+}
+/** Rewrite one published edition from its approved draft and correction record. Approval and publication time stay. */
+export async function applyRecordedCorrection(base,key){
+  base=await realpath(base);
+  const batch=await inspectTechnicalBatches(base),edition=batch.editions.find(e=>e.key===key);
+  if(!edition?.correctedAt)throw new Error(`No correction record for ${key}`);
+  const target=resolve(base,edition.path);
+  if(await realpath(target)!==target)throw new Error('Publication must not be a symlink');
+  const {data}=readArticle(await readFile(target,'utf8'));
+  const updatedAt=new Date(data.updatedAt)>new Date(edition.correctedAt)?data.updatedAt:edition.correctedAt;
+  const record={...data,...edition.data,updatedAt};
+  await validatePublishedEdition(record,edition.body,batch,base);
+  await writeFile(target,serializeArticle(record,edition.body));
+  return edition.path;
 }
 export async function stageTechnicalFixtures(sandbox,actualRoot,records){
   const actual=await realpath(actualRoot),base=await realpath(sandbox);
@@ -197,6 +228,8 @@ async function main(){
     if(!/^[1-9]\d*$/.test(values['approval-pr']??'')||!values['manifest-sha256'])throw new Error('publish requires exact manifest hash, reviewer, approval PR and explicit approval basis');
     const count=await prepareApprovedTechnicalBatch(root,{kind:'human',reviewedBy:values['reviewed-by'],pullRequest:Number(values['approval-pr']),basis:values['approval-basis']},values['manifest-sha256'],values.manifest??manifestPath);
     console.log(JSON.stringify({preparedEditions:count,deployed:false}));
-  }else throw new Error('Usage: technical-publication.mjs check|publish [explicit approval details]');
+  }else if(command==='correct'&&positionals[1]){
+    console.log(JSON.stringify({corrected:await applyRecordedCorrection(root,positionals[1]),deployed:false}));
+  }else throw new Error('Usage: technical-publication.mjs check|publish [explicit approval details]|correct <language>-<translationKey>');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(error=>{console.error(error.message);process.exitCode=1;});

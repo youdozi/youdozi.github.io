@@ -27,6 +27,47 @@ node scripts/technical-publication.mjs publish \
 
 원문·초안·그림 또는 고정 목록이 변경되면 기존 승인 파일도 빌드에서 차단합니다. 새 원문을 반영한 번역과 승인 자료를 다시 준비해야 합니다. 등록 목록에 있는 묶음만 처리합니다. 기존 묶음의 승인 해시로 다른 묶음을 게시할 수 없습니다. `--manifest`를 생략한 기존 호출은 배열 연산 12편만 대상으로 하므로, 승인 시에는 묶음 경로도 명시하세요.
 
+## 공개된 글의 사실 수정
+
+공개된 글의 사실이 바뀌면 언어판마다 수정 기록을 하나 둡니다. 승인된 원고는 계속 고정된 영어 원문과 엄격하게 대조하고, 게시본은 그 원고에 기록의 수정만 적용한 결과와 한 글자까지 같아야 합니다.
+
+```json
+{
+  "schemaVersion": 1,
+  "kind": "fact-correction",
+  "language": "ja",
+  "translationKey": "2026-01-01-example",
+  "draftSha256": "<승인된 원고의 SHA-256>",
+  "sourceSha256": "<고정된 영어 원문의 SHA-256>",
+  "correctedAt": "2026-01-02T03:00:00Z",
+  "review": {"reviewedBy": "<검토자>", "scope": "<실제로 확인한 범위>"},
+  "changes": [
+    {
+      "before": "[Example 1.2](https://example.com/1.2/)",
+      "after": "[Example 1.3](https://example.com/1.3/)",
+      "removed": ["1.2", "https://example.com/1.2/"],
+      "added": ["1.3", "https://example.com/1.3/"],
+      "reason": "<바꾼 이유>",
+      "sources": ["https://example.com/1.3/"],
+      "checkedAt": "2026-01-02"
+    }
+  ]
+}
+```
+
+- `before`는 승인된 원고에 정확히 한 번 나와야 합니다. 여러 번 고쳤다면 처음 승인된 원고를 기준으로 기록 하나에 모읍니다.
+- `removed`와 `added`에는 빠지고 들어온 숫자·링크·인라인 코드와 `[paragraph]`, `[heading]`, `[table]`, `[table row]`를 적습니다. 검사가 다시 계산해 다르면 실제 값을 알려 주고 실패합니다.
+- 제목·설명·본문 문장만 고칠 수 있습니다. 코드 블록, 그림, 언어와 원문 정보는 바꿀 수 없습니다.
+- 기록에 없는 차이, 게시본에 반영하지 않은 기록, 등록되지 않았거나 공개되지 않은 글의 기록, 원고·원문·기록의 해시가 다른 경우는 모두 실패합니다.
+- `correct` 명령은 게시본의 제목·설명·본문, `correction`, `updatedAt`만 바꿉니다. 승인 기록과 `publishedAt`, 묶음 목록, 같은 묶음의 다른 글은 바뀌지 않습니다.
+
+```sh
+node scripts/technical-publication.mjs correct ja-2026-01-01-example
+npm run check:technical-publications
+```
+
+출처가 공식 자료인지, 문장이 출처와 맞는지는 검사가 판단하지 못합니다. PR 검토에서 확인합니다.
+
 ## 실제 출력
 
 승인 파일은 공통 기사 경로 `/{언어}/posts/{slug}/`로 렌더링합니다. 같은 `translationKey`를 기준으로 실제 제공 언어만 상호 hreflang에 포함하고 영어를 x-default로 사용합니다. 언어별 검색·목록·RSS·사이트맵·JSON-LD·날짜·댓글 식별자·코드 도구를 기존 공통 처리로 연결합니다. 검색에는 전체 번역 본문이, RSS에는 해당 언어판의 제목·설명과 발행·수정 시각이 들어갑니다.

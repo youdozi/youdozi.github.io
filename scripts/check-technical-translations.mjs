@@ -19,8 +19,8 @@ function article(raw){
   if(!match)fail('Missing Markdown frontmatter');
   return {meta:parse(match[1]),body:match[2]};
 }
-function code(body){return [...body.matchAll(/^```([^\n]*)\n([\s\S]*?)^```[ \t]*$/gm)].map(m=>[m[1],m[2]]);}
-function prose(body){return body.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm,'');}
+export function code(body){return [...body.matchAll(/^```([^\n]*)\n([\s\S]*?)^```[ \t]*$/gm)].map(m=>[m[1],m[2]]);}
+export function prose(body){return body.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm,'');}
 function inline(body){return [...prose(body).matchAll(/`([^`\n]+)`/g)].map(m=>m[1]).sort();}
 function links(body){return [...prose(body).matchAll(/(?<!!)\[[^\]\n]*\]\(([^)]+)\)/g)].map(m=>m[1]);}
 function numbers(body){
