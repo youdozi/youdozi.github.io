@@ -8,70 +8,97 @@ import {readFile,readdir,realpath} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {parse} from 'yaml';
-import {code,prose} from './check-technical-translations.mjs';
+import {markdownToMdast} from 'satteri';
 import {technicalCorrectionSchema} from '../src/lib/technical-correction-schema.ts';
 
 export const correctionsDirectory='.pipeline/technical-translations/corrections';
 const sha=raw=>createHash('sha256').update(raw).digest('hex');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const occurrences=(text,part)=>text.split(part).length-1;
+const numbers=text=>text.match(/(?<![\p{L}\p{N}])[-−]?\p{Nd}+(?:[.,:\-/]\p{Nd}+)*|\p{Nd}+(?:[.,:\-/]\p{Nd}+)*/gu)??[];
 
 function parts(raw){
   const match=/^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw);
   if(!match)throw new Error('Missing Markdown frontmatter');
-  return {meta:parse(match[1]),body:match[2]};
+  return {header:match[1],meta:parse(match[1]),body:match[2]};
 }
-const images=body=>[...body.matchAll(/!\[[^\]\n]*\]\([^)\n]*\)/g)].map(match=>match[0]);
-const rowWidth=line=>line.replace(/`[^`]*`/g,'').replace(/\\\|/g,'').split('|').length;
 
-/** Everything the strict comparison counts: links, inline code, versions and numbers, blocks and table rows. */
-export function facts(text){
-  const found=[];
-  const rest=text.replace(/\]\(([^)\s]+)\)/g,(_,url)=>{found.push(url);return ']';})
-    .replace(/https?:\/\/[^\s)<>"'`]+/g,url=>{found.push(url);return '';})
-    .replace(/`[^`\n]+`/g,value=>{found.push(value);return '';});
-  found.push(...rest.match(/\d+(?:[.,:\-/]\d+)*/g)??[]);
-  for(const block of text.trim().split(/\n\n+/))found.push(/^#{1,6} /.test(block)?'[heading]':block.startsWith('| ')?'[table]':'[paragraph]');
-  for(const line of text.split('\n'))if(line.startsWith('|'))found.push('[table row]');
-  return found;
+/** Read a manuscript with the site's Markdown parser.
+ * `facts` lists numbers, link targets, inline code and structure in document order.
+ * `fixed` lists code blocks, images and raw HTML, which a correction must not touch.
+ */
+export function readFacts(raw){
+  const {meta,body}=parts(raw),facts=[],fixed=[],links=new Set();
+  for(const field of ['title','description'])facts.push(...numbers(String(meta[field]??'')));
+  const visit=node=>{
+    const {type,children=[]}=node;
+    if(type==='text')facts.push(...numbers(node.value));
+    else if(type==='inlineCode')facts.push(`\`${node.value}\``);
+    else if(['code','html','image','imageReference'].includes(type)){
+      const {position,...content}=node;fixed.push(content);
+      return;
+    }else if(type==='heading')facts.push(`[h${node.depth}]`);
+    else if(type==='table')facts.push('[table]');
+    else if(type==='tableRow')facts.push(`[table row:${children.length}]`);
+    else if(type==='link'||type==='definition'){
+      facts.push(node.url);links.add(node.url);
+      if(node.title)facts.push(...numbers(node.title));
+      // A bare URL is its own label.
+      if(children.length===1&&children[0].value===node.url)return;
+    }else if(type==='linkReference')facts.push(`[link:${node.identifier}]`);
+    else if(!['root','tableCell','emphasis','strong','delete','break'].includes(type))facts.push(`[${type}]`);
+    children.forEach(visit);
+  };
+  visit(markdownToMdast(body));
+  return {facts,fixed,links};
 }
-/** Multiset difference between two passages. */
-export function factChanges(before,after){
-  const removed=facts(before),added=[];
-  for(const value of facts(after)){
-    const index=removed.indexOf(value);
-    if(index<0)added.push(value);else removed.splice(index,1);
+/** Values that leave and enter an ordered list. A value that only moves appears on both sides. */
+export function listChanges(before,after){
+  let start=0,end=0;
+  while(start<before.length&&start<after.length&&before[start]===after[start])start++;
+  while(end<before.length-start&&end<after.length-start&&before.at(-1-end)===after.at(-1-end))end++;
+  const a=before.slice(start,before.length-end),b=after.slice(start,after.length-end);
+  const common=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
+    common[i][j]=a[i]===b[j]?common[i+1][j+1]+1:Math.max(common[i+1][j],common[i][j+1]);
+  const removed=[],added=[];
+  for(let i=0,j=0;i<a.length||j<b.length;){
+    if(i<a.length&&j<b.length&&a[i]===b[j]){i++;j++;}
+    else if(j===b.length||(i<a.length&&common[i+1][j]>=common[i][j+1]))removed.push(a[i++]);
+    else added.push(b[j++]);
   }
-  return {removed:removed.sort(),added:added.sort()};
+  return {removed,added};
 }
 
 export function applyCorrection(draftRaw,record){
   const label=`${record.language}-${record.translationKey}`;
   const fail=message=>{throw new Error(`${message}: ${label}`);};
   if(sha(draftRaw)!==record.draftSha256)fail('Correction names a different approved draft');
+  const headerEnd=parts(draftRaw).header.length+4;
   const spans=record.changes.map(change=>{
     if(change.before===change.after)fail('Correction changes nothing');
     if(occurrences(draftRaw,change.before)!==1)fail('Corrected text must occur exactly once in the approved draft');
-    const actual=factChanges(change.before,change.after);
-    for(const side of ['removed','added'])if(!same([...change[side]].sort(),actual[side]))fail(`Correction must list what it has ${side} as ${JSON.stringify(actual[side])}`);
-    const start=draftRaw.indexOf(change.before);
-    return {start,end:start+change.before.length,after:change.after};
+    const start=draftRaw.indexOf(change.before),end=start+change.before.length;
+    if(start<headerEnd?end>headerEnd||/^-{3}/m.test(change.after):start<headerEnd+5)fail('Correction must stay inside the front matter or the body');
+    return {change,start,end};
   }).sort((a,b)=>a.start-b.start);
-  let corrected='',position=0;
-  for(const {start,end,after} of spans){
-    if(start<position)fail('Corrections overlap');
-    corrected+=draftRaw.slice(position,start)+after;position=end;
+  if(spans.some(({start},index)=>index&&start<spans[index-1].end))fail('Corrections overlap');
+  // Apply one change at a time to the whole manuscript, so a value cannot hide at the edge of a passage.
+  const original=readFacts(draftRaw);
+  let corrected=draftRaw,current=original,offset=0,recorded=0;
+  for(const {change,start,end} of spans){
+    corrected=corrected.slice(0,start+offset)+change.after+corrected.slice(end+offset);
+    offset+=change.after.length-change.before.length;
+    const next=readFacts(corrected),actual=listChanges(current.facts,next.facts);
+    if(!same({removed:change.removed,added:change.added},actual))fail(`Correction must list its changed values as ${JSON.stringify(actual)}`);
+    if(actual.added.some(value=>next.links.has(value)&&!/^(?:https:\/\/|\/(?!\/))/.test(value)))fail('Corrected links must be https or site-absolute');
+    recorded+=actual.removed.length+actual.added.length;current=next;
   }
-  corrected+=draftRaw.slice(position);
+  if(!recorded)fail('Correction records no changed number, link, code or structure');
   const before=parts(draftRaw),after=parts(corrected);
-  const fixed=({title,description,...meta})=>meta;
-  if(!same(fixed(before.meta),fixed(after.meta))||!after.meta.title?.trim()||!after.meta.description?.trim())fail('Corrections may change only the title, description and prose');
-  if(!same(code(before.body),code(after.body))||occurrences(before.body,'```')!==occurrences(after.body,'```'))fail('Corrections must not change code blocks');
-  if(!same(images(before.body),images(after.body)))fail('Corrections must not change images');
-  for(const block of prose(after.body).split(/\n\n+/)){
-    const rows=block.split('\n').filter(line=>line.startsWith('|'));
-    if(new Set(rows.map(rowWidth)).size>1)fail('Corrected table rows have different widths');
-  }
+  const identity=({title,description,...meta})=>meta;
+  if(!same(identity(before.meta),identity(after.meta))||[after.meta.title,after.meta.description].some(text=>typeof text!=='string'||!text.trim()))fail('Corrections may change only the title, description and prose');
+  if(!same(original.fixed,current.fixed))fail('Corrections must not change code blocks, images or raw HTML');
   return corrected;
 }
 

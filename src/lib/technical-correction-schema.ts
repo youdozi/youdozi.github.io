@@ -16,7 +16,7 @@ export const technicalCorrectionSchema=z.object({
   review:z.object({reviewedBy:text,scope:text}).strict(),
   changes:z.array(z.object({
     before:text,after:text,
-    // Numbers, links, inline code and blocks that leave or enter the text. The check recomputes both lists.
+    // Numbers, links, inline code and blocks that leave or enter the manuscript, in order. The check recomputes both lists.
     removed:z.array(text),added:z.array(text),
     reason:text,sources:z.array(z.url({protocol:/^https$/})).min(1),checkedAt:day,
   }).strict()).min(1),

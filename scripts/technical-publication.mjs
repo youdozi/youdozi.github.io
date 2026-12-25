@@ -135,7 +135,14 @@ async function checkPublishedRecords(base,batch){
     return {path,data:record,body};
   });
   const published=new Set(records.map(({data})=>`${data.language}-${data.translationKey}`));
-  for(const edition of batch.editions)if(edition.correctedAt&&!published.has(edition.key))throw new Error(`Correction record for an unpublished edition: ${edition.key}`);
+  for(const edition of batch.editions.filter(edition=>edition.correctedAt)){
+    if(!published.has(edition.key))throw new Error(`Correction record for an unpublished edition: ${edition.key}`);
+    // The page shows the supplement's date when there is one.
+    let supplement;
+    try{supplement=await readFile(resolve(base,`src/content/article-supplements/${edition.data.routeSlug}-${edition.data.language}.md`),'utf8');}
+    catch(error){if(error.code!=='ENOENT')throw error;}
+    if(supplement&&new Date(readArticle(supplement).data.updatedAt)<new Date(edition.correctedAt))throw new Error(`Article supplement still shows a date before the correction: ${edition.key}`);
+  }
   return {approvedEditions:records.length,records,pendingEditions:batch.editions.length-records.length};
 }
 async function writeRecords(base,records){
@@ -176,6 +183,7 @@ export async function applyRecordedCorrection(base,key){
   const target=resolve(base,edition.path);
   if(await realpath(target)!==target)throw new Error('Publication must not be a symlink');
   const {data}=readArticle(await readFile(target,'utf8'));
+  if(data.correction&&data.correction.sha256!==edition.data.correction.sha256&&new Date(edition.correctedAt)<=new Date(data.updatedAt))throw new Error('A changed correction record needs a later correctedAt');
   const updatedAt=new Date(data.updatedAt)>new Date(edition.correctedAt)?data.updatedAt:edition.correctedAt;
   const record={...data,...edition.data,updatedAt};
   await validatePublishedEdition(record,edition.body,batch,base);
