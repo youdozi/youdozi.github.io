@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-15-orca-herdr-comparison",
   "kind": "post",
   "title": "Orca と Herdr の比較：AI コーディングエージェントをどこで、どう管理するか",
-  "description": "Orca と Herdr の worktree、セッション維持、コードレビュー、リモート作業、拡張方法を比較し、利点と考慮点を紹介します。",
+  "description": "Orca と Herdr の worktree、セッション維持、コードレビュー、リモート作業、拡張方法を比較し、利点と考慮点を紹介します。 .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "1d3f4330676581578834c6d5e6d99a427e4f111e8c7fd0fbdb2b2d79f007fd5d",
+  "draftSha256": "cb3627eae68072fabaf0f8f6850752fb598edbe32b7c069eb1ac921f65529386",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

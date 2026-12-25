@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-16-t3code-orca-herdr",
   "kind": "post",
   "title": "T3 Code, Orca et Herdr : choisir l’outil adapté au développement avec l’IA",
-  "description": "Comparaison de la gestion des tâches, des worktrees, de la revue de code, des autorisations et du maintien des sessions de T3 Code, Orca et Herdr, avec leurs avantages et critères de choix.",
+  "description": "Comparaison de la gestion des tâches, des worktrees, de la revue de code, des autorisations et du maintien des sessions de T3 Code, Orca et Herdr, avec leurs avantages et critères de choix. .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "c884070275f1b9a568cbd0118a932ca4f3f5ae4ef9ddfc61c5e54d76d17abb83",
+  "draftSha256": "e4e206ce14796229a4e3fcba678033c0f18a14ccbdcf7800a395e8a1a94864f6",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

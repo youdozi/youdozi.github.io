@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-16-t3code-orca-herdr",
   "kind": "post",
   "title": "T3 Code, Orca и Herdr: выбираем инструмент для программирования с ИИ",
-  "description": "Сравниваем управление задачами, worktree, проверку кода, права и сохранение сеансов T3 Code, Orca и Herdr, их плюсы и условия выбора.",
+  "description": "Сравниваем управление задачами, worktree, проверку кода, права и сохранение сеансов T3 Code, Orca и Herdr, их плюсы и условия выбора. .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "bdc6271584efd4f042a240b061e7ea93725e47f1ed2b91ee381225919884be4c",
+  "draftSha256": "37b6975cbccdca18365ca61a515c0986b24b67fe370711e63a2ee2a742d8e0f1",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

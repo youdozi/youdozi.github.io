@@ -4,8 +4,7 @@ language: ru
 translationKey: 2026-11-16-t3code-orca-herdr
 routeSlug: 2026-11-16-t3code-orca-herdr
 title: "T3 Code, Orca и Herdr: выбираем инструмент для программирования с ИИ"
-description: Сравниваем управление задачами, worktree, проверку кода, права и
-  сохранение сеансов T3 Code, Orca и Herdr, их плюсы и условия выбора.
+description: "Сравниваем управление задачами, worktree, проверку кода, права и сохранение сеансов T3 Code, Orca и Herdr, их плюсы и условия выбора. ."
 categories:
   - ai
 tags:

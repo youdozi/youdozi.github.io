@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-16-t3code-orca-herdr",
   "kind": "post",
   "title": "T3 Code、Orca、Herdr 对比：为 AI 编码任务选择工具",
-  "description": "对比 T3 Code、Orca、Herdr 的任务管理、worktree、代码审查、权限及会话保持方式，了解优缺点和选择条件。",
+  "description": "对比 T3 Code、Orca、Herdr 的任务管理、worktree、代码审查、权限及会话保持方式，了解优缺点和选择条件。 .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "4b61ff396d22ce21a60c84c8047fa9fe85e08d81cee48c1b82f265c2cb61ac93",
+  "draftSha256": "46aa12b6ed3b8f45e7f78790f8a6484c68f2c2b568f11160acc9f2d6054234df",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

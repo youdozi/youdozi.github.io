@@ -5,9 +5,7 @@ translationKey: 2026-11-16-t3code-orca-herdr
 routeSlug: 2026-11-16-t3code-orca-herdr
 title: "T3 Code, Orca und Herdr im Vergleich: Das passende Werkzeug für
   KI-Coding-Aufgaben wählen"
-description: Vergleich von Aufgabenverwaltung, Worktrees, Code-Review,
-  Berechtigungen und Sitzungserhalt bei T3 Code, Orca und Herdr mit Vorzügen und
-  Auswahlkriterien.
+description: "Vergleich von Aufgabenverwaltung, Worktrees, Code-Review, Berechtigungen und Sitzungserhalt bei T3 Code, Orca und Herdr mit Vorzügen und Auswahlkriterien. ."
 categories:
   - ai
 tags:

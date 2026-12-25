@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-15-orca-herdr-comparison",
   "kind": "post",
   "title": "Orca и Herdr: где и как управлять ИИ-агентами для программирования?",
-  "description": "Сравниваем worktree, сохранение сеансов, проверку кода, удалённую работу и расширяемость Orca и Herdr, их преимущества и ограничения.",
+  "description": "Сравниваем worktree, сохранение сеансов, проверку кода, удалённую работу и расширяемость Orca и Herdr, их преимущества и ограничения. .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "29123b611edaeeebf8ff137c7388e0fbeb63b8604f4bdefa33d7a7433c816af6",
+  "draftSha256": "119fcd36b287f9937ee3be8974278e0f2d209be12827f245d61d16de225a1e68",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

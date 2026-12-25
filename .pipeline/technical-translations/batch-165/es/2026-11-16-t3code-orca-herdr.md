@@ -4,9 +4,7 @@ language: es
 translationKey: 2026-11-16-t3code-orca-herdr
 routeSlug: 2026-11-16-t3code-orca-herdr
 title: "T3 Code, Orca y Herdr: elegir una herramienta para programar con IA"
-description: Comparamos gestión de tareas, worktrees, revisión de código,
-  permisos y persistencia de sesiones de T3 Code, Orca y Herdr, con ventajas y
-  criterios de elección.
+description: "Comparamos gestión de tareas, worktrees, revisión de código, permisos y persistencia de sesiones de T3 Code, Orca y Herdr, con ventajas y criterios de elección. ."
 categories:
   - ai
 tags:

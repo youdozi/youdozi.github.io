@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-15-orca-herdr-comparison",
   "kind": "post",
   "title": "Orca et Herdr : où et comment gérer ses agents de développement IA ?",
-  "description": "Comparaison des worktrees, du maintien des sessions, de la revue de code, du travail à distance et des extensions d’Orca et de Herdr, avec leurs avantages et leurs limites.",
+  "description": "Comparaison des worktrees, du maintien des sessions, de la revue de code, du travail à distance et des extensions d’Orca et de Herdr, avec leurs avantages et leurs limites. .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "e1db23b4bd1b0b7748270e4c7e307752e2f599bb528ced9adf72ad09790aa4b8",
+  "draftSha256": "f03ccf0358e2d740de8ba78cb9b95e05b5d7d532ac54d5a449a8297216c50dd4",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

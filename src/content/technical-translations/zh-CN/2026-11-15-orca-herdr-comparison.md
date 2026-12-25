@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-15-orca-herdr-comparison",
   "kind": "post",
   "title": "Orca 与 Herdr 对比：在哪里、如何管理 AI 编码智能体？",
-  "description": "对比 Orca 与 Herdr 的 worktree、会话保持、代码审查、远程工作和扩展方式，了解各自的优点与取舍。",
+  "description": "对比 Orca 与 Herdr 的 worktree、会话保持、代码审查、远程工作和扩展方式，了解各自的优点与取舍。 .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "cf368b3369abd9e2967e6a28e2ffa52d389ba29e5bf2830080b066716d50946a",
+  "draftSha256": "001ba65a0fd5a2cef18682c6230a32c8382e15a919bf34893b3c8d9b3858a92c",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

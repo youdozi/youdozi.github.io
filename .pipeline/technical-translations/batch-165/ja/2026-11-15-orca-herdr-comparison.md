@@ -4,7 +4,7 @@ language: ja
 translationKey: 2026-11-15-orca-herdr-comparison
 routeSlug: 2026-11-15-orca-herdr-comparison
 title: Orca と Herdr の比較：AI コーディングエージェントをどこで、どう管理するか
-description: Orca と Herdr の worktree、セッション維持、コードレビュー、リモート作業、拡張方法を比較し、利点と考慮点を紹介します。
+description: "Orca と Herdr の worktree、セッション維持、コードレビュー、リモート作業、拡張方法を比較し、利点と考慮点を紹介します。 ."
 categories:
   - ai
 tags:

@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-16-t3code-orca-herdr",
   "kind": "post",
   "title": "T3 Code, Orca y Herdr: elegir una herramienta para programar con IA",
-  "description": "Comparamos gestión de tareas, worktrees, revisión de código, permisos y persistencia de sesiones de T3 Code, Orca y Herdr, con ventajas y criterios de elección.",
+  "description": "Comparamos gestión de tareas, worktrees, revisión de código, permisos y persistencia de sesiones de T3 Code, Orca y Herdr, con ventajas y criterios de elección. .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "b1b146098920a6e698ea38bffa75da37ac50fb41b1c005d1031abbb07a40c51e",
+  "draftSha256": "22872e611a62782d6c7a96b1f4c569de17e3122e1239efc1f3f3e4ad4a810e29",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

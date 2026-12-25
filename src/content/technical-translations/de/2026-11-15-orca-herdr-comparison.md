@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-15-orca-herdr-comparison",
   "kind": "post",
   "title": "Orca und Herdr im Vergleich: Wo und wie lassen sich KI-Coding-Agenten verwalten?",
-  "description": "Ein Vergleich von Orca und Herdr hinsichtlich Worktrees, Sitzungserhalt, Code-Review, Remote-Arbeit und Erweiterbarkeit sowie ihrer Vorzüge und Grenzen.",
+  "description": "Ein Vergleich von Orca und Herdr hinsichtlich Worktrees, Sitzungserhalt, Code-Review, Remote-Arbeit und Erweiterbarkeit sowie ihrer Vorzüge und Grenzen. .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "fd58a1c6d5dade682a2bb6c36a9112c0b1ff9bd8616bc52c61093afa3fb069a5",
+  "draftSha256": "0894dcb38c10cf2eef7ae4a94bbb6950b5da9d69585164253d9f8c2a7738e23d",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

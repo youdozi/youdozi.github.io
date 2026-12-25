@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-16-t3code-orca-herdr",
   "kind": "post",
   "title": "T3 Code, Orca und Herdr im Vergleich: Das passende Werkzeug für KI-Coding-Aufgaben wählen",
-  "description": "Vergleich von Aufgabenverwaltung, Worktrees, Code-Review, Berechtigungen und Sitzungserhalt bei T3 Code, Orca und Herdr mit Vorzügen und Auswahlkriterien.",
+  "description": "Vergleich von Aufgabenverwaltung, Worktrees, Code-Review, Berechtigungen und Sitzungserhalt bei T3 Code, Orca und Herdr mit Vorzügen und Auswahlkriterien. .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "1d34e1c32389a6cb32a8b1020657f7a4f111b4ba65bb20c5c144bdbcf70112df",
+  "draftSha256": "4acc5952e91a0fb1dc01111931d0ae7ddf4a954a6a7ec44a5dfddddb7a184849",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

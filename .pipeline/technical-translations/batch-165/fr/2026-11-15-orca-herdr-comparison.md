@@ -4,9 +4,7 @@ language: fr
 translationKey: 2026-11-15-orca-herdr-comparison
 routeSlug: 2026-11-15-orca-herdr-comparison
 title: "Orca et Herdr : où et comment gérer ses agents de développement IA ?"
-description: Comparaison des worktrees, du maintien des sessions, de la revue de
-  code, du travail à distance et des extensions d’Orca et de Herdr, avec leurs
-  avantages et leurs limites.
+description: "Comparaison des worktrees, du maintien des sessions, de la revue de code, du travail à distance et des extensions d’Orca et de Herdr, avec leurs avantages et leurs limites. ."
 categories:
   - ai
 tags:

@@ -4,7 +4,7 @@ language: zh-CN
 translationKey: 2026-11-15-orca-herdr-comparison
 routeSlug: 2026-11-15-orca-herdr-comparison
 title: Orca 与 Herdr 对比：在哪里、如何管理 AI 编码智能体？
-description: 对比 Orca 与 Herdr 的 worktree、会话保持、代码审查、远程工作和扩展方式，了解各自的优点与取舍。
+description: "对比 Orca 与 Herdr 的 worktree、会话保持、代码审查、远程工作和扩展方式，了解各自的优点与取舍。 ."
 categories:
   - ai
 tags:

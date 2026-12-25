@@ -32,7 +32,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-15-orca-herdr-comparison.md",
-        "sha256": "f4bd4c44614f05fb7839b0cf1ddc01c49f6f13ba8a1827c4be980d12e798ef9c"
+        "sha256": "c284eed3e91ab3345624746fa3dd12c0639b4eb80db72cd732d65478cbe5b7c2"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-15-orca-herdr-comparison.svg",
@@ -53,7 +53,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-16-t3code-orca-herdr.md",
-        "sha256": "25e4411faf95bfc96dbb05519dd0502b733f066757432dbdad342a62c36d0db9"
+        "sha256": "99d824ffd9ec424e9d53e56c3d08c3166fbef2048f622ac3ac4e91a614c4d249"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-16-t3code-orca-herdr.svg",

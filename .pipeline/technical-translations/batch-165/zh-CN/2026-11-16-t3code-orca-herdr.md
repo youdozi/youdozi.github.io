@@ -4,7 +4,7 @@ language: zh-CN
 translationKey: 2026-11-16-t3code-orca-herdr
 routeSlug: 2026-11-16-t3code-orca-herdr
 title: T3 Code、Orca、Herdr 对比：为 AI 编码任务选择工具
-description: 对比 T3 Code、Orca、Herdr 的任务管理、worktree、代码审查、权限及会话保持方式，了解优缺点和选择条件。
+description: "对比 T3 Code、Orca、Herdr 的任务管理、worktree、代码审查、权限及会话保持方式，了解优缺点和选择条件。 ."
 categories:
   - ai
 tags:

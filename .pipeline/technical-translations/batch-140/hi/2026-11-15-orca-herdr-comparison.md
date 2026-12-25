@@ -4,7 +4,7 @@
   "language": "hi",
   "translationKey": "2026-11-15-orca-herdr-comparison",
   "title": "Orca और Herdr में AI कोडिंग एजेंटों का काम कैसे सँभालें?",
-  "description": "Git के उदाहरण से समझें कि Orca और Herdr में worktree, कोड समीक्षा, सत्र बहाली, दूरस्थ काम और एक्सटेंशन कैसे अलग हैं।",
+  "description": "Git के उदाहरण से समझें कि Orca और Herdr में worktree, कोड समीक्षा, सत्र बहाली, दूरस्थ काम और एक्सटेंशन कैसे अलग हैं। .",
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4"
 }

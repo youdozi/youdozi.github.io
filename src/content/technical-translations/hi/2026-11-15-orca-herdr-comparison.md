@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-15-orca-herdr-comparison",
   "kind": "post",
   "title": "Orca और Herdr में AI कोडिंग एजेंटों का काम कैसे सँभालें?",
-  "description": "Git के उदाहरण से समझें कि Orca और Herdr में worktree, कोड समीक्षा, सत्र बहाली, दूरस्थ काम और एक्सटेंशन कैसे अलग हैं।",
+  "description": "Git के उदाहरण से समझें कि Orca और Herdr में worktree, कोड समीक्षा, सत्र बहाली, दूरस्थ काम और एक्सटेंशन कैसे अलग हैं। .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "f4bd4c44614f05fb7839b0cf1ddc01c49f6f13ba8a1827c4be980d12e798ef9c",
+  "draftSha256": "c284eed3e91ab3345624746fa3dd12c0639b4eb80db72cd732d65478cbe5b7c2",
   "manifestPath": ".pipeline/technical-translations/batch-140/manifest.json",
-  "manifestSha256": "de52bbbe39cc0a8704b26ac822045ed362eb449cf32885b3b0ed720028eb675e",
+  "manifestSha256": "c4c1677dce6f2e6d3a3fcfd0ff8d21d24892958b10786c97c30ab2fcdb727441",
   "publishedAt": "2026-11-27T10:44:09.638Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

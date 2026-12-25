@@ -4,7 +4,7 @@
   "language": "hi",
   "translationKey": "2026-11-16-t3code-orca-herdr",
   "title": "T3 Code, Orca और Herdr में से कौन सा कोडिंग कार्यक्षेत्र चुनें?",
-  "description": "तीनों टूल में काम बाँटने, worktree बनाने, बदलाव जाँचने, अनुमति देने और रुकावट के बाद सत्र फिर शुरू करने की तुलना करें।",
+  "description": "तीनों टूल में काम बाँटने, worktree बनाने, बदलाव जाँचने, अनुमति देने और रुकावट के बाद सत्र फिर शुरू करने की तुलना करें। .",
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e"
 }

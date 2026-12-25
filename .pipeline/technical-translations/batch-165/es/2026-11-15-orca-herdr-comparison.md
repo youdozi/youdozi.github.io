@@ -4,9 +4,7 @@ language: es
 translationKey: 2026-11-15-orca-herdr-comparison
 routeSlug: 2026-11-15-orca-herdr-comparison
 title: "Orca frente a Herdr: ¿dónde y cómo gestionar agentes de programación con IA?"
-description: Comparamos worktrees, persistencia de sesiones, revisión de código,
-  trabajo remoto y extensibilidad de Orca y Herdr, con sus ventajas y
-  limitaciones.
+description: "Comparamos worktrees, persistencia de sesiones, revisión de código, trabajo remoto y extensibilidad de Orca y Herdr, con sus ventajas y limitaciones. ."
 categories:
   - ai
 tags:

@@ -4,7 +4,7 @@ language: ja
 translationKey: 2026-11-16-t3code-orca-herdr
 routeSlug: 2026-11-16-t3code-orca-herdr
 title: T3 Code・Orca・Herdr の比較：AI コーディング作業に合うツールを選ぶ
-description: T3 Code・Orca・Herdr の作業管理、worktree、コードレビュー、権限、セッション維持を比較し、利点と選択条件を紹介します。
+description: "T3 Code・Orca・Herdr の作業管理、worktree、コードレビュー、権限、セッション維持を比較し、利点と選択条件を紹介します。 ."
 categories:
   - ai
 tags:

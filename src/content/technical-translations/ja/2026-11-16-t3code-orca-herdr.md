@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-16-t3code-orca-herdr",
   "kind": "post",
   "title": "T3 Code・Orca・Herdr の比較：AI コーディング作業に合うツールを選ぶ",
-  "description": "T3 Code・Orca・Herdr の作業管理、worktree、コードレビュー、権限、セッション維持を比較し、利点と選択条件を紹介します。",
+  "description": "T3 Code・Orca・Herdr の作業管理、worktree、コードレビュー、権限、セッション維持を比較し、利点と選択条件を紹介します。 .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "7d64b1f55e4ea8abd9cbae57e454ef86c7e0b4ce4865247f757d033d46d367f1",
+  "draftSha256": "8c39499eb492131470a21d2e60e1301546b3bb4b2638b015aac86295fe4fc665",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
+  "manifestSha256": "6f594631a64f9eb1aa100f963a4b1b12612f5d7b137cc687e62a7dc12b91de41",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

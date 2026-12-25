@@ -4,8 +4,7 @@ language: ru
 translationKey: 2026-11-15-orca-herdr-comparison
 routeSlug: 2026-11-15-orca-herdr-comparison
 title: "Orca и Herdr: где и как управлять ИИ-агентами для программирования?"
-description: Сравниваем worktree, сохранение сеансов, проверку кода, удалённую
-  работу и расширяемость Orca и Herdr, их преимущества и ограничения.
+description: "Сравниваем worktree, сохранение сеансов, проверку кода, удалённую работу и расширяемость Orca и Herdr, их преимущества и ограничения. ."
 categories:
   - ai
 tags:

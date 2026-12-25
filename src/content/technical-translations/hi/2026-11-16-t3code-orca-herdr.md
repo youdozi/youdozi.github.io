@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-16-t3code-orca-herdr",
   "kind": "post",
   "title": "T3 Code, Orca और Herdr में से कौन सा कोडिंग कार्यक्षेत्र चुनें?",
-  "description": "तीनों टूल में काम बाँटने, worktree बनाने, बदलाव जाँचने, अनुमति देने और रुकावट के बाद सत्र फिर शुरू करने की तुलना करें।",
+  "description": "तीनों टूल में काम बाँटने, worktree बनाने, बदलाव जाँचने, अनुमति देने और रुकावट के बाद सत्र फिर शुरू करने की तुलना करें। .",
   "categories": [
     "ai"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "25e4411faf95bfc96dbb05519dd0502b733f066757432dbdad342a62c36d0db9",
+  "draftSha256": "99d824ffd9ec424e9d53e56c3d08c3166fbef2048f622ac3ac4e91a614c4d249",
   "manifestPath": ".pipeline/technical-translations/batch-140/manifest.json",
-  "manifestSha256": "de52bbbe39cc0a8704b26ac822045ed362eb449cf32885b3b0ed720028eb675e",
+  "manifestSha256": "c4c1677dce6f2e6d3a3fcfd0ff8d21d24892958b10786c97c30ab2fcdb727441",
   "publishedAt": "2026-11-27T10:44:09.638Z",
-  "updatedAt": "2026-12-25T03:06:03.000Z",
+  "updatedAt": "2026-12-25T03:50:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

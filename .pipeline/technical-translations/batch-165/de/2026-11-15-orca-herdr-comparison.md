@@ -5,9 +5,7 @@ translationKey: 2026-11-15-orca-herdr-comparison
 routeSlug: 2026-11-15-orca-herdr-comparison
 title: "Orca und Herdr im Vergleich: Wo und wie lassen sich KI-Coding-Agenten
   verwalten?"
-description: Ein Vergleich von Orca und Herdr hinsichtlich Worktrees,
-  Sitzungserhalt, Code-Review, Remote-Arbeit und Erweiterbarkeit sowie ihrer
-  Vorzüge und Grenzen.
+description: "Ein Vergleich von Orca und Herdr hinsichtlich Worktrees, Sitzungserhalt, Code-Review, Remote-Arbeit und Erweiterbarkeit sowie ihrer Vorzüge und Grenzen. ."
 categories:
   - ai
 tags:
