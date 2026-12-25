@@ -1,26 +1,41 @@
 ---
 kind: post
 publishedAt: 2026-11-17T06:00:28.593Z
-updatedAt: 2026-11-17T06:00:28.593Z
-reviewedAt: "2026-11-17"
+updatedAt: "2026-12-25T00:51:44Z"
+reviewedAt: "2026-12-25"
 reviewStatus: source-audited
-reviewScope: English translation checked against the Korean original; source
-  execution claims retained, no new external product validation.
+reviewScope: "T3 Code 0.1.17, Orca 1.4.322, Herdr app 0.1.21, herdr-core 0.1.23 and Herdr TUI 0.9.5 checked against official documentation and repositories on December 25, 2026. Results of two earlier exercises quoted from this blog. No new product run."
 reviewSources:
-  - https://github.com/pingdotgg/t3code/tree/v0.1.9
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/diffs.md
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/permission-modes.md
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/remote-access.md
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/faq.md
+  - https://orca.dev/docs/review/annotate-ai-diff
+  - https://orca.dev/docs/model/agents-sessions
+  - https://orca.dev/docs/cli/orchestration
+  - https://orca.dev/docs/mobile
+  - https://herdr.dev/tui/docs/connecting-machines/
+  - https://herdr.dev/mobile
+  - https://github.com/herdrdev/herdr-app/blob/v0.1.21/docs/security.md
+  - https://github.com/pingdotgg/t3code/tree/v0.1.17
   - https://orca.dev/
   - https://herdr.dev/
-  - https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/source-control.md
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/source-control.md
   - https://orca.dev/docs/model/worktrees
   - https://herdr.dev/guide/
-  - https://github.com/pingdotgg/t3code/blob/v0.1.9/README.md
-  - https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/permission-modes.md
-  - https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/install.md
+  - https://orca.dev/docs/install
+  - https://herdr.dev/tui/docs/install/
+  - https://github.com/herdrdev/herdr-app/blob/v0.1.21/defaults/mods/changes/main.js
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/README.md
+  - https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/background-service.md
   - https://orca.dev/docs/review/diff-viewer
+  - https://orca.dev/docs/review/commit-push
   - https://orca.dev/docs/cli/overview
   - https://orca.dev/docs/model/session-restore
   - https://orca.dev/docs/ways-to-run
   - https://herdr.dev/core/
+  - https://github.com/herdrdev/herdr-core/blob/v0.1.23/CHANGELOG.md
   - https://herdr.dev/tui/docs/session-state/
 language: en
 translationKey: 2026-11-16-t3code-orca-herdr
@@ -37,40 +52,57 @@ tags:
   - ai-agent
   - git-worktree
 ---
-**T3 Code suits following tasks, approvals, and changes in a conversation thread; Orca emphasizes managing terminals, editors, browsers, and diffs per worktree. Herdr is worth exploring when you want to retain terminal execution and customize your work screens and automation.** Their features overlap, so compare how you start work, review it, and return after interruption rather than ranking them by a single feature.
+**Start with T3 Code if you want to follow requests, approvals, and changes as conversation threads on desktop, web, and phone. Choose Orca if you want an editor, browser, and diff for each worktree, or Herdr if you want long-running terminals and an interface you can reshape.** All three run several agents and can create worktrees, so compare how you start work, review it, and return to it.
 
-The tools compared are [T3 Code](https://github.com/pingdotgg/t3code/tree/v0.1.9), [Orca](https://orca.dev/), and [Herdr](https://herdr.dev/). They are separate from T3 Stack and other similarly named Hydra projects. Documentation was checked on November 16, 2026, with specific T3 Code behavior scoped to **v0.1.9 documentation**. Orca and Herdr use their current official documentation. The strengths and tradeoffs below are document-based selection criteria, not performance measurements from running the three apps under identical conditions.
+| Your situation | Start with | Why | Watch out for |
+| --- | --- | --- | --- |
+| Review code changes on screen and take them to a PR | Orca or T3 Code | Both let you comment on diff lines, send the comments to the agent, and open a PR. Orca organizes this by worktree, T3 Code by conversation thread | Both start agents without approval prompts by default. In T3 Code, one turn's diff is not the whole branch |
+| Run agents for a long time over SSH or inside a terminal | Herdr TUI | Agents stay on the remote server after you detach, and one window can list several SSH machines | Its agents do not appear in Herdr's desktop or phone app. With T3 Code, set up the background service first |
+| Check on agents from a phone | T3 Code | The phone shows the same threads as desktop and web, and you can approve steps and review PRs there | The computer running the agents must stay awake. Orca's phone app is in beta; Herdr's opens the real terminal over SSH |
+| Switch models mid-conversation or hand work to another agent | T3 Code | One thread can change models or delegate a task to a different agent | It needs a supported agent or one that speaks ACP, and its FAQ says local models are not supported. Orca and Herdr also have commands for running helper agents |
+| Rearrange the interface or add your own panels | Herdr desktop app | Layouts, keys, and panels are files that your agent can edit | Mods run with your access and do not ask permission for each program or network request |
+| Make one short change | None | Your current terminal and Git may be enough | Each tool adds sessions and settings to manage |
+
+The table draws on T3 Code's [diff](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/diffs.md), [permission](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/permission-modes.md), and [remote access](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/remote-access.md) guides and [FAQ](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/faq.md); Orca's [line comments](https://orca.dev/docs/review/annotate-ai-diff), [agent launch defaults](https://orca.dev/docs/model/agents-sessions), [orchestration](https://orca.dev/docs/cli/orchestration), and [mobile](https://orca.dev/docs/mobile) pages; and Herdr's [SSH machines](https://herdr.dev/tui/docs/connecting-machines/), [phone app](https://herdr.dev/mobile), and [mod security](https://github.com/herdrdev/herdr-app/blob/v0.1.21/docs/security.md) pages.
+
+The tools compared are [T3 Code](https://github.com/pingdotgg/t3code/tree/v0.1.17), [Orca](https://orca.dev/), and [Herdr](https://herdr.dev/). They are separate from T3 Stack and other similarly named Hydra projects. I checked the official documentation and repositories on December 25, 2026. The versions were T3 Code 0.1.17, Orca 1.4.322, Herdr app 0.1.21, herdr-core 0.1.23, and Herdr TUI 0.9.5. The choices above are my reading of those sources, not a performance test.
 
 ## What organizes the work?
 
 | Criterion | T3 Code | Orca | Herdr |
 | --- | --- | --- | --- |
-| Main workflow | Requests, approvals, and changes in projects and threads | Agents, files, browsers, and diffs per worktree | Terminal and agent management in app or TUI, with customizable screens |
-| Work separation | Offers worktrees; verify the task's actual path | Branches and layouts centered on worktrees per task | Worktrees in app and TUI; a pane is not itself a worktree |
-| Change review | Distinguishes turn changes from branch comparison scope | Worktree diffs, line comments, partial staging | Check the review workflow of the selected app configuration and terminal tools |
-| Permission decisions | Check thread modes and provider-specific behavior together | Check agent permissions and actual execution scope | Check permissions of launched agents, commands, and extensions |
-| Remote use | Connect other devices to a server | SSH hosts and remote Orca runtimes | Separate remote features in app/core and TUI |
-| Cost assessment | Check app and model-provider costs and connection-service terms separately | Check app, model-provider, and remote-compute costs separately | Check app/core/TUI, model-provider, and server costs separately |
+| Main workflow | Requests, approvals, and changes in projects and threads | Agents, files, browsers, and diffs per worktree | Terminals and agents in the app or TUI, with customizable screens |
+| Work separation | You choose a new worktree or the main checkout for each thread | A worktree and branch for each task | Worktrees in app and TUI; a pane is not itself a worktree |
+| Change review | Separate views for one turn, uncommitted changes, and the whole branch | Worktree diffs, line comments, file staging | The app's Changes panel shows uncommitted diffs and commits all of them together; in the TUI, use terminal tools or plugins |
+| Approval prompts | New threads default to Full access; change the mode per thread | Supported agents launch with flags that skip prompts; change them per agent | Agents run in real terminals, so set permissions in each agent |
+| After you close the window | The desktop app's local server stops with its last window; the background service keeps running | Agents keep running while the background daemon is alive | Agents keep running in herdr-core (app) or the TUI's own server |
+| Remote use | Connect other devices to a server | SSH hosts and remote Orca servers | SSH machines, added separately in the app/core and the TUI |
+| Desktop platforms | macOS, Windows, Linux | macOS on Apple silicon and Intel, Windows, Linux | App: macOS on Apple silicon, Windows x86_64, Linux. TUI: also Intel Macs |
+| License and price | MIT, free app. T3 Connect is free for up to 3 host machines; a paid T3 Chat plan raises the limit | MIT, free app | Apache 2.0, free apps |
 
-The workflows are grounded in T3 Code's [source-control documentation](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/source-control.md), Orca's [worktree documentation](https://orca.dev/docs/model/worktrees), and Herdr's [app guide](https://herdr.dev/guide/). Features not verified in the table are not treated as unsupported. In particular, T3 Code has worktrees and review screens, and Herdr has a desktop app.
+None of these prices includes the models or remote machines you use. The workflows are grounded in T3 Code's [source-control documentation](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/source-control.md), Orca's [worktree documentation](https://orca.dev/docs/model/worktrees), and Herdr's [app guide](https://herdr.dev/guide/). Platform details come from the [T3 Code](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/install.md), [Orca](https://orca.dev/docs/install), and [Herdr TUI](https://herdr.dev/tui/docs/install/) installation guides, and the Changes panel description from its [source](https://github.com/herdrdev/herdr-app/blob/v0.1.21/defaults/mods/changes/main.js). If the table does not mention a feature, that does not mean the product lacks it.
 
 ## T3 Code: follow conversations and execution results together
 
-T3 Code connects installed providers to projects and threads. The [v0.1.9 README](https://github.com/pingdotgg/t3code/blob/v0.1.9/README.md) describes mobile, web, and desktop clients and connections to existing providers such as Codex and Claude Code. Treating it as a model provider itself can make installation and authentication confusing.
+T3 Code connects installed providers to projects and threads. The [v0.1.17 README](https://github.com/pingdotgg/t3code/blob/v0.1.17/README.md) describes mobile, web, and desktop clients and connections to existing providers such as Codex and Claude Code. Treating it as a model provider itself can make installation and authentication confusing.
 
 Its strength is following requests, execution, approvals, and changes in one thread. The source-control documentation distinguishes a turn's own changes from the complete comparison against a base branch. If an agent fetches current code and then edits it, for example, reading only the turn's change list does not complete review of the whole branch.
 
-One tradeoff is that permission modes do not mean exactly the same thing across providers. Choose a mode using the [permission documentation](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/permission-modes.md) and inspect actual approval requests. An approval interface does not itself isolate operating-system file and network access.
+One tradeoff is that permission modes do not mean exactly the same thing across providers. Choose a mode using the [permission documentation](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/permission-modes.md) and inspect actual approval requests. An approval interface does not itself isolate operating-system file and network access.
 
-Server lifetime also matters remotely. The [remote-access guide](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md) says closing the desktop app's last window stops its local server. Persistent operation requires a separate background service where supported. That service is unavailable on Windows in this version, so distinguish execution setups. Prepare provider authentication and the repository on the server as well.
+Server lifetime also matters remotely. The [remote-access guide](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/remote-access.md) says closing the desktop app's last window stops its local server. For work that must continue, install the separate [background service](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/background-service.md). It has supported Windows since v0.1.10, in addition to Linux and macOS. On Windows and macOS it stops when you sign out, and on every platform the computer must stay awake. Prepare provider authentication and the repository on the server as well.
+
+T3 Code is a poor fit if your agent is neither supported nor available over ACP, or if you want each agent's own terminal screen to be the main view.
 
 ## Orca: combine task-specific development screens and review
 
-Orca is a development environment for creating a worktree per task and managing agents, editor, browser, and diffs within it. The [diff documentation](https://orca.dev/docs/review/diff-viewer) describes changed lines, partial staging, and conflict resolution. It suits workflows that change a UI, inspect it in a browser, and review code changes.
+Orca is a development environment for creating a worktree per task and managing agents, editor, browser, and diffs within it. The [diff documentation](https://orca.dev/docs/review/diff-viewer) describes changed lines, staging by file, and conflict resolution. You can also [commit, push, and open a PR](https://orca.dev/docs/review/commit-push) from the same worktree. It suits workflows that change a UI, inspect it in a browser, and review code changes.
 
 Its strength is keeping task files and review screens in the same worktree context. Even with multiple agents, the interface helps connect changes to their branches. CLI and skills also provide ways to control workspaces and terminals. [CLI guide](https://orca.dev/docs/cli/overview)
 
-The tradeoff is learning environment configuration and Git workflows. For one short change, managing worktrees and multiple screens may cost more effort than it saves. More agents can mean more results to review and more resource usage. Parallel execution does not guarantee a proportional time saving.
+Check the permission settings before your first task. Orca launches supported agents with flags that skip approval prompts, but a worktree does not restrict access to the rest of the machine or the network. You can change the launch arguments for each agent. [Launch defaults](https://orca.dev/docs/model/agents-sessions)
+
+Orca is a poor fit if you want to stay inside your existing terminal or do not want to learn a desktop environment and its Git workflow. For one short change, managing worktrees and multiple screens may cost more effort than it saves. More agents can mean more results to review and more resource usage. Parallel execution does not guarantee a proportional time saving.
 
 According to the [session-restoration guide](https://orca.dev/docs/model/session-restore), agents keep running after app closure while the daemon remains alive. A host reboot or daemon termination stops processes; restoring workspace layout and scrollback differs from restoring running processes. [Remote execution](https://orca.dev/docs/ways-to-run) is also supported, but tools and credentials must be prepared separately on the executing host.
 
@@ -80,9 +112,9 @@ Distinguish Herdr's **desktop app, herdr-core, and Herdr TUI**. The app runs on 
 
 Its strength is separating terminal execution from screen configuration for extension. The [core guide](https://herdr.dev/core/) describes running programs, starting other tasks, reading results, and connecting remote machines. The [app guide](https://herdr.dev/guide/) also presents asking an agent to change layouts or features. It is worth considering if you want a custom dashboard while retaining your terminal-centered development setup.
 
-The tradeoff is more responsibility for understanding components and extensions. App status depends on OSC 7501 reports from programs; a program can run without displaying status if it does not report it. Do not confuse that with TUI agent-detection rules. Also check which commands and external connections custom mods or plugins use.
+Herdr is a poor fit if you expect line-by-line review and PR handling in one built-in screen, or need the desktop app on an Intel Mac. You also take on more responsibility for understanding its components and extensions. App status depends on OSC 7501 reports from programs; a program can run without displaying status if it does not report it. Do not confuse that with TUI agent-detection rules. Also check which commands and external connections custom mods or plugins use.
 
-Terminals survive app closure while core is alive. The FAQ says rebooting the device or stopping core ends processes, and the app does not automatically restart agents. TUI separately supports restoring layouts and resuming supported agent sessions after a server restart. [TUI restoration guide](https://herdr.dev/tui/docs/session-state/)
+Terminals survive app closure while core is alive. Rebooting the device or stopping core ends the processes, and you usually start the agent again yourself. Since herdr-core 0.1.23, a program that tells the terminal how to resume it, such as pi, starts again on its own. [herdr-core changelog](https://github.com/herdrdev/herdr-core/blob/v0.1.23/CHANGELOG.md) TUI separately supports restoring layouts and resuming supported agent sessions after a server restart. [TUI restoration guide](https://herdr.dev/tui/docs/session-state/)
 
 ## Worktree boundaries shared by all three
 
@@ -127,8 +159,12 @@ A and B preserve different content but modify the same file. Review the intent o
 
 ## Which tool should you try first?
 
-Try **T3 Code** if you prefer following requests, approvals, and changes in conversations; **Orca** if you prefer task-specific browsers, editors, and diffs; or **Herdr** if you prefer configuring terminals and dashboards. These suggestions are inferred from the features described in official documentation.
+Pick a starting point from the first table, then try it on a small task. Two exercises on this blog show what to check.
 
-To validate your choice, use the same repository, task, model, permissions, and test conditions in all three. Establish a reproducible failing test before editing files, then inspect execution results, diffs, and remaining changes afterward. Treat closing the app window, disconnecting a client, stopping the server, and rebooting the host as separate tests. Compare recovery and review effort as well as elapsed time to find what fits your development workflow.
+On December 17, I gave [all three tools the same two bugs](/en/posts/2026-12-17-t3-code-orca-herdr-same-task/) from one starting commit. OpenCode CLI ran with a small local model, Qwen3-4B, in the terminal of each tool's worktree. The versions were T3 Code 0.1.16, Orca 1.4.311, and Herdr TUI 0.9.5 on one Apple M2 Mac. After independent reruns, both fixes passed in T3 Code and Orca, and neither passed in Herdr.
 
-Continue with the [T3 Code example](/ko/posts/2026-11-12-t3-code-workflow/), [Orca guide](/ko/posts/2026-11-12-orca-worktree-guide/), or [detailed Orca and Herdr comparison](/ko/posts/2026-11-15-orca-herdr-comparison/).
+In Herdr, the model supplied incorrect absolute paths, so its reads or edits were denied. Checkout paths differed between the tools, so this does not show that any product edits code better. The exercise did not measure speed, use T3 Code's own chat threads for the edits, or test Herdr's desktop app. On December 18, [a different pair of fixes with Codex CLI](/en/posts/2026-12-18-orca-herdr-parallel-development/) checked the actual worktree path first, and both passed in Orca and in Herdr TUI.
+
+Whichever tool you try, confirm the worktree path and permissions first. Then use the same repository, task, and model, and treat closing the app window, disconnecting a client, stopping the server, and rebooting the host as separate tests.
+
+Continue with the [T3 Code example](/en/posts/2026-11-12-t3-code-workflow/), [Orca guide](/en/posts/2026-11-12-orca-worktree-guide/), or [detailed Orca and Herdr comparison](/en/posts/2026-11-15-orca-herdr-comparison/).
