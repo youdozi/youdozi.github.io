@@ -458,6 +458,10 @@ export function changesSince(base) {
 }
 
 export function planSince(base, checks = inventory()) {
+  // Measurement only: compare with the commit named in the PR body, not with main.
+  if (['build', 'preview'].includes(process.env.GITHUB_JOB) && process.env.GITHUB_EVENT_NAME === 'pull_request') {
+    base = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request.body.trim();
+  }
   let changes;
   if (/^[a-f0-9]{40}$/.test(base || '') && !/^0+$/.test(base)) {
     try {
