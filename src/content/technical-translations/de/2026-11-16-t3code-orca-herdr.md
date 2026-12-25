@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "0a1cffa8763d4b2ecc65342da2db917f71193720ce31c52a7070705188202bd6",
+  "draftSha256": "1d34e1c32389a6cb32a8b1020657f7a4f111b4ba65bb20c5c144bdbcf70112df",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "8b72a2b5aba51a050b30cc0ef5f871d2ef550798d50d91ef082c49bbf6448835",
+  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-11-17T06:12:46.742Z",
+  "updatedAt": "2026-12-25T03:06:03.000Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -45,7 +45,7 @@ Verglichen werden [T3 Code](https://github.com/pingdotgg/t3code/tree/v0.1.9), [O
 | --- | --- | --- | --- |
 | Hauptablauf | Anfragen, Freigaben und Änderungen in Projekten und Threads verfolgen | Agenten, Dateien, Browser und Diff pro Worktree verwalten | Terminals und Agenten in App/TUI verwalten, Oberflächengestaltung erweitern |
 | Aufgabentrennung | Worktree-Funktion vorhanden; tatsächlichen Arbeitspfad prüfen | Branches und Oberflächen um Worktrees pro Aufgabe organisieren | Worktree-Funktionen in App und TUI; ein Pane selbst ist kein Worktree |
-| Änderungsprüfung | Änderungen eines Gesprächszugs vom Vergleich des gesamten Branches unterscheiden | Worktree-Diff, zeilenbezogene Kommentare, teilweises Staging | Review-Ablauf der gewählten App-Konfiguration und Terminal-Werkzeuge prüfen |
+| Änderungsprüfung | Änderungen eines Gesprächszugs vom Vergleich des gesamten Branches unterscheiden | Worktree-Diff, zeilenbezogene Kommentare, dateiweises Staging | Das Changes-Panel der App zeigt Diffs nicht committeter Änderungen und committet alle Änderungen gemeinsam; in der TUI dienen dazu Terminal-Werkzeuge oder Plugins |
 | Berechtigungen | Thread-Berechtigungsmodus zusammen mit anbieterspezifischem Verhalten prüfen | Berechtigungseinstellungen des Agenten und tatsächlichen Ausführungsumfang prüfen | Berechtigungen ausgeführter Agenten, Befehle und Erweiterungen prüfen |
 | Remote-Nutzung | Andere Geräte mit dem Server verbinden | SSH-Hosts, entfernte Orca-Laufzeit | Separate Remote-Funktionen für App/core und TUI |
 | Kostenbewertung | Kosten für App und Modellanbieter sowie Bedingungen verbundener Dienste getrennt prüfen | Kosten für App, Modellanbieter und Remote-Rechenleistung getrennt prüfen | Kosten für App/core/TUI, Modellanbieter und Server getrennt prüfen |
@@ -60,11 +60,11 @@ Ein Vorzug ist, dass sich Arbeitsauftrag, Ausführung, Freigaben und Änderungen
 
 Zu beachten ist, dass Berechtigungsmodi je nach Anbieter nicht dieselbe Bedeutung haben. Wählen Sie den Modus anhand der [Berechtigungsdokumentation](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/permission-modes.md) und prüfen Sie tatsächliche Freigabeanfragen. Eine Freigabeoberfläche bedeutet nicht, dass auch Datei- und Netzwerkzugriffe auf Betriebssystemebene isoliert sind.
 
-Auch bei der Remote-Nutzung ist die Lebensdauer des Servers entscheidend. Laut [Dokumentation zum Remote-Zugriff](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md) stoppt der lokale Server, wenn das letzte Fenster der Desktop-App geschlossen wird. Für dauerhaften Betrieb muss in einer unterstützten Umgebung ein separater Hintergrunddienst eingerichtet werden. Dieser Dienst ist in der betrachteten Version nicht für Windows verfügbar; unterscheiden Sie daher die Ausführungsarten. Auf dem Server müssen außerdem Anbieteranmeldung und Repository bereitstehen.
+Auch bei der Remote-Nutzung ist die Lebensdauer des Servers entscheidend. Laut [Dokumentation zum Remote-Zugriff](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md) stoppt der lokale Server, wenn das letzte Fenster der Desktop-App geschlossen wird. Für dauerhaften Betrieb muss in einer unterstützten Umgebung ein separater Hintergrunddienst eingerichtet werden. Dieser Dienst ist in der betrachteten Version nicht für Windows verfügbar, spätere Versionen unterstützen jedoch auch Windows. Prüfen Sie daher, was für die eingesetzte Version gilt. Auf dem Server müssen außerdem Anbieteranmeldung und Repository bereitstehen.
 
 ## Orca: Entwicklungsoberfläche und Änderungsprüfung pro Aufgabe verbinden
 
-Orca ist eine Entwicklungsumgebung, die je Aufgabe einen Worktree erstellt und dort Agent, Editor, Browser und Diff bereitstellt. Die [Diff-Dokumentation](https://orca.dev/docs/review/diff-viewer) beschreibt unter anderem geänderte Zeilen, teilweises Staging und die Konfliktlösungsansicht. Das erleichtert einen Ablauf, in dem Sie eine Oberfläche ändern, im Browser prüfen und die Änderungen begutachten.
+Orca ist eine Entwicklungsumgebung, die je Aufgabe einen Worktree erstellt und dort Agent, Editor, Browser und Diff bereitstellt. Die [Diff-Dokumentation](https://orca.dev/docs/review/diff-viewer) beschreibt unter anderem geänderte Zeilen, dateiweises Staging und die Konfliktlösungsansicht. Das erleichtert einen Ablauf, in dem Sie eine Oberfläche ändern, im Browser prüfen und die Änderungen begutachten.
 
 Ein Vorzug ist, dass Dateien und Review-Oberfläche im selben Worktree-Kontext verwaltet werden. Auch mit mehreren Agenten können Sie die Prüfung, zu welchem Branch Änderungen gehören, mit der Oberfläche verbinden. Arbeitsbereiche und Terminals lassen sich außerdem per CLI und Skills steuern. [CLI-Anleitung](https://orca.dev/docs/cli/overview)
 
@@ -78,9 +78,9 @@ Bei Herdr müssen **Desktop-App, herdr-core und Herdr TUI unterschieden** werden
 
 Ein Vorzug ist, dass sich Terminal-Laufzeit und Oberflächengestaltung getrennt erweitern lassen. Die [core-Anleitung](https://herdr.dev/core/) beschreibt Programmausführung, das Starten weiterer Aufgaben, Ergebnisabfragen und Verbindungen mit entfernten Maschinen. Die [App-Anleitung](https://herdr.dev/guide/) zeigt auch, wie Sie einen Agenten bitten können, Layout oder Funktionen zu ändern. Das ist interessant, wenn Sie Ihre vorhandene terminalorientierte Entwicklungsumgebung behalten und ein eigenes Dashboard gestalten möchten.
 
-Zu beachten ist die zusätzliche Verantwortung, Komponenten und Erweiterungen zu verstehen. Die Statusanzeige der App hängt von OSC-7501-Meldungen der Programme ab. Programme ohne Statusmeldungen können laufen, ohne dass ihr Status angezeigt wird. Verwechseln Sie dies nicht mit den Regeln zur Agentenerkennung der TUI. Prüfen Sie außerdem, welche Befehle und externen Verbindungen benutzerdefinierte Modi oder Plugins verwenden.
+Zu beachten ist die zusätzliche Verantwortung, Komponenten und Erweiterungen zu verstehen. Die Statusanzeige der App hängt von OSC-7501-Meldungen der Programme ab. Programme ohne Statusmeldungen können laufen, ohne dass ihr Status angezeigt wird. Verwechseln Sie dies nicht mit den Regeln zur Agentenerkennung der TUI. Prüfen Sie außerdem, welche Befehle und externen Verbindungen eigene Mods oder Plugins verwenden.
 
-Terminals bleiben nach dem Schließen des App-Fensters bestehen, solange core läuft. Laut FAQ beendet ein Geräteneustart oder das Stoppen von core die Prozesse, und die App startet Agenten nicht automatisch neu. Die TUI bietet nach einem Serverneustart die Layout-Wiederherstellung und die Fortsetzung unterstützter Agentensitzungen als separate Funktionen. [TUI-Wiederherstellungsdokumentation](https://herdr.dev/tui/docs/session-state/)
+Terminals bleiben nach dem Schließen des App-Fensters bestehen, solange core läuft. Laut FAQ beendet ein Geräteneustart oder das Stoppen von core die Prozesse, und die App startet Agenten nicht automatisch neu. Laut Changelog von herdr-core starten spätere Versionen jedoch Programme wie pi erneut, die dem Terminal mitteilen, wie sie sich fortsetzen lassen. Dieses Verhalten wurde für diesen Artikel nicht getestet. Die TUI bietet nach einem Serverneustart die Layout-Wiederherstellung und die Fortsetzung unterstützter Agentensitzungen als separate Funktionen. [TUI-Wiederherstellungsdokumentation](https://herdr.dev/tui/docs/session-state/)
 
 ## Gemeinsame Grenzen der Worktrees in allen drei Werkzeugen
 

@@ -30,9 +30,9 @@ Verglichen werden [Orca](https://orca.dev/) und [Herdr](https://herdr.dev/). Her
 | --- | --- | --- |
 | Zentrale Oberfläche | Desktop-Entwicklungsumgebung mit Agenten, Editor, Diff und Browser | Desktop-App und separate TUI; herdr-core führt Terminals ohne Oberfläche aus |
 | Aufgabentrennung | Erstellt Git-Worktrees pro Aufgabe und verbindet Branches, Terminals und Browser | App-Anleitung und TUI-Konfiguration bieten Worktree-Erstellung. Ein gewöhnlicher Terminal-Pane bedeutet nicht immer einen eigenen Worktree |
-| Codeprüfung | Worktree-Diff, Kommentare zu geänderten Zeilen, Git- und PR-Oberflächen | Terminal oder selbst konfigurierte App-Oberfläche. Ob gleichwertige Diff-Funktionen im selben Umfang bestehen, ist in der installierten Konfiguration zu prüfen |
+| Codeprüfung | Worktree-Diff, Kommentare zu geänderten Zeilen, Git- und PR-Oberflächen | Das Changes-Panel der App zeigt Diffs nicht committeter Änderungen und committet alle Änderungen gemeinsam; in der TUI dienen dazu Terminal-Werkzeuge oder Plugins |
 | Sitzungserhalt | Prozesse laufen nach App-Ende weiter, solange der Daemon lebt; ein Host-Neustart beendet sie | In der App hält herdr-core, in der TUI ein separater Server die Terminals am Leben; Server- oder Host-Neustarts beenden die ursprünglichen Prozesse |
-| Erweiterung | CLI, Skills, Zeitpläne und Arbeitsoberflächen der App | App-Layouts und -Modi, TUI-Plugins, CLI und API von herdr-core |
+| Erweiterung | CLI, Skills, Zeitpläne und Arbeitsoberflächen der App | App-Layouts und -Mods, TUI-Plugins, CLI und API von herdr-core |
 | Lizenz | MIT | Apache 2.0 |
 
 Die Übersicht beruht auf Orcas [Worktree-Dokumentation](https://orca.dev/docs/model/worktrees) und [Diff-Anleitung](https://orca.dev/docs/review/diff-viewer) sowie Herdrs [App-Anleitung](https://herdr.dev/guide/) und [TUI-Konfigurationsanleitung](https://herdr.dev/tui/docs/config-reference/). Die Tabelle ist keine Messung sämtlicher Funktionen beider Produkte in einer bestimmten Version.
@@ -90,7 +90,7 @@ Prüfen Sie beim Aufräumen in einer tatsächlichen Arbeitsumgebung außerdem, w
 
 ## Vorzüge und Abwägungen bei Orca
 
-Orcas Stärke ist die **durchgehende Oberfläche von der Aufgabe bis zur Ergebnisprüfung**. Der [Diff-Viewer](https://orca.dev/docs/review/diff-viewer) zeigt geänderte Dateien und Zeilen und bietet Konfliktauflösung sowie teilweises Staging. Browser und Editor stehen im selben Arbeitsbereich bereit. Das eignet sich gut für einen Ablauf, bei dem Sie eine Weboberfläche ändern und direkt überprüfen.
+Orcas Stärke ist die **durchgehende Oberfläche von der Aufgabe bis zur Ergebnisprüfung**. Der [Diff-Viewer](https://orca.dev/docs/review/diff-viewer) zeigt geänderte Dateien und Zeilen und bietet Konfliktauflösung sowie dateiweises Staging. Browser und Editor stehen im selben Arbeitsbereich bereit. Das eignet sich gut für einen Ablauf, bei dem Sie eine Weboberfläche ändern und direkt überprüfen.
 
 Die [Anleitung zur Remote-Ausführung](https://orca.dev/docs/ways-to-run) beschreibt auch die Auswahl eines SSH-Hosts oder eines selbst verwalteten Servers. Remote-Arbeit zu ermöglichen bedeutet nicht, dass alle Umgebungen standardmäßig mit identischen Berechtigungen sicher isoliert sind. Konten, Geheimnisse und Netzwerkzugriff der Remote-Maschine müssen gesondert verwaltet werden.
 
@@ -100,13 +100,13 @@ Zu bedenken ist, dass Sie die Desktop-Umgebung und ihre Funktionen kennenlernen 
 
 ## Vorzüge und Abwägungen bei Herdr
 
-Herdrs Stärke ist die **flexible Gestaltung des Arbeitsbereichs bei weiterlaufenden Terminals und Agenten**. [herdr-core](https://herdr.dev/core/) hält verwaltete Terminals auch bei geschlossenem Fenster am Leben und beschreibt eine Schnittstelle, mit der Agenten weitere Aufgaben starten und Ergebnisse lesen können. Die [offizielle Anleitung](https://herdr.dev/guide/) stellt auch die Anpassung von App-Layouts und -Modi vor.
+Herdrs Stärke ist die **flexible Gestaltung des Arbeitsbereichs bei weiterlaufenden Terminals und Agenten**. [herdr-core](https://herdr.dev/core/) hält verwaltete Terminals auch bei geschlossenem Fenster am Leben und beschreibt eine Schnittstelle, mit der Agenten weitere Aufgaben starten und Ergebnisse lesen können. Die [offizielle Anleitung](https://herdr.dev/guide/) stellt auch die Anpassung von App-Layouts und -Mods vor.
 
-Bei Herdr müssen App und TUI unterschieden werden. Laut offizieller Website nutzt die Desktop-App herdr-core, während **Herdr TUI einen separaten Server verwendet; die Agentenlisten beider Umgebungen werden nicht geteilt.** Auch das Schließen der App unterscheidet sich vom Neustart des Computers oder der Laufzeit. Bei der Desktop-App bleiben Prozesse nach dem Schließen des Fensters oder einem App-Update bestehen, sofern core weiterläuft. Ein Geräteneustart oder das Stoppen von core beendet sie. Laut offizieller Website werden die App-Panes dann wiederhergestellt, die Agenten aber nicht automatisch neu gestartet. [Herdr-FAQ](https://herdr.dev/)
+Bei Herdr müssen App und TUI unterschieden werden. Laut offizieller Website nutzt die Desktop-App herdr-core, während **Herdr TUI einen separaten Server verwendet; die Agentenlisten beider Umgebungen werden nicht geteilt.** Auch das Schließen der App unterscheidet sich vom Neustart des Computers oder der Laufzeit. Bei der Desktop-App bleiben Prozesse nach dem Schließen des Fensters oder einem App-Update bestehen, sofern core weiterläuft. Ein Geräteneustart oder das Stoppen von core beendet sie. Laut offizieller Website werden die App-Panes dann wiederhergestellt, die Agenten aber nicht automatisch neu gestartet. [Herdr-FAQ](https://herdr.dev/) Laut Changelog von herdr-core starten spätere Versionen jedoch Programme wie pi erneut, die dem Terminal mitteilen, wie sie sich fortsetzen lassen. Dieses Verhalten wurde für diesen Artikel nicht getestet.
 
 Für die TUI gelten eigene Wiederherstellungsregeln. Nach dem Trennen und erneuten Verbinden laufen die bestehenden Prozesse weiter, solange der Server lebt. Ein Serverneustart beendet die Prozesse; die Wiederherstellung des Layouts und die Fortsetzung unterstützter Agentensitzungen sind separate Funktionen. [TUI-Sitzungswiederherstellung](https://herdr.dev/tui/docs/session-state/)
 
-Je stärker Sie die Umgebung anpassen, desto mehr Verantwortung tragen Sie dafür zu prüfen, welche Modi welche Berechtigungen und externen Verbindungen nutzen. Die Statusanzeige der Herdr-App hängt außerdem von Programmen ab, die [OSC 7501](https://herdr.dev/core/) melden. Nicht unterstützte Programme können zwar laufen, ihr Status wird aber möglicherweise nicht angezeigt. Setzen Sie die Agentenerkennung der TUI nicht mit der Statusanzeige der App gleich.
+Je stärker Sie die Umgebung anpassen, desto mehr Verantwortung tragen Sie dafür zu prüfen, welche Mods welche Berechtigungen und externen Verbindungen nutzen. Die Statusanzeige der Herdr-App hängt außerdem von Programmen ab, die [OSC 7501](https://herdr.dev/core/) melden. Nicht unterstützte Programme können zwar laufen, ihr Status wird aber möglicherweise nicht angezeigt. Setzen Sie die Agentenerkennung der TUI nicht mit der Statusanzeige der App gleich.
 
 ## Wann welches Werkzeug wählen?
 

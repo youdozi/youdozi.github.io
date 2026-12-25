@@ -28,9 +28,9 @@ sourceSha256: 2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4
 | --- | --- | --- |
 | 核心界面 | 汇集智能体、编辑器、diff 和浏览器的桌面开发环境 | 桌面应用及独立 TUI；herdr-core 无界面运行终端 |
 | 任务分离 | 为各任务创建 Git worktree，并关联分支、终端和浏览器 | 应用指南和 TUI 配置均有创建 worktree 的功能。普通终端 pane 并不总是独立 worktree |
-| 代码检查 | worktree diff、向变更行发送意见、Git 和 PR 界面 | 以终端或用户配置的应用界面为主。是否具备相同 diff 功能及范围，需在安装的配置中确认 |
+| 代码检查 | worktree diff、向变更行发送意见、Git 和 PR 界面 | 应用的 Changes 面板显示未提交的 diff，提交时会将全部变更一并提交；TUI 则使用终端工具或插件 |
 | 会话保持 | 守护进程存活时，退出应用后进程仍保持；主机重启时进程终止 | 应用由 herdr-core、TUI 由独立服务器保持终端；服务器或主机重启时原进程终止 |
-| 扩展方式 | CLI、技能、计划任务及应用的工作界面 | 应用布局与模式、TUI 插件、herdr-core CLI 和 API |
+| 扩展方式 | CLI、技能、计划任务及应用的工作界面 | 应用布局与 Mod、TUI 插件、herdr-core CLI 和 API |
 | 许可证 | MIT | Apache 2.0 |
 
 根据 Orca 的 [worktree 文档](https://orca.dev/docs/model/worktrees)和 [diff 说明](https://orca.dev/docs/review/diff-viewer)，以及 Herdr 的[应用指南](https://herdr.dev/guide/)和 [TUI 配置说明](https://herdr.dev/tui/docs/config-reference/)整理。此表并非针对特定版本实测两款产品所有功能的结果。
@@ -88,7 +88,7 @@ B 변경 파일: app.txt
 
 ## Orca 的优点与考虑因素
 
-Orca 的优势在于**从任务到结果审查相衔接的界面**。[diff viewer](https://orca.dev/docs/review/diff-viewer)显示变更文件和行，并提供冲突解决界面与部分暂存功能。在同一工作空间中可以使用独立浏览器和编辑器，适合构建修改 Web UI 后直接检查的流程。
+Orca 的优势在于**从任务到结果审查相衔接的界面**。[diff viewer](https://orca.dev/docs/review/diff-viewer)显示变更文件和行，并提供冲突解决界面与按文件暂存功能。在同一工作空间中可以使用独立浏览器和编辑器，适合构建修改 Web UI 后直接检查的流程。
 
 [远程运行说明](https://orca.dev/docs/ways-to-run)还介绍了选择 SSH 主机或用户自管服务器的方法。能够远程工作，并不等于所有环境默认都以相同权限安全隔离。远程机器的账号、秘密信息和网络访问仍需单独管理。
 
@@ -98,13 +98,13 @@ Orca 的优势在于**从任务到结果审查相衔接的界面**。[diff viewe
 
 ## Herdr 的优点与考虑因素
 
-Herdr 的优势在于**保持终端和智能体运行的同时，灵活配置工作空间**。[herdr-core](https://herdr.dev/core/)介绍了关闭窗口后仍保持受管理终端，以及让智能体启动其他任务并读取结果的接口。[官方指南](https://herdr.dev/guide/)还介绍了调整应用布局和模式的使用方式。
+Herdr 的优势在于**保持终端和智能体运行的同时，灵活配置工作空间**。[herdr-core](https://herdr.dev/core/)介绍了关闭窗口后仍保持受管理终端，以及让智能体启动其他任务并读取结果的接口。[官方指南](https://herdr.dev/guide/)还介绍了调整应用布局和 Mod 的使用方式。
 
-使用 Herdr 时，应区分应用与 TUI。根据官网，桌面应用使用 herdr-core，而 **Herdr TUI 使用独立服务器，两个环境不共享智能体列表。** 关闭应用与重启电脑或运行时也不同。在桌面应用一侧，关闭窗口或更新应用时，只要 core 仍存活，进程就会保持；设备重启或 core 停止时，进程会停止。官网说明，这种情况下应用的 pane 会恢复，但不会自动重新启动智能体。[Herdr FAQ](https://herdr.dev/)
+使用 Herdr 时，应区分应用与 TUI。根据官网，桌面应用使用 herdr-core，而 **Herdr TUI 使用独立服务器，两个环境不共享智能体列表。** 关闭应用与重启电脑或运行时也不同。在桌面应用一侧，关闭窗口或更新应用时，只要 core 仍存活，进程就会保持；设备重启或 core 停止时，进程会停止。官网说明，这种情况下应用的 pane 会恢复，但不会自动重新启动智能体。[Herdr FAQ](https://herdr.dev/) 不过，herdr-core 的更新日志显示，后续版本会重新启动能告知终端如何恢复自身的程序（例如 pi）；本文未测试这一行为。
 
 TUI 有独立的恢复规则。断开后重新连接时，只要服务器仍存活，原有进程就会保持。服务器重启后进程会终止，布局恢复和受支持智能体的会话续接则是独立功能。[TUI 会话恢复](https://herdr.dev/tui/docs/session-state/)
 
-定制越多，就越需要自行确认各模式使用什么权限和外部连接。此外，Herdr 应用的状态显示依赖程序报告 [OSC 7501](https://herdr.dev/core/)。不支持的程序也可运行，但可能不显示状态。不要将 TUI 的智能体检测方式与应用的状态显示认定为同一功能。
+定制越多，就越需要自行确认各 Mod 使用什么权限和外部连接。此外，Herdr 应用的状态显示依赖程序报告 [OSC 7501](https://herdr.dev/core/)。不支持的程序也可运行，但可能不显示状态。不要将 TUI 的智能体检测方式与应用的状态显示认定为同一功能。
 
 ## 在什么情况下选择？
 

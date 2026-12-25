@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "8b23aa44a043f8ea2099960ea059b6dd07ac4ebbff124656bbe382d0e11f7eab",
+  "draftSha256": "9e2b771f8dbc5644eec851470938da6b642e3bbc14d0484ecc48b5ea80c1f7ef",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "8b72a2b5aba51a050b30cc0ef5f871d2ef550798d50d91ef082c49bbf6448835",
+  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-11-17T06:12:46.742Z",
+  "updatedAt": "2026-12-25T03:06:03.000Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -45,9 +45,9 @@ Comparamos [Orca](https://orca.dev/) y [Herdr](https://herdr.dev/). Herdr se div
 | --- | --- | --- |
 | Interfaz principal | Entorno de desarrollo de escritorio que reúne agentes, editor, diff y navegador | Aplicación de escritorio y TUI separada; herdr-core ejecuta terminales sin interfaz |
 | Separación de tareas | Crea un Git worktree por tarea y conecta rama, terminal y navegador | La guía de la aplicación y la configuración de TUI incluyen creación de worktrees. Un panel de terminal normal no implica siempre un worktree independiente |
-| Revisión de código | Diff por worktree, comentarios sobre líneas modificadas e interfaces de Git y PR | Centrada en el terminal o en la interfaz configurada por el usuario. Hay que comprobar las funciones equivalentes de diff y su alcance en la configuración instalada |
+| Revisión de código | Diff por worktree, comentarios sobre líneas modificadas e interfaces de Git y PR | El panel Changes de la aplicación muestra el diff de los cambios sin confirmar y los incluye todos en un solo commit; en TUI se usan herramientas del terminal o plugins |
 | Persistencia de sesiones | Los procesos siguen al cerrar la aplicación si el demonio continúa activo; reiniciar el host termina los procesos | herdr-core mantiene los terminales de la aplicación; un servidor separado, los de TUI. Reiniciar servidor o host termina los procesos originales |
-| Extensibilidad | CLI, habilidades, programación e interfaz de tareas de la aplicación | Diseños y modos de la aplicación, plugins de TUI, CLI y API de herdr-core |
+| Extensibilidad | CLI, habilidades, programación e interfaz de tareas de la aplicación | Diseños y mods de la aplicación, plugins de TUI, CLI y API de herdr-core |
 | Licencia | MIT | Apache 2.0 |
 
 La tabla se basa en la [documentación de worktrees](https://orca.dev/docs/model/worktrees) y la [guía de diff](https://orca.dev/docs/review/diff-viewer) de Orca, y en la [guía de la aplicación](https://herdr.dev/guide/) y la [configuración de TUI](https://herdr.dev/tui/docs/config-reference/) de Herdr. No es una medición de todas las funciones de ambos productos en una versión concreta.
@@ -105,7 +105,7 @@ Al limpiar worktrees en un entorno real, comprueba también qué elimina cada he
 
 ## Ventajas y aspectos a considerar de Orca
 
-La fortaleza de Orca es **una interfaz que conecta la tarea con la revisión del resultado**. El [diff viewer](https://orca.dev/docs/review/diff-viewer) muestra archivos y líneas modificadas y ofrece resolución de conflictos y preparación parcial de cambios. Tener navegador y editor separados en el mismo espacio facilita modificar una interfaz web, verla y revisar los cambios.
+La fortaleza de Orca es **una interfaz que conecta la tarea con la revisión del resultado**. El [diff viewer](https://orca.dev/docs/review/diff-viewer) muestra archivos y líneas modificadas y ofrece resolución de conflictos y preparación de cambios por archivo. Tener navegador y editor separados en el mismo espacio facilita modificar una interfaz web, verla y revisar los cambios.
 
 La [guía de ejecución remota](https://orca.dev/docs/ways-to-run) explica también cómo elegir un host SSH o un servidor administrado por el usuario. Poder trabajar en remoto no implica que todos los entornos estén aislados de forma segura por defecto y con los mismos permisos. Las cuentas, los secretos y el acceso de red de la máquina remota deben gestionarse por separado.
 
@@ -115,13 +115,13 @@ Hay que aprender el entorno de escritorio y sus funciones. Si solo necesitas una
 
 ## Ventajas y aspectos a considerar de Herdr
 
-La fortaleza de Herdr es **la flexibilidad para configurar el espacio manteniendo terminales y agentes en ejecución**. [herdr-core](https://herdr.dev/core/) describe cómo conserva los terminales gestionados al cerrar una ventana y ofrece una interfaz para que un agente inicie otras tareas y lea sus resultados. La [guía oficial](https://herdr.dev/guide/) también presenta la personalización de diseños y modos de la aplicación.
+La fortaleza de Herdr es **la flexibilidad para configurar el espacio manteniendo terminales y agentes en ejecución**. [herdr-core](https://herdr.dev/core/) describe cómo conserva los terminales gestionados al cerrar una ventana y ofrece una interfaz para que un agente inicie otras tareas y lea sus resultados. La [guía oficial](https://herdr.dev/guide/) también presenta la personalización de diseños y mods de la aplicación.
 
-Al usar Herdr hay que distinguir la aplicación de TUI. Según el sitio oficial, la aplicación de escritorio usa herdr-core, pero **Herdr TUI utiliza un servidor separado y ambos entornos no comparten la lista de agentes.** Cerrar la aplicación también es distinto de reiniciar el equipo o el entorno de ejecución. En escritorio, cerrar ventanas o actualizar la aplicación mantiene los procesos si core sigue activo; reiniciar el dispositivo o detener core los termina. El sitio explica que, en ese caso, se recuperan los paneles de la aplicación, pero los agentes no se reinician automáticamente. [Herdr FAQ](https://herdr.dev/)
+Al usar Herdr hay que distinguir la aplicación de TUI. Según el sitio oficial, la aplicación de escritorio usa herdr-core, pero **Herdr TUI utiliza un servidor separado y ambos entornos no comparten la lista de agentes.** Cerrar la aplicación también es distinto de reiniciar el equipo o el entorno de ejecución. En escritorio, cerrar ventanas o actualizar la aplicación mantiene los procesos si core sigue activo; reiniciar el dispositivo o detener core los termina. El sitio explica que, en ese caso, se recuperan los paneles de la aplicación, pero los agentes no se reinician automáticamente. [Herdr FAQ](https://herdr.dev/) Sin embargo, según el registro de cambios de herdr-core, las versiones posteriores vuelven a iniciar los programas, como pi, que indican al terminal cómo reanudarlos. Este comportamiento no se ha probado para este artículo.
 
 TUI tiene sus propias reglas de restauración. Al desconectar y volver a conectar, se mantienen los procesos originales mientras el servidor siga activo. Reiniciar el servidor termina los procesos; restaurar el diseño y reanudar sesiones de agentes compatibles son funciones separadas. [Restauración de sesiones TUI](https://herdr.dev/tui/docs/session-state/)
 
-Cuanta más personalización haya, mayor será la responsabilidad de comprobar qué permisos y conexiones externas usa cada modo. Además, el estado que muestra la aplicación Herdr depende de programas que informan mediante [OSC 7501](https://herdr.dev/core/). Otros programas pueden ejecutarse, pero quizá no muestren estado. No equipares la detección de agentes de TUI con el estado mostrado en la aplicación.
+Cuanta más personalización haya, mayor será la responsabilidad de comprobar qué permisos y conexiones externas usa cada mod. Además, el estado que muestra la aplicación Herdr depende de programas que informan mediante [OSC 7501](https://herdr.dev/core/). Otros programas pueden ejecutarse, pero quizá no muestren estado. No equipares la detección de agentes de TUI con el estado mostrado en la aplicación.
 
 ## ¿Cuándo elegir cada una?
 
