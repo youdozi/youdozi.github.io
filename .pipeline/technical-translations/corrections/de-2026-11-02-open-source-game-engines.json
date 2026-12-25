@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "fact-correction",
+  "language": "de",
+  "translationKey": "2026-11-02-open-source-game-engines",
+  "draftSha256": "3850418dfe263722a67dea5e5241392f97e5cc9f72b32dc62f5b8b350780838a",
+  "sourceSha256": "a83f90ac45031156dd23d82e78c770e9d3254849fbf67e9594455bc58c54e153",
+  "correctedAt": "2026-12-25T08:02:39Z",
+  "review": {
+    "reviewedBy": "Claude Opus 5.6 (AI)",
+    "scope": "이 기록에 적은 버전, 링크, 파티클 시스템 상태, 예제 실행 버전만 공식 출처와 대조했습니다. 새 영어 원문 전체와는 대조하지 않았습니다."
+  },
+  "changes": [
+    {
+      "before": "Die am 2. November 2026 geprüften Release-Referenzen sind Godot 4.7.2, Bevy 0.20, Stride 4.4 und O3DE 26.05. Seitdem sind von Godot und weiteren dieser Engines neuere Versionen erschienen. Der Vergleich beruht weiterhin auf den damals geprüften Versionen; lesen Sie vor der Wahl die aktuellen Release Notes der Projekte.",
+      "after": "Die am 25. Dezember 2026 geprüften Release-Referenzen sind Godot 4.8, Bevy 0.20.1, Stride 4.4.5 und O3DE 26.10.",
+      "removed": [
+        "2",
+        "4.7.2",
+        "0.20",
+        "4.4",
+        "26.05"
+      ],
+      "added": [
+        "25",
+        "4.8",
+        "0.20.1",
+        "4.4.5",
+        "26.10"
+      ],
+      "reason": "네 엔진의 최신 안정 버전으로 갱신",
+      "sources": [
+        "https://godotengine.org/releases/4.8/",
+        "https://github.com/bevyengine/bevy/releases/tag/v0.20.1",
+        "https://github.com/stride3d/stride/releases/tag/releases/4.4.5",
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[Godot 4.7.2](https://godotengine.org/download/archive/)",
+      "after": "[Godot 4.8](https://godotengine.org/releases/4.8/)",
+      "removed": [
+        "https://godotengine.org/download/archive/",
+        "4.7.2"
+      ],
+      "added": [
+        "https://godotengine.org/releases/4.8/",
+        "4.8"
+      ],
+      "reason": "현재 안정 버전은 Godot 4.8",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "[O3DE 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/)",
+      "after": "[O3DE 26.10](https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/)",
+      "removed": [
+        "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/",
+        "26.05"
+      ],
+      "added": [
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/",
+        "26.10"
+      ],
+      "reason": "O3DE 26.10이 나왔고 26.05 릴리스 노트 링크는 404",
+      "sources": [
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt",
+      "after": "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt",
+      "removed": [
+        "https://github.com/o3de/o3de/blob/2605.0/LICENSE.txt"
+      ],
+      "added": [
+        "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt"
+      ],
+      "reason": "라이선스 내용은 같고 링크를 26.10 태그로 변경",
+      "sources": [
+        "https://github.com/o3de/o3de/blob/2610.0/LICENSE.txt"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "Die [Release Notes zu 26.05](https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/) kennzeichnen das neue Partikelsystem als experimentell und raten vom Produktionseinsatz ab.",
+      "after": "In 26.10 ist das Partikelsystem [weiterhin als Vorschau gekennzeichnet](https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json), verbunden mit der Warnung, dass sich Dateiformate und Daten noch ändern können.",
+      "removed": [
+        "https://www.docs.o3de.org/docs/release-notes/2605-0-release-notes/",
+        "26.05"
+      ],
+      "added": [
+        "26.10",
+        "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json"
+      ],
+      "reason": "404가 된 링크를 바꾸고 파티클 시스템 상태를 26.10 표기에 맞춤",
+      "sources": [
+        "https://github.com/o3de/o3de/blob/2610.0/Gems/OpenParticleSystem/gem.json",
+        "https://www.docs.o3de.org/docs/release-notes/2610-0-release-notes/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "Wenn die Standard-Editorbinärdatei von Godot 4.7.2 als `godot`",
+      "after": "Wenn die Standard-Editorbinärdatei von Godot 4.8 oder 4.7.2 als `godot`",
+      "removed": [],
+      "added": [
+        "4.8"
+      ],
+      "reason": "예제를 두 버전에서 실행해 확인함",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "before": "Das Beispiel wurde lokal unter macOS mit Godot 4.7.2 ausgeführt. Die Ausgabe lautete:",
+      "after": "Das Beispiel wurde lokal unter macOS mit Godot 4.7.2 und erneut mit Godot 4.8 ausgeführt. Die Ausgabe lautete beide Male:",
+      "removed": [],
+      "added": [
+        "4.8"
+      ],
+      "reason": "2026-12-25에 공식 Godot 4.8로 예제를 다시 실행함",
+      "sources": [
+        "https://godotengine.org/releases/4.8/"
+      ],
+      "checkedAt": "2026-12-25"
+    }
+  ]
+}
