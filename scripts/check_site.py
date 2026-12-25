@@ -12,16 +12,44 @@ ROOT = Path('dist').resolve()
 SITE = 'https://youdozi.github.io'
 LANGUAGES = json.loads(Path('src/lib/locales.json').read_text())['locales']
 
+CODE = frozenset(('pre', 'code', 'script', 'style', 'svg'))
+INLINE = frozenset(('a', 'abbr', 'b', 'cite', 'del', 'em', 'i', 'img', 'ins', 'kbd', 'mark', 'q', 's', 'small', 'span',
+                    'strong', 'sub', 'sup', 'time', 'u', 'var', 'wbr'))
+BLOCK = '\0'  # Marks where a paragraph, list item or table cell starts or ends.
+LINK_END = '\x01'  # Keeps a finished link followed by "(...)" from looking like "](...".
+# A finished link leaves no "](" behind, so these find one that did not parse.
+# Prose can put brackets side by side too: "[disk](/dev/sda1 or /dev/sdb1)", "Done![1](see a, b)".
+# Only a web or mail address is enough on its own. Other targets need more evidence.
+RAW_LINK = re.compile(r'''
+    \]\(\x01?\s*<?(?: https?:// | ftp:// | mailto: )
+    # A whole path or anchor without spaces, such as "docs](/en/a/)". "(#123)" may be an issue number.
+  | \]\(\s*(?: \.{0,2}/ | \#(?!\d+\)) )[^\s()]+\)
+    # A path, anchor or file name whose parenthesis never closes.
+  | \]\(\x01?\s*<?(?: \.{0,2}/ | \# | www\. | [\w%.~-]+(?:/[\w%.~-]+)*\.(?:md|html?|pdf|zip|svg|png|jpe?g|gif|webp|avif)\b )
+        (?! [^()]*(?:\([^()]*\)[^()]*)*\) )
+    # An image file, even when a space in its name broke the link.
+  | !\[[^][]*(?:\[[^][]*\][^][]*)*\]\([^()]*\.(?:svg|png|jpe?g|gif|webp|avif)(?:\s+["'“‘][^()]*)?\s*\)
+''', re.VERBOSE | re.IGNORECASE)
+
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.text = []
+        self.code = 0
         self.references = []
         self.ids = set()
         self.lang = None
         self.canonical = []
         self.h1 = 0
+
     def handle_starttag(self, tag, attrs):
+        if tag in CODE:
+            if not self.code:
+                self.text.append('`…`')
+            self.code += 1
+        elif not self.code and tag not in INLINE:
+            self.text.append('\n' if tag == 'br' else BLOCK)
         attrs = dict(attrs)
         if 'id' in attrs:
             self.ids.add(attrs['id'])
@@ -34,6 +62,31 @@ class Page(HTMLParser):
                 self.references.append(attrs[key])
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonical.append(attrs.get('href'))
+
+    def handle_endtag(self, tag):
+        if tag in CODE:
+            self.code = max(0, self.code - 1)
+        elif not self.code and tag == 'a':
+            self.text.append(LINK_END)
+        elif not self.code and tag not in INLINE:
+            self.text.append(BLOCK)
+
+    def handle_data(self, data):
+        if not self.code:
+            self.text.append(data)
+
+    def raw_links(self):
+        """Return the text around each Markdown link that readers would see as source."""
+        # Joining the text hides tags, such as an automatic link inside a broken one.
+        found = []
+        for block in ''.join(self.text).split(BLOCK):
+            if '](' in block:
+                for match in RAW_LINK.finditer(block):
+                    # Show the whole address, then the words after it.
+                    end = re.compile(r'\S*').match(block, match.end()).end()
+                    context = block[max(0, match.start() - 60):end + 60].replace(LINK_END, '')
+                    found.append(' '.join(context.split()))
+        return found
 
 
 def main():
@@ -57,7 +110,12 @@ def main():
             file.name.startswith(('google', 'naver')) or re.fullmatch(r'yandex_[0-9a-f]{16}\.html', file.name)
         ):
             continue  # Search-engine ownership files intentionally contain only verification text.
-        page = Page(); page.feed(file.read_text(encoding='utf-8'))
+        page = Page(); page.feed(file.read_text(encoding='utf-8')); page.close()
+        errors.extend(f'{file.relative_to(ROOT)}: Markdown link shown as text: {context}' for context in page.raw_links())
+        if page.code:
+            # Everything after it was skipped as code, so the search above is incomplete.
+            errors.append(f'{file.relative_to(ROOT)}: unclosed {", ".join(sorted(CODE))} element')
+        page.text.clear()
         pages[file] = page
         if page.lang not in LANGUAGES:
             errors.append(f'{file.relative_to(ROOT)}: missing language')
