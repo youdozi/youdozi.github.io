@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-15-orca-herdr-comparison.md",
   "sourceSha256": "2a0f1ca513f60e49bad64d71689d7e59effe22e995582b05d6e1688572f172e4",
-  "draftSha256": "5012d5c8b1aa61b1ce9e54d9ae74d3ce9256e6b472aed55d2930818c085b5290",
+  "draftSha256": "e1db23b4bd1b0b7748270e4c7e307752e2f599bb528ced9adf72ad09790aa4b8",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "8b72a2b5aba51a050b30cc0ef5f871d2ef550798d50d91ef082c49bbf6448835",
+  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-11-17T06:12:46.742Z",
+  "updatedAt": "2026-12-25T03:06:03.000Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -45,9 +45,9 @@ La comparaison porte sur [Orca](https://orca.dev/) et [Herdr](https://herdr.dev/
 | --- | --- | --- |
 | Interface centrale | Environnement de développement de bureau réunissant agents, éditeur, diff et navigateur | Application de bureau et TUI distincte ; herdr-core exécute les terminaux sans interface |
 | Séparation des tâches | Crée un worktree Git par tâche et y associe branche, terminal et navigateur | Le guide de l’application et la configuration TUI proposent la création de worktrees. Un panneau de terminal ordinaire ne correspond pas toujours à un worktree indépendant |
-| Vérification du code | Diff du worktree, commentaires sur les lignes modifiées, vues Git et PR | Terminal ou interface configurée par l’utilisateur. Vérifier dans la configuration installée si les fonctions de diff et leur portée sont équivalentes |
+| Vérification du code | Diff du worktree, commentaires sur les lignes modifiées, vues Git et PR | Le panneau Changes de l’application affiche le diff non commité et regroupe toutes les modifications dans un seul commit ; dans la TUI, utiliser des outils de terminal ou des plugins |
 | Maintien des sessions | Les processus continuent après la fermeture de l’application si le démon reste actif ; un redémarrage de l’hôte les arrête | herdr-core pour l’application et un serveur distinct pour la TUI maintiennent les terminaux ; le redémarrage du serveur ou de l’hôte arrête les processus d’origine |
-| Extensions | CLI, skills, planifications et vues de travail de l’application | Dispositions et modes de l’application, plugins TUI, CLI et API de herdr-core |
+| Extensions | CLI, skills, planifications et vues de travail de l’application | Dispositions et mods de l’application, plugins TUI, CLI et API de herdr-core |
 | Licence | MIT | Apache 2.0 |
 
 Cette synthèse s’appuie sur la [documentation worktree](https://orca.dev/docs/model/worktrees) et le [guide du diff](https://orca.dev/docs/review/diff-viewer) d’Orca, ainsi que sur le [guide de l’application](https://herdr.dev/guide/) et le [guide de configuration TUI](https://herdr.dev/tui/docs/config-reference/) de Herdr. Le tableau ne résulte pas d’une mesure de toutes les fonctions des deux produits dans une version donnée.
@@ -105,7 +105,7 @@ Pour nettoyer les worktrees dans un environnement réel, vérifiez aussi ce que 
 
 ## Avantages et points à considérer pour Orca
 
-Le point fort d’Orca est son **interface qui accompagne le travail jusqu’à la revue des résultats**. Le [visualiseur de diff](https://orca.dev/docs/review/diff-viewer) affiche les fichiers et les lignes modifiés et propose une vue de résolution des conflits ainsi que l’indexation partielle. L’accès au navigateur et à l’éditeur dans le même espace facilite un parcours où l’on modifie une interface web puis la vérifie directement.
+Le point fort d’Orca est son **interface qui accompagne le travail jusqu’à la revue des résultats**. Le [visualiseur de diff](https://orca.dev/docs/review/diff-viewer) affiche les fichiers et les lignes modifiés et propose une vue de résolution des conflits ainsi que l’indexation par fichier. L’accès au navigateur et à l’éditeur dans le même espace facilite un parcours où l’on modifie une interface web puis la vérifie directement.
 
 Le [guide d’exécution à distance](https://orca.dev/docs/ways-to-run) explique aussi comment choisir un hôte SSH ou un serveur géré par l’utilisateur. Pouvoir travailler à distance ne signifie pas que tous les environnements sont isolés de manière sûre, par défaut, avec les mêmes autorisations. Les comptes, les secrets et les accès réseau de la machine distante doivent être gérés séparément.
 
@@ -115,13 +115,13 @@ Il faut tenir compte de l’apprentissage de l’environnement de bureau et de s
 
 ## Avantages et points à considérer pour Herdr
 
-Le point fort de Herdr est la **souplesse de configuration de l’espace tout en maintenant les terminaux et les agents en cours d’exécution**. [herdr-core](https://herdr.dev/core/) maintient les terminaux gérés même après la fermeture de la fenêtre et décrit une interface permettant aux agents de lancer d’autres tâches et d’en lire les résultats. Le [guide officiel](https://herdr.dev/guide/) présente aussi la personnalisation des dispositions et des modes de l’application.
+Le point fort de Herdr est la **souplesse de configuration de l’espace tout en maintenant les terminaux et les agents en cours d’exécution**. [herdr-core](https://herdr.dev/core/) maintient les terminaux gérés même après la fermeture de la fenêtre et décrit une interface permettant aux agents de lancer d’autres tâches et d’en lire les résultats. Le [guide officiel](https://herdr.dev/guide/) présente aussi la personnalisation des dispositions et des mods de l’application.
 
-Avec Herdr, il faut distinguer l’application et la TUI. Selon le site officiel, l’application de bureau utilise herdr-core, mais **Herdr TUI utilise un serveur séparé et les deux environnements ne partagent pas leurs listes d’agents.** Fermer l’application diffère aussi d’un redémarrage de l’ordinateur ou de l’environnement d’exécution. Côté application de bureau, les processus restent actifs après fermeture de la fenêtre ou mise à jour si core fonctionne encore ; ils s’arrêtent si l’appareil redémarre ou si core est arrêté. Le site officiel précise que les panneaux de l’application reviennent alors, mais que les agents ne redémarrent pas automatiquement. [FAQ Herdr](https://herdr.dev/)
+Avec Herdr, il faut distinguer l’application et la TUI. Selon le site officiel, l’application de bureau utilise herdr-core, mais **Herdr TUI utilise un serveur séparé et les deux environnements ne partagent pas leurs listes d’agents.** Fermer l’application diffère aussi d’un redémarrage de l’ordinateur ou de l’environnement d’exécution. Côté application de bureau, les processus restent actifs après fermeture de la fenêtre ou mise à jour si core fonctionne encore ; ils s’arrêtent si l’appareil redémarre ou si core est arrêté. Le site officiel précise que les panneaux de l’application reviennent alors, mais que les agents ne redémarrent pas automatiquement. [FAQ Herdr](https://herdr.dev/) Toutefois, selon le journal des modifications de herdr-core, les versions ultérieures relancent les programmes, comme pi, qui indiquent au terminal comment les reprendre. Ce comportement n’a pas été testé pour cet article.
 
 La TUI a ses propres règles de restauration. Après déconnexion puis reconnexion, les processus restent actifs tant que le serveur fonctionne. Si le serveur redémarre, les processus s’arrêtent ; la restauration de la disposition et la reprise des sessions d’agents pris en charge sont des fonctions distinctes. [Restauration des sessions TUI](https://herdr.dev/tui/docs/session-state/)
 
-Plus vous personnalisez l’environnement, plus il vous revient de vérifier les autorisations et les connexions externes utilisées par chaque mode. L’affichage d’état de l’application Herdr dépend aussi des programmes qui signalent [OSC 7501](https://herdr.dev/core/). Les programmes qui ne le prennent pas en charge peuvent s’exécuter sans que leur état soit affiché. Ne confondez pas la détection des agents de la TUI et l’affichage d’état de l’application.
+Plus vous personnalisez l’environnement, plus il vous revient de vérifier les autorisations et les connexions externes utilisées par chaque mod. L’affichage d’état de l’application Herdr dépend aussi des programmes qui signalent [OSC 7501](https://herdr.dev/core/). Les programmes qui ne le prennent pas en charge peuvent s’exécuter sans que leur état soit affiché. Ne confondez pas la détection des agents de la TUI et l’affichage d’état de l’application.
 
 ## Dans quels cas choisir chaque outil ?
 

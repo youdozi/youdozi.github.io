@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "e85c3470e6148bebbcf65a5a7e077135191274c4f7c331e246e3155ee1208900",
+  "draftSha256": "b1b146098920a6e698ea38bffa75da37ac50fb41b1c005d1031abbb07a40c51e",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "8b72a2b5aba51a050b30cc0ef5f871d2ef550798d50d91ef082c49bbf6448835",
+  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-11-17T06:12:46.742Z",
+  "updatedAt": "2026-12-25T03:06:03.000Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -45,7 +45,7 @@ Comparamos [T3 Code](https://github.com/pingdotgg/t3code/tree/v0.1.9), [Orca](ht
 | --- | --- | --- | --- |
 | Flujo principal | Solicitudes, aprobaciones y revisión de cambios en proyectos e hilos | Gestión de agentes, archivos, navegador y diff por worktree | Gestión de terminales y agentes en aplicación y TUI, con interfaz ampliable |
 | Separación de tareas | Ofrece worktrees; hay que comprobar la ruta real de la tarea | Organiza ramas e interfaces en torno al worktree de cada tarea | Aplicación y TUI ofrecen worktrees; un panel no es por sí mismo un worktree |
-| Revisión de cambios | Distinguir cambios del turno y alcance de la comparación de ramas | Diff por worktree, comentarios por línea y preparación parcial de cambios | Comprobar el flujo de revisión de la configuración elegida y las herramientas del terminal |
+| Revisión de cambios | Distinguir cambios del turno y alcance de la comparación de ramas | Diff por worktree, comentarios por línea y preparación de cambios por archivo | El panel Changes de la aplicación muestra el diff de los cambios sin confirmar y los incluye todos en un solo commit; en TUI se usan herramientas del terminal o plugins |
 | Permisos | Comprobar el modo del hilo y el comportamiento de cada proveedor | Comprobar los permisos del agente y el alcance real de ejecución | Comprobar los permisos de agentes, comandos y extensiones ejecutados |
 | Uso remoto | Conectar otros dispositivos al servidor | Hosts SSH y entorno Orca remoto | Funciones remotas separadas para aplicación/core y TUI |
 | Evaluación de costes | Separar costes de aplicación y proveedor de modelos y condiciones de servicios conectados | Separar costes de aplicación, proveedor de modelos y computación remota | Separar costes de aplicación/core/TUI, proveedor de modelos y servidor |
@@ -60,11 +60,11 @@ Su ventaja es seguir la solicitud, la ejecución, las aprobaciones y los cambios
 
 Hay que considerar que los modos de permisos no significan lo mismo para todos los proveedores. Elige el modo según la [documentación de permisos](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/permission-modes.md) y comprueba las solicitudes de aprobación reales. Una pantalla de aprobación no implica aislamiento del acceso a archivos y red del sistema operativo.
 
-En remoto también importa la vida del servidor. La [documentación de acceso remoto](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md) indica que cerrar la última ventana de escritorio detiene el servidor local. Para ejecución continua hay que configurar un servicio independiente en segundo plano en un entorno compatible. Ese servicio no está disponible en Windows en esta versión, así que distingue los modos de ejecución. También hay que preparar la autenticación del proveedor y el repositorio en el servidor.
+En remoto también importa la vida del servidor. La [documentación de acceso remoto](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md) indica que cerrar la última ventana de escritorio detiene el servidor local. Para ejecución continua hay que configurar un servicio independiente en segundo plano en un entorno compatible. Ese servicio no está disponible en Windows en esta versión, pero las versiones posteriores también lo ofrecen en Windows, así que compruébalo según la versión que uses. También hay que preparar la autenticación del proveedor y el repositorio en el servidor.
 
 ## Orca: reunir la interfaz de cada tarea y la revisión de cambios
 
-Orca es un entorno de desarrollo que crea un worktree por tarea y permite manejar en él agente, editor, navegador y diff. La [documentación de diff](https://orca.dev/docs/review/diff-viewer) describe líneas modificadas, preparación parcial y resolución de conflictos. Facilita un flujo de desarrollo que modifica la UI, la comprueba en el navegador y revisa los cambios.
+Orca es un entorno de desarrollo que crea un worktree por tarea y permite manejar en él agente, editor, navegador y diff. La [documentación de diff](https://orca.dev/docs/review/diff-viewer) describe líneas modificadas, preparación por archivo y resolución de conflictos. Facilita un flujo de desarrollo que modifica la UI, la comprueba en el navegador y revisa los cambios.
 
 La ventaja es gestionar los archivos y la revisión de una tarea en el mismo contexto de worktree. Incluso con varios agentes, la interfaz ayuda a comprobar a qué rama corresponde cada cambio. También permite controlar espacios y terminales mediante CLI y habilidades. [Guía de CLI](https://orca.dev/docs/cli/overview)
 
@@ -78,9 +78,9 @@ En Herdr **hay que distinguir aplicación de escritorio, herdr-core y Herdr TUI*
 
 Su ventaja es ampliar por separado el entorno de ejecución de terminales y la interfaz. La [guía de core](https://herdr.dev/core/) describe ejecución de programas, inicio de otras tareas, lectura de resultados y conexión a máquinas remotas. La [guía de la aplicación](https://herdr.dev/guide/) también muestra cómo pedir a un agente que modifique diseños o funciones. Merece consideración si quieres crear tu panel manteniendo un entorno de desarrollo centrado en el terminal.
 
-El aspecto a considerar es la mayor responsabilidad de entender componentes y extensiones. El estado de la aplicación depende de OSC 7501 informado por el programa; un programa sin informes de estado puede ejecutarse sin mostrarlo. No lo confundas con las reglas de detección de agentes de TUI. Comprueba también qué comandos y conexiones externas usan los modos personalizados y los plugins.
+El aspecto a considerar es la mayor responsabilidad de entender componentes y extensiones. El estado de la aplicación depende de OSC 7501 informado por el programa; un programa sin informes de estado puede ejecutarse sin mostrarlo. No lo confundas con las reglas de detección de agentes de TUI. Comprueba también qué comandos y conexiones externas usan los mods personalizados y los plugins.
 
-Los terminales siguen activos al cerrar la ventana si core continúa funcionando. Según el FAQ, reiniciar el dispositivo o detener core termina los procesos y la aplicación no reinicia automáticamente los agentes. TUI ofrece por separado restaurar el diseño y reanudar sesiones de agentes compatibles tras reiniciar el servidor. [Documentación de restauración de TUI](https://herdr.dev/tui/docs/session-state/)
+Los terminales siguen activos al cerrar la ventana si core continúa funcionando. Según el FAQ, reiniciar el dispositivo o detener core termina los procesos y la aplicación no reinicia automáticamente los agentes. Sin embargo, según el registro de cambios de herdr-core, las versiones posteriores vuelven a iniciar los programas, como pi, que indican al terminal cómo reanudarlos. Este comportamiento no se ha probado para este artículo. TUI ofrece por separado restaurar el diseño y reanudar sesiones de agentes compatibles tras reiniciar el servidor. [Documentación de restauración de TUI](https://herdr.dev/tui/docs/session-state/)
 
 ## Los límites de worktree comunes a las tres herramientas
 

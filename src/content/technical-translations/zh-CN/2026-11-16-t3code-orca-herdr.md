@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-16-t3code-orca-herdr.md",
   "sourceSha256": "94725dbdc4ab213e11a438cbe4dbe69f888ffe3750e5d7c351e92178279c388e",
-  "draftSha256": "514ff10f055d437d33b6982655e1f068500487910a4986df3419a0888de60224",
+  "draftSha256": "4b61ff396d22ce21a60c84c8047fa9fe85e08d81cee48c1b82f265c2cb61ac93",
   "manifestPath": ".pipeline/technical-translations/batch-165/manifest.json",
-  "manifestSha256": "8b72a2b5aba51a050b30cc0ef5f871d2ef550798d50d91ef082c49bbf6448835",
+  "manifestSha256": "7c870eee0e94bf766d7d024cd4fdba00548e374e50d7f68a7c292e99916a9e3b",
   "publishedAt": "2026-11-17T06:12:46.742Z",
-  "updatedAt": "2026-11-17T06:12:46.742Z",
+  "updatedAt": "2026-12-25T03:06:03.000Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -45,7 +45,7 @@
 | --- | --- | --- | --- |
 | 主要使用流程 | 在项目和线程中提出请求、批准并检查变更 | 按 worktree 管理智能体、文件、浏览器和 diff | 在应用和 TUI 中管理终端与智能体，扩展界面配置 |
 | 任务分离 | 提供 worktree 功能；需确认任务的实际路径 | 以各任务的 worktree 为中心组织分支和界面 | 应用和 TUI 有 worktree 功能；pane 本身不是 worktree |
-| 变更审查 | 区分对话轮次中的变更与分支比较范围 | worktree diff、逐行意见、部分暂存 | 确认所选应用配置及终端工具的审查流程 |
+| 变更审查 | 区分对话轮次中的变更与分支比较范围 | worktree diff、逐行意见、按文件暂存 | 应用的 Changes 面板显示未提交的 diff，提交时会将全部变更一并提交；TUI 使用终端工具或插件 |
 | 权限判断 | 同时确认线程权限模式和各提供方的行为 | 确认智能体权限设置与实际执行范围 | 确认运行的智能体、命令和扩展功能的权限 |
 | 远程使用 | 将其他设备连接至服务器 | SSH 主机、远程 Orca 运行时 | 应用/core 与 TUI 各自独立的远程功能 |
 | 成本判断 | 分别确认应用与模型提供方的费用、连接服务的条件 | 分别确认应用、模型提供方与远程计算费用 | 分别确认应用/core/TUI、模型提供方与服务器费用 |
@@ -60,11 +60,11 @@ T3 Code 将已安装的提供方连接到项目和线程来工作。[v0.1.9 READ
 
 需要考虑的是，权限模式的含义在各提供方之间并不相同。应根据[权限文档](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/permission-modes.md)选择模式，并检查实际的批准请求。存在批准界面，并不表示操作系统层面的文件和网络访问也已被隔离。
 
-远程使用时，服务器的生命周期也很重要。[远程访问文档](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md)说明，关闭桌面应用的最后一个窗口后，本地服务器会停止。若需持续运行，应在受支持环境中单独配置后台服务。此版本在 Windows 上不提供该服务，因此需区分运行方式。服务器上也应准备好提供方认证和仓库。
+远程使用时，服务器的生命周期也很重要。[远程访问文档](https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/remote-access.md)说明，关闭桌面应用的最后一个窗口后，本地服务器会停止。若需持续运行，应在受支持环境中单独配置后台服务。此版本在 Windows 上不提供该服务，但后续版本已支持 Windows，因此应按所用版本确认。服务器上也应准备好提供方认证和仓库。
 
 ## Orca：想将各任务的开发界面与变更审查结合时
 
-Orca 是为每项任务创建 worktree，并在该空间中使用智能体、编辑器、浏览器和 diff 的开发环境。[diff 文档](https://orca.dev/docs/review/diff-viewer)介绍了变更行、部分暂存和冲突解决界面等功能，适合构建修改 UI、用浏览器检查、再审查变更的开发流程。
+Orca 是为每项任务创建 worktree，并在该空间中使用智能体、编辑器、浏览器和 diff 的开发环境。[diff 文档](https://orca.dev/docs/review/diff-viewer)介绍了变更行、按文件暂存和冲突解决界面等功能，适合构建修改 UI、用浏览器检查、再审查变更的开发流程。
 
 其优点是以同一 worktree 上下文管理任务文件和审查界面。即使使用多个智能体，也能将确认变更所属分支的过程与界面关联起来。此外，还提供通过 CLI 和技能控制工作空间与终端的方式。[CLI 说明](https://orca.dev/docs/cli/overview)
 
@@ -78,9 +78,9 @@ Orca 是为每项任务创建 worktree，并在该空间中使用智能体、编
 
 其优点是可以将终端运行环境与界面配置分开扩展。[core 说明](https://herdr.dev/core/)介绍了运行程序、启动其他任务、读取结果和连接远程机器的功能。[应用指南](https://herdr.dev/guide/)还介绍了请求智能体修改布局或功能的用法。如果想保留以终端为主的现有开发环境，同时构建所需仪表板，可以考虑它。
 
-需要考虑的是，对组件和扩展功能的理解责任也会增加。应用的状态显示依赖程序报告的 OSC 7501；不报告状态的程序即使可以运行，也可能不显示状态。不要将其与 TUI 的智能体检测规则混淆。同时应确认用户模式或插件使用了哪些命令和外部连接。
+需要考虑的是，对组件和扩展功能的理解责任也会增加。应用的状态显示依赖程序报告的 OSC 7501；不报告状态的程序即使可以运行，也可能不显示状态。不要将其与 TUI 的智能体检测规则混淆。同时应确认自定义 Mod 或插件使用了哪些命令和外部连接。
 
-关闭应用窗口后，只要 core 仍存活，终端就会保持。FAQ 说明，设备重启或 core 停止时，进程会终止，应用不会自动重新启动智能体。TUI 则将服务器重启后的布局恢复与受支持智能体的会话续接作为独立功能提供。[TUI 恢复文档](https://herdr.dev/tui/docs/session-state/)
+关闭应用窗口后，只要 core 仍存活，终端就会保持。FAQ 说明，设备重启或 core 停止时，进程会终止，应用不会自动重新启动智能体。不过，herdr-core 的更新日志显示，后续版本会重新启动能告知终端如何恢复自身的程序（例如 pi）；本文未测试这一行为。TUI 则将服务器重启后的布局恢复与受支持智能体的会话续接作为独立功能提供。[TUI 恢复文档](https://herdr.dev/tui/docs/session-state/)
 
 ## 三款工具共同的 worktree 边界
 

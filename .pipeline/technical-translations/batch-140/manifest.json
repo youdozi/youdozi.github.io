@@ -14,7 +14,12 @@
     "independentReviewer": false,
     "humanOrNativeSpeakerReview": false,
     "newExternalFactVerification": false,
-    "reports": []
+    "reports": [
+      {
+        "path": ".pipeline/technical-translations/batch-140/reviews/fact-corrections-2026-12-25.json",
+        "sha256": "4a55c5061246c9a5337ded92041887d2ac5bbe289ee729b5d545f41f75950ad8"
+      }
+    ]
   },
   "editions": [
     {
@@ -27,7 +32,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-15-orca-herdr-comparison.md",
-        "sha256": "0ac3dd8b973676a95275403d64d76742fdabf7138e7c274a823a73f14d02b287"
+        "sha256": "f4bd4c44614f05fb7839b0cf1ddc01c49f6f13ba8a1827c4be980d12e798ef9c"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-15-orca-herdr-comparison.svg",
@@ -48,7 +53,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-16-t3code-orca-herdr.md",
-        "sha256": "9e0d2580ca06aa69af753e2847992109bc18e41b68dfc0bd0fb576901f3bb03d"
+        "sha256": "25e4411faf95bfc96dbb05519dd0502b733f066757432dbdad342a62c36d0db9"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-140/hi/2026-11-16-t3code-orca-herdr.svg",

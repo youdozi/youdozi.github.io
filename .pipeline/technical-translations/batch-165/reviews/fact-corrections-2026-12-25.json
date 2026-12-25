@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-25",
+  "scope": {
+    "languages": [
+      "zh-CN",
+      "ja",
+      "de",
+      "fr",
+      "ru",
+      "es"
+    ],
+    "translationKeys": [
+      "2026-11-15-orca-herdr-comparison",
+      "2026-11-16-t3code-orca-herdr"
+    ]
+  },
+  "method": "Corrected only the listed statements against official sources, then an independent AI review of the changed sentences and full articles.",
+  "corrections": [
+    "T3 Code background service: later versions support Windows",
+    "Orca staging is by file",
+    "Herdr app Changes panel shows uncommitted changes and commits them together",
+    "Later herdr-core versions restart programs that report how to resume; the FAQ statement is kept and the behavior was not tested",
+    "Herdr mods had been translated as modes"
+  ],
+  "sources": [
+    "https://github.com/pingdotgg/t3code/blob/v0.1.9/docs/user/background-service.md",
+    "https://github.com/pingdotgg/t3code/blob/v0.1.10/docs/user/background-service.md",
+    "https://orca.dev/docs/review/diff-viewer",
+    "https://herdr.dev/",
+    "https://github.com/herdrdev/herdr-app/blob/v0.1.21/defaults/mods/changes/main.js",
+    "https://github.com/herdrdev/herdr-app/blob/v0.1.21/docs/security.md",
+    "https://github.com/herdrdev/herdr-core/blob/v0.1.23/CHANGELOG.md"
+  ],
+  "limits": [
+    "The editions still follow their pinned earlier English source; they were not re-translated from or compared as equivalent to the current English revision.",
+    "Other statements were not re-verified for current product versions.",
+    "No product was run; no human or native-speaker review."
+  ]
+}
