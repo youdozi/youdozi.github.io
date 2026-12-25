@@ -175,7 +175,7 @@ betterleaks with commit list | exit=1 findings=1 state=complete bytes=56
 ```
 
 - **브랜치에 있는 커밋은 찾습니다.** 연결된 worktree에서 만들었더라도 브랜치가 가리키면 주 worktree에서 검사해도 나왔습니다.
-- **분리된 HEAD에만 있는 커밋은 놓칩니다.** Git은 커밋을 2개로 세지만, 검사한 5바이트는 첫 커밋의 `base` 한 줄뿐입니다. [문서](https://github.com/betterleaks/betterleaks/blob/v2.0.3/docs/scanning.md#git-options에 나온 대로 "HEAD와 노트가 아닌 모든 ref"에서 시작하므로 다른 worktree의 HEAD는 빠집니다.
+- **분리된 HEAD에만 있는 커밋은 놓칩니다.** Git은 커밋을 2개로 세지만, 검사한 5바이트는 첫 커밋의 `base` 한 줄뿐입니다. [문서](https://github.com/betterleaks/betterleaks/blob/v2.0.3/docs/scanning.md#git-options)에 나온 대로 "HEAD와 노트가 아닌 모든 ref"에서 시작하므로 다른 worktree의 HEAD는 빠집니다.
 - **reflog 우회는 기록이 있을 때만 됩니다.** `--include=history,reflogs`는 키를 찾았지만 reflog를 만료시키자 다시 0건이 됐습니다. `core.logAllRefUpdates=false`로 기록을 남기지 않은 저장소에서도 0건이었습니다.
 - **커밋 목록을 넘기면 reflog가 없어도 찾습니다.** `git rev-list --all`은 기본적으로 [모든 worktree의 HEAD를 포함](https://git-scm.com/docs/git-rev-list#Documentation/git-rev-list.txt---single-worktree)합니다.
 
