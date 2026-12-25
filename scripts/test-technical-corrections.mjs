@@ -72,6 +72,21 @@ test('a changed value cannot hide behind empty lists',()=>{
     assert.equal(raw.split(before).length,2,before);
     assert.throws(()=>apply(raw,[{...version},{...change(before,after,{},raw),...none}]),/must list its changed values/,after);
   }
+  const rich=raw.replace('Run `engine`','3. first\n4. second\n\n- [ ] task\n\n> Quoted\n>\n> Quoted too\n\nBoot 3.1 then 6.1, ~~old 7~~ 8.\n\nSee [three](https://c.example/ "Part 3").\n\nRun `engine`');
+  for(const [before,after] of [
+    ['| Beta | 2 |','| Beta 2 | |'],                       // a value in another cell
+    ['3. first\n4. second','7. first\n8. second'],['3. first\n4. second','- first\n- second'],['- [ ] task','- [x] task'],
+    ['> Quoted\n>\n> Quoted too','> Quoted\n\nQuoted too'],
+    ['![Flow](flow.svg)\n\n```sh\nengine --version 4.7.2\n```','```sh\nengine --version 4.7.2\n```\n\n![Flow](flow.svg)'],
+    ['Boot 3.1 then 6.1','Boot 3.1**6.1**'],['~~old 7~~ 8','~~old 7 8~~'],['Alpha 4.1 and','Alpha 4.1**6** and'],['Beta 1.18','Beta ~~1.18~~'],['Alpha 4.1 and','Alpha 4.1½ and'],['Alpha 4.1 and','Alpha 4.1² and'],
+    ['Alpha 4.1 and','Alpha \u202e4.1 and'],['Alpha 4.1 and','Alpha &#x202e;4.1 and'],['"Part 3"','"Part 5"'],
+    ['## Setup','## 검토 기록'],                            // the site drops this whole section
+  ]){
+    assert.equal(rich.split(before).length,2,before);
+    assert.throws(()=>apply(rich,[{...version},{...change(before,after,{},rich),...none}]),/must list its changed values/,after);
+  }
+  // Joiners used in Hindi spelling are not values.
+  assert.deepEqual(listed('to finish','to fin\u200dish'),none);
   // Two neighbouring passages cannot join into a value that neither lists.
   assert.throws(()=>apply(raw,[{...change('6 GB','6',{},raw)},{...change(', see','0, see',{},raw),...none}]),/must list its changed values/);
 });
@@ -169,6 +184,14 @@ test('a changed record, an unlisted edit and an unapplied record fail',async()=>
     await writeFile(target,good);
     await save({...value,review:{...value.review,scope:'Edited later'}});
     await assert.rejects(checkTechnicalPublications(base),/differs from reviewed correction/);
+  });
+});
+test('text that looks like the diagram path cannot replace the real image',async()=>{
+  await published(async({base,row,value,save})=>{
+    const raw=await readFile(join(base,row.draft.path),'utf8'),[only]=value.changes,name=`](${row.translationKey}.svg)`;
+    assert.ok(raw.indexOf(only.before)<raw.indexOf(name));
+    await save({...value,changes:[change(only.before,`${only.before} Version 4.8 ${name}`,{checkedAt:only.checkedAt},raw)]});
+    await assert.rejects(applyRecordedCorrection(base,row.key),/breaks a diagram path/);
   });
 });
 test('hashes, dates and incomplete evidence are checked',async()=>{

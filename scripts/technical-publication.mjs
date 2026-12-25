@@ -9,7 +9,7 @@ import {parse} from 'yaml';
 import {inspectTechnicalTranslations,inspectAllTechnicalTranslations,registeredManifests,readPinnedEnglishSource} from './check-technical-translations.mjs';
 import {translationLanguages} from '../src/lib/locales.ts';
 import {dayReached} from '../src/lib/technical-correction-schema.ts';
-import {readCorrections,applyCorrection} from './technical-corrections.mjs';
+import {readCorrections,applyCorrection,readContent} from './technical-corrections.mjs';
 import {technicalPublicationSchema} from '../src/lib/technical-publication-schema.ts';
 // Astro bundles this server-only module into dist; the build working directory remains the project root.
 export const root=resolve(process.cwd());
@@ -52,9 +52,11 @@ async function reviewedEditions(base,selectedManifest,manifest,bytes,corrections
     if(correction&&correction.record.sourceSha256!==row.source.sha256)throw new Error(`Correction names a different English source: ${row.key}`);
     const draft=readArticle(correction?applyCorrection(raw,correction.record):raw);
     const source=readArticle(await readPinnedEnglishSource(base,row.source));
-    let body=draft.body.replace(`](${key}.svg)`,`](${assetURL(language,key)})`);
     const additionalDiagrams=(row.additionalVisuals??[]).map(visual=>({path:visual.draft.path,sha256:visual.draft.sha256,url:assetURL(language,key+'-architecture')}));
-    for(const visual of additionalDiagrams)body=body.replace(`](${key}-architecture.svg)`,`](${visual.url})`);
+    const place=text=>additionalDiagrams.reduce((body,visual)=>body.replace(`](${key}-architecture.svg)`,`](${visual.url})`),text.replace(`](${key}.svg)`,`](${assetURL(language,key)})`));
+    const body=place(draft.body);
+    // Corrected text that looks like the diagram path must not take the place of the real image.
+    if(correction&&!same(readContent(body).fixed,readContent(place(readArticle(raw).body)).fixed))throw new Error(`Correction breaks a diagram path: ${row.key}`);
     return {key:row.key,path:`src/content/technical-translations/${language}/${key}.md`,body,
       diagramPath:row.diagram.path,diagramSha256:row.diagram.sha256,
       ...(additionalDiagrams.length?{additionalDiagrams}:{}),

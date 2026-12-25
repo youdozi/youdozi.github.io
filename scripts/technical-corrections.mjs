@@ -9,13 +9,24 @@ import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {parse} from 'yaml';
 import {markdownToMdast} from 'satteri';
+import {readerMarkdown} from '../src/lib/reader-markdown.ts';
 import {technicalCorrectionSchema} from '../src/lib/technical-correction-schema.ts';
 
 export const correctionsDirectory='.pipeline/technical-translations/corrections';
 const sha=raw=>createHash('sha256').update(raw).digest('hex');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const occurrences=(text,part)=>text.split(part).length-1;
-const numbers=text=>text.match(/(?<![\p{L}\p{N}])[-−]?\p{Nd}+(?:[.,:\-/]\p{Nd}+)*|\p{Nd}+(?:[.,:\-/]\p{Nd}+)*/gu)??[];
+const number=/(?<![\p{L}\p{N}])[-−]?\p{N}+(?:[.,:\-/]\p{N}+)*|\p{N}+(?:[.,:\-/]\p{N}+)*/gu;
+// Invisible controls can reorder or hide text. Joiners stay out of the list because Hindi spelling needs them.
+const control=/(?![\u200c\u200d])\p{Cf}/gu;
+
+/** Numbers and invisible controls of one text, merged with `marks` by position. */
+function textFacts(text,marks=[]){
+  return [...marks,
+    ...Array.from(text.matchAll(number),match=>({at:match.index,value:match[0]})),
+    ...Array.from(text.matchAll(control),match=>({at:match.index,value:`[U+${match[0].codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}]`})),
+  ].sort((a,b)=>a.at-b.at).map(({value})=>value);
+}
 
 function parts(raw){
   const match=/^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw);
@@ -23,33 +34,57 @@ function parts(raw){
   return {header:match[1],meta:parse(match[1]),body:match[2]};
 }
 
-/** Read a manuscript with the site's Markdown parser.
+/** Read a manuscript as readers get it, with the site's own clean-up and Markdown parser.
  * `facts` lists numbers, link targets, inline code and structure in document order.
  * `fixed` lists code blocks, images and raw HTML, which a correction must not touch.
  */
 export function readFacts(raw){
-  const {meta,body}=parts(raw),facts=[],fixed=[],links=new Set();
-  for(const field of ['title','description'])facts.push(...numbers(String(meta[field]??'')));
-  const visit=node=>{
-    const {type,children=[]}=node;
-    if(type==='text')facts.push(...numbers(node.value));
-    else if(type==='inlineCode')facts.push(`\`${node.value}\``);
-    else if(['code','html','image','imageReference'].includes(type)){
-      const {position,...content}=node;fixed.push(content);
-      return;
-    }else if(type==='heading')facts.push(`[h${node.depth}]`);
-    else if(type==='table')facts.push('[table]');
-    else if(type==='tableRow')facts.push(`[table row:${children.length}]`);
-    else if(type==='link'||type==='definition'){
-      facts.push(node.url);links.add(node.url);
-      if(node.title)facts.push(...numbers(node.title));
+  const {meta,body}=parts(raw),content=readContent(body);
+  return {...content,facts:[...['title','description'].flatMap(field=>textFacts(String(meta[field]??''))),...content.facts]};
+}
+export function readContent(body){
+  const facts=[],fixed=[],links=new Set();
+  const keep=({position,...content})=>fixed.push(content);
+  // Text is joined across formatting, so `3.1**6.1**` reads as the 3.16.1 a visitor sees.
+  const inline=(node,run)=>{
+    const {type,children=[]}=node,mark=value=>run.marks.push({at:run.text.length,value});
+    const inside=()=>children.forEach(child=>inline(child,run));
+    if(type==='text')run.text+=node.value;
+    else if(type==='break')run.text+='\n';
+    else if(type==='inlineCode'){mark(`\`${node.value}\``);run.text+='\ufffc';}
+    else if(['html','image','imageReference'].includes(type)){keep(node);mark(`[${type}]`);run.text+='\ufffc';}
+    else if(type==='link'){
+      mark(node.url);links.add(node.url);
+      for(const value of textFacts(node.title??''))mark(value);
       // A bare URL is its own label.
-      if(children.length===1&&children[0].value===node.url)return;
-    }else if(type==='linkReference')facts.push(`[link:${node.identifier}]`);
-    else if(!['root','tableCell','emphasis','strong','delete','break'].includes(type))facts.push(`[${type}]`);
-    children.forEach(visit);
+      if(children.length===1&&children[0].value===node.url)run.text+='\ufffc';
+      else inside();
+    }else if(type==='emphasis'||type==='strong')inside();
+    else{
+      mark(node.identifier?`[${type}:${node.identifier}]`:`[${type}]`);
+      if(children.length){inside();mark(`[/${type}]`);}
+    }
   };
-  visit(markdownToMdast(body));
+  const block=node=>{
+    const {type,children=[]}=node;
+    if(['paragraph','heading','tableCell'].includes(type)){
+      facts.push(type==='heading'?`[h${node.depth}]`:type==='tableCell'?'[cell]':'[paragraph]');
+      const run={text:'',marks:[]};
+      children.forEach(child=>inline(child,run));
+      facts.push(...textFacts(run.text,run.marks));
+    }else if(['code','html'].includes(type)){keep(node);facts.push(`[${type}]`);}
+    else if(type==='definition'){facts.push(node.url,...textFacts(node.title??''));links.add(node.url);}
+    else if(type==='table'||type==='tableRow'){
+      facts.push(type==='table'?'[table]':`[table row:${children.length}]`);
+      children.forEach(block);
+    }else if(type==='root')children.forEach(block);
+    else{
+      const detail=type==='list'&&node.ordered?`:${node.start}`:typeof node.checked==='boolean'?`:${node.checked?'x':' '}`:'';
+      facts.push(`[${type}${detail}]`);
+      if(children.length){children.forEach(block);facts.push(`[/${type}]`);}
+    }
+  };
+  block(markdownToMdast(readerMarkdown(body)));
   return {facts,fixed,links};
 }
 /** Values that leave and enter an ordered list. A value that only moves appears on both sides. */
