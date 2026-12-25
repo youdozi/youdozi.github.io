@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-12-orca-worktree-guide",
   "kind": "post",
   "title": "使用 Orca：用于代理、测试和审核的工作树工作流程",
-  "description": "在 Orca 中为编码任务使用独立的 Git 工作树，逐步检查任务路径、测试结果和内置浏览器中的页面。提交前再与基准分支比较 diff，确认只改动了预定的文件。",
+  "description": "在 Orca 中为编码任务使用独立的 Git 工作树，逐步检查任务路径、测试结果和内置浏览器中的页面。提交前再与基准分支比较 diff，确认只改动了预定的文件。 .",
   "categories": [
     "util"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-12-orca-worktree-guide.md",
   "sourceSha256": "4214532491f859b28104e614442c9bc3c33ecc9a00a62567a96d927bc90cffb6",
-  "draftSha256": "3bc86f48ad84918ba6f05e6f5a1f88a5e4e1cfe1c33f4a549b2fca79afda5a58",
+  "draftSha256": "68e76883ab3395bb5ed79738e573898d7326f43e795795248f3a28a298956a99",
   "manifestPath": ".pipeline/technical-translations/batch-156/manifest.json",
-  "manifestSha256": "97f739dd4363c1a92ecc3c746448f1a21eb02a7fe4127ba8a7b42de83a649d99",
+  "manifestSha256": "12626094b148e6ad025db9b67933e29d27c8fb85fcaf1af2cff175d58f71d12a",
   "publishedAt": "2026-11-14T15:16:43.783Z",
-  "updatedAt": "2026-11-14T15:16:43.783Z",
+  "updatedAt": "2026-12-25T04:00:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

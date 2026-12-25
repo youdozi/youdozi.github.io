@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-12-t3-code-workflow",
   "kind": "post",
   "title": "T3 Code ガイド: 小さなコード変更から差分とテスト検証まで",
-  "description": "T3 Code v0.1.9 で小さなコード修正をエージェントに任せ、差分とテストで確かめる手順です。Node.js の Retry-After パーサーを例に、失敗するテストの準備、変更範囲と権限の指定、修正後の確認方法を説明します。",
+  "description": "T3 Code v0.1.9 で小さなコード修正をエージェントに任せ、差分とテストで確かめる手順です。Node.js の Retry-After パーサーを例に、失敗するテストの準備、変更範囲と権限の指定、修正後の確認方法を説明します。 .",
   "categories": [
     "util"
   ],
@@ -20,11 +20,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-12-t3-code-workflow.md",
   "sourceSha256": "da83ebd4864d4a4b015af522789e363b4a8695b6424368db9bfd1652f7761089",
-  "draftSha256": "ce70a129ea8f154b7d503faa9fc8cb42ff4bb326b6d22670530a9918f00d7e41",
+  "draftSha256": "28cb2eb875b30e91ecc587a2426723a2e7172bbe11b88fe8931f7a276370d4fa",
   "manifestPath": ".pipeline/technical-translations/batch-156/manifest.json",
-  "manifestSha256": "97f739dd4363c1a92ecc3c746448f1a21eb02a7fe4127ba8a7b42de83a649d99",
+  "manifestSha256": "12626094b148e6ad025db9b67933e29d27c8fb85fcaf1af2cff175d58f71d12a",
   "publishedAt": "2026-11-14T15:16:43.783Z",
-  "updatedAt": "2026-11-14T15:16:43.783Z",
+  "updatedAt": "2026-12-25T04:00:00Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",

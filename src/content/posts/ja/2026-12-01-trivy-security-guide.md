@@ -98,4 +98,4 @@ trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$IMAGE"
 
 JSON レポートを閲覧できる人を制限し、CI ログでは DB のダウンロードやレジストリへのアクセスのエラーをスキャナーの検出結果と区別します。Trivy のバージョン、スキャン時刻、イメージのダイジェスト、オプションを記録します。
 
-`--ignore-unfixed` は修正バージョンがない脆弱性を表示結果から除外します。このオプションを使う場合は、フィルターなしの全件レポートを別途保管し、残った項目の担当者と再確認の時期を決めます。 [終了コードの設定](https://trivy.dev/docs/latest/guide/configuration/others/) · [image コマンドのオプション](https://trivy.dev/docs/latest/references/configuration/cli/trivy_image/)
+`--ignore-unfixed` は修正バージョンがない脆弱性を表示結果から除外します。このオプションを使う場合は、フィルターなしの全件レポートを別途保管し、残った項目の担当者と再確認の時期を決めます。 [終了コードの設定](https://trivy.dev/docs/latest/guide/configuration/others/) · [image コマンドのオプション](https://trivy.dev/docs/latest/references/configuration/cli/trivy_image/) .

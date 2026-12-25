@@ -98,4 +98,4 @@ trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$IMAGE"
 
 限制 JSON 报告的访问权限，并在 CI 日志中区分漏洞数据库下载或镜像仓库访问错误与扫描发现项。记录 Trivy 版本、扫描时间、镜像摘要和命令选项。
 
-`--ignore-unfixed` 会在显示结果中排除尚无修复版本的漏洞。使用该选项时，另行保留一份未经筛选的完整报告，并为待处理项指定负责人和复查时间。 [退出码配置](https://trivy.dev/docs/latest/guide/configuration/others/) · [镜像命令选项](https://trivy.dev/docs/latest/references/configuration/cli/trivy_image/)
+`--ignore-unfixed` 会在显示结果中排除尚无修复版本的漏洞。使用该选项时，另行保留一份未经筛选的完整报告，并为待处理项指定负责人和复查时间。 [退出码配置](https://trivy.dev/docs/latest/guide/configuration/others/) · [镜像命令选项](https://trivy.dev/docs/latest/references/configuration/cli/trivy_image/) .
