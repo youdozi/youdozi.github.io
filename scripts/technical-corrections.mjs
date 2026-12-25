@@ -17,8 +17,8 @@ const sha=raw=>createHash('sha256').update(raw).digest('hex');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const occurrences=(text,part)=>text.split(part).length-1;
 const number=/(?<![\p{L}\p{N}])[-−]?\p{N}+(?:[.,:\-/]\p{N}+)*|\p{N}+(?:[.,:\-/]\p{N}+)*/gu;
-// Invisible controls can reorder or hide text. Joiners stay out of the list because Hindi spelling needs them.
-const control=/(?![\u200c\u200d])\p{Cf}/gu;
+// Invisible characters can reorder text or join two numbers. Hindi spelling needs joiners between letters.
+const control=/(?![\u200c\u200d])\p{Cf}|(?<=\p{N})\p{Default_Ignorable_Code_Point}|\p{Default_Ignorable_Code_Point}(?=\p{N})/gu;
 
 /** Numbers and invisible controls of one text, merged with `marks` by position. */
 function textFacts(text,marks=[]){
@@ -40,7 +40,7 @@ function parts(raw){
  */
 export function readFacts(raw){
   const {meta,body}=parts(raw),content=readContent(body);
-  return {...content,facts:[...['title','description'].flatMap(field=>textFacts(String(meta[field]??''))),...content.facts]};
+  return {...content,facts:[...['title','description'].flatMap(field=>[`[${field}]`,...textFacts(String(meta[field]??''))]),...content.facts]};
 }
 export function readContent(body){
   const facts=[],fixed=[],links=new Set();
@@ -58,7 +58,7 @@ export function readContent(body){
       for(const value of textFacts(node.title??''))mark(value);
       // A bare URL is its own label.
       if(children.length===1&&children[0].value===node.url)run.text+='\ufffc';
-      else inside();
+      else{inside();mark('[/link]');}
     }else if(type==='emphasis'||type==='strong')inside();
     else{
       mark(node.identifier?`[${type}:${node.identifier}]`:`[${type}]`);
@@ -126,7 +126,7 @@ export function applyCorrection(draftRaw,record){
     offset+=change.after.length-change.before.length;
     const next=readFacts(corrected),actual=listChanges(current.facts,next.facts);
     if(!same({removed:change.removed,added:change.added},actual))fail(`Correction must list its changed values as ${JSON.stringify(actual)}`);
-    if(actual.added.some(value=>next.links.has(value)&&!/^(?:https:\/\/|\/(?!\/))/.test(value)))fail('Corrected links must be https or site-absolute');
+    if(actual.added.some(value=>next.links.has(value)&&!original.links.has(value)&&!/^(?:https:\/\/|\/(?!\/))/.test(value)))fail('Corrected links must be https or site-absolute');
     recorded+=actual.removed.length+actual.added.length;current=next;
   }
   if(!recorded)fail('Correction records no changed number, link, code or structure');

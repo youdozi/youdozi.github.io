@@ -72,14 +72,16 @@ test('a changed value cannot hide behind empty lists',()=>{
     assert.equal(raw.split(before).length,2,before);
     assert.throws(()=>apply(raw,[{...version},{...change(before,after,{},raw),...none}]),/must list its changed values/,after);
   }
-  const rich=raw.replace('Run `engine`','3. first\n4. second\n\n- [ ] task\n\n> Quoted\n>\n> Quoted too\n\nBoot 3.1 then 6.1, ~~old 7~~ 8.\n\nSee [three](https://c.example/ "Part 3").\n\nRun `engine`');
+  const rich=raw.replace('Run `engine`','3. first\n4. second\n\n- [ ] task\n\n> Quoted\n>\n> Quoted too\n\nBoot 3.1 then 6.1, ~~old 7~~ 8.\n\nSee [three](https://c.example/ "Part 3") 12.\n\n[ref]: https://d.example/ "Part 9"\n\nRun `engine`');
   for(const [before,after] of [
     ['| Beta | 2 |','| Beta 2 | |'],                       // a value in another cell
     ['3. first\n4. second','7. first\n8. second'],['3. first\n4. second','- first\n- second'],['- [ ] task','- [x] task'],
     ['> Quoted\n>\n> Quoted too','> Quoted\n\nQuoted too'],
     ['![Flow](flow.svg)\n\n```sh\nengine --version 4.7.2\n```','```sh\nengine --version 4.7.2\n```\n\n![Flow](flow.svg)'],
     ['Boot 3.1 then 6.1','Boot 3.1**6.1**'],['~~old 7~~ 8','~~old 7 8~~'],['Alpha 4.1 and','Alpha 4.1**6** and'],['Beta 1.18','Beta ~~1.18~~'],['Alpha 4.1 and','Alpha 4.1½ and'],['Alpha 4.1 and','Alpha 4.1² and'],
-    ['Alpha 4.1 and','Alpha \u202e4.1 and'],['Alpha 4.1 and','Alpha &#x202e;4.1 and'],['"Part 3"','"Part 5"'],
+    ['Alpha 4.1 and','Alpha \u202e4.1 and'],['Alpha 4.1 and','Alpha &#x202e;4.1 and'],['"Part 3"','"Part 5"'],['"Part 9"','"Part 5"'],
+    ['Boot 3.1 then 6.1','Boot 3.1\u200d6.1'],['Boot 3.1 then 6.1','Boot 3.1\ufe0f6.1'],['[three](https://c.example/ "Part 3") 12','[three 12](https://c.example/ "Part 3")'],
+    ['title: "Engine 4.7"\ndescription: "Compare engine 4.7."','title: "Engine"\ndescription: "4.7 Compare engine 4.7."'],
     ['## Setup','## 검토 기록'],                            // the site drops this whole section
   ]){
     assert.equal(rich.split(before).length,2,before);
@@ -121,6 +123,12 @@ test('new links must be https or site-absolute, so they cannot take the diagram 
   for(const url of ['http://c.example/','//c.example/','javascript:x','2026-01-01-engine.svg','../other/'])
     assert.throws(()=>apply(draft,[change('to finish.',`to [finish](${url}).`)]),/https or site-absolute/,url);
   assert.match(apply(draft,[change('to finish.','to [finish](/ja/posts/other/).')]),/\/ja\/posts\/other\//);
+});
+test('a relative link the approved draft already has may move',()=>{
+  const raw=draft.replace('to finish.','to [finish](../other/) 1.2.');
+  assert.match(apply(raw,[change('to [finish](../other/) 1.2.','1.3 to [finish](../other/).',{},raw)]),/1\.3 to \[finish\]/);
+  const order=draft.replace('to finish.','[a](../one/) 1.2 [b](https://b.example/) 1.3');
+  assert.match(apply(order,[change('[a](../one/) 1.2 [b](https://b.example/) 1.3','[b](https://b.example/) 1.3 [a](../one/) 1.2',{},order)]),/1\.3 \[a\]/);
 });
 test('a record for another approved draft is refused',()=>{
   assert.throws(()=>applyCorrection(draft+' ',record([version])),/different approved draft/);
