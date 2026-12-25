@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-12-t3-code-workflow",
   "kind": "post",
   "title": "T3 Code指南：从小的代码更改到差异和测试验证",
-  "description": "使用可执行节点示例、有限权限、差异和测试，使用 T3 Code v0.1.9 启动 AI 编码任务，同时区分参考解决方案和 AI 输出。",
+  "description": "用 T3 Code v0.1.9 把一处小修改交给编码代理，再通过 diff 和测试确认结果。以 Node.js 的 Retry-After 解析器为例，说明如何准备失败的测试、限定修改范围和权限，以及修复后检查什么。",
   "categories": [
     "util"
   ],
@@ -20,9 +20,9 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-12-t3-code-workflow.md",
   "sourceSha256": "da83ebd4864d4a4b015af522789e363b4a8695b6424368db9bfd1652f7761089",
-  "draftSha256": "4545d56ba297deedc9b00e52eec3d2224f7edfdd6e671367df0dd5e26a7e3dc7",
+  "draftSha256": "6c1ff497bc7e8c7eaddf4d784a9a2d7de40c4dd0763d7e259f1230ef5b125e35",
   "manifestPath": ".pipeline/technical-translations/batch-156/manifest.json",
-  "manifestSha256": "f5301d80a48ae9fa82108145f40640f111ca0855082bfcf360ef791467a203ca",
+  "manifestSha256": "97f739dd4363c1a92ecc3c746448f1a21eb02a7fe4127ba8a7b42de83a649d99",
   "publishedAt": "2026-11-14T15:16:43.783Z",
   "updatedAt": "2026-11-14T15:16:43.783Z",
   "approval": {

@@ -3,7 +3,7 @@ state: "draft"
 language: "ja"
 translationKey: "2026-11-12-t3-code-workflow"
 title: "T3 Code ガイド: 小さなコード変更から差分とテスト検証まで"
-description: "AI コーディング タスクを開始するには、T3 Code v0.1.9 を使用します。実行可能ノードの例、制限されたアクセス許可、差分、テストを使用し、参照ソリューションと AI 出力を区別します。"
+description: "T3 Code v0.1.9 で小さなコード修正をエージェントに任せ、差分とテストで確かめる手順です。Node.js の Retry-After パーサーを例に、失敗するテストの準備、変更範囲と権限の指定、修正後の確認方法を説明します。"
 sourcePath: "src/content/posts/en/2026-11-12-t3-code-workflow.md"
 sourceSha256: "da83ebd4864d4a4b015af522789e363b4a8695b6424368db9bfd1652f7761089"
 ---

@@ -10,7 +10,7 @@ language: ko
 translationKey: 2026-11-23-claude-mythos-defensive-review
 routeSlug: 2026-11-23-claude-mythos-defensive-review
 title: "Claude Mythos 활용법 — Claude Security 검토 결과를 수정과 테스트로 연결하기"
-description: "Claude Security 검토 항목의 근거를 확인하고 서버 권한 수정과 허용·거절 테스트로 연결합니다."
+description: "Claude Security가 보고한 항목을 고칠지 판단하려면 먼저 커밋과 근거 파일을 확인해야 합니다. 가상 커머스의 환불 권한을 예로 들어 규칙을 정하고, 허용·거절 테스트로 수정 결과를 확인합니다."
 categories: [util]
 tags: [claude, security, ai-agent, testing]
 ---

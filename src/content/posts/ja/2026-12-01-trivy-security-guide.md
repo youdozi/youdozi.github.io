@@ -1,7 +1,7 @@
 ---
 {
   "title": "Trivy の使い方 — Dockerfile のチェックからコンテナイメージのスキャンと SBOM 生成まで",
-  "description": "PR でソースと設定を調べ、デプロイ前に最終イメージをスキャンして SBOM を作成します。",
+  "description": "Trivy で Dockerfile の設定とコンテナイメージの脆弱性を調べ、CycloneDX 形式の SBOM を生成します。対象に合うスキャナーの選び方と、HIGH・CRITICAL の検出結果を CI でデプロイの判断に使う例も紹介します。",
   "language": "ja",
   "translationKey": "2026-12-01-trivy-security-guide",
   "routeSlug": "2026-12-01-trivy-security-guide",

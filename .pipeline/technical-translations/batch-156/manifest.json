@@ -134,7 +134,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-12-orca-worktree-guide.md",
-        "sha256": "fbb1f93ed275cdf03e4dc092822f73b3f8dadc2a749c123b1450168b6b0343b7"
+        "sha256": "3bc86f48ad84918ba6f05e6f5a1f88a5e4e1cfe1c33f4a549b2fca79afda5a58"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-12-orca-worktree-guide.svg",
@@ -155,7 +155,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-12-t3-code-workflow.md",
-        "sha256": "4545d56ba297deedc9b00e52eec3d2224f7edfdd6e671367df0dd5e26a7e3dc7"
+        "sha256": "6c1ff497bc7e8c7eaddf4d784a9a2d7de40c4dd0763d7e259f1230ef5b125e35"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-12-t3-code-workflow.svg",
@@ -356,7 +356,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/ja/2026-11-12-t3-code-workflow.md",
-        "sha256": "32cf0518100f0b1673de5a15d243ed6fa5571481906304932dbc1d9c2c624698"
+        "sha256": "ce70a129ea8f154b7d503faa9fc8cb42ff4bb326b6d22670530a9918f00d7e41"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/ja/2026-11-12-t3-code-workflow.svg",

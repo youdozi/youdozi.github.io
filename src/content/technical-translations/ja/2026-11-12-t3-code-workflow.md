@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-12-t3-code-workflow",
   "kind": "post",
   "title": "T3 Code ガイド: 小さなコード変更から差分とテスト検証まで",
-  "description": "AI コーディング タスクを開始するには、T3 Code v0.1.9 を使用します。実行可能ノードの例、制限されたアクセス許可、差分、テストを使用し、参照ソリューションと AI 出力を区別します。",
+  "description": "T3 Code v0.1.9 で小さなコード修正をエージェントに任せ、差分とテストで確かめる手順です。Node.js の Retry-After パーサーを例に、失敗するテストの準備、変更範囲と権限の指定、修正後の確認方法を説明します。",
   "categories": [
     "util"
   ],
@@ -20,9 +20,9 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-12-t3-code-workflow.md",
   "sourceSha256": "da83ebd4864d4a4b015af522789e363b4a8695b6424368db9bfd1652f7761089",
-  "draftSha256": "32cf0518100f0b1673de5a15d243ed6fa5571481906304932dbc1d9c2c624698",
+  "draftSha256": "ce70a129ea8f154b7d503faa9fc8cb42ff4bb326b6d22670530a9918f00d7e41",
   "manifestPath": ".pipeline/technical-translations/batch-156/manifest.json",
-  "manifestSha256": "f5301d80a48ae9fa82108145f40640f111ca0855082bfcf360ef791467a203ca",
+  "manifestSha256": "97f739dd4363c1a92ecc3c746448f1a21eb02a7fe4127ba8a7b42de83a649d99",
   "publishedAt": "2026-11-14T15:16:43.783Z",
   "updatedAt": "2026-11-14T15:16:43.783Z",
   "approval": {

@@ -4,7 +4,7 @@
   "language": "de",
   "translationKey": "2026-11-23-orca-bot-guide",
   "title": "Orca Bot verwenden: Blog-Bot erstellen und Aufgaben und Automationen prüfen",
-  "description": "Erste Aufgabe, Speicher und Arbeit eines Orca Bots prüfen und wiederkehrende Aufgaben einrichten.",
+  "description": "So erstellen Sie einen Orca Bot, geben ihm eine erste Blog-Aufgabe und prüfen das Ergebnis. Danach legen Sie Regeln für spätere Chats fest und lassen wiederkehrende Aufgaben nach Zeitplan oder Ereignis starten.",
   "sourcePath": "src/content/posts/en/2026-11-23-orca-bot-guide.md",
   "sourceSha256": "96033cbac131a6cad800f9782a2ad820fcfba2e710c8628bb440b0af0c898e02"
 }

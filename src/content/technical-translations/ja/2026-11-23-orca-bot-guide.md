@@ -7,7 +7,7 @@
   "routeSlug": "2026-11-23-orca-bot-guide",
   "kind": "post",
   "title": "Orca Botの使い方：ブログ用Botの作成から作業・自動化の確認まで",
-  "description": "Orca Botに最初の仕事を依頼し、メモリと作業を確認して定期実行を設定します。",
+  "description": "Orca Bot を作成し、短いメモからブログの構成案を作る仕事を任せて結果を確認する手順です。今後のチャットで使うルールとメモリの分け方、時刻やイベントで自動実行する設定、実行履歴の確認方法も紹介します。",
   "categories": [
     "util"
   ],
@@ -19,9 +19,9 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-23-orca-bot-guide.md",
   "sourceSha256": "96033cbac131a6cad800f9782a2ad820fcfba2e710c8628bb440b0af0c898e02",
-  "draftSha256": "a89f0ed915c9a868cac0bff72f3104475d52d4758f19c3d5cfbd2e553cc49196",
+  "draftSha256": "0e8ee57fad52d9e6d16843d637b660279deee99ad844cf31c3d6440a80134da3",
   "manifestPath": ".pipeline/technical-translations/batch-186/manifest.json",
-  "manifestSha256": "dea1602a6cba39d65e40326263edd4383f93360e1169b9dd1cc36b7bda38be95",
+  "manifestSha256": "83f42100db8b2028e4aa8a2c257164a622ba52440673e7c2e63bfe2eaa258cee",
   "publishedAt": "2026-11-23T05:30:14.030Z",
   "updatedAt": "2026-11-23T05:30:14.030Z",
   "approval": {
