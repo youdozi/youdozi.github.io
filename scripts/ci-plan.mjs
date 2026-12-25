@@ -457,9 +457,8 @@ export function changesSince(base) {
   return changes;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+export function planSince(base, checks = inventory()) {
   let changes;
-  const base = process.env.CI_BASE;
   if (/^[a-f0-9]{40}$/.test(base || '') && !/^0+$/.test(base)) {
     try {
       try { execFileSync('git', ['cat-file', '-e', `${base}^{commit}`], {stdio: 'ignore'}); }
@@ -467,8 +466,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       changes = changesSince(base);
     } catch { /* An incomplete diff must select the complete suite. */ }
   }
+  return plan(changes, checks, base);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const base = process.env.CI_BASE;
   const checks = inventory();
-  const result = plan(changes, checks, base);
+  const result = planSince(base, checks);
   console.log(JSON.stringify(result, null, 2));
   const selected = checks.filter(({id}) => result.steps.includes(id)).length;
   console.log(`Example checks: ${selected} selected, ${checks.length - selected} skipped of ${checks.length}. ${result.reason}`);
