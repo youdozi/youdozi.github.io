@@ -21,11 +21,11 @@
   ],
   "sourcePath": "src/content/posts/en/2026-11-02-open-source-game-engines.md",
   "sourceSha256": "a83f90ac45031156dd23d82e78c770e9d3254849fbf67e9594455bc58c54e153",
-  "draftSha256": "33b63f852926b16ceafde8e41e6c715f44b52f0411bee16c78d864b0ad4e0425",
+  "draftSha256": "3850418dfe263722a67dea5e5241392f97e5cc9f72b32dc62f5b8b350780838a",
   "manifestPath": ".pipeline/technical-translations/batch-133/manifest.json",
-  "manifestSha256": "012f8ab540d4cc0a5cef8d221664572be5fe6cfb38caebd3ef7cfc3c84c954a2",
+  "manifestSha256": "fec50e048107ba05f609e538fede55fa17be01cf59abb2750c3d8be083b84d3b",
   "publishedAt": "2026-11-02T04:33:37.064Z",
-  "updatedAt": "2026-11-02T04:33:37.064Z",
+  "updatedAt": "2026-12-25T03:13:47.000Z",
   "approval": {
     "kind": "human",
     "reviewedBy": "youdozi",
@@ -38,7 +38,7 @@
 
 **Für ein kleines Team, das ein allgemeines 2D- oder 3D-Spiel beginnt, ist Godot ein sinnvoller erster Kandidat. Bevy passt zu einem Rust-Team, das mehr Verantwortung für seine Werkzeuge übernehmen möchte; Stride verdient bei C#-Workflows einen Blick; O3DE lohnt eine Prüfung, wenn ein Team eine umfangreichere Pipeline für 3D-Inhalte und Builds betreuen kann.** Das sind Ausgangspunkte für die Validierung, keine Leistungsrangliste.
 
-Dies ist ein dokumentenbasierter Vergleich für Entwickler, die eine Spielengine auswählen. Die am 2. November 2026 geprüften Release-Referenzen sind Godot 4.7.2, Bevy 0.20, Stride 4.4 und O3DE 26.05. Das ausführbare Beispiel unten testet nur eine kleine Bewegungsfunktion in Godot; es belegt weder die Bedienung der Editoren noch die Renderinggeschwindigkeit oder die Exportzuverlässigkeit der anderen Engines.
+Dies ist ein dokumentenbasierter Vergleich für Entwickler, die eine Spielengine auswählen. Die am 2. November 2026 geprüften Release-Referenzen sind Godot 4.7.2, Bevy 0.20, Stride 4.4 und O3DE 26.05. Seitdem sind von Godot und weiteren dieser Engines neuere Versionen erschienen. Der Vergleich beruht weiterhin auf den damals geprüften Versionen; lesen Sie vor der Wahl die aktuellen Release Notes der Projekte. Das ausführbare Beispiel unten testet nur eine kleine Bewegungsfunktion in Godot; es belegt weder die Bedienung der Editoren noch die Renderinggeschwindigkeit oder die Exportzuverlässigkeit der anderen Engines.
 
 ## Was vergleichen wir?
 
@@ -59,7 +59,7 @@ Die folgenden Szenarien sind aus diesen Workflows abgeleitete Empfehlungen. Sie 
 
 Godot ist ein vernünftiger Ausgangspunkt, wenn das Team Szenen bearbeiten, Verhalten zuordnen und in einer Umgebung iterieren möchte. Die [MIT-Lizenz](https://godotengine.org/license/) erlaubt proprietäre Spiele; bei der Weitergabe der Engine sind weiterhin die entsprechenden Urheberrechts- und Lizenzhinweise erforderlich. Plugins, Schriftarten, Musik und Modelle haben eigene Bedingungen.
 
-Prüfen Sie die Kombination aus Sprache und Plattform frühzeitig. Laut der [Dokumentation zum Godot-Webexport](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) können Godot 4 C#-Projekte derzeit nicht für das Web exportiert werden. Ein C#-Desktopprototyp belegt daher keine Bereitstellung im Browser. Für Konsolen beschreibt [Godots Portierungsleitfaden](https://godotengine.org/consoles/) die Plattformfreigabe, offizielle SDKs sowie private Exportvorlagen oder Drittanbieter. Eine Open-Source-Engine hebt dieses Verfahren nicht auf.
+Prüfen Sie die Kombination aus Sprache und Plattform frühzeitig. Laut der [Dokumentation zum Godot-Webexport](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) können Godot 4 C#-Projekte derzeit nicht für das Web exportiert werden. Ein C#-Desktopprototyp belegt daher keine Bereitstellung im Browser. Für Konsolen nennt [Godots Konsolenseite](https://godotengine.org/consoles/) portierte Versionen der Engine, die über die Portale der Konsolenhersteller erhältlich sind, sowie Firmen, die Portierungen übernehmen. Nach der Erstveröffentlichung dieses Artikels erhielt die Godot Foundation eine Technologie zur Konsolenportierung als Spende. Sie will sie Entwicklern mit einer Lizenz des jeweiligen Konsolenherstellers kostenlos bereitstellen; das Angebot ist noch in Vorbereitung. Die Freigabe durch den Hersteller bleibt auch mit einer Open-Source-Engine nötig.
 
 ### Bevy: Rust und Verantwortung für die Werkzeuge gemeinsam wählen
 

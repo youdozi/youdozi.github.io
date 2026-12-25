@@ -14,7 +14,12 @@
     "independentReviewer": false,
     "humanOrNativeSpeakerReview": false,
     "newExternalFactVerification": false,
-    "reports": []
+    "reports": [
+      {
+        "path": ".pipeline/technical-translations/batch-1371/reviews/fact-corrections-2026-12-25.json",
+        "sha256": "c902ff93298353a8e4cf7a39ba093d26d65a31ad86e0503488113b256f0c4ddb"
+      }
+    ]
   },
   "editions": [
     {
@@ -143,7 +148,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-1371/hi/2026-11-02-open-source-game-engines.md",
-        "sha256": "405746b3b202d5fd8ea86a4cd2721b3d4453ee04b9ae131b43e097ba25b96521"
+        "sha256": "9f229776f005e09cea95f29e54a1df11eba7d52ae7387855eeec0630cf07357d"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-1371/hi/2026-11-02-open-source-game-engines.svg",
