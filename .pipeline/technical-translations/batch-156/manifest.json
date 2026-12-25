@@ -155,7 +155,7 @@
       },
       "draft": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-12-t3-code-workflow.md",
-        "sha256": "ec113d0ab0f3cc85ca33add2df7085c3ac15db5c78b576091a8050f9efaeb185"
+        "sha256": "6c1ff497bc7e8c7eaddf4d784a9a2d7de40c4dd0763d7e259f1230ef5b125e35"
       },
       "diagram": {
         "path": ".pipeline/technical-translations/batch-156/zh-CN/2026-11-12-t3-code-workflow.svg",
