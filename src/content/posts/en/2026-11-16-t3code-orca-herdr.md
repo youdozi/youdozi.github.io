@@ -178,4 +178,4 @@ In Herdr, the model supplied incorrect absolute paths, so its reads or edits wer
 
 Whichever tool you try, confirm the worktree path and permissions first. Then use the same repository, task, and model, and treat closing the app window, disconnecting a client, stopping the server, and rebooting the host as separate tests.
 
-Continue with the [T3 Code example](/en/posts/2026-11-12-t3-code-workflow/), [Orca guide](/en/posts/2026-11-12-orca-worktree-guide/), or [detailed Orca and Herdr comparison](/en/posts/2026-11-15-orca-herdr-comparison/).
+Continue with the [T3 Code example](/en/posts/2026-11-12-t3-code-workflow/), [Orca guide](/en/posts/2026-11-12-orca-worktree-guide/), or [detailed Orca and Herdr comparison](/en/posts/2026-11-15-orca-herdr-comparison/). .

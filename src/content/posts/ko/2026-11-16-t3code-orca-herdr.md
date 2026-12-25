@@ -172,4 +172,4 @@ Herdr에서는 모델이 잘못된 절대 경로를 넣어 파일 읽기나 편�
 
 어느 도구를 시험하든 worktree 경로와 권한부터 확인한다. 그다음 같은 저장소·작업·모델을 쓰고, 앱 창 종료, 클라이언트 연결 끊기, 서버 중지, 호스트 재부팅을 서로 다른 시험으로 다룬다.
 
-개별 사용 흐름은 [T3 Code 예제](/ko/posts/2026-11-12-t3-code-workflow/), [Orca 사용법](/ko/posts/2026-11-12-orca-worktree-guide/), [Orca와 Herdr 상세 비교](/ko/posts/2026-11-15-orca-herdr-comparison/)에서 이어 볼 수 있다.
+개별 사용 흐름은 [T3 Code 예제](/ko/posts/2026-11-12-t3-code-workflow/), [Orca 사용법](/ko/posts/2026-11-12-orca-worktree-guide/), [Orca와 Herdr 상세 비교](/ko/posts/2026-11-15-orca-herdr-comparison/)에서 이어 볼 수 있다. .

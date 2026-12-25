@@ -171,4 +171,4 @@ On December 17, I gave [T3 Code, Orca, and Herdr the same two bugs](/en/posts/20
 
 On December 18, I ran [a different pair of fixes with Codex CLI](/en/posts/2026-12-18-orca-herdr-parallel-development/) and checked the actual worktree path before calling the model. Both fixes passed in Orca 1.4.313 and Herdr TUI 0.9.5. The model and agent had also changed, so the two results are not directly comparable. Neither exercise measured speed or tested Herdr's desktop app.
 
-Whichever tool you try, confirm the worktree path and permissions first. Then use the same repository, task, and model to compare how you inspect changes, resume after an interruption, and integrate the result.
+Whichever tool you try, confirm the worktree path and permissions first. Then use the same repository, task, and model to compare how you inspect changes, resume after an interruption, and integrate the result. .
