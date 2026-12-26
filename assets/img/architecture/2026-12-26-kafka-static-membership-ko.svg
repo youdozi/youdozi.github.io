@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="745" viewBox="0 0 760 745">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="760" height="745" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="380" y="54" font-size="26" font-weight="700">컨슈머가 멈춘 뒤 파티션이 다시 처리되기까지</text>
+<rect x="20" y="85" width="390" height="88" rx="14" fill="#6b5a1f"/>
+<text x="215" y="124" font-size="21" font-weight="700">컨슈머 종료</text>
+<text x="215" y="153" font-size="17" fill="#dbe4f2">재시작, 배포 또는 장애</text>
+<path d="M215 173V206" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="210" width="390" height="88" rx="14" fill="#254968"/>
+<text x="215" y="249" font-size="20" font-weight="700">LeaveGroup을 보냈나?</text>
+<text x="215" y="278" font-size="17" fill="#dbe4f2">고정 ID 없이 정상 종료한 경우</text>
+<path d="M410 254H476" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="443" y="244" font-size="18" fill="#85f6df">예</text>
+<rect x="480" y="210" width="260" height="88" rx="14" fill="#1c3954"/>
+<text x="610" y="249" font-size="20" font-weight="700">바로 재할당</text>
+<text x="610" y="278" font-size="17" fill="#dbe4f2">중단 0.1~2.7초</text>
+<path d="M215 298V346" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="249" y="329" font-size="18" fill="#85f6df">아니요</text>
+<rect x="20" y="350" width="390" height="88" rx="14" fill="#254968"/>
+<text x="215" y="389" font-size="20" font-weight="700">세션 만료 전에 새 프로세스가 참여했나?</text>
+<text x="215" y="418" font-size="17" fill="#dbe4f2">session.timeout.ms 기준</text>
+<path d="M410 394H476" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="443" y="384" font-size="18" fill="#85f6df">아니요</text>
+<rect x="480" y="350" width="260" height="88" rx="14" fill="#1c3954"/>
+<text x="610" y="389" font-size="20" font-weight="700">만료 후 재할당</text>
+<text x="610" y="418" font-size="17" fill="#dbe4f2">중단: 타임아웃 + 0.2~3.0초</text>
+<path d="M215 438V486" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="249" y="469" font-size="18" fill="#85f6df">예</text>
+<rect x="20" y="490" width="390" height="88" rx="14" fill="#254968"/>
+<text x="215" y="529" font-size="20" font-weight="700">같은 group.instance.id인가?</text>
+<text x="215" y="558" font-size="17" fill="#dbe4f2">브로커가 이전 멤버와 연결</text>
+<path d="M410 534H476" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="443" y="524" font-size="18" fill="#85f6df">예</text>
+<rect x="480" y="490" width="260" height="88" rx="14" fill="#1f6b5a"/>
+<text x="610" y="529" font-size="20" font-weight="700">같은 파티션 유지</text>
+<text x="610" y="558" font-size="17" fill="#dbe4f2">재할당 없음, 중단 3.5~4.4초</text>
+<path d="M215 578V626" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="249" y="609" font-size="18" fill="#85f6df">아니요</text>
+<rect x="20" y="630" width="390" height="88" rx="14" fill="#7a2f3b"/>
+<text x="215" y="669" font-size="20" font-weight="700">이전 멤버가 만료될 때까지 대기</text>
+<text x="215" y="698" font-size="17" fill="#dbe4f2">RangeAssignor: 다른 컨슈머도 함께 멈춤</text>
+</g>
+</svg>
