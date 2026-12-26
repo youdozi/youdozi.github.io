@@ -15,6 +15,7 @@ import time
 from zipfile import ZipFile
 
 WORKFLOW = '.github/workflows/site-quality-gates.yml'
+RENDER_JOB, REQUIRED_JOB = 'render', 'build / build'
 
 
 def git(*args):
@@ -137,10 +138,61 @@ def eligible_pr(pr, repository, sha):
             and pr.get('base', {}).get('repo', {}).get('full_name') == repository)
 
 
+def timestamp(value):
+    return datetime.fromisoformat(value.replace('Z', '+00:00')) if isinstance(value, str) else None
+
+
+def checked_render(proof, run, repository, artifacts):
+    """Tell whether the latest attempt checked the render job that sealed this proof.
+
+    Re-running failed jobs raises the run attempt, but a successful render job is not repeated. GitHub lists it
+    again in the new attempt with its original start and completion times. A repeated render has new times.
+    """
+    sealed, latest = proof.get('run_attempt'), run.get('run_attempt')
+    if type(sealed) is not int or type(latest) is not int or not 1 <= sealed <= latest:
+        return False
+    if sealed == latest:
+        return True
+
+    def attempt_jobs(attempt):
+        listing = api(f'repos/{repository}/actions/runs/{run["id"]}/attempts/{attempt}/jobs?per_page=100')
+        jobs = listing['jobs']
+        if listing['total_count'] != len(jobs):
+            return None
+        found = []
+        for name in (RENDER_JOB, REQUIRED_JOB):
+            named = [job for job in jobs if job.get('name') == name]
+            if len(named) != 1 or any(named[0].get(key) != value for key, value in [
+                    ('run_id', run['id']), ('run_attempt', attempt), ('head_sha', run.get('head_sha'))]):
+                return None
+            found.append(named[0])
+        return found
+
+    before, now = attempt_jobs(sealed), attempt_jobs(latest)
+    if not before or not now:
+        return False
+    render, (same_render, required) = before[0], now
+    if any(job.get('conclusion') != 'success' for job in (render, same_render, required)):
+        return False
+    started, completed, checked = map(timestamp, (render.get('started_at'), render.get('completed_at'),
+                                                  required.get('started_at')))
+    if (not started or not completed or not checked or not started <= completed <= checked
+            or same_render.get('started_at') != render['started_at']
+            or same_render.get('completed_at') != render['completed_at']):
+        return False
+    for artifact in artifacts:
+        source, created = artifact.get('workflow_run') or {}, timestamp(artifact.get('created_at'))
+        if (source.get('id') != run['id'] or source.get('head_sha') != run.get('head_sha')
+                or not source.get('repository_id') or source.get('head_repository_id') != source['repository_id']
+                or not created or not started <= created <= completed):
+            return False
+    return True
+
+
 def valid_evidence(proof, run, repository, tree):
     return (isinstance(proof, dict) and proof.get('schema') == 1 and proof.get('repository') == repository
-            and proof.get('run_id') == run['id'] and proof.get('run_attempt') == run['run_attempt']
-            and proof.get('tree') == tree and bool(re.fullmatch(r'[a-f0-9]{64}', proof.get('site_digest', '')))
+            and proof.get('run_id') == run['id'] and proof.get('tree') == tree
+            and bool(re.fullmatch(r'[a-f0-9]{64}', proof.get('site_digest', '')))
             and run.get('conclusion') == 'success' and run.get('event') == 'pull_request'
             and run.get('path') == WORKFLOW
             and run.get('repository', {}).get('full_name') == repository
@@ -179,13 +231,15 @@ def find(repository, sha, tree):
             artifacts = api(f'repos/{repository}/actions/runs/{run["id"]}/artifacts')['artifacts']
             sites = [a for a in artifacts if a['name'] == 'site-build-output' and not a['expired']]
             evidence = [a for a in artifacts if a['name'] == 'site-build-evidence' and not a['expired']]
+            # Attempts that both rendered leave several outputs. Do not guess which one was checked.
             if len(sites) != 1 or len(evidence) != 1:
                 continue
             expires_at = sites[0].get('expires_at')
             if not isinstance(expires_at, str) or datetime.fromisoformat(expires_at.replace('Z', '+00:00')) <= usable_until:
                 continue
             proof = read_proof(repository, evidence[0])
-            if proof and valid_evidence(proof, run, repository, tree):
+            if (proof and valid_evidence(proof, run, repository, tree)
+                    and checked_render(proof, run, repository, [*sites, *evidence])):
                 return {'reuse': 'true', 'run_id': str(run['id']), 'tree': tree, 'site_digest': proof['site_digest']}
     return {'reuse': 'false'}
 
