@@ -151,7 +151,7 @@ test('CI previews before uploading normal dist and package separates preview fro
   assert.ok(!scripts.build.includes('translation-preview'));
   assert.ok(scripts.build.includes('scripts/check_migration.py'));
   assert.ok(scripts.build.includes('scripts/check_learning_paths.py'));
-  assert.ok(scripts.test.includes('scripts/test-translation-preview.mjs'));
+  assert.ok(scripts['test:units'].includes('scripts/test-translation-preview.mjs'));
 });
 
 const build=['node',['node_modules/astro/bin/astro.mjs','build']],reader=name=>['python3',['-B',`scripts/${name}.py`]];
