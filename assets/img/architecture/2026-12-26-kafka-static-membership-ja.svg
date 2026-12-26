@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="745" viewBox="0 0 760 745">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="760" height="745" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="380" y="54" font-size="26" font-weight="700">コンシューマー停止から処理再開まで</text>
+<rect x="20" y="85" width="390" height="88" rx="14" fill="#6b5a1f"/>
+<text x="215" y="124" font-size="21" font-weight="700">コンシューマーが停止</text>
+<text x="215" y="153" font-size="17" fill="#dbe4f2">再起動、デプロイ、または障害</text>
+<path d="M215 173V206" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="210" width="390" height="88" rx="14" fill="#254968"/>
+<text x="215" y="249" font-size="20" font-weight="700">LeaveGroup を送ったか</text>
+<text x="215" y="278" font-size="17" fill="#dbe4f2">固定 ID なしで正常終了した場合</text>
+<path d="M410 254H476" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="443" y="244" font-size="18" fill="#85f6df">はい</text>
+<rect x="480" y="210" width="260" height="88" rx="14" fill="#1c3954"/>
+<text x="610" y="249" font-size="20" font-weight="700">すぐに再割り当て</text>
+<text x="610" y="278" font-size="17" fill="#dbe4f2">中断 0.1～2.7 秒</text>
+<path d="M215 298V346" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="249" y="329" font-size="18" fill="#85f6df">いいえ</text>
+<rect x="20" y="350" width="390" height="88" rx="14" fill="#254968"/>
+<text x="215" y="389" font-size="20" font-weight="700">期限内に新プロセスが参加したか</text>
+<text x="215" y="418" font-size="17" fill="#dbe4f2">session.timeout.ms が期限</text>
+<path d="M410 394H476" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="443" y="384" font-size="18" fill="#85f6df">いいえ</text>
+<rect x="480" y="350" width="260" height="88" rx="14" fill="#1c3954"/>
+<text x="610" y="389" font-size="20" font-weight="700">期限切れ後に再割り当て</text>
+<text x="610" y="418" font-size="17" fill="#dbe4f2">タイムアウト + 0.2～3.0 秒</text>
+<path d="M215 438V486" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="249" y="469" font-size="18" fill="#85f6df">はい</text>
+<rect x="20" y="490" width="390" height="88" rx="14" fill="#254968"/>
+<text x="215" y="529" font-size="20" font-weight="700">同じ group.instance.id か</text>
+<text x="215" y="558" font-size="17" fill="#dbe4f2">ブローカーが旧メンバーと対応付け</text>
+<path d="M410 534H476" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="443" y="524" font-size="18" fill="#85f6df">はい</text>
+<rect x="480" y="490" width="260" height="88" rx="14" fill="#1f6b5a"/>
+<text x="610" y="529" font-size="20" font-weight="700">同じパーティションを維持</text>
+<text x="610" y="558" font-size="17" fill="#dbe4f2">再割り当てなし、3.5～4.4 秒</text>
+<path d="M215 578V626" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="249" y="609" font-size="18" fill="#85f6df">いいえ</text>
+<rect x="20" y="630" width="390" height="88" rx="14" fill="#7a2f3b"/>
+<text x="215" y="669" font-size="20" font-weight="700">旧メンバーの期限切れを待つ</text>
+<text x="215" y="698" font-size="17" fill="#dbe4f2">RangeAssignor：他方のコンシューマーも停止</text>
+</g>
+</svg>
