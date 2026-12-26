@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1013" viewBox="0 0 760 1013">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="760" height="1013" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="380" y="54" font-size="28" font-weight="700">グループ内のファイルがないときの処理順</text>
+<rect x="25" y="85" width="400" height="88" rx="14" fill="#6b5a1f"/>
+<text x="225" y="124" font-size="21" font-weight="700">optional:local ; payment</text>
+<text x="225" y="153" font-size="18" fill="#dbe4f2">spring.config.locationなどのグループ</text>
+<path d="M225 173V206" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="210" width="400" height="88" rx="14" fill="#254968"/>
+<text x="225" y="249" font-size="21" font-weight="700">; で分けてファイルごとに確認</text>
+<text x="225" y="278" font-size="18" fill="#dbe4f2">1つずつ順番に</text>
+<path d="M225 298V331" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="335" width="400" height="88" rx="14" fill="#254968"/>
+<text x="225" y="387" font-size="21" font-weight="700">ファイルはあるか</text>
+<path d="M425 379H491" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="458" y="369" font-size="18" fill="#85f6df">はい</text>
+<rect x="495" y="335" width="240" height="88" rx="14" fill="#1c3954"/>
+<text x="615" y="387" font-size="20" font-weight="700">値を読み込む</text>
+<path d="M225 423V471" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="259" y="455" font-size="18" fill="#85f6df">いいえ</text>
+<rect x="25" y="475" width="400" height="88" rx="14" fill="#254968"/>
+<text x="225" y="527" font-size="21" font-weight="700">そのファイルにoptional:があるか</text>
+<path d="M425 519H491" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="458" y="509" font-size="18" fill="#85f6df">はい</text>
+<rect x="495" y="475" width="240" height="88" rx="14" fill="#1c3954"/>
+<text x="615" y="527" font-size="20" font-weight="700">飛ばす</text>
+<path d="M225 563V611" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="259" y="595" font-size="18" fill="#85f6df">いいえ</text>
+<rect x="25" y="615" width="400" height="88" rx="14" fill="#254968"/>
+<text x="225" y="667" font-size="21" font-weight="700">グループの先頭がoptional:か</text>
+<path d="M425 659H491" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="458" y="649" font-size="18" fill="#85f6df">はい</text>
+<rect x="495" y="615" width="240" height="88" rx="14" fill="#7a2f3b"/>
+<text x="615" y="654" font-size="20" font-weight="700">必須ファイルも無視</text>
+<text x="615" y="683" font-size="18" fill="#dbe4f2">アプリは起動、TRACEログのみ</text>
+<path d="M225 703V751" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="259" y="735" font-size="18" fill="#85f6df">いいえ</text>
+<rect x="25" y="755" width="400" height="88" rx="14" fill="#254968"/>
+<text x="225" y="807" font-size="21" font-weight="700">on-not-foundがignoreか</text>
+<path d="M425 799H491" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="458" y="789" font-size="18" fill="#85f6df">はい</text>
+<rect x="495" y="755" width="240" height="88" rx="14" fill="#1c3954"/>
+<text x="615" y="794" font-size="20" font-weight="700">無視して起動</text>
+<text x="615" y="823" font-size="18" fill="#dbe4f2">TRACEログのみ</text>
+<path d="M225 843V891" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="259" y="875" font-size="18" fill="#85f6df">いいえ</text>
+<rect x="25" y="895" width="400" height="88" rx="14" fill="#1f6b5a"/>
+<text x="225" y="934" font-size="21" font-weight="700">起動に失敗</text>
+<text x="225" y="963" font-size="18" fill="#dbe4f2">ConfigDataResourceNotFoundException</text>
+</g>
+</svg>
