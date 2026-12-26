@@ -24,12 +24,13 @@ jobs:
       base: ${{ github.event_name != 'workflow_dispatch' && (github.event.pull_request.base.sha || github.event.before) || '' }}
       pages_artifact: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
 
-  # Regression tests create temporary posts and overwrite dist. Use a separate checkout.
+  # The site suite creates temporary posts and overwrites dist. It also needs most of the CPU, so
+  # it shares neither a checkout nor a runner. Node shards by file order, which ignores run time.
   regression:
     strategy:
       fail-fast: false
       matrix:
-        shard: ['1/2', '2/2']
+        suite: [site, units]
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
@@ -45,9 +46,7 @@ jobs:
           python-version: '3.11'
       - run: npm ci
       - name: Migration regression tests
-        env:
-          NODE_OPTIONS: --test-shard=${{ matrix.shard }}
-        run: npm test
+        run: npm run test:${{ matrix.suite }}
 
   source:
     if: github.event_name == 'pull_request'
