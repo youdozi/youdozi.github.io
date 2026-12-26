@@ -3,7 +3,7 @@
   "language": "ko",
   "translationKey": "2026-12-26-spring-rollback-failure-commit",
   "routeSlug": "2026-12-26-spring-rollback-failure-commit",
-  "title": "롤백이 실패했는데 데이터는 커밋됐다: Spring DataSourceTransactionManager와 auto-commit 복구",
+  "title": "롤백이 실패했는데 데이터는 커밋됐다: Spring이 auto-commit을 되돌릴 때 생기는 일",
   "description": "Spring Boot 4.2.1에서 rollback() 호출이 실패하면 정리 단계의 setAutoCommit(true)가 데이터를 커밋할 수 있습니다. H2·PostgreSQL·JPA 결과를 비교하고, 실패한 연결을 버리는 트랜잭션 관리자를 만들어 시험합니다.",
   "categories": [
     "springboot"
@@ -16,7 +16,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T10:17:22+09:00",
+  "publishedAt": "2026-12-26T10:19:38+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1(Apple M2), Java 21.0.1, Maven 3.10.0에서 Spring Boot 4.2.1을 H2 2.5.252와 PostgreSQL 19.0으로 실행했습니다. 롤백 실패는 JDBC 연결을 감싸 인위적으로 주입했습니다. Oracle, MySQL, HikariCP 외의 풀, JTA, 이전 버전의 Spring은 시험하지 않았습니다.",

@@ -3,7 +3,7 @@
   "language": "en",
   "translationKey": "2026-12-26-spring-rollback-failure-commit",
   "routeSlug": "2026-12-26-spring-rollback-failure-commit",
-  "title": "The Rollback Failed, but the Data Was Committed: Spring's DataSourceTransactionManager and Auto-Commit",
+  "title": "The Rollback Failed, but the Data Was Committed: What Happens When Spring Restores Auto-Commit",
   "description": "In Spring Boot 4.2.1, when rollback() itself fails, setAutoCommit(true) during cleanup can commit the data. I compare H2, PostgreSQL, and JPA, then build and test a transaction manager that discards the failed connection.",
   "categories": [
     "springboot"
@@ -16,7 +16,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T10:17:22+09:00",
+  "publishedAt": "2026-12-26T10:19:38+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "Ran Spring Boot 4.2.1 on H2 2.5.252 and PostgreSQL 19.0 with macOS 27.2.1 (Apple M2), Java 21.0.1, and Maven 3.10.0. Rollback failures were injected artificially by wrapping the JDBC connection. Oracle, MySQL, pools other than HikariCP, JTA, and older Spring versions were not tested.",

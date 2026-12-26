@@ -3,7 +3,7 @@
   "language": "zh-CN",
   "translationKey": "2026-12-26-spring-rollback-failure-commit",
   "routeSlug": "2026-12-26-spring-rollback-failure-commit",
-  "title": "回滚失败，数据却提交了：Spring DataSourceTransactionManager 与 auto-commit 恢复",
+  "title": "回滚失败，数据却提交了：Spring 恢复 auto-commit 时发生了什么",
   "description": "在 Spring Boot 4.2.1 中，如果 rollback() 调用本身失败，清理阶段的 setAutoCommit(true) 可能会把数据提交。本文对比 H2、PostgreSQL 和 JPA 的结果，并实现、测试一个丢弃失败连接的事务管理器。",
   "categories": [
     "springboot"
@@ -16,7 +16,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T10:17:22+09:00",
+  "publishedAt": "2026-12-26T10:19:38+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "在 macOS 27.2.1（Apple M2）、Java 21.0.1、Maven 3.10.0 上，使用 H2 2.5.252 和 PostgreSQL 19.0 运行了 Spring Boot 4.2.1。回滚失败是通过包装 JDBC 连接人为注入的。未测试 Oracle、MySQL、HikariCP 以外的连接池、JTA 以及更早版本的 Spring。",

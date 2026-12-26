@@ -3,7 +3,7 @@
   "language": "ja",
   "translationKey": "2026-12-26-spring-rollback-failure-commit",
   "routeSlug": "2026-12-26-spring-rollback-failure-commit",
-  "title": "ロールバックは失敗したのにデータはコミットされた：Spring の DataSourceTransactionManager と auto-commit の復元",
+  "title": "ロールバックは失敗したのにデータはコミットされた：Spring が auto-commit を元に戻すとき何が起きるか",
   "description": "Spring Boot 4.2.1 で rollback() の呼び出し自体が失敗すると、後始末の setAutoCommit(true) がデータをコミットすることがあります。H2・PostgreSQL・JPA の結果を比べ、失敗した接続を破棄するトランザクションマネージャーを作って検証します。",
   "categories": [
     "springboot"
@@ -16,7 +16,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T10:17:22+09:00",
+  "publishedAt": "2026-12-26T10:19:38+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1（Apple M2）、Java 21.0.1、Maven 3.10.0 で、Spring Boot 4.2.1 を H2 2.5.252 と PostgreSQL 19.0 を使って実行しました。ロールバックの失敗は、JDBC 接続を包んで人為的に注入したものです。Oracle、MySQL、HikariCP 以外のプール、JTA、以前のバージョンの Spring は試していません。",
