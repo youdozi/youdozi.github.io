@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,rm,lstat,symlink} from 'node:fs/promises';
+import {cp,mkdtemp,mkdir,writeFile,readFile,rm,lstat,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {execFileSync,spawnSync} from 'node:child_process';
 import YAML from 'yaml';
 import {fixturePlan,stageFixtures,withSnapshot,fingerprint,checks,runChecks,checkNewsOutput,checkSnapshot} from './translation-preview.mjs';
@@ -242,14 +243,18 @@ test('the technical preview keeps every news check and adds its own for pending 
   }
 });
 test('a preview that cannot run exits with an error and reports no outcome',async()=>{
-  const base=await mkdtemp(join(tmpdir(),'translation-preview-exit-')),output=join(base,'output');
-  try{
-    await writeFile(output,'');
+  // Other test files write posts and dist in this checkout while this one runs. The preview guards both, so use a copy.
+  await project(async base=>{
+    for(const path of ['package.json','scripts','src/lib','content/ci','.github/workflows','.pipeline/drafts'])await cp(new URL(`../${path}`,import.meta.url),join(base,path),{recursive:true});
+    await rm(join(base,'node_modules'),{recursive:true});
+    await symlink(fileURLToPath(new URL('../node_modules',import.meta.url)),join(base,'node_modules'),'dir');
+    const output=join(base,'output'),empty=join(base,'empty');
+    await mkdir(empty);await writeFile(output,'');
     // Without Git no snapshot can be made. An unknown base asks for every preview.
     const result=spawnSync(process.execPath,['scripts/ci-translation-preview.mjs'],{encoding:'utf8',
-      cwd:new URL('..',import.meta.url),env:{...process.env,PATH:base,CI_BASE:'',GITHUB_OUTPUT:output}});
+      cwd:base,env:{...process.env,PATH:empty,CI_BASE:'',GITHUB_OUTPUT:output}});
     assert.equal(result.status,1,result.stderr);
-    assert.match(result.stderr,/git/);
+    assert.match(result.stderr,/^spawn git ENOENT$/m);
     assert.equal(await readFile(output,'utf8'),'');
-  }finally{await rm(base,{recursive:true,force:true});}
+  });
 });
