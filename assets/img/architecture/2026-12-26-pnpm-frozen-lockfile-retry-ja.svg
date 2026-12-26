@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="830" viewBox="0 0 760 830">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#85f6df"/></marker></defs>
+<rect width="760" height="830" rx="24" fill="#102039"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#fff">
+<text x="380" y="50" font-size="26" font-weight="700">ロックファイルがなくnode_modulesが残る場合</text>
+<rect x="150" y="75" width="460" height="84" rx="14" fill="#6b5a1f"/>
+<text x="380" y="111" font-size="19" font-weight="700">pnpm install --frozen-lockfile</text>
+<text x="380" y="138" font-size="16" fill="#dbe4f2">ロックファイルなし、node_modulesあり</text>
+<path d="M380 159V182H138V201" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="205" width="226" height="84" rx="14" fill="#1c3954"/>
+<text x="138" y="254" font-size="19" font-weight="700">11.29.1</text>
+<path d="M138 289V326" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="330" width="226" height="84" rx="14" fill="#254968"/>
+<text x="138" y="366" font-size="19" font-weight="700">繰り返しの確認</text>
+<text x="138" y="393" font-size="16" fill="#dbe4f2">ロックファイルだけない</text>
+<path d="M138 414V451" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="455" width="226" height="84" rx="14" fill="#254968"/>
+<text x="138" y="491" font-size="19" font-weight="700">ロックファイル復元</text>
+<text x="138" y="518" font-size="16" fill="#dbe4f2">node_modulesの控え</text>
+<path d="M138 539V576" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="580" width="226" height="84" rx="14" fill="#254968"/>
+<text x="138" y="616" font-size="19" font-weight="700">すぐに終了</text>
+<text x="138" y="643" font-size="16" fill="#dbe4f2">Already up to date</text>
+<path d="M138 664V701" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="705" width="226" height="84" rx="14" fill="#7a2f3b"/>
+<text x="138" y="741" font-size="19" font-weight="700">1回目から通る</text>
+<text x="138" y="768" font-size="16" fill="#dbe4f2">終了コード 0</text>
+<path d="M380 159V182H380V201" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="267" y="205" width="226" height="84" rx="14" fill="#1c3954"/>
+<text x="380" y="241" font-size="19" font-weight="700">12.30.1</text>
+<text x="380" y="268" font-size="16" fill="#dbe4f2">13.0.0-alpha.0</text>
+<path d="M380 289V326" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="267" y="330" width="226" height="84" rx="14" fill="#254968"/>
+<text x="380" y="366" font-size="19" font-weight="700">繰り返しの確認</text>
+<text x="380" y="393" font-size="16" fill="#dbe4f2">ロックファイルだけない</text>
+<path d="M380 414V451" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="267" y="455" width="226" height="84" rx="14" fill="#254968"/>
+<text x="380" y="491" font-size="19" font-weight="700">ロックファイル復元</text>
+<text x="380" y="518" font-size="16" fill="#dbe4f2">node_modulesの控え</text>
+<path d="M380 539V576" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="267" y="580" width="226" height="84" rx="14" fill="#254968"/>
+<text x="380" y="616" font-size="19" font-weight="700">1回目は失敗</text>
+<text x="380" y="643" font-size="16" fill="#dbe4f2">ERR_PNPM_NO_LOCKFILE</text>
+<path d="M380 664V701" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="267" y="705" width="226" height="84" rx="14" fill="#7a2f3b"/>
+<text x="380" y="741" font-size="19" font-weight="700">再実行すると通る</text>
+<text x="380" y="768" font-size="16" fill="#dbe4f2">終了コード 0</text>
+<path d="M380 159V182H622V201" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="509" y="205" width="226" height="84" rx="14" fill="#1c3954"/>
+<text x="622" y="254" font-size="19" font-weight="700">12.31.0</text>
+<path d="M622 289V326" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="509" y="330" width="226" height="84" rx="14" fill="#254968"/>
+<text x="622" y="366" font-size="19" font-weight="700">チェックを飛ばす</text>
+<text x="622" y="393" font-size="16" fill="#dbe4f2">ロックファイルがない</text>
+<path d="M622 414V451" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="509" y="455" width="226" height="84" rx="14" fill="#254968"/>
+<text x="622" y="504" font-size="19" font-weight="700">ファイルを作らない</text>
+<path d="M622 539V576" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="509" y="580" width="226" height="84" rx="14" fill="#254968"/>
+<text x="622" y="616" font-size="19" font-weight="700">1回目は失敗</text>
+<text x="622" y="643" font-size="16" fill="#dbe4f2">ERR_PNPM_NO_LOCKFILE</text>
+<path d="M622 664V701" stroke="#85f6df" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="509" y="705" width="226" height="84" rx="14" fill="#1f6b5a"/>
+<text x="622" y="741" font-size="19" font-weight="700">再実行しても失敗</text>
+<text x="622" y="768" font-size="16" fill="#dbe4f2">終了コード 1</text>
+</g>
+</svg>
