@@ -23,7 +23,7 @@ class ArtifactTest(unittest.TestCase):
               'head': {'repo': {'full_name': 'owner/blog'}},
               'base': {'ref': 'main', 'repo': {'full_name': 'owner/blog'}}}
         self.assertTrue(eligible_pr(pr, 'owner/blog', 'merged'))
-        for field, value in [('merged_at', None), ('merge_commit_sha', 'old')]:
+        for field, value in [('merged_at', None), ('merge_commit_sha', 'old'), ('base', {**pr['base'], 'ref': 'develop'})]:
             changed = copy.deepcopy(pr); changed[field] = value
             self.assertFalse(eligible_pr(changed, 'owner/blog', 'merged'))
         pr['head']['repo']['full_name'] = 'fork/blog'
@@ -40,7 +40,7 @@ class ArtifactTest(unittest.TestCase):
             changed = {**proof, field: value}
             self.assertFalse(valid_evidence(changed, run, 'owner/blog', 'tree'))
         for field, value in [('conclusion', 'failure'), ('event', 'workflow_dispatch'), ('path', 'other.yml'),
-                             ('head_repository', {'full_name': 'fork/blog'})]:
+                             ('repository', {'full_name': 'fork/blog'}), ('head_repository', {'full_name': 'fork/blog'})]:
             self.assertFalse(valid_evidence(proof, {**run, field: value}, 'owner/blog', 'tree'))
 
     def test_expired_or_unverifiable_archive_is_never_downloaded(self):
@@ -56,7 +56,7 @@ class ArtifactTest(unittest.TestCase):
               'base': {'ref': 'main', 'repo': {'full_name': 'owner/blog'}}}
         run = {'id': 123, 'head_sha': 'head'}
         with patch('ci_artifact.api', side_effect=[[pr], {'workflow_runs': [run]},
-                   {'artifacts': [{'name': 'site-build-output', 'expired': False}]}]):
+                   {'total_count': 1, 'artifacts': [{'name': 'site-build-output', 'expired': False}]}]):
             self.assertEqual(find('owner/blog', 'merged', 'tree'), {'reuse': 'false'})
 
     def test_successful_run_for_another_head_cannot_supply_artifacts(self):
@@ -76,7 +76,8 @@ class ArtifactTest(unittest.TestCase):
             expires_at = (datetime.now(timezone.utc) + timedelta(hours=lifetime)).isoformat()
             artifacts = [{'name': 'site-build-output', 'expired': expired, 'expires_at': expires_at},
                          {'name': 'site-build-evidence', 'expired': False}]
-            with patch('ci_artifact.api', side_effect=[[pr], {'workflow_runs': [run]}, {'artifacts': artifacts}]), \
+            with patch('ci_artifact.api', side_effect=[[pr], {'workflow_runs': [run]},
+                       {'total_count': 2, 'artifacts': artifacts}]), \
                  patch('ci_artifact.read_proof', return_value={'site_digest': 'digest', 'run_attempt': 1}) as read, \
                  patch('ci_artifact.valid_evidence', return_value=True):
                 self.assertEqual(find('owner/blog', 'merged', 'tree')['reuse'], str(reusable).lower())
@@ -208,6 +209,7 @@ class RerunTest(unittest.TestCase):
                            'event': 'pull_request', 'path': '.github/workflows/site-quality-gates.yml',
                            'repository': {'full_name': 'owner/blog'}, 'head_repository': {'full_name': 'owner/blog'}}
         self.jobs, self.artifacts, self.archives, self.requests = {}, [], {}, []
+        self.unlisted = 0
 
     def attempt(self, number, rendered, render='success', required='success'):
         """Add an attempt. `rendered` is the minute its render job started; a carried job keeps the old one."""
@@ -240,8 +242,8 @@ class RerunTest(unittest.TestCase):
             return [self.pr]
         if '/workflows/' in path:
             return {'workflow_runs': [run for run in [self.run_record] if run['conclusion'] == 'success']}
-        if path.endswith('/runs/123/artifacts'):
-            return {'artifacts': self.artifacts}
+        if '/runs/123/artifacts' in path:
+            return {'total_count': len(self.artifacts) + self.unlisted, 'artifacts': self.artifacts}
         jobs = self.jobs[int(path.split('/attempts/')[1].split('/')[0])]
         return {'total_count': len(jobs), 'jobs': jobs}
 
@@ -306,8 +308,19 @@ class RerunTest(unittest.TestCase):
         self.assertRebuilds()  # Only the replaced output is left.
         self.upload(2, 20)
         self.assertRebuilds()  # Both outputs are left.
-        del self.artifacts[:2]
-        self.assertReuses(2)
+        del self.artifacts[0]
+        self.assertRebuilds()  # The new evidence is alone, but both sites are left.
+        del self.artifacts[0]
+        self.assertReuses(2)  # GitHub removed the replaced outputs, as in a re-run of all jobs.
+        self.upload(1, 10)
+        del self.artifacts[-1]
+        self.assertRebuilds()  # The new site is alone, but both evidence files are left.
+
+    def test_incomplete_artifact_list_is_refused(self):
+        self.attempt(1, 10)
+        self.upload(1, 10)
+        self.unlisted = 1
+        self.assertRebuilds()
 
     def test_mixed_outputs_of_two_attempts_are_ambiguous(self):
         self.only_tests_rerun()
@@ -351,6 +364,7 @@ class RerunTest(unittest.TestCase):
                 'other merge': lambda: set_in(self.pr, 'merge_commit_sha', 'other'),
                 'artifact head': lambda: set_in(self.artifacts[1]['workflow_run'], 'head_sha', 'other'),
                 'artifact fork': lambda: set_in(self.artifacts[1]['workflow_run'], 'head_repository_id', 8),
+                'artifact without repository': lambda: self.artifacts[1].update(workflow_run={'id': 123, 'head_sha': 'head'}),
                 'artifact run': lambda: set_in(self.artifacts[0]['workflow_run'], 'id', 124),
                 'artifact without origin': lambda: set_in(self.artifacts[0], 'workflow_run', None)}.items():
             with self.subTest(label):
@@ -408,14 +422,20 @@ class RerunTest(unittest.TestCase):
         script = Path(__file__).resolve().with_name('ci_artifact.py')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            gh, output = root / 'gh', root / 'output'
-            gh.write_text('#!/bin/sh\nexit 1\n')
-            gh.chmod(0o755)
-            result = subprocess.run([sys.executable, '-B', script, 'find'], capture_output=True, text=True, env={
-                **os.environ, 'PATH': f'{root}{os.pathsep}{os.environ["PATH"]}', 'GITHUB_REPOSITORY': 'owner/blog',
-                'GITHUB_OUTPUT': str(output)})
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(output.read_text(), 'reuse=false\n')
+            gh = root / 'gh'
+            # A request can fail, answer in another shape, or name a pull request whose fork was deleted.
+            for number, answer in enumerate(('exit 1', 'echo broken', 'echo "[1]"', 'echo \'[{"merged_at": "now", "merge_commit_sha": '
+                                             '"\'"$(git rev-parse HEAD)"\'", "base": {"ref": "main"}, "head": {"repo": null}}]\'')):
+                with self.subTest(answer=answer):
+                    output = root / f'output-{number}'
+                    gh.write_text(f'#!/bin/sh\n{answer}\n')
+                    gh.chmod(0o755)
+                    result = subprocess.run([sys.executable, '-B', script, 'find'], capture_output=True, text=True, env={
+                        **os.environ, 'PATH': f'{root}{os.pathsep}{os.environ["PATH"]}', 'GITHUB_REPOSITORY': 'owner/blog',
+                        'GITHUB_OUTPUT': str(output)})
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn('Could not check the PR site', result.stdout)
+                    self.assertEqual(output.read_text(), 'reuse=false\n')
 
     def test_job_names_are_the_ones_in_the_workflow(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/site-quality-gates.yml').read_text()

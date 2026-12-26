@@ -228,10 +228,13 @@ def find(repository, sha, tree):
         for run in runs:
             if run.get('head_sha') != head:
                 continue
-            artifacts = api(f'repos/{repository}/actions/runs/{run["id"]}/artifacts')['artifacts']
+            listing = api(f'repos/{repository}/actions/runs/{run["id"]}/artifacts?per_page=100')
+            artifacts = listing['artifacts']
+            if listing['total_count'] != len(artifacts):
+                continue
             sites = [a for a in artifacts if a['name'] == 'site-build-output' and not a['expired']]
             evidence = [a for a in artifacts if a['name'] == 'site-build-evidence' and not a['expired']]
-            # Attempts that both rendered leave several outputs. Do not guess which one was checked.
+            # Attempts that both rendered can leave several outputs. Do not guess which one was checked.
             if len(sites) != 1 or len(evidence) != 1:
                 continue
             expires_at = sites[0].get('expires_at')
@@ -291,8 +294,9 @@ def main():
     else:
         try:
             result = find(os.environ['GITHUB_REPOSITORY'], git('rev-parse', 'HEAD'), tree)
-        except (subprocess.CalledProcessError, ValueError, KeyError, TypeError):
-            # Unavailable evidence cannot authorize reuse; perform a new complete build.
+        except Exception as error:
+            # Unavailable or malformed evidence cannot authorize reuse; perform a new complete build.
+            print(f'Could not check the PR site: {type(error).__name__}')
             result = {'reuse': 'false'}
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             for key, value in result.items():
