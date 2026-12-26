@@ -217,7 +217,7 @@ class RerunTest(unittest.TestCase):
         shared = {'run_id': 123, 'run_attempt': number, 'head_sha': 'head'}
         self.jobs[number] = [
             {**shared, 'name': 'render', 'conclusion': render, 'started_at': at(rendered), 'completed_at': at(rendered + 2)},
-            {**shared, 'name': 'regression (2/2)', 'conclusion': required, 'started_at': at(number * 10), 'completed_at': at(number * 10 + 3)},
+            {**shared, 'name': 'regression (units)', 'conclusion': required, 'started_at': at(number * 10), 'completed_at': at(number * 10 + 3)},
             {**shared, 'name': 'build / build', 'conclusion': required, 'started_at': at(number * 10 + 4), 'completed_at': at(number * 10 + 5)}]
 
     def upload(self, attempt, rendered, **proof):

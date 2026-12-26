@@ -792,20 +792,32 @@ test('required build fails closed and runs regression checks exactly once per fr
   }
   const local = JSON.parse(await readFile('package.json', 'utf8')).scripts;
   assert.ok(local.check.startsWith('npm run check:digests &&'));
-  assert.deepEqual(jobs.regression.strategy.matrix.shard, ['1/2','2/2']);
-  assert.equal(jobs.regression.steps.find(step => step.run === 'npm test').env.NODE_OPTIONS,
-    '--test-shard=${{ matrix.shard }}');
+  // Both suites together hold every test file exactly once, and no other file runs beside this one.
+  const suites = jobs.regression.strategy.matrix.suite;
+  assert.deepEqual(suites, ['site', 'units']);
+  assert.deepEqual(Object.keys(jobs.regression.strategy.matrix), ['suite']);
+  assert.equal(jobs.regression.steps.filter(step => step.run === 'npm run test:${{ matrix.suite }}' && !step.if && !step.env).length, 1);
+  assert.equal(local.test, 'npm run test:units && npm run test:site');
+  const testFiles = Object.fromEntries(suites.map(suite => {
+    assert.match(local[`test:${suite}`], /^node --test(?: scripts\/test-[\w-]+\.mjs)+$/);
+    return [suite, local[`test:${suite}`].split(' ').slice(2)];
+  }));
+  assert.deepEqual(testFiles.site, ['scripts/test-site.mjs']);
+  const buildTest = 'scripts/test-adsense.mjs';
+  assert.ok(local.build.includes(`astro build && node ${buildTest} &&`));
+  assert.deepEqual([...testFiles.site, ...testFiles.units, buildTest].sort(),
+    (await readdir('scripts')).filter(file => /^test-.*\.mjs$/.test(file)).map(file => `scripts/${file}`).sort());
   const sourceCommands = jobs.source.steps.map(step => step.run);
   const prepare = sourceCommands.indexOf('node scripts/prepare-public.mjs');
   assert.ok(prepare >= 0 && prepare < sourceCommands.indexOf('npm run check'));
   const fallback = checks.jobs.build.steps;
   const fresh = "steps.find.outputs.reuse != 'true' && github.event_name != 'pull_request'";
-  for (const command of ['npm run test:python', 'npm test', 'npm run check:browser-isolation', 'npm run check', 'npm run check:translation-review', 'npm run check:pending-translations']) {
+  for (const command of ['npm run test:python', 'npm run check:browser-isolation', 'npm run check', 'npm run check:translation-review', 'npm run check:pending-translations']) {
     const runs = [...jobs.regression.steps, ...jobs.source.steps, ...jobs.preview.steps].filter(step => step.run === command && !step.if);
     assert.equal(runs.length, 1, command);
     assert.equal(fallback.find(step => step.run === command).if, fresh);
   }
-  assert.equal(fallback.find(step => step.run === 'npm run build').if, fresh);
+  for (const command of ['npm test', 'npm run build']) assert.equal(fallback.find(step => step.run === command).if, fresh);
   const gate = jobs.required.steps[0];
   const expected = {SITE:'success', REGRESSION:'success', SOURCE:'success', RENDER:'success', VERIFY:'success', PREVIEW:'success'};
   for (const [key, job] of Object.entries({SITE:'build', REGRESSION:'regression', SOURCE:'source', RENDER:'render', VERIFY:'verify', PREVIEW:'preview'})) {

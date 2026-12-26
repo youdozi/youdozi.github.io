@@ -97,7 +97,7 @@ test('CI checks packets without a persistent artifact and keeps normal build unc
   const {scripts}=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
   assert.equal(scripts['check:translation-review'],'node scripts/translation-review-packet.mjs');
   assert.ok(!scripts.build.includes('translation-review-packet'));
-  assert.ok(scripts.test.includes('test-translation-review-packet.mjs'));
+  assert.ok(scripts['test:units'].includes('test-translation-review-packet.mjs'));
   const workflow=await readFile(new URL('../.github/workflows/site-checks.yml',import.meta.url),'utf8');
   const command=workflow.indexOf('run: npm run check:translation-review');
   assert.ok(command>workflow.indexOf('run: npm run check:pending-translations'));

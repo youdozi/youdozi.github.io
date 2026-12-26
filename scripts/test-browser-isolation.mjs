@@ -27,7 +27,7 @@ test('context policy blocks service workers before pages and records counts with
 test('default regression command and CI execute the shared browser isolation checks',async()=>{
  const {readFile}=await import('node:fs/promises');
  const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
- assert.ok(pkg.scripts.test.includes('scripts/test-browser-isolation.mjs'));
+ assert.ok(pkg.scripts['test:units'].includes('scripts/test-browser-isolation.mjs'));
  assert.equal(pkg.scripts['check:browser-isolation'],'node scripts/check_browser_isolation.mjs');
  const workflow=await readFile(new URL('../.github/workflows/site-checks.yml',import.meta.url),'utf8');
  assert.ok(workflow.includes('run: npm run check:browser-isolation'));
