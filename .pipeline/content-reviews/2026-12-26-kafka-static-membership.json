@@ -1,0 +1,23 @@
+{
+  "article": "2026-12-26-kafka-static-membership",
+  "reviewedAt": "2026-12-26",
+  "review": "Checked the four editions against the Kafka 4.4 consumer and broker configuration, design and CloseOptions documentation, the 4.4.0 client and group coordinator source, and 90 recorded trials.",
+  "overlap": "The event streaming post introduces partitions, groups and replay. The idempotent consumer post covers a crash between the database and offset commits. The share group DLQ post covers share groups. None of them measures rebalances, session timeouts or static membership; this post links to the first two.",
+  "evidence": {
+    "trials.csv": "One row per trial: stop, exit, restart, assignment and resume times, pauses, rebalances, duplicates, missing records, clock drift.",
+    "gaps.csv": "Every processing pause of at least 500 ms per partition.",
+    "events.csv": "Assignment, revocation, commit failure, start and stop events, in ms from the stop signal.",
+    "summary.txt": "Output of analyze.py for all 90 trials.",
+    "records.tar.xz": "Raw per-process logs. Unpack into an empty results directory and run analyze.py from the post on it."
+  },
+  "limits": [
+    "One KRaft broker, four partitions, two consumers and five trials per condition on an Apple M2 Mac running macOS 27.2.1, Java 21.0.1 and Kafka 4.4.0. Other programs were running.",
+    "Only group.protocol=classic was measured. RangeAssignor was used except in the two CooperativeStickyAssignor conditions.",
+    "Not run: the consumer protocol, CloseOptions.LEAVE_GROUP, several brokers, broker or network failures, restarts slower than the session timeout, duplicate live IDs, load, Linux and Docker.",
+    "The explanation that frequent commits keep the session deadline close to the kill time comes from the coordinator source; infrequent commits were not measured."
+  ],
+  "localVerification": [
+    "Ran all 90 trials one at a time. Two earlier attempts are excluded: a four-broker parallel tool check lost in a reboot, and a sequential run restarted before its third trial to shrink preallocated index files.",
+    "Extracted the commands and files from the English edition into an empty directory, downloaded the official archive, verified its SHA-512 and reproduced one dynamic and one static trial at 45 seconds."
+  ]
+}
