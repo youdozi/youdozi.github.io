@@ -15,7 +15,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T22:40:17+09:00",
+  "publishedAt": "2026-12-27T00:18:17+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "Ran 90 trials on macOS 27.2.1 (Apple M2) with Java 21.0.1 and a single Kafka 4.4.0 KRaft broker, 4 partitions and 2 consumers. Only the classic protocol was tested. The new consumer protocol, multiple brokers, broker or network failures, load and CloseOptions.LEAVE_GROUP were not tested.",

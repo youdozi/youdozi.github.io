@@ -15,7 +15,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T22:40:17+09:00",
+  "publishedAt": "2026-12-27T00:18:17+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "在 macOS 27.2.1（Apple M2）、Java 21.0.1、单个 Kafka 4.4.0 KRaft broker 上，用 4 个分区和 2 个消费者运行了 90 次。只测试了 classic 协议，未测试新的 consumer 协议、多 broker、broker 或网络故障、负载环境以及 CloseOptions.LEAVE_GROUP。",

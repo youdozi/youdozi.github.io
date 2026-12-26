@@ -15,7 +15,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T22:40:17+09:00",
+  "publishedAt": "2026-12-27T00:18:17+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1（Apple M2）、Java 21.0.1、Kafka 4.4.0 の単一 KRaft ブローカーで、パーティション 4 個、コンシューマー 2 個を使って 90 回実行しました。試したのは classic プロトコルだけです。新しい consumer プロトコル、複数ブローカー、ブローカーやネットワークの障害、負荷のある環境、CloseOptions.LEAVE_GROUP は試していません。",

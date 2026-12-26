@@ -15,7 +15,7 @@
     "java"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-26T22:40:17+09:00",
+  "publishedAt": "2026-12-27T00:18:17+09:00",
   "reviewedAt": "2026-12-26",
   "reviewStatus": "source-audited",
   "reviewScope": "macOS 27.2.1(Apple M2), Java 21.0.1, Kafka 4.4.0의 단일 KRaft 브로커에서 파티션 4개와 컨슈머 2개로 90회 실행했습니다. classic 프로토콜만 시험했으며, 새 consumer 프로토콜, 다중 브로커, 브로커·네트워크 장애, 부하 환경, CloseOptions.LEAVE_GROUP은 시험하지 않았습니다.",
