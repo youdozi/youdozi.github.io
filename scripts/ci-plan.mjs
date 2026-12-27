@@ -221,14 +221,14 @@ function staticDiagram(file, language, allowImplicitLanguage) {
     if (node.uri !== svgNamespace || node.prefix || !staticElements.has(node.local)) reject();
     if (depth === 0) {
       const box = node.attributes.viewBox?.value.trim().split(/[\s,]+/).map(Number);
-      if (rootSeen || node.local !== 'svg' || (!allowImplicitLanguage && !node.attributes['xml:lang']) ||
+      if (rootSeen || node.local !== 'svg' || (!allowImplicitLanguage && !node.attributes['xml:lang'] && !node.attributes.lang) ||
           box?.length !== 4 || !box.every(Number.isFinite) || box[2] <= 0 || box[3] <= 0) reject();
       rootSeen = true;
     }
     depth++;
     for (const {name, value, uri} of Object.values(node.attributes)) {
       if (name === 'xmlns' && value === svgNamespace) continue;
-      if (name === 'xml:lang' && value === language) continue;
+      if ((name === 'xml:lang' || name === 'lang') && value === language) continue;
       if (!uri && markers.has(name) && /^url\(#[\w-]+\)$/.test(value)) continue;
       if (uri || !staticAttributes.has(name) || /[()\\]/.test(value)) reject();
     }
@@ -246,7 +246,7 @@ function newArticleDiagramOwner(file, articles, snippets) {
   if (owners.length !== 1) return false;
   try {
     // With a reviewed example, the unique owner and locale suffix identify
-    // the language. Explicit xml:lang values are still checked on every node.
+    // the language. Explicit lang and xml:lang values are still checked on every node.
     const key = owners[0][0].split('/').at(-1).slice(0, -3);
     // Count references in the checked tree, including sources outside the changed post.
     const refs = execFileSync('git', ['grep', '-l', '-z', '-F', '-e', file.split('/').at(-1), 'HEAD'],
