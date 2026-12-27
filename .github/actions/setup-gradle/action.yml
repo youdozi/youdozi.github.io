@@ -1,0 +1,12 @@
+name: Set up Gradle for selected examples
+description: Defer downloading the Gradle action until an example needs it
+inputs:
+  gradle-version:
+    description: Gradle version used by the example
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: ${{ inputs.gradle-version }}

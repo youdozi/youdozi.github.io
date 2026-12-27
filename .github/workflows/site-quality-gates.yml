@@ -186,19 +186,22 @@ jobs:
         with:
           ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
+        id: setup_verify_node
+        background: true
         with:
           node-version-file: .nvmrc
-      - run: node scripts/install-browser-checks.mjs
-        id: install_browser
-        background: true
       - wait: download_site
       - wait: setup_verify_python
       - name: Verify the rendered site digest
+        id: verify_site
+        background: true
         env:
           EXPECTED_TREE: ${{ needs.render.outputs.tree }}
           EXPECTED_DIGEST: ${{ needs.render.outputs.digest }}
         run: python3 -B scripts/ci_artifact.py verify --archive "$RUNNER_TEMP/checked-site/site-dist.tar.zst"
-      - wait: install_browser
+      - wait: setup_verify_node
+      - run: node scripts/install-browser-checks.mjs
+      - wait: verify_site
       - name: Check the rendered site
         env:
           PAIR: ${{ matrix.pair }}

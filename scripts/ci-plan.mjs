@@ -46,7 +46,7 @@ export function inventory() {
       java = step.id;
       if (String(step.with['java-version']).startsWith('21')) jdk21 = java;
     }
-    if (step.uses?.startsWith('gradle/actions/setup-gradle')) gradle = step.id || steps.find(candidate => candidate.id && candidate.with?.['gradle-version'] === step.with['gradle-version'])?.id;
+    if (step.uses === './.github/actions/setup-gradle') gradle = step.id || steps.find(candidate => candidate.id && candidate.with?.['gradle-version'] === step.with['gradle-version'])?.id;
     if (step.uses?.startsWith('ruby/setup-ruby')) ruby = step.id;
     if (step.name?.startsWith('Install the YAML')) yaml = step.id;
     if (step.name?.startsWith('Preserve JDK')) preserved21 = step.id;
