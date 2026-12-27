@@ -169,7 +169,7 @@ jobs:
       - name: Install the WebClient example's reproduction Gradle version
         id: runtime_3
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'runtime_3'))
-        uses: gradle/actions/setup-gradle@v4
+        uses: ./.github/actions/setup-gradle
         with:
           gradle-version: '8.4'
       - name: Compile and execute published WebClient response contracts
@@ -238,7 +238,7 @@ jobs:
       - name: Provision the pinned Boot Gradle without a redundant Wrapper bootstrap
         id: boot_gradle
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'boot_gradle'))
-        uses: gradle/actions/setup-gradle@v4
+        uses: ./.github/actions/setup-gradle
         with:
           gradle-version: '9.8.2'
       - name: Verify Boot project stages, Lombok processors and executable HTTP JAR
@@ -247,7 +247,7 @@ jobs:
         run: python3 -B scripts/check_boot_workflow_examples.py --gradle "$(command -v gradle)"
       - name: Restore the archived Gradle for subsequent examples
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'boot_gradle'))
-        uses: gradle/actions/setup-gradle@v4
+        uses: ./.github/actions/setup-gradle
         with:
           gradle-version: '8.4'
       - uses: actions/setup-java@v4
@@ -307,7 +307,7 @@ jobs:
       - name: Select the JDBC example Gradle version with JDK 21 runtime support
         id: runtime_8
         if: steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), 'runtime_8'))
-        uses: gradle/actions/setup-gradle@v4
+        uses: ./.github/actions/setup-gradle
         with:
           gradle-version: '8.14.3'
       - name: Verify JDBC admission and cleanup against PostgreSQL on JDK 21 and 25

@@ -945,10 +945,17 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   assert.deepEqual(jobs.verify.strategy.matrix.pair.flatMap(pair => pair.split(' ')).sort(), [...groups].sort());
   const browserInstall = 'node scripts/install-browser-checks.mjs';
   const install = steps.findIndex(step => step.run === browserInstall);
-  const waitForInstall = steps.findIndex(step => step.wait === steps[install].id);
-  assert.equal(steps[install].background, true);
-  assert.equal(steps[waitForInstall].if, undefined);
-  assert.ok(install < verify && verify < waitForInstall && waitForInstall < steps.length-1);
+  const node = steps.findIndex(step => step.uses?.startsWith('actions/setup-node'));
+  const waitForNode = steps.findIndex(step => step.wait === steps[node].id);
+  const waitForDigest = steps.findIndex(step => step.wait === steps[verify].id);
+  assert.equal(steps[node].background, true);
+  assert.equal(steps[verify].background, true);
+  assert.ok(checkout < node && node < verify && verify < waitForNode && waitForNode < install);
+  assert.ok(install < waitForDigest && waitForDigest < steps.length-1);
+  for (const index of [verify, waitForNode, install, waitForDigest]) {
+    assert.equal(steps[index].if, undefined);
+    assert.equal(steps[index]['continue-on-error'], undefined);
+  }
   const scriptsByGroup = commands.split(/^  [\w-]+\)$/m).slice(1);
   for (const step of steps.filter(step => step.uses?.startsWith('actions/setup-node') || step.run === browserInstall)) {
     assert.equal(step.if, undefined);

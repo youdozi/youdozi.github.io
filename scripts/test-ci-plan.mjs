@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
+import YAML from 'yaml';
 import {changesSince, inventory, plan as planChanges} from './ci-plan.mjs';
 
 const checks = inventory();
@@ -18,6 +19,29 @@ test('MVC publication selects its actual 16-case runner, JDK 21 and Gradle only'
   assert.equal(mvc.dependencies.length, 3);
   assert.ok(mvc.dependencies.every(id => result.steps.includes(id)));
 });
+test('only selected Gradle steps load the remote action after restoring the checkout', () => {
+  const {steps} = YAML.parse(readFileSync('.github/workflows/site-checks.yml', 'utf8')).jobs.build;
+  const local = './.github/actions/setup-gradle';
+  const action = YAML.parse(readFileSync(`${local}/action.yml`, 'utf8'));
+  assert.equal(action.runs.using, 'composite');
+  assert.deepEqual(action.runs.steps, [{uses: 'gradle/actions/setup-gradle@v4',
+    with: {'gradle-version': '${{ inputs.gradle-version }}'}}]);
+  assert.ok(!steps.some(step => step.uses?.startsWith('gradle/actions')));
+  const restore = steps.findIndex(step => step.run === 'git sparse-checkout disable');
+  const setups = steps.filter(step => step.uses === local);
+  assert.deepEqual(setups.map(step => [step.id, step.with['gradle-version']]),
+    [['runtime_3', '8.4'], ['boot_gradle', '9.8.2'], [undefined, '8.4'], ['runtime_8', '8.14.3']]);
+  for (const step of setups) {
+    assert.ok(restore >= 0 && steps.indexOf(step) > restore);
+    assert.equal(step.if, `steps.find.outputs.reuse != 'true' && (contains(fromJSON(steps.plan.outputs.steps), '${step.id ?? 'boot_gradle'}'))`);
+  }
+  for (const [id, runtime] of [['example_webclient_example', 'runtime_3'],
+    ['example_boot_workflow_examples', 'boot_gradle'], [mvc.id, 'runtime_8']]) {
+    assert.ok(checks.find(check => check.id === id).dependencies.includes(runtime), id);
+  }
+  assert.ok(plan([`${local.slice(2)}/action.yml`]).full);
+});
+
 test('shared harness, workflow, unknown article or missing diff runs every example', () => {
   for (const files of [undefined, [], ['scripts/check_cache_example.py'], ['.github/workflows/site-checks.yml'],
     ['src/content.config.ts'], ['src/content/posts/ko/2026-11-09-unregistered.md'], ['unknown.file']]) {
