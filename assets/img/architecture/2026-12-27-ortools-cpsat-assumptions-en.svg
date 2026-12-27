@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="290" viewBox="0 0 480 290" lang="en" xml:lang="en">
+  <title>Finding conflicting roster rules with OR-Tools CP-SAT</title>
+  <rect x="1" y="1" width="478" height="288" rx="15" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="63" y="14" width="354" height="40" rx="8" fill="#e2e8f0"/>
+  <rect x="63" y="74" width="354" height="40" rx="8" fill="#e0f2fe"/>
+  <rect x="63" y="134" width="354" height="40" rx="8" fill="#e0f2fe"/>
+  <rect x="9" y="216" width="146" height="58" rx="8" fill="#dcfce7"/>
+  <rect x="167" y="216" width="146" height="58" rx="8" fill="#fee2e2"/>
+  <rect x="325" y="216" width="146" height="58" rx="8" fill="#e2e8f0"/>
+  <path d="M240 54v19m-4-4 4 4 4-4M240 114v19m-4-4 4 4 4-4M240 174v41m-4-4 4 4 4-4M82 215v-20h316v20m-4-4 4 4 4-4M78 211l4 4 4-4"
+        fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#0f172a">
+    <text x="240" y="40">Base constraints + selected rules</text>
+    <text x="240" y="100">Add assumptions for active rules</text>
+    <text x="240" y="160">Solve with one worker</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#0f172a">
+    <text x="82" y="239" font-weight="700">Solution found</text>
+    <text x="82" y="260">Print assignments</text>
+    <text x="240" y="239" font-weight="700">INFEASIBLE</text>
+    <text x="240" y="260">Print rule names</text>
+    <text x="398" y="239" font-weight="700">Other status</text>
+    <text x="398" y="260">Report status only</text>
+  </g>
+</svg>
