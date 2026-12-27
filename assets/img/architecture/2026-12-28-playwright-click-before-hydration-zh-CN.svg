@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="278" viewBox="0 0 408 278" lang="zh-CN" xml:lang="zh-CN">
+  <title>为什么 Playwright 点击成功了，按钮却没反应</title>
+  <rect x="1" y="1" width="406" height="276" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="74" y="12" width="260" height="36" rx="8" fill="#e2e8f0"/>
+  <g fill="#ffedd5">
+    <rect x="10" y="74" width="187" height="34" rx="8"/>
+    <rect x="10" y="126" width="187" height="34" rx="8"/>
+  </g>
+  <g fill="#e0f2fe">
+    <rect x="211" y="74" width="187" height="34" rx="8"/>
+    <rect x="211" y="126" width="187" height="34" rx="8"/>
+    <rect x="10" y="178" width="187" height="34" rx="8"/>
+    <rect x="211" y="178" width="187" height="34" rx="8"/>
+  </g>
+  <g fill="#dcfce7">
+    <rect x="10" y="230" width="187" height="34" rx="8"/>
+    <rect x="211" y="230" width="187" height="34" rx="8"/>
+  </g>
+  <path d="M204 48v13H103v12m-4-4 4 4 4-4M204 61h101v12m-4-4 4 4 4-4M103 108v17m-4-4 4 4 4-4M305 108v17m-4-4 4 4 4-4M103 160v17m-4-4 4 4 4-4M305 160v17m-4-4 4 4 4-4M103 212v17m-4-4 4 4 4-4M305 212v17m-4-4 4 4 4-4"
+        fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#0f172a">
+    <text x="204" y="35">初始 HTML · Seats: 0</text>
+    <text x="103" y="96">按钮已启用</text>
+    <text x="103" y="148">点击完成 · Seats: 0</text>
+    <text x="103" y="200">注册监听器</text>
+    <text x="103" y="252">再次点击 · Seats: 1</text>
+    <text x="305" y="96">按钮已禁用</text>
+    <text x="305" y="148">点击等待</text>
+    <text x="305" y="200">注册监听器后启用</text>
+    <text x="305" y="252">点击一次 · Seats: 1</text>
+  </g>
+</svg>
