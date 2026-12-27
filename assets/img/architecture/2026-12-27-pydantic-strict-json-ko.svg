@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="328" viewBox="0 0 480 328" lang="ko">
+  <title>같은 JSON 원문 · JSON 모드 / 파이썬 모드</title>
+  <rect x="1" y="1" width="478" height="326" rx="15" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="121" y="12" width="238" height="54" rx="9" fill="#e2e8f0"/>
+  <rect x="12" y="109" width="220" height="110" rx="9" fill="#e0f2fe"/>
+  <rect x="248" y="109" width="220" height="110" rx="9" fill="#e0f2fe"/>
+  <rect x="12" y="240" width="220" height="76" rx="9" fill="#dcfce7"/>
+  <rect x="248" y="240" width="220" height="76" rx="9" fill="#fee2e2"/>
+  <path d="M240 66V86M122 108V86H358V108M118 104l4 4 4-4M354 104l4 4 4-4M122 219v20m-4-4 4 4 4-4M358 219v20m-4-4 4 4 4-4"
+        fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="650">
+    <text x="240" y="35">같은 JSON 원문</text>
+    <text x="122" y="134">JSON 모드</text>
+    <text x="358" y="134">파이썬 모드</text>
+    <text x="122" y="266">이벤트 생성</text>
+    <text x="358" y="261">타입 오류</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="16" text-anchor="middle" fill="#0f172a">
+    <text x="240" y="55">strict=True</text>
+    <text x="122" y="175">model_validate_json</text>
+    <text x="358" y="158">json.loads → dict</text>
+    <text x="358" y="181">str / str / int</text>
+    <text x="358" y="204">model_validate</text>
+    <text x="122" y="291">date / UUID / int</text>
+    <text x="358" y="284">day: date_type</text>
+    <text x="358" y="305" font-size="14">event_id: is_instance_of</text>
+  </g>
+</svg>
