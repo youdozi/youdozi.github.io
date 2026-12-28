@@ -787,7 +787,8 @@ test('required build fails closed and runs regression checks exactly once per fr
   for (const name of prJobs) {
     assert.equal(jobs[name].if, "github.event_name == 'pull_request'");
     const checkout = jobs[name].steps.find(step => step.uses?.startsWith('actions/checkout'));
-    assert.equal(checkout.with.ref, jobs.build.with.ref);
+    if (name === 'verify') assert.equal(checkout, undefined);
+    else assert.equal(checkout.with.ref, jobs.build.with.ref);
     assert.ok(jobs[name].steps.flatMap(step => step.parallel ?? [step]).every(step => !step['continue-on-error']));
   }
   const local = JSON.parse(await readFile('package.json', 'utf8')).scripts;
@@ -916,6 +917,51 @@ test('Pages packages the verified site and fails if the site is missing', async 
   });
 });
 
+test('verification restores the exact render commit offline and rejects missing or mismatched inputs', async t => {
+  const {execFileSync} = await import('node:child_process');
+  const {mkdir, mkdtemp, rm, writeFile} = await import('node:fs/promises');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {jobs, env} = YAML.parse(await readFile('.github/workflows/site-quality-gates.yml', 'utf8'));
+  const root = await mkdtemp(join(tmpdir(), 'verify-source-'));
+  t.after(() => rm(root, {recursive:true, force:true}));
+  const paths = env.VERIFY_PATHS.split(' ');
+  assert.deepEqual(paths, ['.nvmrc', 'package.json', 'package-lock.json', 'scripts', 'src', 'content', '_posts']);
+  const render = jobs.render.steps;
+  const pack = render.find(step => step.id === 'pack_source');
+  assert.equal(pack.background, true);
+  assert.ok(render.some((step, i) => step.wait === pack.id && i < render.findIndex(s => s.id === 'seal')));
+  const restore = jobs.verify.steps.find(step => step.run?.includes('git restore'));
+  const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim();
+  const inputs = {...process.env, ...env, RUNNER_TEMP:root, GITHUB_SHA:git('rev-parse', 'HEAD'),
+    EXPECTED_TREE:git('rev-parse', 'HEAD^{tree}')};
+  execFileSync('bash', ['-ec', pack.run], {env:inputs});
+  const bytes = await readFile(join(root, 'verify-source.pack'));
+  inputs.SOURCE_DIGEST = createHash('sha256').update(bytes).digest('hex');
+  const dir = join(root, 'verify-source');
+  await mkdir(dir);
+  const file = join(dir, 'verify-source.pack');
+  const run = async (label, overrides = {}) => {
+    const cwd = join(root, label);
+    await mkdir(cwd);
+    execFileSync('bash', ['-ec', restore.run], {cwd, env:{...inputs, ...overrides}, stdio:'pipe'});
+  };
+  await assert.rejects(run('missing'));
+  await writeFile(file, bytes);
+  await assert.rejects(run('other-commit', {GITHUB_SHA:'1'.repeat(40)}));
+  await assert.rejects(run('other-tree', {EXPECTED_TREE:'2'.repeat(40)}));
+  await run('valid');
+  const valid = join(root, 'valid');
+  assert.equal(git('-C', valid, 'remote'), '');
+  assert.equal(git('-C', valid, 'rev-parse', 'HEAD'), inputs.GITHUB_SHA);
+  assert.deepEqual((await readdir(valid)).sort(), ['.git', ...paths].sort());
+  git('-C', valid, 'add', '-f', '--', ...paths);
+  git('-C', valid, 'diff', '--cached', '--exit-code', 'HEAD', '--', ...paths);
+  await assert.rejects(run('wrong-digest', {SOURCE_DIGEST:'0'.repeat(64)}));
+  await writeFile(file, bytes.subarray(0, -1));
+  await assert.rejects(run('truncated'));
+});
+
 test('parallel PR groups cover the normal build and browser checks on the sealed site', async () => {
   const {jobs} = YAML.parse(await readFile('.github/workflows/site-quality-gates.yml', 'utf8'));
   const fallback = YAML.parse(await readFile('.github/workflows/site-checks.yml', 'utf8')).jobs.build.steps;
@@ -924,7 +970,7 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   assert.ok(render.some(step => step.run === 'node scripts/prepare-public.mjs && node_modules/.bin/astro build'));
   assert.deepEqual(render.flatMap(step => step.parallel ?? [step])
     .filter(step => step.uses?.startsWith('actions/upload-artifact')).map(step => step.with.name),
-    ['site-build-evidence','site-build-output']);
+    ['site-build-evidence','site-build-output','verify-source']);
   assert.equal(jobs.verify.needs, 'render');
   const steps = jobs.verify.steps;
   const download = steps.findIndex(step => step.uses?.startsWith('actions/download-artifact'));
@@ -932,7 +978,11 @@ test('parallel PR groups cover the normal build and browser checks on the sealed
   assert.equal(steps[download].background, true);
   assert.equal(steps[download].with.path, '${{ runner.temp }}/checked-site');
   assert.equal(steps[download]['continue-on-error'], undefined);
-  const checkout = steps.findIndex(step => step.uses?.startsWith('actions/checkout'));
+  const source = steps.findIndex(step => step.with?.name === 'verify-source');
+  const checkout = steps.findIndex(step => step.run?.includes('git restore'));
+  assert.ok(download < source && source < checkout);
+  assert.equal(steps[source].uses, 'actions/download-artifact@v4');
+  assert.deepEqual(steps[checkout].env, {SOURCE_DIGEST:'${{ needs.render.outputs.source_digest }}', EXPECTED_TREE:'${{ needs.render.outputs.tree }}'});
   const wait = steps.findIndex(step => step.wait === steps[download].id);
   const verify = steps.findIndex(step => step.run?.includes('ci_artifact.py verify'));
   assert.ok(download < checkout && checkout < wait && wait < verify && verify < steps.length-1);
