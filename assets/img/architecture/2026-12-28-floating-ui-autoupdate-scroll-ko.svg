@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="360" height="324" viewBox="0 0 360 324" role="img" aria-labelledby="title desc">
+  <title id="title">스크롤하면 팝오버가 버튼에서 떨어지는 이유와 Floating UI autoUpdate</title>
+  <desc id="desc">팝오버를 붙이고 초기 좌표를 적용한 뒤 120px 스크롤한다. 한 번만 계산한 팝오버는 제자리에 있고 autoUpdate를 켜면 버튼을 따라간다. cleanup과 제거 후 160px까지 스크롤해 갱신 호출을 확인한다.</desc>
+  <style>
+    .panel { fill: #f8fafc; stroke: #cbd5e1; }
+    .live { fill: #e0f2fe; stroke: #0284c7; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="358" height="322" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect class="panel" x="32" y="12" width="296" height="31" rx="6"/>
+  <rect class="panel" x="32" y="59" width="296" height="31" rx="6"/>
+  <rect class="panel" x="12" y="110" width="162" height="63" rx="6"/>
+  <rect class="live" x="186" y="110" width="162" height="63" rx="6"/>
+  <rect class="panel" x="12" y="192" width="162" height="59" rx="6"/>
+  <rect class="live" x="186" y="192" width="162" height="59" rx="6"/>
+  <rect class="panel" x="32" y="275" width="296" height="34" rx="6"/>
+  <path class="arrow" d="M180 43v15m-4-5 4 5 4-5 M180 90v9H93v10m-4-5 4 5 4-5 M180 99h87v10m-4-5 4 5 4-5 M93 173v18m-4-5 4 5 4-5 M267 173v18m-4-5 4 5 4-5 M93 251v11h87v12m-4-5 4 5 4-5 M267 251v11h-87"/>
+  <g fill="#172554" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+    <text x="180" y="33">열기 → 초기 좌표 적용</text>
+    <text x="180" y="80">scrollTop을 120으로 변경</text>
+    <g transform="translate(93 0)">
+      <text y="135" font-weight="700">1회 계산</text>
+      <text y="156">팝오버는 제자리</text>
+      <text y="215" font-weight="700">닫기</text>
+      <text y="236">요소 제거</text>
+    </g>
+    <g transform="translate(267 0)">
+      <text y="135" font-weight="700">autoUpdate</text>
+      <text y="156">버튼을 따라 이동</text>
+      <text y="215" font-weight="700">닫기</text>
+      <text y="236">cleanup 후 제거</text>
+    </g>
+    <text x="180" y="297">160까지 스크롤 → 추가 호출 0</text>
+  </g>
+</svg>
