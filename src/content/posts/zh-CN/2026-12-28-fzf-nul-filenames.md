@@ -15,7 +15,13 @@
     "xargs"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-28T17:49:22+09:00"
+  "publishedAt": "2026-12-28T17:49:22+09:00",
+  "reviewedAt": "2026-12-28",
+  "reviewStatus": "source-audited",
+  "reviewScope": "在 macOS 27.2.1 arm64 上使用 Bash 3.2.57、fzf 0.77.0 和 Python 3.13.0，以非交互方式验证了实验文件名作为参数传递的五种情况。",
+  "reviewSources": [
+    "https://github.com/junegunn/fzf/blob/v0.77.0/man/man1/fzf.1"
+  ]
 }
 ---
 

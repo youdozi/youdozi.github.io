@@ -15,7 +15,13 @@
     "xargs"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-28T17:49:22+09:00"
+  "publishedAt": "2026-12-28T17:49:22+09:00",
+  "reviewedAt": "2026-12-28",
+  "reviewStatus": "source-audited",
+  "reviewScope": "macOS 27.2.1 arm64에서 Bash 3.2.57, fzf 0.77.0, Python 3.13.0으로 합성 파일의 인자 전달 사례 다섯 가지를 비대화식으로 검증했습니다.",
+  "reviewSources": [
+    "https://github.com/junegunn/fzf/blob/v0.77.0/man/man1/fzf.1"
+  ]
 }
 ---
 

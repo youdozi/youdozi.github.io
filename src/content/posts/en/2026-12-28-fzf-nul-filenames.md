@@ -15,7 +15,13 @@
     "xargs"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-28T17:49:22+09:00"
+  "publishedAt": "2026-12-28T17:49:22+09:00",
+  "reviewedAt": "2026-12-28",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Verified five synthetic filename argument cases in non-interactive mode on macOS 27.2.1 arm64 with Bash 3.2.57, fzf 0.77.0 and Python 3.13.0.",
+  "reviewSources": [
+    "https://github.com/junegunn/fzf/blob/v0.77.0/man/man1/fzf.1"
+  ]
 }
 ---
 

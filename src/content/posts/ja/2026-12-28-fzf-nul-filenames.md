@@ -15,7 +15,13 @@
     "xargs"
   ],
   "kind": "post",
-  "publishedAt": "2026-12-28T17:49:22+09:00"
+  "publishedAt": "2026-12-28T17:49:22+09:00",
+  "reviewedAt": "2026-12-28",
+  "reviewStatus": "source-audited",
+  "reviewScope": "macOS 27.2.1 arm64 上で Bash 3.2.57、fzf 0.77.0、Python 3.13.0 を使用し、実験用ファイルの引数の受け渡しを非対話モードで 5 通り検証しました。",
+  "reviewSources": [
+    "https://github.com/junegunn/fzf/blob/v0.77.0/man/man1/fzf.1"
+  ]
 }
 ---
 
