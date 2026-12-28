@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="283" viewBox="0 0 360 283" lang="zh-CN" xml:lang="zh-CN" role="img" aria-labelledby="title">
+  <title id="title">find 和 fzf 的分隔符组合</title>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #172b40; }
+    .heading { font-weight: 650; }
+    .command { font-family: ui-monospace, monospace; font-weight: 650; }
+    .arrow { fill: none; stroke: #496379; stroke-width: 1.6; }
+    .step { fill: #fff; stroke: #9db0c1; }
+    .loss { fill: #fff0e0; stroke: #b3875b; }
+    .keep { fill: #dff4e7; stroke: #618f76; }
+  </style>
+  <rect width="360" height="283" rx="12" fill="#edf3f9"/>
+  <g text-anchor="middle" class="command">
+    <text x="63" y="29">find</text>
+    <text x="180" y="29">fzf</text>
+    <text x="297" y="29">xargs -0</text>
+  </g>
+  <g transform="translate(0 46)">
+    <text x="16" y="14" class="heading">A · 输入以换行符分隔</text>
+    <rect class="step" x="16" y="23" width="94" height="34" rx="5"/>
+    <rect class="step" x="133" y="23" width="94" height="34" rx="5"/>
+    <rect class="loss" x="250" y="23" width="94" height="34" rx="5"/>
+    <path class="arrow" d="M111 40h19m-5-4 5 4-5 4m103-4h19m-5-4 5 4-5 4"/>
+    <g text-anchor="middle">
+      <text x="63" y="45">LF</text>
+      <text x="180" y="45">LF → NUL</text>
+      <text x="297" y="45">3 个参数</text>
+    </g>
+  </g>
+  <g transform="translate(0 124)">
+    <text x="16" y="14" class="heading">B · 输出以换行符分隔</text>
+    <rect class="step" x="16" y="23" width="94" height="34" rx="5"/>
+    <rect class="step" x="133" y="23" width="94" height="34" rx="5"/>
+    <rect class="loss" x="250" y="23" width="94" height="34" rx="5"/>
+    <path class="arrow" d="M111 40h19m-5-4 5 4-5 4m103-4h19m-5-4 5 4-5 4"/>
+    <g text-anchor="middle">
+      <text x="63" y="45">NUL</text>
+      <text x="180" y="45">NUL → LF</text>
+      <text x="297" y="45">1 个参数</text>
+    </g>
+  </g>
+  <g transform="translate(0 202)">
+    <text x="16" y="14" class="heading">C · 全程用 NUL 分隔</text>
+    <rect class="step" x="16" y="23" width="94" height="34" rx="5"/>
+    <rect class="step" x="133" y="23" width="94" height="34" rx="5"/>
+    <rect class="keep" x="250" y="23" width="94" height="34" rx="5"/>
+    <path class="arrow" d="M111 40h19m-5-4 5 4-5 4m103-4h19m-5-4 5 4-5 4"/>
+    <g text-anchor="middle">
+      <text x="63" y="45">NUL</text>
+      <text x="180" y="45">NUL → NUL</text>
+      <text x="297" y="45">2 个参数</text>
+    </g>
+  </g>
+</svg>
