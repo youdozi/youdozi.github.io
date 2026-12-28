@@ -209,16 +209,55 @@ const staticAttributes = new Set(('id role aria-labelledby aria-describedby view
   'refX refY markerWidth markerHeight markerUnits orient dx dy').split(' '));
 const markers = new Set(['marker-start', 'marker-mid', 'marker-end']);
 
+// A complete rule must use one selector and literal presentation values.
+// No escapes, comments, functions, at-rules or unparsed suffixes.
+const paint = /^(?:none|#[a-fA-F0-9]{3}(?:[a-fA-F0-9]{3})?)$/;
+const styleValues = new Map([
+  ['fill', paint], ['stroke', paint], ['stroke-width', /^\d+(?:\.\d+)?$/],
+  ['font-weight', /^\d{1,3}$/],
+  ['font', /^\d+px\s+system-ui,\s*sans-serif$/],
+  ['font-family', /^ui-monospace,\s*monospace$/],
+]);
+
+class DiagramError extends Error {}
+
+function checkDiagramStyle(css) {
+  const rules = css.trim().split('}');
+  if (rules.pop() !== '' || !rules.length) throw new DiagramError('Incomplete SVG style');
+  for (const rule of rules) {
+    const match = rule.trim().match(/^(?:text|\.[a-zA-Z][\w-]*)\s*\{([^{}]+)$/);
+    if (!match) throw new DiagramError('Unsupported SVG style rule');
+    const declarations = match[1].trim().split(';');
+    if (declarations.pop() !== '' || !declarations.length) throw new DiagramError('Incomplete SVG style declaration');
+    for (const declaration of declarations) {
+      const [name, value, ...extra] = declaration.split(':').map(part => part.trim());
+      if (extra.length || !value || !styleValues.get(name)?.test(value)) {
+        throw new DiagramError('Unsupported SVG style property or value');
+      }
+    }
+  }
+}
+
 function staticDiagram(file, language, allowImplicitLanguage) {
   const xml = new TextDecoder('utf-8', {fatal: true}).decode(readFileSync(file));
   if (/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/u.test(xml)) return false;
   const parser = sax.parser(true, {xmlns: true, strictEntities: true});
-  const reject = () => { throw new Error('Outside the static diagram subset'); };
+  const reject = () => { throw new DiagramError('Invalid or unsupported SVG markup'); };
   parser.onerror = parser.onprocessinginstruction = parser.ondoctype = parser.onsgmldeclaration = reject;
   let depth = 0;
   let rootSeen = false;
+  let style;
+  parser.ontext = text => { if (style !== undefined) style += text; };
+  parser.oncomment = parser.onopencdata = () => {
+    if (style !== undefined) throw new DiagramError('Unsupported markup in SVG style');
+  };
   parser.onopentag = node => {
-    if (node.uri !== svgNamespace || node.prefix || !staticElements.has(node.local)) reject();
+    if (style !== undefined) throw new DiagramError('Nested element in SVG style');
+    if (node.uri !== svgNamespace || node.prefix) reject();
+    if (node.local === 'style') {
+      if (depth !== 1 || Object.keys(node.attributes).length) throw new DiagramError('Unsupported SVG style element');
+      style = '';
+    } else if (!staticElements.has(node.local)) throw new DiagramError(`Unsupported SVG element: ${node.local}`);
     if (depth === 0) {
       const box = node.attributes.viewBox?.value.trim().split(/[\s,]+/).map(Number);
       if (rootSeen || node.local !== 'svg' || (!allowImplicitLanguage && !node.attributes['xml:lang'] && !node.attributes.lang) ||
@@ -230,20 +269,30 @@ function staticDiagram(file, language, allowImplicitLanguage) {
       if (name === 'xmlns' && value === svgNamespace) continue;
       if ((name === 'xml:lang' || name === 'lang') && value === language) continue;
       if (!uri && markers.has(name) && /^url\(#[\w-]+\)$/.test(value)) continue;
-      if (uri || !staticAttributes.has(name) || /[()\\]/.test(value)) reject();
+      if (!uri && name === 'class' && /^[a-zA-Z][\w-]*$/.test(value)) continue;
+      if (!uri && node.local === 'g' && name === 'transform' && /^translate\(-?\d+ +-?\d+\)$/.test(value)) continue;
+      if (uri || !staticAttributes.has(name) || /[()\\]/.test(value)) {
+        throw new DiagramError(`Unsupported SVG attribute or value: ${name}`);
+      }
     }
   };
-  parser.onclosetag = () => { depth--; };
+  parser.onclosetag = name => {
+    if (name === 'style') {
+      checkDiagramStyle(style);
+      style = undefined;
+    }
+    depth--;
+  };
   parser.write(xml).close();
   return rootSeen;
 }
 
 function newArticleDiagramOwner(file, articles, snippets) {
   const language = file.match(diagramPath)?.[1];
-  if (!language) return false;
+  if (!language) return {problem: 'Unknown diagram language'};
   const owners = [...articles].filter(([path, body]) => path.startsWith(`src/content/posts/${language}/`) &&
     body.split(/\r?\n/).some(line => imageLine(line, diagramImage)?.path === file));
-  if (owners.length !== 1) return false;
+  if (owners.length !== 1) return {problem: 'Expected one matching article image in this language'};
   try {
     // With a reviewed example, the unique owner and locale suffix identify
     // the language. Explicit lang and xml:lang values are still checked on every node.
@@ -251,11 +300,11 @@ function newArticleDiagramOwner(file, articles, snippets) {
     // Count references in the checked tree, including sources outside the changed post.
     const refs = execFileSync('git', ['grep', '-l', '-z', '-F', '-e', file.split('/').at(-1), 'HEAD'],
       {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']});
-    if (refs === `HEAD:${owners[0][0]}\0` && staticDiagram(file, language, Boolean(snippets.get(key)))) {
-      return owners[0][0];
-    }
-  } catch {
-    return false;
+    if (refs !== `HEAD:${owners[0][0]}\0`) return {problem: 'Diagram referenced outside its article'};
+    if (!staticDiagram(file, language, Boolean(snippets.get(key)))) return {problem: 'Invalid SVG document'};
+    return {owner: owners[0][0]};
+  } catch (error) {
+    return {problem: error instanceof DiagramError ? error.message : 'Could not verify diagram or references'};
   }
 }
 
@@ -407,8 +456,8 @@ export function plan(changes, checks = inventory(), base) {
   }
   const illustrated = new Set();
   for (const file of newDiagrams) {
-    const owner = newArticleDiagramOwner(file, newArticles, snippets);
-    if (!owner) return full(`Shared or unregistered asset changed: ${file}`);
+    const {owner, problem} = newArticleDiagramOwner(file, newArticles, snippets);
+    if (!owner) return full(`Shared or unregistered asset changed: ${file} (${problem})`);
     illustrated.add(owner);
   }
   for (const key of localizedTopics) {

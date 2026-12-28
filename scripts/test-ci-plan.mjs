@@ -226,8 +226,11 @@ const publications = [
   [393, '07efbd58257ec9a1aeaed27628224983821b29ba', '6dc349c8acabf9afb3e2dd6cbe092d337cd749b0', '2026-12-19-t3-code-codex-claude-code', 9],
   [394, '805670eff993c7355747fa2422bffeb113facab3', '9129a1487d9d78f50dd2fd9ea776355ac192aa2c', '2026-12-19-godot-love-2d-game', 11],
   [474, '6396667875f9d7fcd58ba9d7ff2ef955934ad176', '2a9dba2677e1b13ceafe98c80fe4a42238480e63', '2026-12-27-pydantic-strict-json', 8],
+  [476, 'baf655a30be367b01e4f936bb882e68336029db3', '49aa4e8e033eb9bad2fa21c904f6a165761edab3', '2026-12-27-ortools-cpsat-assumptions', 8],
+  [478, 'fda8241502af05b79a5b84dbb292460c933fc022', 'd71d903524494bef70e8cbc2b2351b6feac3a461', '2026-12-28-playwright-click-before-hydration', 8],
+  [480, '5b3880e18824aa81b3fbafe7863e57b86e4d7b33', 'a650d7fd46045b44d212ceffcdc05d5581741b25', '2026-12-28-fzf-nul-filenames', 8],
 ];
-test('publication PRs #392, #393, #394 and #474 retain their scopes on their exact Git trees',
+test('publication PRs retain their scopes on their exact Git trees',
   {skip: process.env.CI_PLAN_REPLAY === '1' ? false : 'Fetch the historical PR heads and set CI_PLAN_REPLAY=1'}, () => {
     const root = process.cwd();
     const checkout = mkdtempSync(join(tmpdir(), 'ci-plan-publications-'));
@@ -497,7 +500,7 @@ test('new ordinary posts, static diagrams and screenshots use Git additions and 
 });
 
 // Plans one new four-language article whose code blocks are given per language.
-function planEditions(blocksFor, {svgLanguage = lang => `xml:lang="${lang}"`, flow = image => `![Flow](${image})`, screenshot} = {}) {
+function planEditions(blocksFor, {svgBody = '<title>Flow</title>', svgLanguage = lang => `xml:lang="${lang}"`, flow = image => `![Flow](${image})`, screenshot} = {}) {
   const original = process.cwd();
   const fixture = mkdtempSync(join(tmpdir(), 'ci-edition-blocks-'));
   const git = (...args) => execFileSync('git', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
@@ -521,7 +524,7 @@ function planEditions(blocksFor, {svgLanguage = lang => `xml:lang="${lang}"`, fl
     if (screenshot) write(capture, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4z8AAAAMBAQCc479ZAAAAAElFTkSuQmCC', 'base64'));
     for (const lang of ['ko', 'en', 'ja', 'zh-CN']) {
       const image = `assets/img/architecture/${key}-${lang}.svg`;
-      write(image, `<svg xmlns="http://www.w3.org/2000/svg" ${svgLanguage(lang)} viewBox="0 0 32 24"><title>Flow</title></svg>`);
+      write(image, `<svg xmlns="http://www.w3.org/2000/svg" ${svgLanguage(lang)} viewBox="0 0 32 24">${svgBody}</svg>`);
       write(`src/content/posts/${lang}/${key}.md`, `---
 kind: post
 language: ${lang}
@@ -580,6 +583,38 @@ test('four new editions with matching SVG lang and unregistered examples retain 
     const rejected = planEditions(blocks, {svgLanguage: lang => lang === 'en' ? attributes : options.svgLanguage(lang)});
     assert.equal(rejected.full, true, attributes);
     assert.equal(rejected.steps.filter(id => id.startsWith('example_')).length, checks.length);
+  }
+});
+
+test('localized SVGs accept simple paint, type and translation rules but reject active or ambiguous styles (#480)', () => {
+  const svgLanguage = lang => `lang="${lang}" xml:lang="${lang}"`;
+  const planSvg = svgBody => planEditions(usualBlocks, {svgLanguage, svgBody});
+  const style = `<style>
+    text { font: 15px system-ui, sans-serif; fill: #172b40; }
+    .command { font-family: ui-monospace, monospace; font-weight: 650; }
+    .arrow { fill: none; stroke: #496379; stroke-width: 1.6; }
+    .step { fill: #fff; stroke: #9db0c1; }
+  </style>`;
+  const body = `${style}<g transform="translate(0 46)"><text class="command">LF</text></g>`;
+  const result = planSvg(body);
+  assert.equal(result.full, false, result.reason);
+  assert.deepEqual(result.steps, []);
+  assert.deepEqual(result.staticExamples, ['2026-12-23-translated-blocks']);
+  for (const [svg, reason] of [
+    ...['@import "bad.css";', 'text { fill: url(https://example.org); }', 'text { fill: &#117;rl(#x); }',
+      'text { fill: u\\72l(#x); }', 'text { stroke: var(--x); }', 'text { animation: pulse 1s; }',
+      'text { fill: #fff; } trailing', 'text:hover { fill: #fff; }', 'text { fill: #fff; } @font-face {}',
+      '<![CDATA[text { fill: red; }]]>', '<script/>'].map(css => [`<style>${css}</style>`, /style/]),
+    [body.replace('translate(0 46)', 'translate(0 46) rotate(20)'), /transform/],
+    [body.replace('class="command"', 'class="command other"'), /class/],
+    [body.replace('<text ', '<text onload="alert(1)" '), /onload/],
+    [body.replace('<text ', '<text style="fill:red" '), /style/],
+    [body + '<image href="other.svg"/>', /image/],
+  ]) {
+    const rejected = planSvg(svg);
+    assert.ok(rejected.full && rejected.previews && rejected.newsPreview, svg);
+    assert.equal(rejected.steps.filter(id => id.startsWith('example_')).length, checks.length);
+    assert.match(rejected.reason, reason);
   }
 });
 
