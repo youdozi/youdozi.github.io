@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="360" height="324" viewBox="0 0 360 324" role="img" aria-labelledby="title desc">
+  <title id="title">Floating UIのautoUpdateでスクロール中もポップオーバーをボタンに追従させる</title>
+  <desc id="desc">ポップオーバーを追加して初期座標を適用し、120pxまでスクロールします。座標計算が1回だけならポップオーバーはその場に残り、autoUpdateを使うとボタンに追従します。cleanupを呼んで取り除いた後、160pxまでスクロールして追加の更新を確認します。</desc>
+  <style>
+    .panel { fill: #f8fafc; stroke: #cbd5e1; }
+    .live { fill: #e0f2fe; stroke: #0284c7; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="358" height="322" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect class="panel" x="32" y="12" width="296" height="31" rx="6"/>
+  <rect class="panel" x="32" y="59" width="296" height="31" rx="6"/>
+  <rect class="panel" x="12" y="110" width="162" height="63" rx="6"/>
+  <rect class="live" x="186" y="110" width="162" height="63" rx="6"/>
+  <rect class="panel" x="12" y="192" width="162" height="59" rx="6"/>
+  <rect class="live" x="186" y="192" width="162" height="59" rx="6"/>
+  <rect class="panel" x="32" y="275" width="296" height="34" rx="6"/>
+  <path class="arrow" d="M180 43v15m-4-5 4 5 4-5 M180 90v9H93v10m-4-5 4 5 4-5 M180 99h87v10m-4-5 4 5 4-5 M93 173v18m-4-5 4 5 4-5 M267 173v18m-4-5 4 5 4-5 M93 251v11h87v12m-4-5 4 5 4-5 M267 251v11h-87"/>
+  <g fill="#172554" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+    <text x="180" y="33">開く → 初期座標を適用</text>
+    <text x="180" y="80">scrollTopを120に変更</text>
+    <g transform="translate(93 0)">
+      <text y="135" font-weight="700">座標計算は1回</text>
+      <text y="156">その場に残る</text>
+      <text y="215" font-weight="700">閉じる</text>
+      <text y="236">要素を削除</text>
+    </g>
+    <g transform="translate(267 0)">
+      <text y="135" font-weight="700">autoUpdate</text>
+      <text y="156">ボタンに追従</text>
+      <text y="215" font-weight="700">閉じる</text>
+      <text y="236">cleanup後に削除</text>
+    </g>
+    <text x="180" y="297">160までスクロール → 追加呼び出し0回</text>
+  </g>
+</svg>
