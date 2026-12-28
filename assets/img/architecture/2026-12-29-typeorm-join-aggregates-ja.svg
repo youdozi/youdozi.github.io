@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 272" width="460" height="272" role="img" aria-labelledby="title" xml:lang="ja">
+  <title id="title">注文1 · 明細2行 · 支払い3行 — 先に結合 / 先に集計</title>
+  <rect width="460" height="272" rx="14" fill="#f7f9fc"/>
+  <rect x="14" y="12" width="432" height="42" rx="8" fill="#20324d"/>
+  <rect x="14" y="115" width="211" height="48" rx="8" fill="#e5edf8"/>
+  <rect x="235" y="115" width="211" height="48" rx="8" fill="#e5edf8"/>
+  <rect x="14" y="211" width="211" height="48" rx="8" fill="#f8e4dc"/>
+  <rect x="235" y="211" width="211" height="48" rx="8" fill="#ddf0e8"/>
+  <g fill="none" stroke="#526982" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 54v10H120v7m-4-4 4 4 4-4 M230 64h110v7m-4-4 4 4 4-4"/>
+    <path d="M120 164v11m-4-4 4 4 4-4 M340 164v11m-4-4 4 4 4-4"/>
+    <path d="M120 197v10m-4-4 4 4 4-4 M340 197v10m-4-4 4 4 4-4"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#20324d" font-size="17">
+    <text x="230" y="39" fill="#fff" font-size="19" font-weight="700">注文1 · 明細2行 · 支払い3行</text>
+    <text x="120" y="89" font-size="18" font-weight="700">先に結合</text>
+    <text x="340" y="89" font-size="18" font-weight="700">先に集計</text>
+    <text x="120" y="109">元の行を結合</text>
+    <text x="340" y="109">注文ごとに集計</text>
+    <text x="120" y="145" font-weight="700">2 × 3 = 6行</text>
+    <text x="340" y="145" font-weight="700">明細2 · 合計2500</text>
+    <text x="120" y="193">結合結果を集計</text>
+    <text x="340" y="193">集計結果を結合</text>
+    <text x="120" y="241" font-weight="700">明細6 · 合計5000</text>
+    <text x="340" y="241" font-weight="700">1行 · 明細2 · 合計2500</text>
+  </g>
+</svg>
