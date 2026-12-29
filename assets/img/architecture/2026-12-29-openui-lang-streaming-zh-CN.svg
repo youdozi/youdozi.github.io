@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 535" width="360" height="535" xml:lang="zh-CN" font-family="system-ui, sans-serif" font-size="15">
+  <title>从片段到最终的树</title>
+  <desc>正常输入依次经历没有 root、只有北区读数、字符串截断与括号未闭合、两条读数齐全。传输结束后与一次性解析对照。另有两条已结束的输入，分别留下类型错误和未完成的语法。</desc>
+  <rect x="0" y="0" width="360" height="535" rx="10" fill="#f7fafc"/>
+  <text x="16" y="29" fill="#24364a" font-weight="700">正常输入 · 固定片段</text>
+  <rect x="16" y="44" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="71" fill="#152d44">1   没有入口</text>
+  <path d="M180 87v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="100" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="127" fill="#152d44">2   可显示北区读数</text>
+  <path d="M180 143v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="156" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="183" fill="#152d44">3   字符串未闭合 · 保留北区读数</text>
+  <path d="M180 199v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="212" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="239" fill="#152d44">4   括号未闭合 · 已有两条读数</text>
+  <path d="M180 255v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="268" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="295" fill="#152d44">5   括号闭合 · 两条读数齐全</text>
+  <path d="M180 311v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="324" width="328" height="42" rx="7" fill="#e9f8ed" stroke="#81ae93"/>
+  <text x="29" y="351" fill="#152d44">传输结束 → 与一次性解析的树比较</text>
+  <text x="16" y="407" fill="#24364a" font-weight="700">独立输入 · 传输已结束</text>
+  <rect x="16" y="422" width="328" height="42" rx="7" fill="#fff2e8" stroke="#c49a79"/>
+  <text x="29" y="449" fill="#152d44">数量是字符串 → 类型错误</text>
+  <rect x="16" y="477" width="328" height="42" rx="7" fill="#fff2e8" stroke="#c49a79"/>
+  <text x="29" y="504" fill="#152d44">缺少右括号 → 语法未完成</text>
+</svg>
