@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 422" width="360" height="422" xml:lang="zh-CN">
+  <title>Whisper 的 initial_prompt 会怎样改变术语转写？</title>
+  <rect width="360" height="422" rx="12" fill="#f5f8fb"/>
+  <g fill="#ffffff" stroke="#587393">
+    <rect x="26" y="12" width="308" height="40" rx="7"/>
+    <rect x="26" y="78" width="308" height="40" rx="7"/>
+    <rect x="26" y="144" width="308" height="40" rx="7"/>
+    <path d="M180 204 303 234 180 264 57 234Z" fill="#e2f0ed"/>
+    <rect x="6" y="300" width="164" height="40" rx="7"/>
+    <rect x="190" y="300" width="164" height="40" rx="7"/>
+    <rect x="12" y="372" width="336" height="40" rx="7"/>
+  </g>
+  <g fill="none" stroke="#36516e" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M180 52v25m-4-5 4 5 4-5 M180 118v25m-4-5 4 5 4-5 M180 184v19m-4-5 4 5 4-5"/>
+    <path d="M88 242v57m-4-5 4 5 4-5 M272 242v57m-4-5 4 5 4-5"/>
+    <path d="M88 340v13h92v18m-4-5 4 5 4-5 M272 340v13h-92"/>
+  </g>
+  <g fill="#162842" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="180" y="37">同一个 16 kHz WAV</text>
+    <text x="180" y="103">无提示 · 正确提示 · 错误提示</text>
+    <text x="180" y="169">Whisper 解码（可选提示）</text>
+    <text x="180" y="239">判为静音并跳过？</text>
+    <text x="114" y="282" font-size="12">是</text>
+    <text x="246" y="282" font-size="12">否</text>
+    <text x="88" y="326">跳过窗口</text>
+    <text x="272" y="326">收集生成的词元</text>
+    <text x="180" y="397">检查返回文本中是否有目标术语</text>
+  </g>
+</svg>
