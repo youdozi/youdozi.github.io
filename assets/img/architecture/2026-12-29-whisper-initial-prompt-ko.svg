@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 422" width="360" height="422" xml:lang="ko">
+  <title>Whisper initial_prompt는 기술 용어 전사를 얼마나 바꿀까?</title>
+  <rect width="360" height="422" rx="12" fill="#f5f8fb"/>
+  <g fill="#ffffff" stroke="#587393">
+    <rect x="26" y="12" width="308" height="40" rx="7"/>
+    <rect x="26" y="78" width="308" height="40" rx="7"/>
+    <rect x="26" y="144" width="308" height="40" rx="7"/>
+    <path d="M180 204 303 234 180 264 57 234Z" fill="#e2f0ed"/>
+    <rect x="6" y="300" width="164" height="40" rx="7"/>
+    <rect x="190" y="300" width="164" height="40" rx="7"/>
+    <rect x="12" y="372" width="336" height="40" rx="7"/>
+  </g>
+  <g fill="none" stroke="#36516e" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M180 52v25m-4-5 4 5 4-5 M180 118v25m-4-5 4 5 4-5 M180 184v19m-4-5 4 5 4-5"/>
+    <path d="M88 242v57m-4-5 4 5 4-5 M272 242v57m-4-5 4 5 4-5"/>
+    <path d="M88 340v13h92v18m-4-5 4 5 4-5 M272 340v13h-92"/>
+  </g>
+  <g fill="#162842" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="180" y="37">같은 16 kHz WAV</text>
+    <text x="180" y="103">힌트 없음 · 맞는 힌트 · 틀린 힌트</text>
+    <text x="180" y="169">Whisper 디코딩 (선택적 힌트)</text>
+    <text x="180" y="239">무음으로 건너뛸까?</text>
+    <text x="114" y="282" font-size="12">예</text>
+    <text x="246" y="282" font-size="12">아니요</text>
+    <text x="88" y="326">창 건너뛰기</text>
+    <text x="272" y="326">생성 토큰 모으기</text>
+    <text x="180" y="397">반환 문자열과 표적 용어 대조</text>
+  </g>
+</svg>
