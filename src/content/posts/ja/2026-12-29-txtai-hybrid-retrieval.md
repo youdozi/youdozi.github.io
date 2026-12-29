@@ -1,11 +1,32 @@
 ---
-language: "ja"
-translationKey: "2026-12-29-txtai-hybrid-retrieval"
-routeSlug: "2026-12-29-txtai-hybrid-retrieval"
-title: "同じエラーコードの異なる障害をtxtaiのRAG検索で見分ける"
-description: "合成した7件の障害対応手順を使い、密ベクトル検索、BM25、txtaiのハイブリッド検索で上位3件の文書IDと正解の順位を比較します。"
-categories: ["ai"]
-tags: ["txtai", "rag", "bm25", "hybrid-search"]
+{
+  "language": "ja",
+  "translationKey": "2026-12-29-txtai-hybrid-retrieval",
+  "routeSlug": "2026-12-29-txtai-hybrid-retrieval",
+  "title": "同じエラーコードの異なる障害をtxtaiのRAG検索で見分ける",
+  "description": "合成した7件の障害対応手順を使い、密ベクトル検索、BM25、txtaiのハイブリッド検索で上位3件の文書IDと正解の順位を比較します。",
+  "categories": [
+    "ai"
+  ],
+  "tags": [
+    "txtai",
+    "rag",
+    "bm25",
+    "hybrid-search"
+  ],
+  "kind": "post",
+  "publishedAt": "2026-12-29T16:27:10+09:00",
+  "reviewedAt": "2026-12-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "txtai 9.16.0の一般設定と、バージョンを固定したクエリ・スコア設定の文書を照合しました。macOS arm64、Python 3.12.12、リビジョンを固定したMiniLMで、合成した英語文書7件とクエリ3件を使い、順位、RRFスコア、コードのトークン化、識別子による絞り込みを確認しました。処理性能、他の言語・モデル・本番データ、生成された回答は測定していません。",
+  "reviewSources": [
+    "https://github.com/trending?since=daily&spoken_language_code=en",
+    "https://neuml.github.io/txtai/embeddings/configuration/general/",
+    "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/query.md#similar-clause",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/configuration/scoring.md"
+  ]
+}
 ---
 
 同じ `DL-407` でも、請求書のエクスポートとSFTP転送では対処が異なります。合成した7件の障害対応手順を使ってtxtai 9.16.0で比較すると、コードと症状を含むクエリでは、3方式すべてでSFTPの文書が1位でした。コードを使わずに決済の症状を言い換えたクエリでは、密ベクトル検索とハイブリッド検索は正解を最初に返し、BM25では正解は3位でした。比較の対象は、RAGで生成モデルに渡す候補を選ぶ検索段階です。
@@ -16,7 +37,7 @@ GitHub Trendingの英語一覧で見つけた `neuml/txtai` で3種類のクエ�
 
 コードだけならBM25が強く、症状を言い換えた場合は密ベクトル検索が有利と予想しました。両方の手がかりを含む場合に、ハイブリッド検索が単独の方式よりCの順位を上げられるかも確かめます。
 
-![同じ文書とクエリから、密ベクトル検索とBM25の順位を求めます。ハイブリッド検索はRRFで両方の順位を統合します。各方式で上位3件のIDと正解の順位を確認します。](./txtai-retrieval-ja.svg)
+![同じ文書とクエリから、密ベクトル検索とBM25の順位を求めます。ハイブリッド検索はRRFで両方の順位を統合します。各方式で上位3件のIDと正解の順位を確認します。](/assets/img/architecture/2026-12-29-txtai-hybrid-retrieval-ja.svg)
 
 密ベクトル検索は文埋め込みの類似度で順位を付けます。BM25は一致する語の出現頻度や希少性、文書の長さを考慮して順位を付けます。以下のハイブリッドインデックスは同じモデルとBM25設定で2つのランキングを作り、RRF（Reciprocal Rank Fusion）で統合します。
 

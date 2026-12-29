@@ -1,11 +1,32 @@
 ---
-language: "zh-CN"
-translationKey: "2026-12-29-txtai-hybrid-retrieval"
-routeSlug: "2026-12-29-txtai-hybrid-retrieval"
-title: "用 txtai 的 RAG 检索区分错误码相同的两类故障"
-description: "用 7 篇合成故障处理文档，对比稠密向量检索、BM25 和 txtai 混合检索的前 3 个文档 ID 与正确文档的名次。"
-categories: ["ai"]
-tags: ["txtai", "rag", "bm25", "hybrid-search"]
+{
+  "language": "zh-CN",
+  "translationKey": "2026-12-29-txtai-hybrid-retrieval",
+  "routeSlug": "2026-12-29-txtai-hybrid-retrieval",
+  "title": "用 txtai 的 RAG 检索区分错误码相同的两类故障",
+  "description": "用 7 篇合成故障处理文档，对比稠密向量检索、BM25 和 txtai 混合检索的前 3 个文档 ID 与正确文档的名次。",
+  "categories": [
+    "ai"
+  ],
+  "tags": [
+    "txtai",
+    "rag",
+    "bm25",
+    "hybrid-search"
+  ],
+  "kind": "post",
+  "publishedAt": "2026-12-29T16:27:10+09:00",
+  "reviewedAt": "2026-12-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "核对了 txtai 9.16.0 的常规配置和固定版本的查询、评分文档。在 macOS arm64、Python 3.12.12 和固定修订版本的 MiniLM 上，用 7 篇合成英文文档和 3 个查询验证了排名、RRF 分数、错误码分词和标识符过滤。未测量处理性能、其他语言或模型、生产数据上的表现及生成答案。",
+  "reviewSources": [
+    "https://github.com/trending?since=daily&spoken_language_code=en",
+    "https://neuml.github.io/txtai/embeddings/configuration/general/",
+    "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/query.md#similar-clause",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/configuration/scoring.md"
+  ]
+}
 ---
 
 同样是 `DL-407`，发票导出和 SFTP 传输需要不同的处理办法。用 7 篇合成故障处理文档测试 txtai 9.16.0 时，查询同时包含错误码和症状，三种检索方式都把 SFTP 文档排在首位。查询只用自然语言描述支付症状时，稠密向量检索和混合检索先返回了正确文档，BM25 则把它排在第三位。这里比较的是 RAG 为生成模型选取候选文档的检索阶段。
@@ -16,7 +37,7 @@ tags: ["txtai", "rag", "bm25", "hybrid-search"]
 
 实验前的预期是，只有错误码时 BM25 会有较好的表现，改用不同说法描述症状时稠密向量检索会占优。混合查询用来检验同时利用两种线索能否让 C 排得比单独使用任一方式更靠前。
 
-![用相同的文档与查询得到稠密向量排名和 BM25 排名。混合检索用 RRF 融合两组排名。查看各方式的前 3 个 ID 与正确文档的名次。](./txtai-retrieval-zh-CN.svg)
+![用相同的文档与查询得到稠密向量排名和 BM25 排名。混合检索用 RRF 融合两组排名。查看各方式的前 3 个 ID 与正确文档的名次。](/assets/img/architecture/2026-12-29-txtai-hybrid-retrieval-zh-CN.svg)
 
 稠密向量检索按句子嵌入的相似度排序。BM25 根据匹配词项的出现频率、稀有程度和文档长度排序。下面的混合索引沿用同一模型和 BM25 配置分别生成两组排名，再用倒数排名融合（RRF）合并。
 

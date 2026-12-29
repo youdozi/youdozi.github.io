@@ -1,11 +1,32 @@
 ---
-language: "en"
-translationKey: "2026-12-29-txtai-hybrid-retrieval"
-routeSlug: "2026-12-29-txtai-hybrid-retrieval"
-title: "One error code, two incidents in txtai retrieval for RAG"
-description: "Compare the top three document IDs and the rank of the correct runbook across dense, BM25, and txtai hybrid retrieval on seven synthetic runbooks."
-categories: ["ai"]
-tags: ["txtai", "rag", "bm25", "hybrid-search"]
+{
+  "language": "en",
+  "translationKey": "2026-12-29-txtai-hybrid-retrieval",
+  "routeSlug": "2026-12-29-txtai-hybrid-retrieval",
+  "title": "One error code, two incidents in txtai retrieval for RAG",
+  "description": "Compare the top three document IDs and the rank of the correct runbook across dense, BM25, and txtai hybrid retrieval on seven synthetic runbooks.",
+  "categories": [
+    "ai"
+  ],
+  "tags": [
+    "txtai",
+    "rag",
+    "bm25",
+    "hybrid-search"
+  ],
+  "kind": "post",
+  "publishedAt": "2026-12-29T16:27:10+09:00",
+  "reviewedAt": "2026-12-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "Checked the general configuration and versioned query and scoring documentation for txtai 9.16.0. Reproduced rankings, RRF scores, code tokenization, and identifier filtering with seven synthetic English documents and three queries on macOS arm64 using Python 3.12.12 and a pinned MiniLM revision. Retrieval performance, other languages, models or production data, and generated answers were outside the measurement.",
+  "reviewSources": [
+    "https://github.com/trending?since=daily&spoken_language_code=en",
+    "https://neuml.github.io/txtai/embeddings/configuration/general/",
+    "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/query.md#similar-clause",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/configuration/scoring.md"
+  ]
+}
 ---
 
 The same `DL-407` code calls for different fixes in an invoice export and an SFTP transfer. In a test of txtai 9.16.0 with seven synthetic runbooks, all three search modes put the SFTP runbook first when the query included the code and the symptom. When the query described a payment symptom without a code, dense and hybrid search returned the correct runbook first, while BM25 returned it third. The comparison covers the retrieval step that selects candidates for a RAG model.
@@ -16,7 +37,7 @@ The test uses `neuml/txtai`, found on GitHub Trending's English-language list. T
 
 The hypothesis was that BM25 would do well on the code-only query and dense search would help with the paraphrased symptom. The mixed query tests whether combining both signals can move C above its rank in either single search mode.
 
-![Rank the same documents for the same query with dense vectors and BM25. Hybrid retrieval fuses the two rankings with RRF. Read the top three IDs and the rank of the correct document for each mode.](./txtai-retrieval-en.svg)
+![Rank the same documents for the same query with dense vectors and BM25. Hybrid retrieval fuses the two rankings with RRF. Read the top three IDs and the rank of the correct document for each mode.](/assets/img/architecture/2026-12-29-txtai-hybrid-retrieval-en.svg)
 
 Dense search ranks documents by sentence embedding similarity. BM25 ranks by matching terms, taking into account their frequency, rarity, and document length. The hybrid index below uses the same model and BM25 settings to produce two rankings, then combines them with reciprocal rank fusion (RRF).
 

@@ -1,11 +1,32 @@
 ---
-language: "ko"
-translationKey: "2026-12-29-txtai-hybrid-retrieval"
-routeSlug: "2026-12-29-txtai-hybrid-retrieval"
-title: "같은 오류 코드, 다른 장애를 txtai의 RAG 검색으로 구분하기"
-description: "합성 장애 대응 문서 7개에서 dense 벡터 검색, BM25, txtai 하이브리드 검색의 상위 3개 문서와 정답 순위를 비교합니다."
-categories: ["ai"]
-tags: ["txtai", "rag", "bm25", "hybrid-search"]
+{
+  "language": "ko",
+  "translationKey": "2026-12-29-txtai-hybrid-retrieval",
+  "routeSlug": "2026-12-29-txtai-hybrid-retrieval",
+  "title": "같은 오류 코드, 다른 장애를 txtai의 RAG 검색으로 구분하기",
+  "description": "합성 장애 대응 문서 7개에서 dense 벡터 검색, BM25, txtai 하이브리드 검색의 상위 3개 문서와 정답 순위를 비교합니다.",
+  "categories": [
+    "ai"
+  ],
+  "tags": [
+    "txtai",
+    "rag",
+    "bm25",
+    "hybrid-search"
+  ],
+  "kind": "post",
+  "publishedAt": "2026-12-29T16:27:10+09:00",
+  "reviewedAt": "2026-12-29",
+  "reviewStatus": "source-audited",
+  "reviewScope": "txtai 9.16.0의 일반 설정과 버전 고정 query·scoring 문서를 대조했습니다. macOS arm64, Python 3.12.12, 고정 MiniLM 리비전에서 합성 영어 문서 7개와 질의 3개를 실행해 순위, RRF 점수, 코드 토큰화와 식별자 필터를 확인했습니다. 처리 성능, 다른 언어·모델·운영 데이터와 생성 답변은 측정하지 않았습니다.",
+  "reviewSources": [
+    "https://github.com/trending?since=daily&spoken_language_code=en",
+    "https://neuml.github.io/txtai/embeddings/configuration/general/",
+    "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/query.md#similar-clause",
+    "https://github.com/neuml/txtai/blob/v9.16.0/docs/embeddings/configuration/scoring.md"
+  ]
+}
 ---
 
 같은 `DL-407`이라도 청구서 내보내기와 SFTP 전송에는 서로 다른 대응이 필요합니다. 합성 장애 대응 문서 7개로 txtai 9.16.0의 검색을 비교했더니, 코드와 증상을 함께 준 질문에서 세 방식 모두 SFTP 문서를 1위에 올렸습니다. 코드 없이 결제 증상을 풀어 쓴 질문에서는 dense와 하이브리드는 올바른 문서를 가장 먼저 반환했고, BM25에서는 3위였습니다. RAG에서 생성 모델에 전달할 후보를 고르는 단계만 비교했습니다.
@@ -16,7 +37,7 @@ GitHub Trending의 영어 목록에서 찾은 `neuml/txtai`로 세 가지 질의
 
 코드만 주면 BM25가 강하고, 증상을 다른 말로 쓰면 dense 검색이 유리하리라 예상했습니다. 두 단서를 같이 주면 하이브리드가 정답 C를 단독 방식보다 높이 올릴지도 확인했습니다.
 
-![같은 문서와 질의로 dense 벡터 순위와 BM25 순위를 구하고, 하이브리드는 두 순위를 RRF로 합칩니다. 각 방식에서 상위 3개 ID와 정답 순위를 읽습니다.](./txtai-retrieval-ko.svg)
+![같은 문서와 질의로 dense 벡터 순위와 BM25 순위를 구하고, 하이브리드는 두 순위를 RRF로 합칩니다. 각 방식에서 상위 3개 ID와 정답 순위를 읽습니다.](/assets/img/architecture/2026-12-29-txtai-hybrid-retrieval-ko.svg)
 
 dense 검색은 문장 임베딩의 유사도로, BM25는 겹치는 검색어의 출현 빈도·희소성 및 문서 길이를 반영해 순위를 매깁니다. 코드의 하이브리드 인덱스는 같은 모델과 BM25 설정으로 두 순위를 구한 뒤 RRF(Reciprocal Rank Fusion)로 합칩니다.
 
