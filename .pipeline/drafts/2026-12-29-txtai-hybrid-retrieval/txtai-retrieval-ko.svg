@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 294" width="360" height="294" xml:lang="ko">
+  <title>같은 문서 7개와 질의 → 각 방식의 상위 3개 ID와 정답 순위</title>
+  <rect width="360" height="294" rx="12" fill="#f5f8fb"/>
+  <g fill="#fff" stroke="#587393">
+    <rect x="37" y="12" width="286" height="38" rx="7"/>
+    <rect x="9" y="81" width="166" height="38" rx="7"/>
+    <rect x="185" y="81" width="166" height="38" rx="7"/>
+    <rect x="76" y="154" width="208" height="58" rx="7" fill="#e2f0ed"/>
+    <rect x="19" y="246" width="322" height="36" rx="7"/>
+  </g>
+  <g fill="none" stroke="#36516e" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M180 50v14H92v16m-4-5 4 5 4-5 M180 64h88v16m-4-5 4 5 4-5"/>
+    <path d="M92 119v16h50v18m-4-5 4 5 4-5 M268 119v16h-50v18m-4-5 4 5 4-5"/>
+    <path d="M36 119v126m-4-5 4 5 4-5 M324 119v126m-4-5 4 5 4-5 M180 212v33m-4-5 4 5 4-5"/>
+  </g>
+  <g fill="#162842" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="180" y="36">같은 문서 7개와 질의</text>
+    <text x="92" y="105">dense 벡터 순위</text>
+    <text x="268" y="105">BM25 키워드 순위</text>
+    <text x="180" y="178" font-weight="700">하이브리드</text>
+    <text x="180" y="198">두 순위를 RRF로 합치기</text>
+    <text x="180" y="269">각 방식의 상위 3개 ID와 정답 순위</text>
+  </g>
+</svg>
