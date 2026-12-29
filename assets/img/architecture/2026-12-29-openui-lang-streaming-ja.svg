@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 535" width="360" height="535" xml:lang="ja" font-family="system-ui, sans-serif" font-size="15">
+  <title>断片から最終ツリーまで</title>
+  <desc>正常入力では、rootなし、北側の行のみ、途中の文字列と閉じていない括弧、両方の行がそろった状態へと進み、終了後に一括パースと比較します。別々に終了した入力には、型エラーまたは未完の構文が残ります。</desc>
+  <rect x="0" y="0" width="360" height="535" rx="10" fill="#f7fafc"/>
+  <text x="16" y="29" fill="#24364a" font-weight="700">正常入力・固定の断片</text>
+  <rect x="16" y="44" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="71" fill="#152d44">1   エントリーポイントなし</text>
+  <path d="M180 87v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="100" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="127" fill="#152d44">2   北側の行を表示可能</text>
+  <path d="M180 143v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="156" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="183" fill="#152d44">3   文字列の途中・北側の行あり</text>
+  <path d="M180 199v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="212" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="239" fill="#152d44">4   括弧が開いたまま・両方の行あり</text>
+  <path d="M180 255v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="268" width="328" height="42" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="29" y="295" fill="#152d44">5   括弧が閉じて両方の行がそろう</text>
+  <path d="M180 311v10m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="324" width="328" height="42" rx="7" fill="#e9f8ed" stroke="#81ae93"/>
+  <text x="29" y="351" fill="#152d44">転送終了 → 一括パースとツリーを比較</text>
+  <text x="16" y="407" fill="#24364a" font-weight="700">別々の入力・転送終了</text>
+  <rect x="16" y="422" width="328" height="42" rx="7" fill="#fff2e8" stroke="#c49a79"/>
+  <text x="29" y="449" fill="#152d44">数量に文字列 → 型エラー</text>
+  <rect x="16" y="477" width="328" height="42" rx="7" fill="#fff2e8" stroke="#c49a79"/>
+  <text x="29" y="504" fill="#152d44">閉じ括弧なし → 構文が未完</text>
+</svg>
