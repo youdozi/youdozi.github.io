@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 322" width="360" height="322" xml:lang="ja" font-family="system-ui, sans-serif" font-size="14">
+  <title>同じ検証用HTML</title>
+  <desc>同じ検証用HTMLにv2 scrapeリクエストを2回送ります。onlyMainContentがfalseのときはメニューと注意書きが残り、trueのときは両方とも消えます。見出し、段落、コードブロックはどちらの出力にも残ります。</desc>
+  <rect width="360" height="322" rx="10" fill="#f7fafc"/>
+  <rect x="16" y="14" width="328" height="57" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="28" y="37" fill="#152d44" font-weight="700">同じ検証用HTML</text>
+  <text x="28" y="57" fill="#152d44">メニュー・見出し・段落・コード・注意書き</text>
+  <path d="M180 71v17m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="91" width="328" height="59" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="28" y="115" fill="#152d44" font-weight="700">POST /v2/scrape · Markdown</text>
+  <text x="28" y="136" fill="#152d44">onlyMainContent</text>
+  <path d="M180 150v15H95v13m-4-4 4 4 4-4 M180 165h85v13m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="181" width="158" height="79" rx="7" fill="#fff" stroke="#8cabc6"/>
+  <text x="28" y="202" fill="#152d44" font-weight="700">false</text>
+  <text x="28" y="225" fill="#152d44">メニューあり</text>
+  <text x="28" y="246" fill="#152d44">注意書きあり</text>
+  <rect x="186" y="181" width="158" height="79" rx="7" fill="#fff" stroke="#8cabc6"/>
+  <text x="198" y="202" fill="#152d44" font-weight="700">true</text>
+  <text x="198" y="225" fill="#152d44">メニューなし</text>
+  <text x="198" y="246" fill="#152d44">注意書きなし</text>
+  <path d="M95 260v10h170v-10 M180 270v11m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="284" width="328" height="28" rx="7" fill="#e9f8ed" stroke="#81ae93"/>
+  <text x="28" y="303" fill="#152d44">両方に見出し・段落・コードが残る</text>
+</svg>
