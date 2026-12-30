@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 322" width="360" height="322" xml:lang="zh-CN" font-family="system-ui, sans-serif" font-size="14">
+  <title>同一个合成 HTML</title>
+  <desc>向同一个合成 HTML 页面发送两次 v2 scrape 请求。onlyMainContent 为 false 时，菜单和注意事项都保留。为 true 时，两者都消失。两份输出都保留了标题、段落和代码块。</desc>
+  <rect width="360" height="322" rx="10" fill="#f7fafc"/>
+  <rect x="16" y="14" width="328" height="57" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="28" y="37" fill="#152d44" font-weight="700">同一个合成 HTML</text>
+  <text x="28" y="57" fill="#152d44">菜单 · 标题 · 段落 · 代码 · 注意事项</text>
+  <path d="M180 71v17m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="91" width="328" height="59" rx="7" fill="#edf5ff" stroke="#8cabc6"/>
+  <text x="28" y="115" fill="#152d44" font-weight="700">POST /v2/scrape · Markdown</text>
+  <text x="28" y="136" fill="#152d44">onlyMainContent</text>
+  <path d="M180 150v15H95v13m-4-4 4 4 4-4 M180 165h85v13m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="181" width="158" height="79" rx="7" fill="#fff" stroke="#8cabc6"/>
+  <text x="28" y="202" fill="#152d44" font-weight="700">false</text>
+  <text x="28" y="225" fill="#152d44">保留菜单</text>
+  <text x="28" y="246" fill="#152d44">保留注意事项</text>
+  <rect x="186" y="181" width="158" height="79" rx="7" fill="#fff" stroke="#8cabc6"/>
+  <text x="198" y="202" fill="#152d44" font-weight="700">true</text>
+  <text x="198" y="225" fill="#152d44">移除菜单</text>
+  <text x="198" y="246" fill="#152d44">移除注意事项</text>
+  <path d="M95 260v10h170v-10 M180 270v11m-4-4 4 4 4-4" fill="none" stroke="#385a77" stroke-width="1.7"/>
+  <rect x="16" y="284" width="328" height="28" rx="7" fill="#e9f8ed" stroke="#81ae93"/>
+  <text x="28" y="303" fill="#152d44">两者均保留标题、段落和代码</text>
+</svg>
